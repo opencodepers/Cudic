@@ -16,12 +16,23 @@
     if (typeof WS_URL !== 'undefined' && WS_URL) return WS_URL.replace(/^wss?:\/\//, 'https://');
     return (location.hostname === 'localhost' || location.hostname === '127.0.0.1') ? '' : 'https://glox-o7rr.onrender.com';
   }
+  // An access token whose session expired only 401s (and logs a red console
+  // line) from the prefs read below — treat it as signed out.
   function token() {
     try {
       var raw = localStorage.getItem('sb-qgcydphkaujomxyzwcht-auth-token');
       if (!raw) return '';
       var s = JSON.parse(raw);
-      return (s && s.access_token) || raw;
+      var tok = (s && s.access_token) || raw;
+      if (!tok) return '';
+      var parts = String(tok).split('.');
+      if (parts.length === 3) {
+        var b = parts[1].replace(/-/g, '+').replace(/_/g, '/');
+        while (b.length % 4) b += '=';
+        var exp = JSON.parse(atob(b)).exp;
+        if (exp && exp * 1000 <= Date.now() + 30000) return '';
+      }
+      return tok;
     } catch (e) { return ''; }
   }
   function shade(hex, amt) {

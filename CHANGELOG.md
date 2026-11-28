@@ -8,6 +8,16 @@ fixed. Commits are referenced by short hash.
 
 ## Unreleased
 
+**Cudic is source-available, not proprietary** (`LICENSE`, `LICENSE.md`, `README.md`, `public/credits.html`, `cli/package.json`)
+
+- The all-rights-reserved notice is replaced by the [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0): anyone may read, modify and share Cudic's code for noncommercial purposes — personal projects, study, teaching, hobby games, charities and public bodies — but nobody may sell it or build a paid, ad-supported or otherwise commercial product from it.
+- `LICENSE.md` carries the plain-English version, and the CLI package now declares the same licence instead of MIT, so the npm package cannot be sold either.
+
+**The console stays quiet for signed-out visitors** (`public/index.html`, `public/sidebar.js`, `public/auth-nav.js`, `public/theme-toggle.js`, `public/customize-runtime.js`, `public/theme-engine.js`)
+
+- An access token left in `localStorage` by a session that expired while the tab was closed used to be sent anyway: the landing page alone answered with a handful of 401s for its profile, notification and appearance reads. Each opportunistic call now treats an expired token as signed out, so it makes no request at all; a session Supabase can still refresh is unaffected.
+- The landing page's own profile call used a relative `/api/profile`, which on Vercel 404s (the API lives on Render). It now resolves the same API host as every other page.
+
 **Games load lighter, and you can see the numbers** (`lib/routes/games.js`, `public/run.html`, `public/view.html`, `public/cudic-stats.js`, `public/cudic-prefetch.js`)
 
 - A published game's build is gzipped and revalidated with an ETag: a repeat visit answers `304` instead of re-sending the whole project, and the first visit costs a fraction of the bytes. A signed-in response stays private, because it carries your own like and rating.

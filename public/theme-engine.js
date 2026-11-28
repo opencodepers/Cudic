@@ -21,6 +21,26 @@ function apiHost() {
   return (location.hostname === 'localhost' || location.hostname === '127.0.0.1') ? '' : 'https://glox-o7rr.onrender.com';
 }
 
+// An expired access token still in localStorage would only 401 (and log a red
+// console line) from the profile reads below — treat it as signed out.
+function storedToken() {
+  try {
+    var raw = localStorage.getItem('sb-qgcydphkaujomxyzwcht-auth-token');
+    if (!raw) return '';
+    var s = JSON.parse(raw);
+    var tok = (s && s.access_token) || raw;
+    if (!tok) return '';
+    var parts = String(tok).split('.');
+    if (parts.length === 3) {
+      var b = parts[1].replace(/-/g, '+').replace(/_/g, '/');
+      while (b.length % 4) b += '=';
+      var exp = JSON.parse(atob(b)).exp;
+      if (exp && exp * 1000 <= Date.now() + 30000) return '';
+    }
+    return tok;
+  } catch (e) { return ''; }
+}
+
   var FONTS = {
     'Geist': 'https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap',
     'Geist Mono': 'https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;700&display=swap'
@@ -390,8 +410,7 @@ function apiHost() {
     try { document.dispatchEvent(new CustomEvent('cudic:theme-changed')); } catch (e) {}
   }
   function persist(slug) {
-    var tokRaw = (typeof localStorage !== 'undefined') ? localStorage.getItem('sb-qgcydphkaujomxyzwcht-auth-token') : '';
-    var tok = tokRaw ? (function () { try { var s = JSON.parse(tokRaw); return s && s.access_token ? s.access_token : tokRaw; } catch (e) { return tokRaw; } })() : '';
+    var tok = storedToken();
     if (!tok || typeof fetch === 'undefined') return Promise.resolve(false);
     return fetch(apiHost() + '/api/profile', { method: 'PUT', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tok }, body: JSON.stringify({ pack_slug: slug || null }) })
       // A failed save used to be invisible: the page dropped the pack and the
@@ -425,8 +444,7 @@ function apiHost() {
   }
   async function boot() {
     if (document.querySelector('.landing')) return;
-    var tokRaw = (typeof localStorage !== 'undefined') ? localStorage.getItem('sb-qgcydphkaujomxyzwcht-auth-token') : '';
-    var tok = tokRaw ? (function () { try { var s = JSON.parse(tokRaw); return s && s.access_token ? s.access_token : tokRaw; } catch (e) { return tokRaw; } })() : '';
+    var tok = storedToken();
     var profileSlug = null;
     if (tok && typeof fetch !== 'undefined') {
       try {

@@ -107,8 +107,11 @@ append the next one instead of quietly fixing it and moving on.
 and playing small games/sites: chat lobbies, a game gallery, a scene/game editor,
 theme packs, and a VS Code workbench shell at `/studio`.
 
-- **Not open source.** `README.md` is an all-rights-reserved notice. Don't publish,
-  fork, or paste this code anywhere.
+- **Source-available, not open source.** `LICENSE` is the PolyForm Noncommercial
+  License 1.0.0 (`LICENSE.md` has the plain-English version): reading, modifying
+  and sharing the code is fine for noncommercial purposes, but selling it or
+  building a paid, ad-supported or otherwise commercial product from it is not.
+  Never describe the project as open source.
 - Repo: **`opencodepers/Cudic`** (remote `origin`, also aliased `neworigin`).
   Local work is `master`; Render, Vercel production and the Discord updates
   workflow all track it.
@@ -232,7 +235,7 @@ npm run build        # vite build (lib IIFE) → ../public/islands/  (~5s, 657KB
   then commit the bundle. Bump `islands.js?v=8` + `cudic-islands.css?v=8`
   on the pages that use it after rebuilding.
 - Bump `sidebar.css?v=26` across all pages when editing `public/sidebar.css`
-  — pages cache CSS aggressively. Same for `sidebar.js?v=36` /
+  — pages cache CSS aggressively. Same for `sidebar.js?v=37` /
   `client.js?v=18` after editing those. New shared scripts take `?v=1`
   (`ctheme.js`, `csel.js`).
 - **Test suite exists**: `python tests/run_tests.py` (stdlib `unittest`, every
@@ -1290,16 +1293,28 @@ legacy single-file games. `assemble()` / `injectAssetUrls()` / `previewHtmlFor()
   `view.html:619` and `embed.html:108` sandbox their iframes `allow-scripts`
   only; that flag would let published game code read the parent origin's
   Supabase auth token. Because an opaque frame throws `SecurityError` on raw
-  `localStorage`, `run.html` installs an in-memory localStorage shim **twice**:
-  in its own boot script (covers `/theme-toggle.js`, which runs before the game
-  document is written and touches localStorage) and again inside `fwd` as
-  `lsShim` for the written game. Both use
+  `localStorage`, `run.html` installs a Storage-shaped shim in its own boot
+  script, before the game document exists — that one install covers
+  `/theme-toggle.js` (which touches localStorage before the write) and the
+  written game alike. A second copy inside `fwd` would now no-op, since the
+  probe succeeds. It uses
   `Object.defineProperty(window, 'localStorage', {configurable:true, value:…})` —
   a plain `window.localStorage = …` assignment silently fails in that frame
   (getter-only, script not strict) and was the “localStorage error in shim”.
-  The shim is per-load memory; values do not survive a reload (persistence is
-  `CudicSave`'s job). Bump `run.html?v=N` in view.html/embed.html after editing
-  run.html (currently **v11**; the host accepts `ready` v2 *and* v3). `fwd` also
+  Since protocol v4 the map is **not** per-load memory: `run.html` posts
+  `cudic-ls-get` and blocks the boot on the reply, because `localStorage` is
+  synchronous and a game reading its best score at load cannot wait for a
+  message that lands later. `view.html` answers only once it knows the session
+  and the cloud save has settled (up to the 1.5s seed timeout), then persists
+  each `cudic-ls-set` into that game's `game_saves` row under the reserved key
+  `__ls` — no new column, no migration, and a `CudicSave` write re-attaches
+  `__ls` instead of wiping it. Budget: 32 KB of the row's 100 KB and 200 keys;
+  over budget `setItem` throws `QuotaExceededError` like a real store. The
+  parent strips `__ls` before handing a save to the game. `sessionStorage` gets
+  the same shim and is never persisted. Guests and embeds answer
+  `authed:false`, so their map stays in memory — the old behaviour, and nothing
+  to sign in for. Bump `run.html?v=N` in view.html/embed.html after editing
+  run.html (currently **v12**; the host accepts `ready` v2, v3 *and* v4). `fwd` also
   carries `window.__CUDIC_PERF` (the parent's network timings plus the runner's
   decode/rewrite numbers), `/cudic-perf.js?v=1` (CudicPerf — the preset and
   pixel ratio a game should render at, never posted to the parent) and
@@ -1616,7 +1631,7 @@ grid-led, Geist everywhere. Read it before building any public surface. Headline
 9. **Bash, not PowerShell** — `&&`, `$(...)` and POSIX paths work. A note here
   saying otherwise is stale (section 0.2).
 10. **CSS/JS cache** — bump the `?v=` on every page after editing a shared file.
-  Current: `sidebar.css?v=26`, `sidebar.js?v=36`, `client.js?v=18`,
+  Current: `sidebar.css?v=26`, `sidebar.js?v=37`, `client.js?v=18`,
   `islands.js?v=8`, `docpage.css?v=7` (new shared scripts start at `?v=1`).
   `tools/check-docs.py` fails when this line and the pages disagree.
 11. **Restart the server** after any `server.js` edit; **rebuild Studio** after any

@@ -24,28 +24,106 @@
 // jsonMs, wireBytes, payloadBytes}, we post {type:'ready'} + {type:'console',...}.
 // v3 adds the stats overlay (cudic-stats.js), the load timings it reads, and
 // CudicPerf (cudic-perf.js) for games that want to adapt their own quality.
-// localStorage shim (immediate, pre-game-write): the frame is sandboxed
-// without allow-same-origin, so raw localStorage access throws SecurityError.
+// v4 adds account-bound game storage: the parent seeds localStorage before the
+// game boots and receives every change (cudic-ls-get / cudic-ls-set).
+// Storage shims (immediate, pre-game-write): the frame is sandboxed without
+// allow-same-origin, so raw localStorage access throws SecurityError and takes
+// down any game that reads a "best score" at load.
 // theme-toggle.js boots in the ORIGINAL document before the game document.write
-// happens, so the shim must install here. It persists on the same window through
-// the write (document.write keeps the Window), so the in-`fwd` copy below stays
-// as a harmless no-op. Installed via Object.defineProperty — a dotted
+// happens, so the shims must install here. They survive the write (document.write
+// keeps the Window). Installed via Object.defineProperty — a dotted
 // `window.localStorage = {…}` would silently fail on the getter-only property.
-const __lsMem = {};
-function __installLsShim() {
-  try { localStorage.getItem('__probe'); return; } catch (e) {}
-  try {
-    Object.defineProperty(window, 'localStorage', { configurable: true, value: {
-      getItem: function (k) { return Object.prototype.hasOwnProperty.call(__lsMem, k) ? __lsMem[k] : null; },
-      setItem: function (k, v) { __lsMem[k] = String(v); },
-      removeItem: function (k) { delete __lsMem[k]; },
-      clear: function () { for (var k in __lsMem) delete __lsMem[k]; },
-      key: function (i) { return Object.keys(__lsMem)[i] || null; },
-      get length() { return Object.keys(__lsMem).length; }
-    } });
-  } catch (e2) {}
+// v4: the map is seeded from the player's account before the game's first script
+// runs, and every change is written back to the parent, which keeps it in the
+// same `game_saves` row as CudicSave (under __ls). A signed-out player gets the
+// map in memory only: the game still runs, still reads back what it wrote, and
+// simply does not keep it after a reload.
+const LS_BUDGET = 32 * 1024; // of the save row's 100KB, shared with CudicSave
+const LS_KEYS = 200;
+const __lsMem = {}; // localStorage — persisted through the parent
+const __ssMem = {}; // sessionStorage — this frame only, never persisted
+let __lsSynced = false; // the parent holds this map, so writes can go back
+let __lsTimer = 0, __lsFirstDirty = 0;
+function __lsBytes(mem) {
+  try { return JSON.stringify(mem).length; } catch (e) { return LS_BUDGET + 1; }
 }
-__installLsShim();
+function __lsSend() {
+  if (__lsTimer) { clearTimeout(__lsTimer); __lsTimer = 0; }
+  __lsFirstDirty = 0;
+  if (!__lsSynced) return;
+  try { parent.postMessage({ type: 'cudic-ls-set', map: __lsMem }, '*'); } catch (e) {}
+}
+// Debounced with a max wait: a game that writes every frame would otherwise
+// reset the timer forever and never save anything at all.
+function __lsTouched() {
+  if (!__lsSynced) return;
+  const now = Date.now();
+  if (!__lsFirstDirty) __lsFirstDirty = now;
+  if (!__lsTimer) __lsTimer = setTimeout(__lsSend, 700);
+  if (now - __lsFirstDirty > 3000) __lsSend();
+}
+function __store(mem, onChange, budget) {
+  return {
+    getItem: function (k) {
+      k = String(k);
+      return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null;
+    },
+    setItem: function (k, v) {
+      k = String(k); v = String(v);
+      if (budget) {
+        const next = Object.assign({}, mem);
+        next[k] = v;
+        // A full real store throws this, so a game's own quota handling runs
+        // instead of the write silently vanishing.
+        if (__lsBytes(next) > budget) throw new DOMException('Cudic game storage is full (32KB).', 'QuotaExceededError');
+      }
+      mem[k] = v;
+      if (onChange) onChange();
+    },
+    removeItem: function (k) { delete mem[String(k)]; if (onChange) onChange(); },
+    clear: function () { Object.keys(mem).forEach(function (k) { delete mem[k]; }); if (onChange) onChange(); },
+    key: function (i) { const ks = Object.keys(mem); const n = Number(i) || 0; return n >= 0 && n < ks.length ? ks[n] : null; },
+    get length() { return Object.keys(mem).length; }
+  };
+}
+function __installStorageShims() {
+  try { localStorage.getItem('__probe'); } catch (e) {
+    try { Object.defineProperty(window, 'localStorage', { configurable: true, value: __store(__lsMem, __lsTouched, LS_BUDGET) }); } catch (e2) {}
+  }
+  try { sessionStorage.getItem('__probe'); } catch (e) {
+    try { Object.defineProperty(window, 'sessionStorage', { configurable: true, value: __store(__ssMem, null, 0) }); } catch (e2) {}
+  }
+}
+__installStorageShims();
+// Asked before the game's first script runs: localStorage is synchronous, so a
+// game reading it at load cannot wait for a reply that arrives later.
+function __lsSeed() {
+  return new Promise(function (resolve) {
+    if (!window.parent || window.parent === window) { resolve(); return; }
+    let done = false;
+    function finish(map, authed) {
+      if (done) return;
+      done = true;
+      window.removeEventListener('message', onMsg);
+      if (map && typeof map === 'object' && !Array.isArray(map)) {
+        const keys = Object.keys(map).slice(0, LS_KEYS);
+        for (const k of keys) if (typeof map[k] === 'string') __lsMem[k] = map[k];
+      }
+      __lsSynced = !!authed;
+      resolve();
+    }
+    function onMsg(e) {
+      const d = e.data || {};
+      if (d.type !== 'cudic-ls-data') return;
+      finish(d.map, d.authed);
+    }
+    window.addEventListener('message', onMsg);
+    try { parent.postMessage({ type: 'cudic-ls-get' }, '*'); } catch (e) { finish(null, false); return; }
+    // A stalled save fetch must not hold the game hostage: boot without it and
+    // stay memory-only for this visit.
+    setTimeout(function () { finish(null, false); }, 1500);
+  });
+}
 
 window.addEventListener('message', async (e) => {
   const d = e.data || {};
@@ -289,13 +367,9 @@ window.addEventListener('message', async (e) => {
   }
   const binTag = '<script>window.__CUDIC_BIN__ = ' + JSON.stringify(binMap).replace(/<\//g, '<\\/') + ';<\/script>';
   const projTag = projectJson ? '<script>window.__SCRATCH_PROJECT__ = ' + projectJson.replace(/<\//g, '<\\/') + ';<\/script>' : '';
-  // localStorage shim: sandboxed frames (no allow-same-origin) throw SecurityError
-  // on any localStorage access, which kills games that read a "best score" at load.
-  // In-memory fallback keeps them playable; real persistence goes through CudicSave.
-  const lsShim = '<script>try{localStorage.getItem("__probe")}catch(e){var __mem={};var __ls={getItem:function(k){return Object.prototype.hasOwnProperty.call(__mem,k)?__mem[k]:null},setItem:function(k,v){__mem[k]=String(v)},removeItem:function(k){delete __mem[k]},clear:function(){__mem={}},key:function(i){return Object.keys(__mem)[i]||null},get length(){return Object.keys(__mem).length}};try{Object.defineProperty(window,"localStorage",{configurable:true,value:__ls})}catch(e2){}}<\/script>';
-  // shim NOTE: the fallback is installed with Object.defineProperty — a dotted
-  // window.localStorage = {…} is an assignment onto a getter-only Window property
-  // that silently fails in non-strict script, so game code still crashes.
+  // The storage shims are installed at the top of this document, before the
+  // game document exists — nothing to re-inject in `fwd` (a second copy would
+  // no-op anyway, since the probe then succeeds).
   // Share clips: cudic-clip.js lives in the game document (it has to — the
   // frame is sandboxed without allow-same-origin, so only code in here can
   // reach the game canvas). It answers the page's cudic-clip-start and posts
@@ -317,7 +391,11 @@ window.addEventListener('message', async (e) => {
   // devicePixelRatio. Loaded before the stats overlay, which reports its preset.
   const perfApiTag = '<script src="/cudic-perf.js?v=1"><\/script>';
   const statsTag = '<script src="/cudic-stats.js?v=1"><\/script>';
-  const fwd = clipTag + padTag + consoleTag + perfTag + perfApiTag + statsTag + lsShim + binTag + projTag + mapTag;
+  const fwd = clipTag + padTag + consoleTag + perfTag + perfApiTag + statsTag + binTag + projTag + mapTag;
+  // Seed the storage map from the account before the game's first script runs.
+  // A signed-out player answers at once with authed:false, so this is one
+  // message hop, not a wait; a signed-in one waits for the save fetch.
+  await __lsSeed();
   parent.postMessage({ type: 'console', level: 'info', text: 'Running' }, '*');
   // ponytail: doctype must stay first or the frame renders in quirks mode
   const doc = (/^\s*<!doctype html>/i.test(index))
@@ -338,7 +416,7 @@ window.addEventListener('message', async (e) => {
 });
 // Compat rule: bump v (and view.html's check) on any protocol change.
 // Old players announce themselves instead of silently misbehaving.
-parent.postMessage({ type: 'ready', v: 3 }, '*');
+parent.postMessage({ type: 'ready', v: 4 }, '*');
 </script>
-<script src="/theme-toggle.js?v=1"></script></body>
+<script src="/theme-toggle.js?v=3"></script></body>
 </html>

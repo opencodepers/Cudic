@@ -671,17 +671,25 @@
         })();
     </script>
     <script src="/cudic-cursor.js"></script>
-    <script src="/sidebar.js?v=36"></script>
-    <script src="/theme-toggle.js?v=2"></script>
+    <script src="/sidebar.js?v=37"></script>
+    <script src="/theme-toggle.js?v=3"></script>
     <script>
     (function(){
+        // An expired token would only 401 here; treat it as signed out.
+        function storedToken(){
+            try{var raw=localStorage.getItem('sb-qgcydphkaujomxyzwcht-auth-token');if(!raw)return '';var s=JSON.parse(raw);var tok=(s&&s.access_token)||raw;if(!tok)return '';var p=String(tok).split('.');if(p.length===3){var b=p[1].replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';var exp=JSON.parse(atob(b)).exp;if(exp&&exp*1000<=Date.now()+30000)return '';}return tok;}catch(e){return '';}
+        }
+        function apiHost(){
+            if(typeof WS_URL!=='undefined'&&WS_URL)return WS_URL.replace(/^wss?:\/\//,'https://');
+            return (location.hostname==='localhost'||location.hostname==='127.0.0.1')?'':'https://glox-o7rr.onrender.com';
+        }
         function tryUpdate(){
-            try{var raw=localStorage.getItem('sb-qgcydphkaujomxyzwcht-auth-token');if(!raw)return;var s=JSON.parse(raw);var tok=s&&s.access_token?s.access_token:raw;if(!tok)return;fetch('/api/profile',{headers:{'Authorization':'Bearer '+tok}}).then(function(r){return r.json();}).then(function(d){var a=document.getElementById('navSignIn');if(!a)return;var lbl=a.querySelector('.navlabel')||a;if(d.profile&&d.profile.display_name){lbl.textContent=d.profile.display_name;a.href='/profile';}else if(d.profile&&d.profile.email){lbl.textContent=d.profile.email;a.href='/profile';}else{lbl.textContent='Profile';a.href='/profile';}}).catch(function(){});}catch(e){}
+            try{var tok=storedToken();if(!tok)return;fetch(apiHost()+'/api/profile',{headers:{'Authorization':'Bearer '+tok}}).then(function(r){return r.json();}).then(function(d){var a=document.getElementById('navSignIn');if(!a)return;var lbl=a.querySelector('.navlabel')||a;if(d.profile&&d.profile.display_name){lbl.textContent=d.profile.display_name;a.href='/profile';}else if(d.profile&&d.profile.email){lbl.textContent=d.profile.email;a.href='/profile';}else{lbl.textContent='Profile';a.href='/profile';}}).catch(function(){});}catch(e){}
         }
         tryUpdate();
         if(typeof window.getAuthToken==='function'){window.getAuthToken().then(function(t){if(t)tryUpdate();});}
     })();
     </script>
-<script src="/auth-nav.js?v=1"></script>
+<script src="/auth-nav.js?v=2"></script>
 <script src="/cudic-modals.js?v=3"></script></body>
 </html>

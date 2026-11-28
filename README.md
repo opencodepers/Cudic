@@ -2,7 +2,7 @@
 
 **Cudic** is a browser tool for building and playing small games and sites: chat lobbies, a game gallery, a scene/game editor, theme packs, and a VS Code workbench shell at `/studio` with peer-to-peer collaborative editing.
 
-> Proprietary — see [LICENSE.md](LICENSE.md). You may not use, copy, modify, distribute, or host this code without permission.
+> Source-available under the [PolyForm Noncommercial License 1.0.0](LICENSE) — read it, change it and share it; you cannot sell it or build a commercial product from it. See [LICENSE.md](LICENSE.md) for the short version.
 
 ## Surfaces
 
@@ -88,7 +88,9 @@ Supabase project `opimjwmgmzwapkzgxvhk`. Schema in `supabase/schema.sql`, dated 
 
 ## License
 
-All rights reserved — see [LICENSE.md](LICENSE.md).
+[PolyForm Noncommercial 1.0.0](LICENSE) — source-available: use, modify and
+share it for noncommercial purposes; no selling or commercial use. The short
+version is in [LICENSE.md](LICENSE.md).
 
 ## Discord
 

@@ -132,11 +132,11 @@
       f.setAttribute('sandbox', 'allow-scripts allow-pointer-lock'); // pointer-lock sandbox token is the grant; no allow-same-origin, so embeds never reach the embedding site's storage
       f.setAttribute('allowfullscreen', 'true');
       f.setAttribute('scrolling', 'no');
-      f.src = '/run.html?v=11';
+      f.src = '/run.html?v=12';
       stage.insertBefore(f, document.getElementById('brand'));
       window.addEventListener('message', function wait(e) {
         if (e.data && e.data.type === 'ready') {
-          if (e.data.v !== 2 && e.data.v !== 3) {
+          if (e.data.v !== 2 && e.data.v !== 3 && e.data.v !== 4) {
             window.removeEventListener('message', wait);
             fail('Player is outdated — the embed code needs regenerating from the game page.');
             return;
@@ -151,10 +151,15 @@
       var saveKey = 'cudic-save:' + id;
       window.addEventListener('message', function (e) {
         var d = e.data || {};
-        if (!d || (d.type !== 'cudic-save-get' && d.type !== 'cudic-save-set' && d.type !== 'cudic-save-del')) return;
+        if (!d || (d.type !== 'cudic-save-get' && d.type !== 'cudic-save-set' && d.type !== 'cudic-save-del'
+          && d.type !== 'cudic-ls-get' && d.type !== 'cudic-ls-set')) return;
         try { if (!f || e.source !== f.contentWindow) return; } catch (err) { return; }
         try {
-          if (d.type === 'cudic-save-get') {
+          if (d.type === 'cudic-ls-get') {
+            // No account on an embed, so the frame boots memory-only instead of
+            // waiting out its seed timeout. cudic-ls-set is accepted and dropped.
+            f.contentWindow.postMessage({ type: 'cudic-ls-data', req: d.req, map: null, authed: false }, '*');
+          } else if (d.type === 'cudic-save-get') {
             f.contentWindow.postMessage({ type: 'cudic-save-data', req: d.req, save: null, authed: true, storageKey: saveKey }, '*');
           } else {
             f.contentWindow.postMessage({ type: 'cudic-save-ack', req: d.req, ok: true }, '*');

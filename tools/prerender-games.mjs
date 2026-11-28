@@ -265,7 +265,7 @@ footer .sp{flex:1}
   });
 })();
 </script>
-<script src="/auth-nav.js?v=1"></script>
+<script src="/auth-nav.js?v=2"></script>
 </body>
 </html>
 `;

@@ -394,7 +394,7 @@ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();win
   </div>
   <script src="/config.js"></script>
   <script src="/auth.js"></script>
-  <script src="/sidebar.js?v=36"></script>
+  <script src="/sidebar.js?v=37"></script>
   <script src="/islands/islands.js?v=8"></script>
   <script>
   (function(){
@@ -1454,7 +1454,7 @@ setInterval(function () {
           var cover = document.getElementById('firstRun');
           if (cover) cover.hidden = true;
           try { localStorage.setItem('cudic-seen:' + id, '1'); } catch (e) {}
-          f.src = '/run.html?v=11';
+          f.src = '/run.html?v=12';
           if (!f.isConnected) card.appendChild(f);
           try { if (window.cudicTrack) window.cudicTrack('play_start', { game_id: id, surface: 'view' }); } catch (e) {}
           setTimeout(function () {
@@ -1586,7 +1586,7 @@ setInterval(function () {
           }
           if (e.data && e.data.type === 'ready') {
             // Compat rule: keep in step with run.html's ready version.
-            if (e.data.v !== 2 && e.data.v !== 3) {
+            if (e.data.v !== 2 && e.data.v !== 3 && e.data.v !== 4) {
               window.removeEventListener('message', wait);
               playerFail('Player files are outdated — hard-refresh (Ctrl+Shift+R) to load the latest player.');
               return;
@@ -1622,11 +1622,69 @@ setInterval(function () {
         // ── Cloud saves: the game frame is sandboxed and never sees the
         // login token, so this page mediates. Game -> run frame -> here.
         // Guests persist nothing; they get one sign-in nudge per session.
-        var saveSession = null, cloudSave = null, cloudLoading = true, cloudTimer = null;
+        var saveSession = null, cloudSave = null, cloudLoading = true, cloudTimer = null, sessionKnown = false;
         var saveKey = 'cudic-save:' + id;
+        // ── Game storage (localStorage inside the sandbox) ─────────────────
+        // The frame cannot touch a real localStorage, so it keeps the map in
+        // memory and this page owns the copy. It rides inside the game's existing
+        // save row under __ls, next to whatever CudicSave wrote — no new column,
+        // no migration, and one row stays the unit of "this game's progress".
+        // Guests get the map for the session only; nothing is written.
+        var LS_MAX = 32 * 1024, LS_KEYS = 200;
+        var lsWaiters = [], lsSending = false, lsQueued = null;
+        function lsMap() {
+          var d = cloudSave && cloudSave.data;
+          var ls = d && d.__ls;
+          return (ls && typeof ls === 'object' && !Array.isArray(ls)) ? ls : {};
+        }
+        // The game never sees __ls: it is ours, not part of its save payload.
+        function saveForGame(save) {
+          if (!save || !save.data) return save;
+          var copy = {};
+          for (var k in save.data) if (k !== '__ls') copy[k] = save.data[k];
+          return { data: copy, updated_at: save.updated_at };
+        }
+        function lsPayload(extra) {
+          var data = {};
+          if (cloudSave && cloudSave.data) for (var k in cloudSave.data) if (k !== '__ls') data[k] = cloudSave.data[k];
+          if (extra) for (var e in extra) data[e] = extra[e];
+          return data;
+        }
+        function answerLs(req) {
+          try { f.contentWindow.postMessage({ type: 'cudic-ls-data', req: req, map: lsMap(), authed: !!saveSession, loading: cloudLoading }, '*'); } catch (err) {}
+        }
+        // One fetch at a time, latest wins: a game can write every frame.
+        function pushLs(map) {
+          if (lsSending) { lsQueued = map; return; }
+          if (!saveSession) return; // guest: the frame keeps it in memory
+          var size = 0;
+          try { size = JSON.stringify(map).length; } catch (e) { size = LS_MAX + 1; }
+          if (size > LS_MAX || Object.keys(map).length > LS_KEYS) return;
+          lsSending = true;
+          var data = lsPayload();
+          data.__ls = map;
+          fetch(apiBase() + '/api/saves/' + encodeURIComponent(id), { method: 'PUT', headers: saveHeaders({ 'Content-Type': 'application/json' }), body: JSON.stringify({ data: data }) })
+            .then(function (r) {
+              if (r.status === 403) { if (typeof pauseSeat === 'function') pauseSeat('device'); }
+              return r.json().catch(function () { return {}; });
+            })
+            .then(function (j) {
+              if (!j.error) cloudSave = { data: data, updated_at: j.updated_at };
+              lsSending = false;
+              if (lsQueued) { var q = lsQueued; lsQueued = null; pushLs(q); }
+            })
+            .catch(function () {
+              lsSending = false;
+              if (lsQueued) { var q = lsQueued; lsQueued = null; pushLs(q); }
+            });
+        }
+        function flushLsWaiters() {
+          while (lsWaiters.length) answerLs(lsWaiters.shift());
+        }
         function cloudSettled() {
           cloudLoading = false;
           if (cloudTimer) { clearTimeout(cloudTimer); cloudTimer = null; }
+          flushLsWaiters();
         }
         // Never leave the game hanging: even if the session/save fetch
         // stalls, the player must get an answer and fall back to local.
@@ -1678,6 +1736,8 @@ setInterval(function () {
         }
         getSession().then(function (s) {
           saveSession = s;
+          sessionKnown = true;
+          if (!s) flushLsWaiters();
           if (s) {
             loadCloudSave();
             var sb = document.getElementById('saveBackup');
@@ -1725,6 +1785,7 @@ setInterval(function () {
         window.addEventListener('message', function (e) {
           var d = e.data || {};
           if (!d || (d.type !== 'cudic-save-get' && d.type !== 'cudic-save-set' && d.type !== 'cudic-save-del'
+            && d.type !== 'cudic-ls-get' && d.type !== 'cudic-ls-set'
             && d.type !== 'cudic-score-submit' && d.type !== 'cudic-scores-top'
             && d.type !== 'cudic-ach-unlock'
             && d.type !== 'cudic-clip-ready' && d.type !== 'cudic-clip-done' && d.type !== 'cudic-clip-error')) return;
@@ -1777,7 +1838,15 @@ setInterval(function () {
                 try { f.contentWindow.postMessage({ type: 'cudic-ach-ack', req: d.req, ok: false, error: 'network' }, '*'); } catch (err) {}
               });
           } else if (d.type === 'cudic-save-get') {
-            try { f.contentWindow.postMessage({ type: 'cudic-save-data', req: d.req, save: cloudSave, loading: cloudLoading, authed: !!saveSession, storageKey: saveKey }, '*'); } catch (err) {}
+            try { f.contentWindow.postMessage({ type: 'cudic-save-data', req: d.req, save: saveForGame(cloudSave), loading: cloudLoading, authed: !!saveSession, storageKey: saveKey }, '*'); } catch (err) {}
+          } else if (d.type === 'cudic-ls-get') {
+            // The frame blocks its first script on this, so answer once the
+            // answer is real: a signed-in save still in flight would otherwise
+            // seed an empty map and the game would boot with no progress.
+            if (!sessionKnown || (saveSession && cloudLoading)) lsWaiters.push(d.req);
+            else answerLs(d.req);
+          } else if (d.type === 'cudic-ls-set') {
+            if (d.map && typeof d.map === 'object' && !Array.isArray(d.map)) pushLs(d.map);
           } else if (!saveSession) {
             try { f.contentWindow.postMessage({ type: 'cudic-save-ack', req: d.req, ok: false, error: 'signed-out' }, '*'); } catch (err) {}
           } else if (d.type === 'cudic-save-set') {
@@ -1785,14 +1854,21 @@ setInterval(function () {
               try { f.contentWindow.postMessage({ type: 'cudic-save-ack', req: d.req, ok: false, error: 'bad-data' }, '*'); } catch (err) {}
               return;
             }
-            fetch(apiBase() + '/api/saves/' + encodeURIComponent(id), { method: 'PUT', headers: saveHeaders({ 'Content-Type': 'application/json' }), body: JSON.stringify({ data: d.data }) })
+            // Keep the game storage slice: CudicSave replaces data wholesale,
+            // and losing a game's localStorage because it saved a best score
+            // would be a bug nobody would ever guess at.
+            var merged = {};
+            for (var mk in d.data) if (mk !== '__ls') merged[mk] = d.data[mk];
+            var keptLs = lsMap();
+            if (Object.keys(keptLs).length) merged.__ls = keptLs;
+            fetch(apiBase() + '/api/saves/' + encodeURIComponent(id), { method: 'PUT', headers: saveHeaders({ 'Content-Type': 'application/json' }), body: JSON.stringify({ data: merged }) })
               .then(function (r) {
                 if (r.status === 403) { if (typeof pauseSeat === 'function') pauseSeat('device'); }
                 return r.json().catch(function () { return {}; });
               })
               .then(function (j) {
                 var ok = !j.error;
-                if (ok) cloudSave = { data: d.data, updated_at: j.updated_at };
+                if (ok) cloudSave = { data: merged, updated_at: j.updated_at };
                 try { f.contentWindow.postMessage({ type: 'cudic-save-ack', req: d.req, ok: ok, error: j.error }, '*'); } catch (err) {}
               })
               .catch(function () {

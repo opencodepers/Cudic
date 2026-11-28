@@ -11,6 +11,26 @@
         if (typeof WS_URL !== 'undefined' && WS_URL) return WS_URL.replace(/^wss?:\/\//, 'https://');
         return (location.hostname === 'localhost' || location.hostname === '127.0.0.1') ? '' : 'https://glox-o7rr.onrender.com';
     }
+    // An access token from a session that expired while the tab was closed
+    // still sits in localStorage; sending it only earns a 401 in the console.
+    // Treat it as signed out instead.
+    function storedToken() {
+        try {
+            var raw = localStorage.getItem('sb-qgcydphkaujomxyzwcht-auth-token');
+            if (!raw) return '';
+            var s = JSON.parse(raw);
+            var tok = (s && s.access_token) || raw;
+            if (!tok) return '';
+            var parts = String(tok).split('.');
+            if (parts.length === 3) {
+                var b = parts[1].replace(/-/g, '+').replace(/_/g, '/');
+                while (b.length % 4) b += '=';
+                var exp = JSON.parse(atob(b)).exp;
+                if (exp && exp * 1000 <= Date.now() + 30000) return '';
+            }
+            return tok;
+        } catch (e) { return ''; }
+    }
     async function getToken() {
         try {
             if (typeof getSupabase === 'function') {
@@ -18,12 +38,7 @@
                 if (db) { var r = await db.auth.getSession(); if (r && r.data && r.data.session && r.data.session.access_token) return r.data.session.access_token; }
             }
         } catch (e) {}
-        try {
-            var raw = localStorage.getItem('sb-qgcydphkaujomxyzwcht-auth-token');
-            var s = raw ? JSON.parse(raw) : null;
-            if (s && s.access_token) return s.access_token;
-        } catch (e) {}
-        return null;
+        return storedToken() || null;
     }
     function targets() {
         var out = [];

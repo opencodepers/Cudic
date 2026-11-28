@@ -26,14 +26,31 @@
         if(db){var r=await db.auth.getSession();if(r.data&&r.data.session&&r.data.session.access_token)return r.data.session.access_token;}
       }
     }catch(e){}
-    try{
-      var raw=localStorage.getItem('sb-qgcydphkaujomxyzwcht-auth-token');
-      var s=raw?JSON.parse(raw):null;
-      if(s&&s.access_token)return s.access_token;
-    }catch(e){}
-    return null;
+    return storedToken()||null;
   }
   window.getAuthToken=getAuthToken;
+
+  // A token left in localStorage after its session expired only earns a 401
+  // (and a red line in the console) from every opportunistic call on the page.
+  // Treat an expired one as signed out; Supabase refreshes a session it can
+  // still renew before getAuthToken() falls back to this.
+  function storedToken(){
+    try{
+      var raw=localStorage.getItem('sb-qgcydphkaujomxyzwcht-auth-token');
+      if(!raw)return '';
+      var s=JSON.parse(raw);
+      var tok=(s&&s.access_token)||raw;
+      if(!tok)return '';
+      var parts=String(tok).split('.');
+      if(parts.length===3){
+        var b=parts[1].replace(/-/g,'+').replace(/_/g,'/');
+        while(b.length%4)b+='=';
+        var exp=JSON.parse(atob(b)).exp;
+        if(exp&&exp*1000<=Date.now()+30000)return '';
+      }
+      return tok;
+    }catch(e){return '';}
+  }
 
   // Backend base — same rule as config.js, but pages without config.js
   // (index, privacy, terms) still resolve to the Render API.
@@ -135,13 +152,13 @@
   // Theme packs engine (real feature — loads on every page)
   // Theme packs restyle the app pages only. The landing page has its own art
   // and layout, so don't even load the engine there (it also hits /api/profile).
-  if (!document.querySelector('.landing')) (function(){var s=document.createElement('script');s.src='/theme-engine.js?v=6';document.head.appendChild(s);})();
+  if (!document.querySelector('.landing')) (function(){var s=document.createElement('script');s.src='/theme-engine.js?v=7';document.head.appendChild(s);})();
 
   // Account customisation: one CSS file and one runtime on every rail page.
   // The runtime reads prefs from cache immediately, then refreshes from API.
   (function(){
     var l=document.createElement('link');l.rel='stylesheet';l.href='/customize.css?v=2';document.head.appendChild(l);
-    var s=document.createElement('script');s.src='/customize-runtime.js?v=1';s.defer=true;document.head.appendChild(s);
+    var s=document.createElement('script');s.src='/customize-runtime.js?v=2';s.defer=true;document.head.appendChild(s);
   })();
 
   // Cudic ads (Adsterra banners): themed slot chrome + collapse-on-block.
@@ -227,8 +244,7 @@
   // Unread notification badge on the bell (quiet: no badge when signed out).
   (function(){
     try {
-      var s = localStorage.getItem('sb-qgcydphkaujomxyzwcht-auth-token');
-      var tok = s ? (function(){ try { var j = JSON.parse(s); return j && j.access_token || s; } catch(e){ return s; } })() : '';
+      var tok = storedToken();
       if (!tok) return;
       fetch(apiHost() + '/api/notifications', { headers: { 'Authorization': 'Bearer ' + tok } })
         .then(function(r){ return r.json(); })
@@ -524,7 +540,7 @@
 })();
 
 /* Animated theme toggler on every page (Magic UI pattern; fab on rail-less pages). */
-(function(){var s=document.createElement('script');s.src='/theme-toggle.js?v=1';document.head.appendChild(s);})();
+(function(){var s=document.createElement('script');s.src='/theme-toggle.js?v=3';document.head.appendChild(s);})();
 
 /* Site-wide command palette (Ctrl/Cmd+K) — loaded with the rail so every
    page that has nav gets it without its own script tag. */

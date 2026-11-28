@@ -67,4 +67,9 @@ MCP client config:
 
 ## Licence
 
-MIT. Docs: <https://cudic.vercel.app/docs.html#cli>
+Source-available under the
+[PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0):
+read it, change it and share it for noncommercial purposes; selling it or
+building a paid product from it is not permitted.
+
+Docs: <https://cudic.vercel.app/docs.html#cli>

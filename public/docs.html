@@ -366,6 +366,7 @@ confetti({ particleCount: 120 })</pre>
                         <li>Want a soundtrack? Beats are made in the Music Lab. In Studio, open the Music tab (command palette → “Cudic Music: Open library”) to pick your track — or anyone's — and the game plays it with one line: <code>&lt;script src="/cudic-music.js"&gt;&lt;/script&gt;</code> + <code>CudicMusic.play('&lt;trackId&gt;')</code>.</li>
                         <li>Typical shape: best scores and a small amount of state. A clicker-style game can save its whole board; a platformer saves a level and a best.</li>
                         <li>Each save is capped at 100&nbsp;KB. If something doesn't fit, save a summary instead of the full board.</li>
+                        <li>Plain <code>localStorage</code> works too, with no helper. It is account-bound and survives a reload, riding in the same save: 32&nbsp;KB across 200 keys, and <code>setItem</code> throws <code>QuotaExceededError</code> when it is full the way a browser would, so a game that handles quota keeps working. <code>sessionStorage</code> lasts the visit. <strong>IndexedDB is not available</strong>, so a Unity or Godot web build still needs <code>CudicSave</code> for progress.</li>
                         <li>Writing your own game? Do it through <code>cudic-save.js</code> — the game frame never holds your account session, Cudic passes the save through. That's what keeps games sandboxed.</li>
                         <li>Last write wins, so finishing on two devices at once keeps whichever was later. Mid-run boards don't sync — only bests and finished state.</li>
                         <li>The game page has backup and restore next to the save, so a bad click doesn't lose a save forever.</li>
@@ -931,7 +932,7 @@ function frame() {
 
     <script src="/docpage.js?v=6"></script>
     <link rel="stylesheet" href="/ads.css?v=1">
-    <script src="/theme-toggle.js?v=2"></script>
+    <script src="/theme-toggle.js?v=3"></script>
     <script src="/ads.js?v=2" defer></script>
 
 <script src="/cudic-modals.js?v=3"></script><script src="/cudic-palette.js?v=1" defer></script>

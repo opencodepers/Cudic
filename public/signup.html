@@ -64,6 +64,6 @@ input:focus{border-color:var(--blue)}
 <script>
 async function doSignUp(e){e.preventDefault();var msg=document.getElementById('smsg');msg.textContent='';var picked=document.querySelector('input[name="sage"]:checked');if(!picked){msg.textContent='Pick the age line that applies so the account is set up right.';return;}try{await signUpWithEmail(document.getElementById('semail').value.trim(),document.getElementById('spw').value,document.getElementById('sname').value.trim(),{age_group:picked.value});var t=document.getElementById('t');t.classList.add('on');t.textContent='Account created — check email.';setTimeout(function(){t.classList.remove('on');window.location.href='/chat';},1800);}catch(err){document.getElementById('smsg').textContent=(err&&err.message)?err.message:'Could not create account.';}}
 </script>
-<script src="/auth-nav.js?v=1"></script>
+<script src="/auth-nav.js?v=2"></script>
 </body>
 </html>

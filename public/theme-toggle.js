@@ -13,6 +13,26 @@
         return (location.hostname === 'localhost' || location.hostname === '127.0.0.1') ? '' : 'https://glox-o7rr.onrender.com';
     }
 
+    // An expired access token in localStorage would only 401 (and log a red
+    // console line) from the account reads below — treat it as signed out.
+    function storedToken() {
+        try {
+            var raw = localStorage.getItem('sb-qgcydphkaujomxyzwcht-auth-token');
+            if (!raw) return '';
+            var s = JSON.parse(raw);
+            var tok = (s && s.access_token) || raw;
+            if (!tok) return '';
+            var parts = String(tok).split('.');
+            if (parts.length === 3) {
+                var b = parts[1].replace(/-/g, '+').replace(/_/g, '/');
+                while (b.length % 4) b += '=';
+                var exp = JSON.parse(atob(b)).exp;
+                if (exp && exp * 1000 <= Date.now() + 30000) return '';
+            }
+            return tok;
+        } catch (e) { return ''; }
+    }
+
     function isDark() {
         var t = document.documentElement.dataset.theme;
         return t !== 'light';   /* no attr = dark (site boot keeps it set) */
@@ -38,8 +58,7 @@
         if (_transitioning) return;   // ignore rapid toggles mid-transition
         var next = isDark() ? 'light' : 'dark';
         function apply() {
-            var tokRaw = (typeof localStorage !== 'undefined') ? localStorage.getItem('sb-qgcydphkaujomxyzwcht-auth-token') : '';
-        var tok = tokRaw ? (function () { try { var s = JSON.parse(tokRaw); return s && s.access_token ? s.access_token : tokRaw; } catch (e) { return tokRaw; } })() : '';
+            var tok = storedToken();
             if (tok && typeof fetch !== 'undefined') {
                 fetch(apiHost() + '/api/profile', { method: 'PUT', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tok }, body: JSON.stringify({ theme: next }) }).catch(function () {});
             }
@@ -98,8 +117,7 @@
 
     /* Boot from account when signed in (supersedes localStorage/default) */
     (function () {
-        var tokRaw = (typeof localStorage !== 'undefined') ? localStorage.getItem('sb-qgcydphkaujomxyzwcht-auth-token') : '';
-        var tok = tokRaw ? (function () { try { var s = JSON.parse(tokRaw); return s && s.access_token ? s.access_token : tokRaw; } catch (e) { return tokRaw; } })() : '';
+        var tok = storedToken();
         if (!tok) return;
         fetch(apiHost() + '/api/profile', { headers: { 'Authorization': 'Bearer ' + tok } })
             .then(function (r) { return r.json(); })
