@@ -23,6 +23,11 @@ fixed. Commits are referenced by short hash.
 - The Alt+Shift+S overlay gained a quality row, so the preset and the ratio it hands the game sit next to the fps they are meant to explain.
 - Declared in `cudic.d.ts`, documented under Play, and `run.html`'s cache version is v11 in both hosts.
 
+**The brand sheet pins the list row** (`public/brand-app.html`, `design.md`)
+
+- New section 11, "A row is the list": a live selectable list (Mono key, sans subtitle, right-aligned tabular value), the anatomy of the row, and the card-stack version marked as what not to build.
+- The numbers table gained the row spec (52 px, 2 px signal edge, Raised hover, no per-row radius), `design.md` §6 gained the part, and the sections after it renumbered 12–15 so the sheet reads in order again.
+
 **Logo exports** (`public/cudic-assets/brand/`)
 
 - The asset pack carries the mark as PNGs now: 16 to 1024px squares in cream, ink, lime and blue, a Geist wordmark, a lockup and four social tiles. Everything is rendered from the existing vector, so there is no second-hand copy of the logo going around.

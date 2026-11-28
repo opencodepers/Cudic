@@ -731,6 +731,42 @@
   .part-stage { display: grid; place-items: center; padding: 22px 14px; background: #1e1e1e; }
   .part-cap { padding: 10px 12px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mute); }
 
+  /* ---------------- rows ---------------- */
+  .list-bench { display: grid; grid-template-columns: 272px minmax(0, 1fr); gap: 12px; align-items: start; margin-top: 14px; }
+  .list-panel { border: 1px solid var(--line); border-radius: var(--r-lg); background: #1e1e1e; overflow: hidden; }
+  .list-panel--bare { border: 0; border-radius: 0; background: transparent; overflow: visible; }
+  .list-h { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 10px 13px 9px 16px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mute); }
+  .list-h b { font-weight: 500; color: var(--ash); letter-spacing: 0.08em; }
+  .list-group { display: grid; }
+  .list-row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 10px; width: 100%; padding: 9px 13px 10px 17px; border: 0; border-bottom: 1px solid var(--line-soft); background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; transition: background 140ms ease-out; }
+  .list-row:last-child { border-bottom: 0; }
+  .list-row::before { content: ""; position: absolute; inset: 6px auto 6px 0; width: 2px; border-radius: 0 2px 2px 0; background: transparent; transition: background 140ms ease-out; }
+  .list-row:hover { background: var(--raised); }
+  .list-row.is-on, .list-row[aria-pressed="true"] { background: var(--tint); }
+  .list-row.is-on::before, .list-row[aria-pressed="true"]::before { background: var(--signal); }
+  .list-row .k { font-family: var(--mono); font-size: 13px; font-weight: 500; letter-spacing: 0.06em; line-height: 1.35; }
+  .list-row .s { font-size: 12.5px; line-height: 1.35; color: var(--mute); }
+  .list-row.is-on .s, .list-row[aria-pressed="true"] .s { color: var(--ash); }
+  .list-row .v { grid-column: 2; grid-row: 1 / span 2; font-family: var(--mono); font-size: 12px; font-variant-numeric: tabular-nums; color: var(--ash); }
+  .list-foot { padding: 9px 13px 10px 16px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mute); }
+
+  .list-anat { display: grid; gap: 1px; margin: 0; background: var(--line); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
+  .list-anat > div { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 12px; padding: 10px 13px; background: var(--panel); }
+  .list-anat dt { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--signal); padding-top: 2px; }
+  .list-anat dd { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--ash); }
+  .list-anat code { font-family: var(--mono); font-size: 11.5px; color: var(--white); }
+
+  .list-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; margin-top: 12px; }
+  .list-case { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--panel); padding: 14px; }
+  .list-case--bad { border-color: #4a3a2a; }
+  .list-case--bad .glyph-tag { color: #c98a3f; }
+  .list-bad { display: grid; gap: 6px; }
+  .list-bad-row { display: grid; justify-items: center; gap: 3px; padding: 9px 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: #262626; text-align: center; }
+  .list-bad-row b { font-size: 14px; font-weight: 600; letter-spacing: 0.02em; }
+  .list-bad-row span { font-size: 12px; color: var(--mute); }
+  .list-bad-row em { font: 10px var(--mono); font-style: normal; color: var(--ash); background: #2f2f2f; border-radius: 999px; padding: 1px 7px; }
+  .list-bad-row.is-hover { border-color: var(--signal); background: var(--tint); }
+
   /* ---------------- UI bench: motion studies + 30 small parts ---------------- */
   .ui-sub { display: flex; align-items: baseline; gap: 12px; margin: 30px 0 7px; flex-wrap: wrap; }
   .ui-sub h3 { font-size: 18px; font-weight: 600; letter-spacing: -.02em; }
@@ -1394,6 +1430,8 @@
     .contrast { grid-template-columns: minmax(0, 1fr); }
     .spec-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
     .parts { grid-template-columns: minmax(0, 1fr); }
+    .list-bench, .list-pair { grid-template-columns: minmax(0, 1fr); }
+    .list-anat > div { grid-template-columns: 64px minmax(0, 1fr); }
     .mark-variants { gap: 18px; }
     .appicon { width: 64px; height: 64px; border-radius: 14px; }
     .tip { display: none; }
@@ -1479,6 +1517,7 @@
     <a class="rail-link" href="#cursors" data-label="Cursors" aria-label="Cursors and the right-click menu"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" data-lucide="mouse-pointer" aria-hidden="true" class="lucide lucide-mouse-pointer"><path d="m3 3 7.07 16.97 2.51-7.39 7.39-2.51L3 3z"></path><path d="m13 13 6 6"></path></svg></a>
     <a class="rail-link" href="#voice" data-label="Voice" aria-label="Voice"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" data-lucide="message-square" aria-hidden="true" class="lucide lucide-message-square"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"></path></svg></a>
     <a class="rail-link" href="#parts" data-label="Parts" aria-label="Parts"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" data-lucide="blocks" aria-hidden="true" class="lucide lucide-blocks"><path d="M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2"></path><rect x="14" y="2" width="8" height="8" rx="1"></rect></svg></a>
+    <a class="rail-link" href="#rows" data-label="Rows" aria-label="Rows and lists"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" data-lucide="list" aria-hidden="true" class="lucide lucide-list"><path d="M3 5h.01"></path><path d="M3 12h.01"></path><path d="M3 19h.01"></path><path d="M8 5h13"></path><path d="M8 12h13"></path><path d="M8 19h13"></path></svg></a>
     <a class="rail-link" href="#specs" data-label="Specs" aria-label="Specs"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" data-lucide="ruler" aria-hidden="true" class="lucide lucide-ruler"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"></path><path d="m14.5 12.5 2-2"></path><path d="m11.5 9.5 2-2"></path><path d="m8.5 6.5 2-2"></path><path d="m17.5 15.5 2-2"></path></svg></a>
     <a class="rail-link" href="#icons" data-label="Icons" aria-label="Icons and glyphs"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><line x1="9" x2="9.01" y1="9" y2="9"></line><line x1="15" x2="15.01" y1="9" y2="9"></line></svg></a>
     <a class="rail-link" href="#shots" data-label="Shots" aria-label="Product shots"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"></path></svg></a>
@@ -2271,9 +2310,85 @@
       </div>
     </section>
 
-    <!-- 11 SPECS ------------------------------------------------------>
+    <!-- 11 ROWS ------------------------------------------------------->
+    <section class="sec" id="rows">
+      <div class="sec-h"><span class="n">11</span><h2>A row is the list</h2></div>
+      <p class="lede">
+        A sidebar, a picker, a settings page and a set of search results are the same object: a
+        full-width row with a <b>Mono key</b>, a sans subtitle and a number on the right. It is one
+        surface divided by hairlines — never a stack of cards — and the orange sits on exactly one
+        row: the one you are looking at.
+      </p>
+
+      <div class="list-bench">
+        <div class="list-panel">
+          <div class="list-h"><span>Theme packs</span><b>21</b></div>
+          <div class="list-group" role="group" aria-label="Theme packs">
+            <button class="list-row is-on" type="button" aria-pressed="true" data-list-row>
+              <span class="k">STEEL</span><span class="s">Steel desk</span><span class="v">12.4k</span>
+            </button>
+            <button class="list-row" type="button" aria-pressed="false" data-list-row>
+              <span class="k">EMBER</span><span class="s">Ember</span><span class="v">8.1k</span>
+            </button>
+            <button class="list-row" type="button" aria-pressed="false" data-list-row>
+              <span class="k">TIDE</span><span class="s">Tide</span><span class="v">4.7k</span>
+            </button>
+            <button class="list-row" type="button" aria-pressed="false" data-list-row>
+              <span class="k">NOIR</span><span class="s">Noir</span><span class="v">2.2k</span>
+            </button>
+          </div>
+          <div class="list-foot">4 of 21 · select one</div>
+        </div>
+
+        <dl class="list-anat">
+          <div><dt>key</dt><dd>Geist Mono 13, <code>+0.06em</code>, white. The only thing that scans: caps, one word, no emoji.</dd></div>
+          <div><dt>subtitle</dt><dd>Geist 12.5 in mute, on its own line. It never repeats the key or the number.</dd></div>
+          <div><dt>value</dt><dd>Mono 12, <code>tabular-nums</code>, right-aligned, one column. A value that wraps is a column that reflows.</dd></div>
+          <div><dt>edge</dt><dd>2 px signal plus the 14% tint, on the selected row only. Hover fills <code>--raised</code> and stays grey.</dd></div>
+          <div><dt>lines</dt><dd>1 px <code>--line-soft</code> between rows, none at the top or bottom. The panel owns the corners.</dd></div>
+        </dl>
+      </div>
+
+      <div class="list-pair">
+        <div class="list-case">
+          <span class="glyph-tag">This sheet</span>
+          <div class="list-panel list-panel--bare">
+            <div class="list-group" role="group" aria-label="Theme packs, correct">
+              <button class="list-row is-on" type="button" aria-pressed="true" data-list-row>
+                <span class="k">STEEL</span><span class="s">Steel desk</span><span class="v">12.4k</span>
+              </button>
+              <button class="list-row" type="button" aria-pressed="false" data-list-row>
+                <span class="k">EMBER</span><span class="s">Ember</span><span class="v">8.1k</span>
+              </button>
+              <button class="list-row" type="button" aria-pressed="false" data-list-row>
+                <span class="k">TIDE</span><span class="s">Tide</span><span class="v">4.7k</span>
+              </button>
+            </div>
+          </div>
+          <span class="glyph-note">One surface, two hairlines, one edge. The panel is the object; the rows are its lines. Press any row to move the edge.</span>
+        </div>
+        <div class="list-case list-case--bad">
+          <span class="glyph-tag">Not this</span>
+          <div class="list-bad">
+            <div class="list-bad-row"><b>STEEL</b><span>Steel desk</span><em>12.4k</em></div>
+            <div class="list-bad-row is-hover"><b>EMBER</b><span>Ember</span><em>8.1k</em></div>
+            <div class="list-bad-row"><b>TIDE</b><span>Tide</span><em>4.7k</em></div>
+          </div>
+          <span class="glyph-note">Three cards, three borders, three radii: the orange shows up on hover instead of on the selected row, so nothing says where you are. Centred labels, the number in a pill, and every row its own surface to keep in sync.</span>
+        </div>
+      </div>
+
+      <div class="rules" style="margin-top:12px">
+        <div class="rule"><span class="n">01</span><h3>The row is the target</h3><p>Full width, 52 px for two lines, and the whole row presses. A link or a button inside a row steals the click — put the action on the row, or in one trailing control, never both.</p></div>
+        <div class="rule"><span class="n">02</span><h3>One edge, one tint</h3><p>Selected is a 2 px signal edge plus the 14% tint. Hover is Raised and stays grey. An orange hover next to an orange selection reads as two selections.</p></div>
+        <div class="rule"><span class="n">03</span><h3>Key in Mono, subtitle in Geist</h3><p>The key is what you scan: Mono 13, +0.06em, white. The subtitle is 12.5 ash and never repeats the key. Numbers are Mono 12 tabular and right-aligned, so the column holds still as values change.</p></div>
+        <div class="rule"><span class="n">04</span><h3>Hairlines between, none at the ends</h3><p>1 px <code>--line-soft</code> between rows, zero at the top and bottom. No per-row border, radius or shadow: the panel is the surface, and the corners belong to it.</p></div>
+      </div>
+    </section>
+
+    <!-- 12 SPECS ------------------------------------------------------>
     <section class="sec" id="specs">
-      <div class="sec-h"><span class="n">11</span><h2>The numbers</h2></div>
+      <div class="sec-h"><span class="n">12</span><h2>The numbers</h2></div>
       <p class="lede">If it is not in this table it is not decided, and it is not a rule yet.</p>
 
       <table class="specs">
@@ -2284,6 +2399,7 @@
           <tr><td>Signal</td><td>#FF8C1A</td><td>One per view. Hover #E67A00. Selection is a 14% tint, never a hex.</td></tr>
           <tr><td>Radius</td><td>6 · 12 · 16 · 999</td><td>Controls, cards, the window, pills. Nothing else gets a radius.</td></tr>
           <tr><td>Rail</td><td>60 px · icon 20 px</td><td>Lucide, stroke 1.6, no fills. Item 59 × 38, active edge 3 px.</td></tr>
+          <tr><td>List row</td><td>52 px · 2 px edge</td><td>Two lines: Mono 13 key over a 12.5 subtitle, value right-aligned tabular. Selected is a 2 px signal edge plus the 14% tint, hover Raised; hairlines between rows, none at the ends, no per-row radius.</td></tr>
           <tr><td>Icons</td><td>Lucide SVG · 1.6</td><td>Inline only. Never typed glyphs or emoji as chrome; emoji are content or reactions.</td></tr>
           <tr><td>Inset</td><td>16 px</td><td>Window margin on the desk, and the header's sticky offset.</td></tr>
           <tr><td>Type</td><td>Geist · Geist Mono</td><td>400 / 500 / 600. Labels are mono, uppercase, 11 px, +0.12em.</td></tr>
@@ -2299,9 +2415,9 @@
       </table>
     </section>
 
-    <!-- 11 ICONS & GLYPHS --------------------------------------------->
+    <!-- 13 ICONS & GLYPHS --------------------------------------------->
     <section class="sec" id="icons">
-      <div class="sec-h"><span class="n">11</span><h2>Lucide draws, emoji play, nothing is typed</h2></div>
+      <div class="sec-h"><span class="n">13</span><h2>Lucide draws, emoji play, nothing is typed</h2></div>
       <p class="lede">
         Every symbol is a <b>Lucide SVG</b> at one of three sizes. Emoji are welcome where a face
         belongs. A typed character never stands in for an icon: the OS picks the font, so
@@ -2349,9 +2465,9 @@
       </div>
     </section>
 
-    <!-- 12 SHOTS ------------------------------------------------------>
+    <!-- 14 SHOTS ------------------------------------------------------>
     <section class="sec" id="shots">
-      <div class="sec-h"><span class="n">12</span><h2>The product, as shipped</h2></div>
+      <div class="sec-h"><span class="n">14</span><h2>The product, as shipped</h2></div>
       <p class="lede">
         Three surfaces at <b>2880 × 1800</b> (2× of 1440 × 900), captured 27 November 2026 from
         <code>/games</code>, <code>/themes</code> and <code>/studio</code>. Read them next to the
@@ -2384,9 +2500,9 @@
       </div>
     </section>
 
-    <!-- 13 MEDIA ------------------------------------------------------>
+    <!-- 15 MEDIA ------------------------------------------------------>
     <section class="sec" id="media">
-      <div class="sec-h"><span class="n">13</span><h2>The 9:16 cut, and where the files live</h2></div>
+      <div class="sec-h"><span class="n">15</span><h2>The 9:16 cut, and where the files live</h2></div>
       <p class="lede">
         One vertical piece, built from the same screens: <b>1080 × 1920</b>, H.264, with a matching
         poster so a feed never shows a black rectangle. Everything here also ships as a file —
@@ -2576,6 +2692,15 @@ function he(t,e){t.indexOf(e)===-1&&t.push(e)}function gt(t,e){let r=t.indexOf(e
       const on = toggle.getAttribute('aria-pressed') !== 'true';
       toggle.setAttribute('aria-pressed', String(on));
       toggle.classList.toggle('is-on', on);
+    }
+
+    const row = e.target.closest('[data-list-row]');
+    if (row) {
+      [...row.parentElement.children].forEach((item) => {
+        const on = item === row;
+        item.classList.toggle('is-on', on);
+        item.setAttribute('aria-pressed', String(on));
+      });
     }
 
     const segment = e.target.closest('[data-ui-seg] button');

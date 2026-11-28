@@ -133,6 +133,10 @@ Everything here is a component from the product, not a library of effects.
   goes to `#4A4A4A`. Small variant: 32 px high, 13 px text.
 - **Rail item** — 44 px row, 20 px icon; active is a 3 px orange left edge plus the 14% tint,
   never a pill, never an orange background.
+- **List row** — full-width, 52 px for two lines: a Mono 13 key over a Geist 12.5 subtitle, and a
+  Mono 12 tabular value on the right. Selected is a 2 px orange left edge plus the 14% tint; hover
+  fills `--raised` and never turns orange. Hairlines between rows, none at the ends, no per-row
+  radius or border — the panel is the surface (`public/brand-app.html#rows`).
 - **Tabs** — text plus a count in mute; active owns an orange 2 px underline. No pill tabs.
 - **Card** — `--panel` or `--raised`, 1 px line, r 12, 16 px padding; a game card lifts 4 px on
   hover, nothing else lifts.
