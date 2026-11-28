@@ -1013,8 +1013,25 @@ setInterval(function () {
       title.parentNode.insertBefore(el, title.nextSibling);
     }
 
+    // What the stats overlay reports about the network half of the load.
+    var loadTiming = { jsonMs: 0, wireBytes: 0, payloadBytes: 0 };
     fetch(apiBase() + '/api/games/' + encodeURIComponent(id) + (playtest ? '?playtest=' + encodeURIComponent(playtest) : ''))
-      .then(function(r){ return r.json(); })
+      .then(function(r){
+        var t = (window.performance && performance.now) ? performance.now() : Date.now();
+        var url = r.url;
+        return r.json().then(function(j){
+          loadTiming.jsonMs = Math.round(((window.performance && performance.now) ? performance.now() : Date.now()) - t);
+          try {
+            var entries = performance.getEntriesByName(url) || [];
+            var e = entries[entries.length - 1];
+            if (e) {
+              loadTiming.wireBytes = e.transferSize || e.encodedBodySize || 0;
+              loadTiming.payloadBytes = e.decodedBodySize || 0;
+            }
+          } catch (err) {}
+          return j;
+        });
+      })
       .then(function(d){
         game = d.game || null;
         if (!game) { document.getElementById('overlayText').textContent = 'Game not found'; return; }
@@ -1423,6 +1440,10 @@ setInterval(function () {
         f.setAttribute('sandbox', 'allow-scripts allow-pointer-lock'); // pointer-lock sandbox token is the grant; no allow-same-origin, so the frame never sees this page's origin/localStorage (auth token)
         f.setAttribute('allowfullscreen', 'true');
         f.setAttribute('scrolling', 'no');
+        // Keyboard control needs the frame focused; a game that boots to a
+        // menu can otherwise ignore WASD until the player clicks it.
+        f.addEventListener('load', function () { try { f.focus(); } catch (e) {} });
+        card.addEventListener('pointerdown', function () { try { f.focus(); } catch (e) {} });
         // Built now, navigated on Play. A cover sitting over an already-running
         // game would burn the first thirty seconds behind itself, which is the
         // exact thing the cover exists to prevent.
@@ -1433,7 +1454,7 @@ setInterval(function () {
           var cover = document.getElementById('firstRun');
           if (cover) cover.hidden = true;
           try { localStorage.setItem('cudic-seen:' + id, '1'); } catch (e) {}
-          f.src = '/run.html?v=9';
+          f.src = '/run.html?v=10';
           if (!f.isConnected) card.appendChild(f);
           try { if (window.cudicTrack) window.cudicTrack('play_start', { game_id: id, surface: 'view' }); } catch (e) {}
           setTimeout(function () {
@@ -1565,7 +1586,7 @@ setInterval(function () {
           }
           if (e.data && e.data.type === 'ready') {
             // Compat rule: keep in step with run.html's ready version.
-            if (e.data.v !== 2) {
+            if (e.data.v !== 2 && e.data.v !== 3) {
               window.removeEventListener('message', wait);
               playerFail('Player files are outdated — hard-refresh (Ctrl+Shift+R) to load the latest player.');
               return;
@@ -1573,14 +1594,31 @@ setInterval(function () {
             playerStarted = true;
             window.removeEventListener('message', wait);
             countPlay();
-            try { f.contentWindow.postMessage({ type: 'code', files: files, assets: game.assets || {}, assetsBase: (typeof SUPABASE_URL !== 'undefined' && SUPABASE_URL) ? SUPABASE_URL + '/storage/v1/object/public/' : '' }, '*'); } catch (err) {}
+            try { f.contentWindow.postMessage({ type: 'code', files: files, assets: game.assets || {}, assetsBase: (typeof SUPABASE_URL !== 'undefined' && SUPABASE_URL) ? SUPABASE_URL + '/storage/v1/object/public/' : '', id: id, title: game.title || '', jsonMs: loadTiming.jsonMs, wireBytes: loadTiming.wireBytes, payloadBytes: loadTiming.payloadBytes }, '*'); } catch (err) {}
           }
         });
+        var lastErrorAt = 0;
         window.addEventListener('message', function(e){
           if (!e.data || e.data.type !== 'console') return;
           playerStarted = true;
-          if (e.data.level === 'error') playerFail('Game error: ' + e.data.text);
+          if (e.data.level !== 'error') return;
+          // A game that errors every frame used to rewrite this line 60 times a
+          // second (and repaint the page with it); once every 2 s reads fine.
+          var t = Date.now();
+          if (t - lastErrorAt < 2000) return;
+          lastErrorAt = t;
+          playerFail('Game error: ' + String(e.data.text || '').slice(0, 300));
         });
+        // Alt+Shift+S: the frame handles it while the game has focus; this
+        // covers the case where the page is focused instead (a paused game,
+        // a menu, or the first frame).
+        document.addEventListener('keydown', function (e) {
+          if (!e.altKey || !e.shiftKey) return;
+          if (e.code !== 'KeyS' && String(e.key).toLowerCase() !== 's') return;
+          e.preventDefault();
+          e.stopPropagation();
+          try { f.contentWindow.postMessage({ type: 'cudic-stats-toggle' }, '*'); } catch (err) {}
+        }, true);
         // ── Cloud saves: the game frame is sandboxed and never sees the
         // login token, so this page mediates. Game -> run frame -> here.
         // Guests persist nothing; they get one sign-in nudge per session.

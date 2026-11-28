@@ -132,17 +132,17 @@
       f.setAttribute('sandbox', 'allow-scripts allow-pointer-lock'); // pointer-lock sandbox token is the grant; no allow-same-origin, so embeds never reach the embedding site's storage
       f.setAttribute('allowfullscreen', 'true');
       f.setAttribute('scrolling', 'no');
-      f.src = '/run.html?v=9';
+      f.src = '/run.html?v=10';
       stage.insertBefore(f, document.getElementById('brand'));
       window.addEventListener('message', function wait(e) {
         if (e.data && e.data.type === 'ready') {
-          if (e.data.v !== 2) {
+          if (e.data.v !== 2 && e.data.v !== 3) {
             window.removeEventListener('message', wait);
             fail('Player is outdated — the embed code needs regenerating from the game page.');
             return;
           }
           window.removeEventListener('message', wait);
-          try { f.contentWindow.postMessage({ type: 'code', files: gameFiles, assets: gameAssets, assetsBase: assetBase }, '*'); } catch (err) {}
+          try { f.contentWindow.postMessage({ type: 'code', files: gameFiles, assets: gameAssets, assetsBase: assetBase, id: id }, '*'); } catch (err) {}
           try { fetch(apiBase + '/api/games/' + encodeURIComponent(id) + '/play', { method: 'POST' }).catch(function () {}); } catch (err) {}
         }
       });

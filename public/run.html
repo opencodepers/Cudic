@@ -19,8 +19,9 @@
 // without allow-same-origin and blob: loads are blocked there by design;
 // allow-same-origin is NOT an option: it would expose the parent origin +
 // localStorage token to user-published games).
-// Protocol: parent posts {type:'code', files, assets, assetsBase},
-// we post {type:'ready'} + {type:'console',...}.
+// Protocol: parent posts {type:'code', files, assets, assetsBase, id, title,
+// jsonMs, wireBytes, payloadBytes}, we post {type:'ready'} + {type:'console',...}.
+// v3 adds the stats overlay (cudic-stats.js) and the load timings it reads.
 // localStorage shim (immediate, pre-game-write): the frame is sandboxed
 // without allow-same-origin, so raw localStorage access throws SecurityError.
 // theme-toggle.js boots in the ORIGINAL document before the game document.write
@@ -47,9 +48,22 @@ __installLsShim();
 window.addEventListener('message', async (e) => {
   const d = e.data || {};
   if (d.type !== 'code' || !d.files) return;
+  const tRecv = Date.now();
   const files = d.files;
   const assets = d.assets || {};
   const assetsBase = d.assetsBase || '';
+  // Load timings for the stats overlay. The parent supplies the network half
+  // (transfer size, JSON parse); everything from here down is measured here.
+  const perf = {
+    recvAt: tRecv,
+    id: d.id || '',
+    title: d.title || '',
+    payloadBytes: Number(d.payloadBytes) || 0,
+    wireBytes: Number(d.wireBytes) || 0,
+    jsonMs: Number(d.jsonMs) || 0,
+    encodeMs: 0,
+    rewriteMs: 0,
+  };
   function esc(s, tag) { return String(s).replace(new RegExp('</' + tag, 'gi'), '<\\/' + tag); }
   // Match a reference the way the Studio preview does (normalizeRef in
   // studio/src/glox.ts): './app.js', '/app.js', 'app.js?v=3', 'dist/app.js' and
@@ -199,11 +213,21 @@ window.addEventListener('message', async (e) => {
   // Binary siblings in the files map -> data: URLs (sandbox-safe).
   const BIN = /\.(png|jpe?g|gif|svg|webp|ico|mp3|wav|ogg|mp4|webm|pdf)$/i;
   const dataUrls = {};
+  const tEncode = Date.now();
   for (const p of Object.keys(files)) {
     if (BIN.test(p) && typeof files[p] === 'string') {
+      // A binary that also has a storage URL is served from the CDN instead:
+      // it caches across plays and games, and needs no +33% base64 in memory.
+      let stored = null;
+      const keys = Object.keys(assets);
+      for (let i = 0; i < keys.length; i++) {
+        if (keys[i] === p || keys[i].endsWith('/' + p)) { stored = assetsBase + assets[keys[i]]; break; }
+      }
+      if (stored) continue;
       try { dataUrls[p] = await dataUrl(mimeOf(p), files[p]); } catch (err) {}
     }
   }
+  perf.encodeMs = Date.now() - tEncode;
   function assetUrl(p) {
     const hit = find(p);
     if (hit && dataUrls[hit]) return dataUrls[hit];
@@ -278,7 +302,16 @@ window.addEventListener('message', async (e) => {
   // Gamepad shim: CudicPad lives in the game document like CudicTouch, so a
   // controller read never needs the parent page to mediate.
   const padTag = '<script src="/cudic-pad.js?v=1"><\/script>';
-  const fwd = clipTag + padTag + '<script>["log","warn","error"].forEach(function(k){var o=console[k];console[k]=function(){var t=Array.prototype.map.call(arguments,String).join(" ");parent.postMessage({type:"console",level:k==="log"?"info":k,text:t},"*");o.apply(console,arguments)}});window.addEventListener("error",function(e){parent.postMessage({type:"console",level:"error",text:e.message},"*")})<\/script>' + lsShim + binTag + projTag + mapTag;
+  // Console forwarding is batched: a game logging every frame used to cross
+  // the sandbox boundary 60 times a second. Errors still go out immediately,
+  // because the host shows them as the player's error line.
+  const consoleTag = '<script>(function(){var q=[],timer=0;function flush(){if(!q.length)return;var b=q;q=[];timer=0;try{parent.postMessage({type:"console",level:"info",text:b.join("\\n")},"*")}catch(e){}}function push(t){q.push(t);if(q.length>=40)flush();else if(!timer)timer=setTimeout(flush,250)}["log","info","debug","warn"].forEach(function(k){var o=console[k];console[k]=function(){push(Array.prototype.map.call(arguments,String).join(" "));o.apply(console,arguments)}});var oe=console.error;console.error=function(){try{parent.postMessage({type:"console",level:"error",text:Array.prototype.map.call(arguments,String).join(" ")},"*")}catch(e){}oe.apply(console,arguments)};window.addEventListener("error",function(e){try{parent.postMessage({type:"console",level:"error",text:e.message},"*")}catch(x){}})})()<\/script>';
+  // Stats overlay (Alt+Shift+S): the timings are sealed into the game document
+  // before the game's own scripts run, so the overlay has the load numbers.
+  perf.rewriteMs = Date.now() - tRecv - perf.encodeMs;
+  const perfTag = '<script>window.__CUDIC_PERF=' + JSON.stringify(perf).replace(/</g, '\\u003c') + ';<\/script>';
+  const statsTag = '<script src="/cudic-stats.js?v=1"><\/script>';
+  const fwd = clipTag + padTag + consoleTag + perfTag + statsTag + lsShim + binTag + projTag + mapTag;
   parent.postMessage({ type: 'console', level: 'info', text: 'Running' }, '*');
   // ponytail: doctype must stay first or the frame renders in quirks mode
   const doc = (/^\s*<!doctype html>/i.test(index))
@@ -287,6 +320,9 @@ window.addEventListener('message', async (e) => {
   document.open();
   document.write(doc);
   document.close();
+  // Keyboard games need the frame to own focus; a click usually does it, but
+  // a game that boots into a menu can otherwise sit there ignoring WASD.
+  try { window.focus(); } catch (err) {}
   // Tell the host whether the game overflows its frame, so the page can
   // auto-enable scrolling for games that don't fit.
   setTimeout(function () {
@@ -296,7 +332,7 @@ window.addEventListener('message', async (e) => {
 });
 // Compat rule: bump v (and view.html's check) on any protocol change.
 // Old players announce themselves instead of silently misbehaving.
-parent.postMessage({ type: 'ready', v: 2 }, '*');
+parent.postMessage({ type: 'ready', v: 3 }, '*');
 </script>
 <script src="/theme-toggle.js?v=1"></script></body>
 </html>

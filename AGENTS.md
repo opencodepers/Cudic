@@ -429,6 +429,11 @@ POST /api/projects/:id|slug/vote ← signed-in+verified, one vote/project/week;
                                   owner blocked; RPC updates lifetime counters
 GET|POST /api/projects/:id|slug/comments ← public read; signed-in+verified post
 GET  /api/games                 GET|POST /api/games     GET /api/games/mine
+GET  /api/games/:id             ← the player's build: gzip + ETag; guest
+                                  responses are `public, max-age=60,
+                                  stale-while-revalidate=600` (a repeat play
+                                  304s), signed-in ones `private, no-store`
+                                  because they carry `liked`/`my_rating`.
 GET  /api/games/:id/thumbnail   ← card art as real image bytes (1-day cache)
 GET  /api/games/:id/live        ← in-memory room head-count (`{playing}`) for the
                                   game page's pill; unauth, no-store, no DB
@@ -1293,7 +1298,12 @@ legacy single-file games. `assemble()` / `injectAssetUrls()` / `previewHtmlFor()
   (getter-only, script not strict) and was the “localStorage error in shim”.
   The shim is per-load memory; values do not survive a reload (persistence is
   `CudicSave`'s job). Bump `run.html?v=N` in view.html/embed.html after editing
-  run.html (currently **v9**).
+  run.html (currently **v10**; the host accepts `ready` v2 *and* v3). `fwd` also
+  carries `window.__CUDIC_PERF` (the parent's network timings plus the runner's
+  decode/rewrite numbers) and `/cudic-stats.js?v=1` (the Alt+Shift+S overlay).
+  The perf object is serialised **before** `document.write` — it cannot be
+  appended after the player posts `ready` — and `view.html` forwards the
+  shortcut for the case where the page, not the frame, holds focus.
 - **Legacy scene games**: classic-editor rows carry code in `scene` with no
   `files`; Studio `bootProject` converts them on the fly via `sceneToFiles`
   (same module) into an editable single-file game — saving persists it.

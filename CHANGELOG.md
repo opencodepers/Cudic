@@ -8,6 +8,14 @@ fixed. Commits are referenced by short hash.
 
 ## Unreleased
 
+**Games load lighter, and you can see the numbers** (`lib/routes/games.js`, `public/run.html`, `public/view.html`, `public/cudic-stats.js`, `public/cudic-prefetch.js`)
+
+- A published game's build is gzipped and revalidated with an ETag: a repeat visit answers `304` instead of re-sending the whole project, and the first visit costs a fraction of the bytes. A signed-in response stays private, because it carries your own like and rating.
+- The gallery warms the game under the pointer, so pressing play opens a build the browser already has.
+- The player batches console forwarding — a game logging every frame used to cross the sandbox boundary sixty times a second — and no longer builds a base64 copy of a binary that already has a storage URL.
+- **Alt+Shift+S** over any game opens a stats overlay: fps, frame time, 1% low, canvas resolution and pixel ratio, GPU, JS heap, and this run's payload, parse, decode, rewrite and first-frame timings. The same keys close it; it never takes a click.
+- Game frames take keyboard focus on load and on click, so a game that ignored WASD until you clicked twice now responds on the first press.
+
 **Logo exports** (`public/cudic-assets/brand/`)
 
 - The asset pack carries the mark as PNGs now: 16 to 1024px squares in cream, ink, lime and blue, a Geist wordmark, a lockup and four social tiles. Everything is rendered from the existing vector, so there is no second-hand copy of the logo going around.

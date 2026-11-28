@@ -426,6 +426,19 @@ confetti({ particleCount: 120 })</pre>
                     <div class="note"><p>If you post a clip of someone else's game, credit the creator — their name is already in the video, and the game page is the best link to share alongside it.</p></div>
                 </section>
 
+                <section id="perf" data-group="Play">
+                    <h2>FPS &amp; load stats</h2>
+                    <p>Any game on Cudic can show its own performance numbers. Press <strong>Alt+Shift+S</strong> while a game is running — or while its frame has focus — to open the overlay, and the same keys to close it. It is drawn inside the game's frame, so it never changes the game's layout, and it ignores the mouse so it cannot steal a click.</p>
+                    <h3>What it shows</h3>
+                    <ul>
+                        <li><strong>FPS, frame time and 1% low</strong> over the last couple of seconds. The low is the number that says whether a game stutters, where the average says nothing.</li>
+                        <li><strong>Canvas resolution and pixel ratio.</strong> A game drawing 2560×1440 for a 1280px window is the usual reason a fan spins up.</li>
+                        <li><strong>GPU</strong> as the browser reports it, and JS heap where the browser exposes it.</li>
+                        <li><strong>This run's load:</strong> build payload, bytes over the wire, JSON parse, asset decode, HTML rewrite and time to the first frame.</li>
+                    </ul>
+                    <div class="note"><p>Numbers are per-run and stay in your browser — nothing is uploaded. If a game feels slow, frame time and canvas size usually say why, and the payload line says whether the download is the problem.</p></div>
+                </section>
+
                 <section id="daily-five" data-group="Play">
                     <h2>The daily and the five</h2>
                     <p><a href="/daily">/daily</a> gives everyone one game for the UTC day, and <a href="/five">/five</a> lists five games to open now. Both are server-rendered HTML with real links, so they read with JavaScript off and a crawler sees the same games a person does. Neither needs an account.</p>
