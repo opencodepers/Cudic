@@ -1454,7 +1454,7 @@ setInterval(function () {
           var cover = document.getElementById('firstRun');
           if (cover) cover.hidden = true;
           try { localStorage.setItem('cudic-seen:' + id, '1'); } catch (e) {}
-          f.src = '/run.html?v=10';
+          f.src = '/run.html?v=11';
           if (!f.isConnected) card.appendChild(f);
           try { if (window.cudicTrack) window.cudicTrack('play_start', { game_id: id, surface: 'view' }); } catch (e) {}
           setTimeout(function () {

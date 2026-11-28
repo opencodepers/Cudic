@@ -21,7 +21,8 @@
 // localStorage token to user-published games).
 // Protocol: parent posts {type:'code', files, assets, assetsBase, id, title,
 // jsonMs, wireBytes, payloadBytes}, we post {type:'ready'} + {type:'console',...}.
-// v3 adds the stats overlay (cudic-stats.js) and the load timings it reads.
+// v3 adds the stats overlay (cudic-stats.js), the load timings it reads, and
+// CudicPerf (cudic-perf.js) for games that want to adapt their own quality.
 // localStorage shim (immediate, pre-game-write): the frame is sandboxed
 // without allow-same-origin, so raw localStorage access throws SecurityError.
 // theme-toggle.js boots in the ORIGINAL document before the game document.write
@@ -310,8 +311,12 @@ window.addEventListener('message', async (e) => {
   // before the game's own scripts run, so the overlay has the load numbers.
   perf.rewriteMs = Date.now() - tRecv - perf.encodeMs;
   const perfTag = '<script>window.__CUDIC_PERF=' + JSON.stringify(perf).replace(/</g, '\\u003c') + ';<\/script>';
+  // Frame budget: CudicPerf tells a game what to render at and how fast it is
+  // actually going, so quality is a measured decision instead of a guess at
+  // devicePixelRatio. Loaded before the stats overlay, which reports its preset.
+  const perfApiTag = '<script src="/cudic-perf.js?v=1"><\/script>';
   const statsTag = '<script src="/cudic-stats.js?v=1"><\/script>';
-  const fwd = clipTag + padTag + consoleTag + perfTag + statsTag + lsShim + binTag + projTag + mapTag;
+  const fwd = clipTag + padTag + consoleTag + perfTag + perfApiTag + statsTag + lsShim + binTag + projTag + mapTag;
   parent.postMessage({ type: 'console', level: 'info', text: 'Running' }, '*');
   // ponytail: doctype must stay first or the frame renders in quirks mode
   const doc = (/^\s*<!doctype html>/i.test(index))

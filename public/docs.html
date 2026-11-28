@@ -433,10 +433,48 @@ confetti({ particleCount: 120 })</pre>
                     <ul>
                         <li><strong>FPS, frame time and 1% low</strong> over the last couple of seconds. The low is the number that says whether a game stutters, where the average says nothing.</li>
                         <li><strong>Canvas resolution and pixel ratio.</strong> A game drawing 2560×1440 for a 1280px window is the usual reason a fan spins up.</li>
+                        <li><strong>The quality preset</strong> the game is drawing at, and the ratio <a href="#perf-api">CudicPerf</a> handed it. A game that stepped down to <code>low</code> and still reports 20 fps is not going to recover on its own.</li>
                         <li><strong>GPU</strong> as the browser reports it, and JS heap where the browser exposes it.</li>
                         <li><strong>This run's load:</strong> build payload, bytes over the wire, JSON parse, asset decode, HTML rewrite and time to the first frame.</li>
                     </ul>
                     <div class="note"><p>Numbers are per-run and stay in your browser — nothing is uploaded. If a game feels slow, frame time and canvas size usually say why, and the payload line says whether the download is the problem.</p></div>
+                </section>
+
+                <section id="perf-api" data-group="Play">
+                    <h2>Quality &amp; frame rate</h2>
+                    <p>A game can read its own frame budget instead of guessing it. <code>cudic-perf.js</code> is injected into every player frame and sets <code>CudicPerf.quality</code> to <strong>high</strong>, <strong>balanced</strong> or <strong>low</strong> before your game's first line runs, starting from what the device looks like (a phone on a metered connection starts low, a desktop starts high).</p>
+                    <pre>var canvas = document.getElementById('game');
+
+// Backing store = the canvas CSS box × the ratio this device should draw at.
+CudicPerf.fit(canvas);
+
+// The preset changed — at boot, or after a slow stretch. Repaint cheaper.
+CudicPerf.on('quality', function (e) {
+  scene.shadowMap.enabled = e.quality === 'high';
+  scene.fog.density = e.quality === 'low' ? 0.02 : 0.008;
+});
+
+function frame() {
+  if (CudicPerf.fps) hud.textContent = CudicPerf.fps + ' fps';
+  requestAnimationFrame(frame);
+}</pre>
+                    <h3>What it gives you</h3>
+                    <ul>
+                        <li><code>CudicPerf.quality</code> — the current preset. Use it to choose particle counts, shadow maps, draw distance or post-processing.</li>
+                        <li><code>CudicPerf.ratio</code> — the pixel ratio to draw at: the device's own ratio scaled by the preset and capped, so a 2× phone gets 2 at high, 1.25 at balanced and 1 at low instead of a fixed 2 whatever it can afford.</li>
+                        <li><code>CudicPerf.fit(canvas)</code> — sizes the canvas backing store to its CSS box × that ratio and returns <code>{ width, height, ratio }</code>. Pass <code>{ width, height, ratio }</code> to override any of the three.</li>
+                        <li><code>CudicPerf.fps</code> and <code>CudicPerf.low</code> — frames per second over the last second, and the 1% low, measured inside the frame.</li>
+                        <li><code>CudicPerf.on('sample', fn)</code> fires once a second with <code>{ fps, low, quality, ratio }</code>; <code>CudicPerf.on('quality', fn)</code> fires on every preset change. Both return a function that unsubscribes.</li>
+                        <li><code>CudicPerf.setQuality('low')</code> pins a preset yourself, which is what a graphics menu wants; <code>CudicPerf.setQuality('auto')</code> hands control back.</li>
+                    </ul>
+                    <h3>The rules</h3>
+                    <ul>
+                        <li><strong>It only steps down.</strong> Three seconds under 45 fps in a row costs one preset; nothing climbs back automatically, because a preset that flips between high and low every few seconds is worse than one that stays low. Raise it yourself where your game knows it is cheap — a menu, a pause screen.</li>
+                        <li><strong>Pinning stops the tuner.</strong> Once your game calls <code>setQuality</code>, CudicPerf never overrides it and <code>CudicPerf.auto</code> reads false.</li>
+                        <li><strong><code>fit()</code> resets the canvas.</strong> Changing width or height clears it, so sizes are written only when they actually changed — call it on resize, not every frame, and redraw afterwards.</li>
+                        <li><strong>Nothing is uploaded.</strong> The numbers are measured inside the frame and stay there; the Alt+Shift+S overlay shows a player the same figures.</li>
+                    </ul>
+                    <div class="note"><p>Studio's preview pane does not inject these helpers, so guard the call — <code>if (window.CudicPerf) CudicPerf.fit(canvas);</code> — and your game still runs while you are editing it.</p></div>
                 </section>
 
                 <section id="daily-five" data-group="Play">

@@ -317,6 +317,7 @@ public/                   # the classic app (served at Vercel output root)
   parents.html            # /parents (+ /teachers alias) teachers & parents landing — brand-kit style
   cudic-touch.js          # in-game on-screen D-pad/buttons for phones (CudicTouch)
   cudic-pad.js            # Gamepad API shim injected into every player frame (CudicPad)
+  cudic-perf.js           # quality preset + pixel ratio for games (CudicPerf), same frame
   cudic-palette.js        # Ctrl/Cmd+K palette, loaded by sidebar.js on railed pages
   sidebar.css  sidebar.js # shared rail nav on every page
   theme-engine.js         # window.CudicTheme — pack boot/apply/install/clear
@@ -1298,9 +1299,11 @@ legacy single-file games. `assemble()` / `injectAssetUrls()` / `previewHtmlFor()
   (getter-only, script not strict) and was the “localStorage error in shim”.
   The shim is per-load memory; values do not survive a reload (persistence is
   `CudicSave`'s job). Bump `run.html?v=N` in view.html/embed.html after editing
-  run.html (currently **v10**; the host accepts `ready` v2 *and* v3). `fwd` also
+  run.html (currently **v11**; the host accepts `ready` v2 *and* v3). `fwd` also
   carries `window.__CUDIC_PERF` (the parent's network timings plus the runner's
-  decode/rewrite numbers) and `/cudic-stats.js?v=1` (the Alt+Shift+S overlay).
+  decode/rewrite numbers), `/cudic-perf.js?v=1` (CudicPerf — the preset and
+  pixel ratio a game should render at, never posted to the parent) and
+  `/cudic-stats.js?v=1` (the Alt+Shift+S overlay, which reports that preset).
   The perf object is serialised **before** `document.write` — it cannot be
   appended after the player posts `ready` — and `view.html` forwards the
   shortcut for the case where the page, not the frame, holds focus.

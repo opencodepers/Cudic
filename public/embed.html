@@ -132,7 +132,7 @@
       f.setAttribute('sandbox', 'allow-scripts allow-pointer-lock'); // pointer-lock sandbox token is the grant; no allow-same-origin, so embeds never reach the embedding site's storage
       f.setAttribute('allowfullscreen', 'true');
       f.setAttribute('scrolling', 'no');
-      f.src = '/run.html?v=10';
+      f.src = '/run.html?v=11';
       stage.insertBefore(f, document.getElementById('brand'));
       window.addEventListener('message', function wait(e) {
         if (e.data && e.data.type === 'ready') {

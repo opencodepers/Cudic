@@ -16,6 +16,13 @@ fixed. Commits are referenced by short hash.
 - **Alt+Shift+S** over any game opens a stats overlay: fps, frame time, 1% low, canvas resolution and pixel ratio, GPU, JS heap, and this run's payload, parse, decode, rewrite and first-frame timings. The same keys close it; it never takes a click.
 - Game frames take keyboard focus on load and on click, so a game that ignored WASD until you clicked twice now responds on the first press.
 
+**CudicPerf: a game can read its own frame budget** (`public/cudic-perf.js`, `public/cudic-stats.js`)
+
+- Every player frame now injects `CudicPerf`, with `quality` (`high`/`balanced`/`low`) already decided from cores, memory, pixel ratio and Save-Data before the game's first line runs — plus `ratio`, `fit(canvas)` for the canvas backing store, and measured `fps`/`low`.
+- It steps one preset down after three slow seconds and never climbs back by itself, so a preset cannot flap between high and low. A game that pins one with `setQuality()` stops the tuner and reads `CudicPerf.auto` as false.
+- The Alt+Shift+S overlay gained a quality row, so the preset and the ratio it hands the game sit next to the fps they are meant to explain.
+- Declared in `cudic.d.ts`, documented under Play, and `run.html`'s cache version is v11 in both hosts.
+
 **Logo exports** (`public/cudic-assets/brand/`)
 
 - The asset pack carries the mark as PNGs now: 16 to 1024px squares in cream, ink, lime and blue, a Geist wordmark, a lockup and four social tiles. Everything is rendered from the existing vector, so there is no second-hand copy of the logo going around.

@@ -100,6 +100,15 @@
     return 'unavailable';
   }
 
+  // CudicPerf's preset is the number that explains the others: a game that
+  // stepped down to 'low' and still reports 20 fps is not going to recover.
+  function presetText() {
+    var p = window.CudicPerf;
+    if (!p || !p.quality) return '—';
+    var ratio = Number(p.ratio) || 0;
+    return p.quality + (p.auto ? '' : ' · pinned') + (ratio ? ' · ' + ratio.toFixed(2) + '×' : '');
+  }
+
   function heapText() {
     var m = window.performance && performance.memory;
     if (!m || !m.usedJSHeapSize) return '—';
@@ -122,6 +131,7 @@
     ['fps', 'fps'],
     ['low', '1% low'],
     ['frame', 'frame'],
+    ['quality', 'quality'],
     ['canvas', 'canvas'],
     ['dpr', 'pixel ratio'],
     ['gpu', 'gpu'],
@@ -203,6 +213,7 @@
     set('fps', fps ? fps + ' fps' : '—');
     set('low', lowFps ? lowFps + ' fps' : '—');
     set('frame', avgMs ? avgMs.toFixed(1) + ' ms' : '—');
+    set('quality', presetText());
     set('canvas', canvasText());
     set('dpr', (window.devicePixelRatio || 1).toFixed(2) + '×');
     set('gpu', gpuText());
