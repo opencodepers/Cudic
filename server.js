@@ -4615,6 +4615,13 @@ function slugify(s) {
     url.pathname = '/credits.html';
   }
 
+  // ── Redirect /license (and /LICENSE) to /license.html ──────────
+  // Vercel's rewrites handle the two cases there; without this pair the
+  // local server and Render 404 a URL the site serves fine.
+  if (url.pathname === '/license' || url.pathname === '/LICENSE' || url.pathname === '/licence') {
+    url.pathname = '/license.html';
+  }
+
   // ── Redirect /forums to /forums.html ───────────────────────────
   if (url.pathname === '/forums') {
     url.pathname = '/forums.html';
