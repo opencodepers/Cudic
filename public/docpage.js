@@ -26,7 +26,11 @@
         how:'status/info.svg', pattern:'studio/code.svg', methods:'files/list.svg', budget:'game/coin.svg',
         api:'studio/code.svg', names:'status/user.svg', chase:'game/gamepad.svg',
         crisp:'status/info.svg', gradients:'media/camera.svg', glow:'media/sun.svg',
-        particles:'game/bolt.svg', motion:'media/music.svg'
+        particles:'game/bolt.svg', motion:'media/music.svg',
+        // api reference + the newer Play/Ship pages
+        'api-save':'studio/cloud.svg', 'api-scores':'game/coin.svg', 'api-ach':'social/star.svg',
+        'api-multi':'game/gamepad.svg', 'api-music':'media/music.svg',
+        embed:'files/share.svg', keys:'studio/terminal.svg', commands:'studio/code.svg'
     };
     function iconFor(id) { return ICONS[id] || 'status/info.svg'; }
 

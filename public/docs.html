@@ -113,7 +113,7 @@
                     <p>The import and export commands live in the palette, the <strong>File</strong> menu, and the right-click menu in the Explorer or the editor — all three routes do the same thing.</p>
                 </section>
 
-                <section id="palette" data-group="Build">
+                <section id="commands" data-group="Build">
                     <h2>Command palette</h2>
                     <p>Press <code>Ctrl+Shift+P</code> in Studio — every Cudic command lives there, grouped here by what it's for. Most also appear in the File menu or the right-click menu in the Explorer and the editor.</p>
                     <h3>Project</h3>
@@ -312,6 +312,167 @@ confetti({ particleCount: 120 })</pre>
                     </ul>
                 </section>
 
+                <section id="api" data-group="API">
+                    <h2>The game API</h2>
+                    <p>A published game runs in its own sandboxed frame, so it can never touch your Cudic session. What it gets instead is a handful of globals: a few are injected into every player frame before your first line runs, and the rest are one script tag in <code>index.html</code> — <code>&lt;script src="/cudic-save.js?v=1"&gt;&lt;/script&gt;</code>, at the version the platform serves. Each has its own page below.</p>
+                    <table>
+                        <tr><th>Global</th><th>Script</th><th>What it does</th></tr>
+                        <tr><td><code>CudicSave</code></td><td style="white-space:nowrap"><code>cudic-save.js</code></td><td>Progress and bests that follow the account. <a href="#api-save">Reference</a></td></tr>
+                        <tr><td><code>CudicScores</code></td><td style="white-space:nowrap"><code>cudic-scores.js</code></td><td>One call in, a public leaderboard with names out. <a href="#api-scores">Reference</a></td></tr>
+                        <tr><td><code>CudicAch</code></td><td style="white-space:nowrap"><code>cudic-ach.js</code></td><td>Per-player achievements, shown on their profile. <a href="#api-ach">Reference</a></td></tr>
+                        <tr><td><code>CudicMulti</code></td><td style="white-space:nowrap"><code>cudic-multi.js</code></td><td>Live rooms with peers and messages, with no server of your own. <a href="#api-multi">Reference</a></td></tr>
+                        <tr><td><code>CudicMusic</code></td><td style="white-space:nowrap"><code>cudic-music.js</code></td><td>Plays a track made in the Music Lab. <a href="#api-music">Reference</a></td></tr>
+                        <tr><td><code>CudicTouch</code></td><td style="white-space:nowrap"><code>cudic-touch.js</code></td><td>An on-screen D-pad or joystick for phones. <a href="#touch">Touch controls</a></td></tr>
+                        <tr><td><code>CudicPerf</code></td><td>Injected</td><td>The budget to draw at, plus measured fps. <a href="#perf-api">Quality &amp; frame rate</a></td></tr>
+                        <tr><td><code>CudicPad</code></td><td>Injected</td><td>Gamepad snapshots and button/axis events. <a href="#pad">Gamepad support</a></td></tr>
+                        <tr><td><code>CudicStats</code></td><td>Injected</td><td>Opens the FPS and load overlay from your own menu. <a href="#perf">FPS &amp; load stats</a></td></tr>
+                    </table>
+                    <h3>One shape for all of them</h3>
+                    <p>Every call that needs an account goes game frame → game page → API over <code>postMessage</code>. The token stays in the page and never enters the frame, so a game cannot read your session, an edited copy cannot forge a score, and a guest is told they are a guest instead of silently losing progress.</p>
+                    <p>That also means the same call answers differently depending on where the game is running:</p>
+                    <table>
+                        <tr><th>Where it runs</th><th>Saves</th><th>Scores &amp; achievements</th><th>Rooms</th></tr>
+                        <tr><td>A game page (<code>/g/&lt;slug&gt;</code>)</td><td>The account, on every device</td><td>Recorded when signed in</td><td>Live, with other players</td></tr>
+                        <tr><td>Studio preview</td><td>This browser</td><td>Guest — nothing is recorded</td><td>Its own preview rooms</td></tr>
+                        <tr><td>An <a href="#embed">embed</a> on another site</td><td>That browser, never the account</td><td>Guest — nothing is recorded</td><td>None: <code>join()</code> reports it</td></tr>
+                    </table>
+                    <div class="note"><p>The helpers are served by Cudic, not bundled into your project: hosted somewhere else, none of these globals exist. Their declarations ship in <code>cudic.d.ts</code>, so an editor knows the shapes before you open the docs.</p></div>
+                </section>
+
+                <section id="api-save" data-group="API">
+                    <h2>CudicSave</h2>
+                    <p>Account-bound progress in three calls, so a player's best survives the tab, the day and the device.</p>
+                    <pre>&lt;script src="/cudic-save.js?v=1"&gt;&lt;/script&gt;
+
+// Once, at boot. Null for a guest or a first visit.
+var save = await CudicSave.load();
+if (save) { level = save.level; best = save.best; }
+
+// Any time the run changes. Writes are debounced.
+CudicSave.save({ level: level, best: best });
+
+// Reset everywhere this account plays.
+CudicSave.clear();</pre>
+                    <h3>load(options?) → Promise&lt;object|null&gt;</h3>
+                    <table>
+                        <tr><th>Option</th><th>What it is for</th></tr>
+                        <tr><td><code>legacyKey</code></td><td>A <code>localStorage</code> key your game used before it had saves. Read once and imported into the account save, so a returning player's old best is not zero.</td></tr>
+                        <tr><td><code>legacyMap</code></td><td>Shapes that old value: <code>legacyMap: raw =&gt; ({ best: raw })</code>. Without it the value is used as-is, and it has to be a plain object to be imported.</td></tr>
+                    </table>
+                    <p>The promise settles when the answer is real. While the page is still fetching the cloud save — a fresh load races the API — it keeps asking for about four seconds rather than concluding "no save" and letting the game overwrite a best with 0. A guest gets <code>null</code> straight away.</p>
+                    <h3>save(data)</h3>
+                    <p>Pass a plain JSON object: bests, a level, a small board, finished state. The write is debounced about 1.5&nbsp;s after the last call, so a game can save every frame without sending every frame. Each save is capped at <strong>100&nbsp;KB</strong> — store a summary when the board is bigger.</p>
+                    <p>A guest is not an error. Their save stays in memory for the visit and nothing throws, so a game works for nobody-signed-in; the page nudges them once per game instead. The same call also mirrors locally, which is what lets the next device agree once the cloud copy lands.</p>
+                    <h3>clear()</h3>
+                    <p>Drops the local copy and the account's save for this game everywhere. It is the honest way to offer "delete my progress" instead of hiding the data.</p>
+                    <h3>What wins</h3>
+                    <p>Last write wins. Each device keeps a timestamped mirror, and on load the cloud copy wins only when it is newer — so two devices finish on the later write rather than on whichever loaded last. Mid-run state is never synced; only what you hand to <code>save()</code>.</p>
+                </section>
+
+                <section id="api-scores" data-group="API">
+                    <h2>CudicScores</h2>
+                    <p>A public leaderboard with names, in two calls. One submits a run, one reads the board.</p>
+                    <pre>&lt;script src="/cudic-scores.js?v=1"&gt;&lt;/script&gt;
+
+var r = await CudicScores.submit(1200);
+if (r.guest) showSignInHint();          // signed out: nothing was recorded
+else if (r.kept) flashNewBest(r.best);  // this run is their best so far
+
+// The same rows the game page's board lists.
+CudicScores.top(10).then(function (rows) {
+  rows.forEach(function (row) { addLine(row.name + ' — ' + row.score); });
+});</pre>
+                    <h3>submit(score) → Promise&lt;result&gt;</h3>
+                    <table>
+                        <tr><th>Field</th><th>Meaning</th></tr>
+                        <tr><td><code>ok</code></td><td>The write was accepted. A run that does not beat the player's best is still <code>ok</code>, with <code>kept: false</code> — that is not a failure.</td></tr>
+                        <tr><td><code>best</code></td><td>The score now on the board for this player.</td></tr>
+                        <tr><td><code>kept</code></td><td>True when this run replaced their previous best.</td></tr>
+                        <tr><td><code>guest</code></td><td>Signed out, or nothing to mediate the write. Show "sign in to save your score", not an error.</td></tr>
+                        <tr><td><code>error</code></td><td><code>bad-score</code> when the number is not a whole 0–2147483647; <code>signed-out</code>, <code>unverified</code>, <code>seat</code> or <code>no-parent</code> when there was nothing to record against.</td></tr>
+                    </table>
+                    <p>The value is floored for you, and the server keeps one row per player, so a worse run can never push a better one off the board.</p>
+                    <h3>top(limit) → Promise&lt;rows&gt;</h3>
+                    <p>Rows are <code>{ name, score, at }</code>. The default is 10 and the cap is 50. This call is public: no token, no sign-in, so a guest sees exactly the board the game page shows, and a game without a mediating page falls back to the public endpoint directly.</p>
+                    <p>In a <a href="#embed">embed</a> or a Studio preview nobody is signed in to mediate, so <code>submit()</code> resolves as a guest and <code>top()</code> still works.</p>
+                </section>
+
+                <section id="api-ach" data-group="API">
+                    <h2>CudicAch</h2>
+                    <p>Achievements that belong to the player rather than the save file: earned once, shown on their profile, and safe to call again.</p>
+                    <pre>&lt;script src="/cudic-ach.js?v=1"&gt;&lt;/script&gt;
+
+CudicAch.unlock('speedrun').then(function (r) {
+  if (r.guest) return;       // signed out: show "sign in to earn this"
+  if (r.first) celebrate();  // their first time — reward it in-game
+});</pre>
+                    <h3>unlock(code) → Promise&lt;result&gt;</h3>
+                    <table>
+                        <tr><th>Field</th><th>Meaning</th></tr>
+                        <tr><td><code>ok</code></td><td>The achievement is recorded.</td></tr>
+                        <tr><td><code>first</code></td><td>True only the first time this player earns this code in this game. A repeat resolves <code>ok: true</code> with <code>first: false</code> — never an error, so call it every time the moment happens.</td></tr>
+                        <tr><td><code>at</code></td><td>When it was first earned, as an ISO timestamp.</td></tr>
+                        <tr><td><code>guest</code></td><td>Signed out, or no page to record against. Nothing is stored.</td></tr>
+                        <tr><td><code>error</code></td><td><code>bad-code</code> for a malformed code; <code>signed-out</code>, <code>unverified</code>, <code>seat</code> or <code>no-parent</code> otherwise.</td></tr>
+                    </table>
+                    <h3>Codes</h3>
+                    <p>Lowercase letters, digits, dash and underscore, 1–32 characters, starting with a letter or digit — <code>speedrun</code>, <code>no-hit-3</code>, <code>level_10</code>. The codes are yours to invent: an achievement exists once a game unlocks it, and an earned one shows on the player's profile and can be featured as a profile widget. The server rate-limits unlocks, so a loop bug in a game cannot flood a profile.</p>
+                </section>
+
+                <section id="api-multi" data-group="API">
+                    <h2>CudicMulti</h2>
+                    <p>Live rooms relayed by the game page, so a game gets peers and messages without running a server.</p>
+                    <pre>&lt;script src="/cudic-multi.js?v=2"&gt;&lt;/script&gt;
+
+var net = CudicMulti.join('main');   // room code, optional; 'main' by default
+
+net.on('open',  function () { net.send({ ready: true }); });
+net.on('peers', function (list) { render(list); });      // [{ id, name }], you included
+net.on('msg',   function (m) { walk(m.from, m.data); }); // { from, data }
+net.on('error', function (text) { say(text); });
+
+net.send({ x: 4, y: 9 });  // any JSON value; before 'open' it is queued, not dropped</pre>
+                    <h3>The handle</h3>
+                    <table>
+                        <tr><th>Member</th><th>What it does</th></tr>
+                        <tr><td><code>net.id</code></td><td>Your peer id in the room, once joined.</td></tr>
+                        <tr><td><code>net.peers</code></td><td>The current list, <code>[{ id, name }]</code>, including you.</td></tr>
+                        <tr><td><code>net.on(event, fn)</code></td><td>Subscribe; returns the handle, so calls chain.</td></tr>
+                        <tr><td><code>net.send(data)</code></td><td>Send any JSON value to the room. Queued until <code>open</code>, then sent in order.</td></tr>
+                        <tr><td><code>net.leave()</code></td><td>Leave and emit <code>close</code>. Safe to call twice.</td></tr>
+                    </table>
+                    <table>
+                        <tr><th>Event</th><th>Fires when</th></tr>
+                        <tr><td><code>open</code></td><td>You are in the room; queued messages go out now.</td></tr>
+                        <tr><td><code>peers</code></td><td>Someone joins or leaves — and once when you join.</td></tr>
+                        <tr><td><code>msg</code></td><td>A message arrives: <code>{ from, data }</code>.</td></tr>
+                        <tr><td><code>error</code></td><td>No room can be hosted here, or the server refused. The text is safe to show.</td></tr>
+                        <tr><td><code>close</code></td><td>After <code>leave()</code>.</td></tr>
+                    </table>
+                    <h3>Limits and behaviour</h3>
+                    <ul>
+                        <li><strong>32 players</strong> per room, <strong>8&nbsp;KB</strong> per message, about <strong>200 sends per 10&nbsp;s</strong> per connection. Positions and chat fit; a level download does not.</li>
+                        <li>Rooms are anonymous on purpose: joining never needs an account, and a signed-in player's name comes from Cudic rather than from the game, so it cannot be faked.</li>
+                        <li>Nothing is stored — a room is gone when the last player leaves, which is also why there is no transcript to report after the fact.</li>
+                        <li>In the Studio preview, <code>join()</code> gets its own preview rooms, so testing never collides with the published game's players.</li>
+                        <li>With no host page — an <a href="#embed">embed</a> or a local file — there is nothing to relay through, so <code>join()</code> emits <code>error</code> within a moment instead of staying silent.</li>
+                    </ul>
+                </section>
+
+                <section id="api-music" data-group="API">
+                    <h2>CudicMusic</h2>
+                    <p>One call to give a game the track you picked in the Music Lab, looped and mixed to its own master.</p>
+                    <pre>&lt;script src="/cudic-music.js?v=1"&gt;&lt;/script&gt;
+
+CudicMusic.play('&lt;trackId&gt;').then(function (state) {
+  // 'playing', or 'pending' when the browser blocked audio until a tap
+});
+CudicMusic.volume(0.4);   // 0..1; the default is the track's own master
+CudicMusic.stop();</pre>
+                    <p>Track ids come from the Music tab in Studio: picking one writes <code>music.json</code> into the project, so the id is already in your files. The track is read from a public endpoint — the frame holds no token, same as saves — and the synth is the Music Lab's own, so a track sounds the same on every device.</p>
+                    <p>A browser that blocks audio before a gesture is not a failure: <code>play()</code> resolves <code>pending</code> and the loop starts on the next tap or keypress. An unknown id rejects, which is worth catching while you build.</p>
+                </section>
+
                 <section id="publish" data-group="Ship">
                     <h2>Publishing &amp; the gallery</h2>
                     <ul>
@@ -355,15 +516,46 @@ confetti({ particleCount: 120 })</pre>
                     </ul>
                 </section>
 
+                <section id="embed" data-group="Ship">
+                    <h2>Embedding a game on another site</h2>
+                    <p>Every published game can be played on someone else's page. <strong>Share</strong> on the game page gives you two snippets; both point at <code>/embed?id=&lt;id&gt;</code> and need no key, no sign-in and no setup on the other site.</p>
+                    <pre>&lt;!-- fixed: a card in a post or a sidebar --&gt;
+&lt;iframe src="https://cudic.vercel.app/embed?id=&lt;id&gt;"
+        width="485" height="402" frameborder="0" scrolling="no"
+        allowfullscreen&gt;&lt;/iframe&gt;
+
+&lt;!-- responsive: the full width of whatever holds it, 400 high --&gt;
+&lt;iframe src="https://cudic.vercel.app/embed?id=&lt;id&gt;"
+        style="width:100%;height:400px;border:0" scrolling="no"
+        allowfullscreen&gt;&lt;/iframe&gt;</pre>
+                    <p>An embed shows the game's cover and one Play button rather than starting on its own: nothing runs, and nothing but the embed page is requested, until a visitor presses it. The <strong>Made in Cudic</strong> chip under the game links back to the game's own page on Cudic.</p>
+                    <h3>What works in an embed</h3>
+                    <ul>
+                        <li>The game itself — keyboard and mouse, touch controls on a phone, and a gamepad.</li>
+                        <li>Pointer lock, when the game asks for it. The frame is granted that and nothing else.</li>
+                        <li>The <a href="#perf">stats overlay</a>: Alt+Shift+S with the frame focused.</li>
+                        <li>Its soundtrack, through <a href="#api-music">CudicMusic</a>.</li>
+                    </ul>
+                    <h3>What an embed cannot do</h3>
+                    <ul>
+                        <li><strong>Account saves.</strong> The frame is sandboxed away from the embedding site and from Cudic's session, so progress is kept in that visitor's browser for that game and nothing is written to an account. <a href="#api-save"><code>CudicSave</code></a> still works — it just stays local.</li>
+                        <li><strong>Plain <code>localStorage</code>.</strong> It is answered memory-only, so it lasts the visit rather than the week.</li>
+                        <li><strong>Scores and achievements.</strong> Nobody is signed in to record against, so <code>CudicScores.submit()</code> and <code>CudicAch.unlock()</code> resolve as guests.</li>
+                        <li><strong>Multiplayer.</strong> There is no game page to relay through, so <a href="#api-multi"><code>CudicMulti.join()</code></a> reports it as an error.</li>
+                        <li><strong>Fork, Studio, likes and comments</strong> — those live on the game page the chip links to.</li>
+                    </ul>
+                    <div class="note"><p>Two sizes cover most sites: 485 × 402 sits in a card or a sidebar, and the responsive snippet is the better fit in a post body. A game that needs the whole screen is better linked than embedded.</p></div>
+                </section>
+
                 <section id="saves" data-group="Play">
                     <h2>Cloud saves</h2>
                     <p>Signed in, your progress follows your account: sign in on another device and your bests and saved state are there.</p>
                     <ul>
                         <li>The <a href="/games">gallery</a> opens with a <strong>Continue playing</strong> shelf: the last eight games you opened, newest first, each card stamped with how long ago you played it. It is account-bound like a save, so it follows you to another device, and it stays hidden for guests.</li>
                         <li>Games opt in — the ones in the gallery already do. Your own game can use the same helper if you want saves.</li>
-                        <li>Want a public leaderboard? <code>CudicScores.submit(score)</code> after each run keeps every player's best (via <code>cudic-scores.js</code>), and the game page shows the top 10 with names — all time or just this week (the tabs on the board).</li>
+                        <li>Want a public leaderboard? <code>CudicScores.submit(score)</code> after each run keeps every player's best (via <code>cudic-scores.js</code>), and the game page shows the top 10 with names — all time or just this week (the tabs on the board). Full reference: <a href="#api-scores">CudicScores</a>.</li>
                         <li>Finishing a game should never dead-end: the game page shows <strong>More from this creator</strong> and <strong>More like this</strong> shelves, built from the maker's other published games plus games that share a tag or read alike — closest match first, with the most played games topping up the strip so no game dead-ends on an empty shelf. Nothing to set up — tag your game well and it shows up on the shelves of games like it.</li>
-                        <li>Want a soundtrack? Beats are made in the Music Lab. In Studio, open the Music tab (command palette → “Cudic Music: Open library”) to pick your track — or anyone's — and the game plays it with one line: <code>&lt;script src="/cudic-music.js"&gt;&lt;/script&gt;</code> + <code>CudicMusic.play('&lt;trackId&gt;')</code>.</li>
+                        <li>Want a soundtrack? Beats are made in the Music Lab. In Studio, open the Music tab (command palette → “Cudic Music: Open library”) to pick your track — or anyone's — and the game plays it with one line: <code>&lt;script src="/cudic-music.js"&gt;&lt;/script&gt;</code> + <code>CudicMusic.play('&lt;trackId&gt;')</code>. <a href="#api-music">Reference</a>.</li>
                         <li>Typical shape: best scores and a small amount of state. A clicker-style game can save its whole board; a platformer saves a level and a best.</li>
                         <li>Each save is capped at 100&nbsp;KB. If something doesn't fit, save a summary instead of the full board.</li>
                         <li>Plain <code>localStorage</code> works too, with no helper. It is account-bound and survives a reload, riding in the same save: 32&nbsp;KB across 200 keys, and <code>setItem</code> throws <code>QuotaExceededError</code> when it is full the way a browser would, so a game that handles quota keeps working. <code>sessionStorage</code> lasts the visit. <strong>IndexedDB is not available</strong>, so a Unity or Godot web build still needs <code>CudicSave</code> for progress.</li>
@@ -371,13 +563,25 @@ confetti({ particleCount: 120 })</pre>
                         <li>Last write wins, so finishing on two devices at once keeps whichever was later. Mid-run boards don't sync — only bests and finished state.</li>
                         <li>The game page has backup and restore next to the save, so a bad click doesn't lose a save forever.</li>
                         <li>Guests play normally, but nothing is stored — a sign-in prompt appears once per game.</li>
-                        <li>Achievements are in too: <code>CudicAch.unlock('speedrun')</code> (via <code>cudic-ach.js</code>) records each player's first unlock per game, and earned ones show on the player's profile. Call it the same way as the score submit — right after the moment the player earns it. Check <code>result.first</code> to reward them in-game.</li>
+                        <li>Achievements are in too: <code>CudicAch.unlock('speedrun')</code> (via <code>cudic-ach.js</code>) records each player's first unlock per game, and earned ones show on the player's profile. Call it the same way as the score submit — right after the moment the player earns it. Check <code>result.first</code> to reward them in-game. Full reference: <a href="#api-ach">CudicAch</a>.</li>
                     </ul>
                 </section>
 
                 <section id="palette" data-group="Play">
                     <h2>Find anything (Ctrl+K)</h2>
                     <p>Press <code>Ctrl+K</code> (or <code>⌘K</code>) on any main page — including this one — for a search box over games, creators, forum threads and pages. Type, use <code>↑</code>/<code>↓</code>, press <code>Enter</code> to open, <code>Esc</code> to close. It is the fastest way to jump to a page or a game without going back to the rail.</p>
+                </section>
+
+                <section id="keys" data-group="Play">
+                    <h2>Keys and buttons</h2>
+                    <p>Everything outside the game itself has one way in, and on a phone it has a button instead of a key.</p>
+                    <table>
+                        <tr><th>Where</th><th>Control</th><th>What it does</th></tr>
+                        <tr><td>Any main page</td><td><code>Ctrl+K</code> / <code>⌘K</code></td><td>The search palette over games, creators and pages — see <em>Find anything</em> below.</td></tr>
+                        <tr><td>Any game</td><td><code>Alt+Shift+S</code></td><td>Opens and closes the FPS and load overlay — <a href="#perf">what it shows</a>.</td></tr>
+                        <tr><td>Any game, on a phone</td><td><strong>Stats</strong>, top-right of the player</td><td>The same overlay, because a touch screen has no Alt+Shift+S. It turns orange while the overlay is open.</td></tr>
+                        <tr><td>Studio</td><td><code>Ctrl+Shift+P</code>, <code>Ctrl+S</code></td><td>Command palette and save — <a href="#studio">Studio</a> lists the rest.</td></tr>
+                    </table>
                 </section>
 
                 <section id="touch" data-group="Play">
@@ -621,7 +825,7 @@ function frame() {
                         <div class="card"><span class="mono">~200 / 10s</span><h3>Send limit</h3><p>Generous for play, harsh for abuse: per-connection caps on messages and joins.</p></div>
                     </div>
                     <h3>Building multiplayer into your game</h3>
-                    <p>Your game uses <code>cudic-multi.js</code> — <code>CudicMulti.join('code')</code> gives you <code>net.send(obj)</code>, <code>net.on('msg')</code>, the peer list and <code>net.leave()</code>, and the platform does the connecting for you. Games running in the Studio preview get their own preview rooms so testing never collides with the published game's rooms.</p>
+                    <p>Your game uses <code>cudic-multi.js</code> — <code>CudicMulti.join('code')</code> gives you <code>net.send(obj)</code>, <code>net.on('msg')</code>, the peer list and <code>net.leave()</code>, and the platform does the connecting for you. Games running in the Studio preview get their own preview rooms so testing never collides with the published game's rooms. The full reference — the handle, its events, the limits and what an embed cannot do — is under <a href="#api-multi">CudicMulti</a>.</p>
                     <div class="note"><p>Nothing in a room is stored, so a room's chat isn't reviewable after the fact. Report a player from the game page's live strip (by account); guests have no account to report — report the game and describe what happened in the note.</p></div>
                 </section>
 
@@ -644,7 +848,7 @@ function frame() {
                         <div class="card"><span class="mono">P2P</span><h3>Server load</h3><p>The public signaling servers only broker each handshake; nothing after that flows through Cudic.</p></div>
                         <div class="card"><span class="mono">TEXT</span><h3>What syncs</h3><p>Text files merge live. Images and audio stay local — a snapshot sent alongside carries bigger assets.</p></div>
                     </div>
-                    <div class="note"><p>Handing someone the room code shares that session's files, not ownership of the project. If a playtest goes wrong, the owner has <a href="#palette">version history</a> as a safety net — save a snapshot before starting a big collab.</p></div>
+                    <div class="note"><p>Handing someone the room code shares that session's files, not ownership of the project. If a playtest goes wrong, the owner has <a href="#commands">version history</a> as a safety net — save a snapshot before starting a big collab.</p></div>
                 </section>
 
                 <section id="friends" data-group="Community">

@@ -72,6 +72,79 @@ export interface CudicPerfSize {
     ratio: number;
 }
 
+export interface CudicScoreRow {
+    /** Player name at the time of the run. */
+    name: string;
+    score: number;
+    /** ISO timestamp of the run. */
+    at: string | null;
+}
+
+export interface CudicScoreResult {
+    /** The write was accepted. A worse run is still ok, with `kept: false`. */
+    ok: boolean;
+    /** The score now on the board for this player. */
+    best?: number;
+    /** This run replaced their previous best. */
+    kept?: boolean;
+    /** Signed out, or nothing to record against. Show a sign-in hint, not an error. */
+    guest?: boolean;
+    error?: 'bad-score' | 'signed-out' | 'unverified' | 'seat' | 'no-parent' | null;
+}
+
+export interface CudicAchResult {
+    ok: boolean;
+    /** True only the first time this player earns this code in this game. */
+    first?: boolean;
+    at?: string | null;
+    guest?: boolean;
+    error?: 'bad-code' | 'signed-out' | 'unverified' | 'seat' | 'no-parent' | null;
+}
+
+export interface CudicTouchButton {
+    /** A key name: 'Space', 'z', 'ArrowUp', 'Enter'… */
+    key: string;
+    /** Face text on the button. Defaults to the key's name. */
+    label?: string;
+}
+
+export interface CudicTouchOptions {
+    /** The 3x3 D-pad. On unless `joystick` is set. */
+    dpad?: boolean;
+    /** Which keys the pad sends. Default 'arrows'. */
+    keys?: 'arrows' | 'wasd';
+    /** Swap the D-pad for a drag-anywhere stick with 8 directions. */
+    joystick?: boolean;
+    buttons?: CudicTouchButton[];
+}
+
+export interface CudicPadButton {
+    pressed: boolean;
+    value: number;
+}
+
+export interface CudicPadSnapshot {
+    index: number;
+    id: string;
+    connected: boolean;
+    mapping: string;
+    axes: number[];
+    buttons: CudicPadButton[];
+}
+
+export type CudicPadEvent = 'connect' | 'disconnect' | 'buttondown' | 'buttonup' | 'axischanged';
+
+export interface CudicPadEventPayload {
+    /** The pad as it looked at the moment of the event. */
+    pad: CudicPadSnapshot | null;
+    index: number;
+    /** Button index, for buttondown/buttonup. */
+    button?: number;
+    value?: number;
+    /** Axis index, for axischanged. */
+    axis?: number;
+}
+
 declare global {
     /**
      * Account-bound saves. Guests persist nothing; the player page mediates the
@@ -120,6 +193,63 @@ declare global {
         setQuality(quality: CudicQuality | 'auto'): CudicQuality;
         /** Size a canvas backing store to its CSS box × the ratio. */
         fit(canvas: HTMLCanvasElement, options?: { width?: number; height?: number; ratio?: number }): CudicPerfSize | null;
+        readonly version: number;
+    };
+
+    /** One-call leaderboards; the server keeps each player's best. */
+    const CudicScores: {
+        submit(score: number): Promise<CudicScoreResult>;
+        /** Top rows: default 10, capped at 50. Public, so it works signed out. */
+        top(limit?: number): Promise<CudicScoreRow[]>;
+        readonly version: number;
+    };
+
+    /** Per-player achievements. A repeat unlock is ok, with first:false. */
+    const CudicAch: {
+        unlock(code: string): Promise<CudicAchResult>;
+        readonly version: number;
+    };
+
+    /** The FPS and load overlay; also opened by Alt+Shift+S and the phone button. */
+    const CudicStats: {
+        show(): void;
+        hide(): void;
+        toggle(): void;
+        isOpen(): boolean;
+    };
+
+    /** On-screen controls for phones; taps become ordinary key events. */
+    const CudicTouch: {
+        /** Mounts the defaults on touch-first devices only; null on a desktop. */
+        auto(spec?: string | CudicTouchOptions): HTMLElement | null;
+        mount(options?: CudicTouchOptions): HTMLElement;
+        show(): boolean;
+        hide(): boolean;
+        unmount(): void;
+        readonly mounted: boolean;
+        readonly version: number;
+    };
+
+    /** Gamepads, read inside the sandboxed frame — nothing is stored or sent. */
+    const CudicPad: {
+        readonly supported: boolean;
+        get(index?: number): CudicPadSnapshot | null;
+        pads(): Gamepad[];
+        on(type: CudicPadEvent, fn: (e: CudicPadEventPayload) => void): () => void;
+        off(type: CudicPadEvent, fn: (e: CudicPadEventPayload) => void): void;
+        start(): boolean;
+        stop(): boolean;
+        /** Axis change threshold, default 0.18. */
+        deadzone: number;
+        readonly version: number;
+    };
+
+    /** A soundtrack from the Music Lab, played from the public track endpoint. */
+    const CudicMusic: {
+        /** Resolves 'playing', or 'pending' while audio waits for a gesture. */
+        play(trackId: string): Promise<'playing' | 'pending'>;
+        stop(): void;
+        volume(v: number): void;
         readonly version: number;
     };
 }

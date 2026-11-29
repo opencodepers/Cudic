@@ -8,6 +8,18 @@ fixed. Commits are referenced by short hash.
 
 ## Unreleased
 
+**The game API is a reference, not a sentence** (`public/docs.html`, `public/cudic.d.ts`)
+
+- `CudicSave`, `CudicScores`, `CudicAch`, `CudicMulti` and `CudicMusic` were one line each in the middle of a feature list: no signatures, no return shape, no caps. The docs now have an **API** group with a page per helper — every call and its options, the fields it resolves with, the error codes it can return, and the limits (100 KB save, 32 players per room, 8 KB per message, ~200 sends per 10 s, scores a whole number 0–2147483647).
+- A shared page states the model once: every account call goes frame → game page → API over `postMessage`, so the token never enters the sandbox, and a table says what each helper does on a game page, in a Studio preview and in an embed.
+- `CudicScores`, `CudicAch`, `CudicStats`, `CudicTouch`, `CudicPad` and `CudicMusic` are now declared in `cudic.d.ts` beside `CudicSave`, `CudicMulti` and `CudicPerf`, with their result objects as named interfaces. The docs and the types finally describe the same surface.
+
+**Embeds and keys have their own pages** (`public/docs.html`, `public/docpage.js`)
+
+- Embeds were undocumented even though every game page's Share box hands out two snippets: there is now a Ship page with both, and an honest list of what an embed cannot do — saves stay in that visitor's browser, scores and achievements resolve as guests, and `CudicMulti.join()` reports an error because there is no game page to relay through.
+- Play gains **Keys and buttons**: Ctrl+K, Alt+Shift+S and the phone's Stats button in one table, so the overlay is findable without reading a feature page.
+- Two sections shared the `#palette` anchor (the command palette and the Ctrl+K palette), so one of them was unreachable by link; the command palette is now `#commands`.
+
 **Stats have a button on a phone** (`public/view.html`, `public/docs.html`, `AGENTS.md`)
 
 - The stats overlay had one way in, **Alt+Shift+S**, which a touch screen does not have — so on a phone there was no way to open it at all. A small **Stats** button now sits in the player's top-right corner once a game is running, in the corner the overlay itself does not use. It posts the same toggle the shortcut posts, shows an orange border while the overlay is open, and is hidden on a desktop, where the keys are already there.
