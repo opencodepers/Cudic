@@ -8,6 +8,24 @@ fixed. Commits are referenced by short hash.
 
 ## Unreleased
 
+**The stats overlay measures the download again** (`public/view.html`)
+
+- The overlay's `payload` row read “—” on every game. The numbers came from resource timing, which reports 0 for a cross-origin response that does not send `Timing-Allow-Origin` — and the API lives on another host. They now come from the response itself: the decoded body size and the safelisted `Content-Length`, with resource timing kept as a same-origin fallback. 2048 reports 72.0 KB · 47.5 KB wire, so the gzip saving is finally visible.
+- A game listed as an external build (an itch.io listing) has no Cudic runner in its frame, so the phone **Stats** button is no longer added there. It used to appear and do nothing, because the overlay belongs to the itch document, not to Cudic.
+
+**The live count stops polling while you play** (`public/view.html`)
+
+- The 15-second `…/live` poll kept running during play, where it updated `#livePill` — an element that measures 0 × 0 in play view, so every 15 s the page paid a request (~190 ms to the API) to write text nobody could see. It now skips while a game is in the card. Measured on the same page: production, 3 requests in 43 s of play; with the guard, 0.
+
+**A closed stats overlay costs nothing again** (`public/cudic-stats.js`)
+
+- The overlay sampled a frame every frame of every game from the moment it loaded, open or not, and sorted its sample window twice a second. It now starts sampling when it is opened and cancels the loop when it is closed, priming fps and 1% from `CudicPerf` so the first paint is real. One frame is still sampled at boot, which is what the “first frame” row reports. The numbers are identical (2048: 75 fps, 13.3 ms, 72.0 KB · 47.5 KB wire); the saving is a per-frame callback that no longer exists, not a visible speedup.
+
+**The docs nav has one Community again** (`public/docs.html`)
+
+- Sections were interleaved by group, so the nav read COMMUNITY, PLAY, COMMUNITY, PLAY, COMMUNITY… and the reading order no longer matched the chapters. Sections are ordered by group now — Build, API, Ship, Play, Community, Shop, Account, once each — and the numbering follows.
+- The API page also notes the fourth place a game can run: a listing that is an external build, where none of Cudic's globals exist at all.
+
 **The game API is a reference, not a sentence** (`public/docs.html`, `public/cudic.d.ts`)
 
 - `CudicSave`, `CudicScores`, `CudicAch`, `CudicMulti` and `CudicMusic` were one line each in the middle of a feature list: no signatures, no return shape, no caps. The docs now have an **API** group with a page per helper — every call and its options, the fields it resolves with, the error codes it can return, and the limits (100 KB save, 32 players per room, 8 KB per message, ~200 sends per 10 s, scores a whole number 0–2147483647).

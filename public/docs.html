@@ -335,6 +335,7 @@ confetti({ particleCount: 120 })</pre>
                         <tr><td>A game page (<code>/g/&lt;slug&gt;</code>)</td><td>The account, on every device</td><td>Recorded when signed in</td><td>Live, with other players</td></tr>
                         <tr><td>Studio preview</td><td>This browser</td><td>Guest — nothing is recorded</td><td>Its own preview rooms</td></tr>
                         <tr><td>An <a href="#embed">embed</a> on another site</td><td>That browser, never the account</td><td>Guest — nothing is recorded</td><td>None: <code>join()</code> reports it</td></tr>
+                        <tr><td>A game listed as an external build (an itch.io listing)</td><td>None — the frame is not Cudic's</td><td>None — the frame is not Cudic's</td><td>None</td></tr>
                     </table>
                     <div class="note"><p>The helpers are served by Cudic, not bundled into your project: hosted somewhere else, none of these globals exist. Their declarations ship in <code>cudic.d.ts</code>, so an editor knows the shapes before you open the docs.</p></div>
                 </section>
@@ -579,7 +580,7 @@ CudicMusic.stop();</pre>
                         <tr><th>Where</th><th>Control</th><th>What it does</th></tr>
                         <tr><td>Any main page</td><td><code>Ctrl+K</code> / <code>⌘K</code></td><td>The search palette over games, creators and pages — see <em>Find anything</em> below.</td></tr>
                         <tr><td>Any game</td><td><code>Alt+Shift+S</code></td><td>Opens and closes the FPS and load overlay — <a href="#perf">what it shows</a>.</td></tr>
-                        <tr><td>Any game, on a phone</td><td><strong>Stats</strong>, top-right of the player</td><td>The same overlay, because a touch screen has no Alt+Shift+S. It turns orange while the overlay is open.</td></tr>
+                        <tr><td>Any game, on a phone</td><td><strong>Stats</strong>, top-right of the player</td><td>The same overlay, because a touch screen has no Alt+Shift+S. It turns orange while the overlay is open, and it is absent on a game that is an external build, where Cudic's overlay does not exist.</td></tr>
                         <tr><td>Studio</td><td><code>Ctrl+Shift+P</code>, <code>Ctrl+S</code></td><td>Command palette and save — <a href="#studio">Studio</a> lists the rest.</td></tr>
                     </table>
                 </section>
@@ -714,6 +715,155 @@ function frame() {
                     </ul>
                 </section>
 
+                <section id="signal-lost" data-group="Play">
+                    <h2>Signal Lost</h2>
+                    <p><a href="/signal-lost">/signal-lost</a> is a small arcade game built into the site: you are the last cursor in a corrupted build, deleting 404 ghosts, error toasts and pop-up ads with a patch gun while the cookie banner tries to stop you. Eight upgrades, four enemy types plus a boss, and a boss every fourth sector.</p>
+                    <ul>
+                        <li><strong>Controls:</strong> WASD or arrows to move, mouse to aim, click or space to fire, <strong>Shift</strong> to dash (brief invincibility), <strong>Esc</strong> or <strong>P</strong> to pause, <strong>M</strong> for sound. On touch, drag to move and fire at the nearest target; tap the right edge to dash.</li>
+                        <li>The best score is stored in this browser only. The game has no account, no coins and no leaderboard, so it cannot be farmed and playing it never touches the economy.</li>
+                    </ul>
+                </section>
+
+                <section id="projects" data-group="Play">
+                    <h2>Projects board</h2>
+                    <p><a href="/projects">/projects</a> is a public weekly board for things people made anywhere — a website, game, tool, piece of art, zine or small experiment. It is separate from the Cudic gallery; a project only needs a public URL.</p>
+                    <ul>
+                        <li><strong>Submit</strong> from the board's topbar or hero. Give it a name, public http(s) URL, optional one-line pitch, description, category, up to five tags and a preview image URL. A signed-in, email-confirmed account can submit five projects a day.</li>
+                        <li><strong>Vote once per project each week.</strong> Upvote or downvote, change the vote, or click the same arrow again to clear it. Your own project is visible but not votable by you. The weekly score is net votes since Monday 00:00 UTC, and the board resets then without deleting the lifetime score.</li>
+                        <li><strong>Ranking is earned.</strong> Highest net weekly score ranks first, then upvotes, then lifetime upvotes, then the older submission. All-time ranking uses the lifetime score. There is no paid placement or paid visibility.</li>
+                        <li><strong>Comments</strong> are public to read and open to signed-in, confirmed accounts. Each project page keeps the weekly score, the all-time upvotes and downvotes, the maker and the comment thread together.</li>
+                        <li>The board is additive: if the project tables are not installed, the API answers 503 and the page says the board is not set up rather than pretending it is empty.</li>
+                    </ul>
+                </section>
+
+                <section id="multi" data-group="Play">
+                    <h2>Playing together</h2>
+                    <p>With other members on Cudic in the same published game: many games run live rooms over Cudic's connection, so you play the real thing together — no extra downloads, no accounts at other services.</p>
+                    <ol class="steps">
+                        <li><strong>Open a game</strong> from the gallery. Games that support it show a live strip with the head-count and how to join.</li>
+                        <li><strong>Pick a room code</strong> if the game offers one; the default room everyone lands in is <code>main</code>.</li>
+                        <li><strong>Play.</strong> Positions, moves and chat-style messages move in real time while you stay on the page.</li>
+                    </ol>
+                    <h3>Who sees what</h3>
+                    <ul>
+                        <li><strong>Names come from Cudic, not the game.</strong> Signed-in players appear with their account name; everyone else is a <em>Guest</em>. A client can't fake a name or clone someone's session.</li>
+                        <li><strong>Rooms are anonymous on purpose</strong> — guests must be able to play along, so joining a room never requires an account.</li>
+                        <li>The game itself can only send small messages through the room; it never sees your session or your saves.</li>
+                    </ul>
+                    <div class="cards">
+                        <div class="card"><span class="mono">32</span><h3>Players per room</h3><p>The room cap per game — a server keeps any third player list honest.</p></div>
+                        <div class="card"><span class="mono">8 KB</span><h3>Message size cap</h3><p>Small packets only, so a game can't flood a room with data.</p></div>
+                        <div class="card"><span class="mono">~200 / 10s</span><h3>Send limit</h3><p>Generous for play, harsh for abuse: per-connection caps on messages and joins.</p></div>
+                    </div>
+                    <h3>Building multiplayer into your game</h3>
+                    <p>Your game uses <code>cudic-multi.js</code> — <code>CudicMulti.join('code')</code> gives you <code>net.send(obj)</code>, <code>net.on('msg')</code>, the peer list and <code>net.leave()</code>, and the platform does the connecting for you. Games running in the Studio preview get their own preview rooms so testing never collides with the published game's rooms. The full reference — the handle, its events, the limits and what an embed cannot do — is under <a href="#api-multi">CudicMulti</a>.</p>
+                    <div class="note"><p>Nothing in a room is stored, so a room's chat isn't reviewable after the fact. Report a player from the game page's live strip (by account); guests have no account to report — report the game and describe what happened in the note.</p></div>
+                </section>
+
+                <section id="collab" data-group="Play">
+                    <h2>Collab editing</h2>
+                    <p>Build together, Live Share-style. Everyone in a collab room sees the project's files in their own Studio, and edits merge live — even when two people type in the same file. Connections are peer-to-peer (browser&nbsp;→ browser), so a room barely touches Cudic's servers.</p>
+                    <ol class="steps">
+                        <li><strong>Start a session</strong> — in Studio, click the <em>people icon</em> on the left icon rail, or run <code>Cudic: Start collab session</code>. A room code appears in the panel header.</li>
+                        <li><strong>Share the code</strong> — the copy button puts it on the clipboard. Others run <code>Cudic: Join collab session…</code>, paste it, and their Studio joins the same room.</li>
+                        <li><strong>Build.</strong> Text files merge as everyone types, each person's cursor shows with their name on it, and the session panel carries the room's chat.</li>
+                    </ol>
+                    <h3>Names, chat and rejoining</h3>
+                    <ul>
+                        <li><strong>Names come from Cudic.</strong> Signed-in builders appear with their display name; guests get a temporary alias of two random words (<em>cosmic otter</em>, <em>zippy puffin</em>…) that sticks until they sign in.</li>
+                        <li>The people-icon panel holds the chat, the in-room list, the room code and a connection dot — green <code>●</code> means the room is live.</li>
+                        <li><strong>Reloading rejoins</strong> — a reload or crash recovery returns you to the same room with chat and peers intact. <code>Cudic: Leave collab session</code> is the real exit.</li>
+                    </ul>
+                    <div class="cards">
+                        <div class="card"><span class="mono">~20</span><h3>People per room</h3><p>A WebRTC mesh — every peer is in your browser, not on a relay server.</p></div>
+                        <div class="card"><span class="mono">P2P</span><h3>Server load</h3><p>The public signaling servers only broker each handshake; nothing after that flows through Cudic.</p></div>
+                        <div class="card"><span class="mono">TEXT</span><h3>What syncs</h3><p>Text files merge live. Images and audio stay local — a snapshot sent alongside carries bigger assets.</p></div>
+                    </div>
+                    <div class="note"><p>Handing someone the room code shares that session's files, not ownership of the project. If a playtest goes wrong, the owner has <a href="#commands">version history</a> as a safety net — save a snapshot before starting a big collab.</p></div>
+                </section>
+
+                <section id="race" data-group="Play">
+                    <h2>Creator race</h2>
+                    <p>The weekly creator race runs at <a href="/race">/race</a>. It measures the thing jams don't: whether people keep playing what you ship. Every unique player who starts one of your published games during the week — signed in or not — is one point for you. Nothing to enter: publishing a game puts you in the race.</p>
+                    <ol class="steps">
+                        <li><strong>Play scoring</strong> — one point per unique player per game per week. Replays from the same person don't stack, and the play counter still dedupes per browser per hour.</li>
+                        <li><strong>Watch the week end</strong> — the countdown on <a href="/race">/race</a> runs to Monday, the same clock the jam and the weekly digest email use. Scores reset at the rollover.</li>
+                        <li><strong>Collect</strong> — winners are paid automatically when the week settles: #1 banks 500 coins, #2 — 300, #3 — 150. #1 also gets the Race Champion title, #2/#3 the Race Podium badge, and everyone gets a notification + a line in the weekly digest.</li>
+                    </ol>
+                    <div class="cards">
+                        <div class="card"><span class="mono">1 POINT</span><h3>Per unique player</h3><p>Unique players only — the same viewer replaying the same game inside one week counts once, so sharing the link is the real scoring move.</p></div>
+                        <div class="card"><span class="mono">MON</span><h3>Weekly clock</h3><p>Monday 00:00 UTC reset, prizes bank through the coins ledger (reason <code>race:&lt;week&gt;</code>), titles and badges land as normal awards.</p></div>
+                        <div class="card"><span class="mono">DIGEST</span><h3>Your stats, mailed</h3><p>The Monday digest email now also tells you how your games did last week — race points, new hearts, remixes — plus the race winners.</p></div>
+                    </div>
+                    <div class="note"><p>Privacy note: race dedupe uses a salted hash of the viewer's IP — no account or IP is stored, and one point per household per week is the accepted bias.</p></div>
+                </section>
+
+                <section id="server-batch" data-group="Play">
+                        <h2>Server tools</h2>
+                        <p>A second owner-and-member toolkit, spread across the server page, its settings pane and <strong>/events</strong>. Channel types and bookmarks change how a channel behaves; polls, answered questions and the mod overview change what a room can do; backups keep an owner's setup recoverable.</p>
+                        <h3>Channel types</h3>
+                        <p><strong>Announcement</strong> channels let the owner and mods post while everyone else reads; the composer disappears for members and the send route refuses a client that re-enables it. <strong>Q&amp;A</strong> channels put an <strong>Answer</strong> action on every message — the asker or a mod marks one resolved, it carries an answered badge, and the channel's answered shelf keeps the resolutions at the top. <strong>Chat</strong> is the normal room. The type is set per channel in Server settings with a separate save action, so changing it is deliberate.</p>
+                        <h3>Polls</h3>
+                        <p>Owners and mods post a <strong>poll</strong> into any server channel; any member can post one in a <strong>DM</strong>. A poll has a question and two to ten options. Every member gets one vote, changing it replaces the old one, and an <strong>anonymous</strong> poll hides who voted while still counting each member once. A poll closes on its date or when a mod (or, in a DM, either participant) closes it, and the bars show counts and percentages. The poll dialog closes from its button, the backdrop or Escape. No response ever names another voter.</p>
+                        <h3>Bookmarks and the game card</h3>
+                        <p>The <strong>star</strong> in the channel bar saves a channel to a private <strong>Bookmarks</strong> group at the top of the sidebar — separate from favourites, and only ever visible to you. A server's <strong>game card</strong> (address and note) appears under its name with a copy button.</p>
+                        <h3>Join questions</h3>
+                        <p>An owner can ask up to three short questions before someone joins. The invite page shows them above the Join button, every answer is required, and owners and mods read the answers in the moderation overview. Answers are deleted with the membership.</p>
+                        <h3>Game feeds</h3>
+                        <p>A server can follow a game from Server settings: paste the game id, pick a channel and press <strong>Follow</strong>. The pane lists every feed with a Remove action. When that game publishes an update, one post lands in the chosen channel with a play link. Feeds are owner/mod-managed and capped, so a publish fans out once rather than per member.</p>
+                        <h3>Moderation dashboard</h3>
+                        <p><strong>/moderate</strong> now has a <strong>Server moderation</strong> section: one card per server you own or moderate, with member and mod counts, warnings (seen and unseen), bans, slow channels, recent audited actions and the latest join answers. It reads reports and server rows only — never a DM.</p>
+                        <h3>Backups</h3>
+                        <p>Owners can <strong>Back up now</strong> or turn on a <strong>weekly</strong> backup. A backup is one JSON file with the server identity, channels, member roles, events, presets, nights, LFG posts, suggestions and prompts; the last four are kept and each is downloadable from Server settings. Restoring is an import, so a backup never overwrites a live server by itself.</p>
+                        <h3>Public events and directory artwork</h3>
+                        <p><strong>/events</strong> lists every upcoming public game night and event across public servers, grouped by day in your timezone. Directory cards show a server's <strong>featured artwork</strong> when the owner sets one and fall back to the banner otherwise, plus the next public event.</p>
+                    </section>
+
+                    <section id="community-pack" data-group="Play">
+                        <h2>Community pack</h2>
+                        <p>Everything a server needs to feel like a place rather than a channel list. Open the <strong>Community</strong> dock from the floating pill at the bottom-right of the server page; the full page is still at <strong>/server-community?sid=…</strong>. Members write their own card; owners get prompts, titles, spotlights, warnings and an inactivity read. Nothing here creates a second copy of chat — the roster, votes and nights are their own small tables.</p>
+                        <h3>Opening it</h3>
+                        <p>The dock is the quick path from a channel, and the full page is the roomy version with the overview and longer forms. The full page runs without the site rail, keeps a <strong>Back</strong> button to the server, and uses the same signed-in session as the rest of Cudic. If the URL has no server id, it opens the last server you visited when it is still in your server list, otherwise your first server.</p>
+                        <h3>Dates and times</h3>
+                        <p>LFG and game-night start fields use your browser’s local time. The page converts them to UTC before sending, so a night saved at 8:00 PM stays 8:00 PM for you and appears at the right local time for everyone else. A blank field means “any time” for LFG.</p>
+                        <h3>In the server page</h3>
+                        <p>The dock has ten sections: <strong>Members</strong> (cards, roles, titles and join dates), <strong>My card</strong> (nickname, status, intro and tags), <strong>Spotlight</strong>, <strong>Prompts</strong>, <strong>Suggestions</strong>, <strong>LFG</strong>, <strong>Nights</strong>, <strong>Warnings</strong>, <strong>Inactive</strong> and <strong>Labels</strong>. It reads the same live API as the full page and only renders the forms your role can use. The full page carries Overview, Suggestions, LFG, Game nights, Members and My card; <strong>Labels</strong> is dock-only, and warnings are issued from Members on the full page and acknowledged in the dock.
+                        <h3>Member cards</h3>
+                        <p>Each member can set a <strong>nickname</strong>, a short <strong>status</strong> and an <strong>intro card</strong> with up to four tags, scoped to that server. Nicknames replace the account name on the server's messages. Owners can grant a <strong>title</strong>, which sits beside the name, and the roster shows how long each person has been a member — including a quiet “anniversary today” on the date they joined. One <strong>spotlight</strong> per server puts a member and a short blurb at the top of the page.</p>
+                        <h3>Prompts and suggestions</h3>
+                        <p>Owners set a <strong>daily prompt</strong> and a <strong>weekly topic</strong>; both render in the overview with the date they cover. From the dock or the full Community page the owner can also <strong>post a prompt into a chosen channel</strong>, with a one-click <strong>Post &amp; pin</strong> for the weekly topic. Any member can post a <strong>suggestion</strong> and <strong>vote</strong> once on anyone's; owners and mods move each one between open, planned, done and declined.</p>
+                        <h3>LFG and nights</h3>
+                        <p><strong>LFG</strong> posts carry a game, a note, a slot count and an optional start time, and can be removed by their author or a mod. <strong>Game nights</strong> are scheduled by owners and mods; a night marked public is also a <strong>public event</strong>, shown on the invite page and on the server's public preview at <strong>/preview/&lt;id&gt;</strong> (also served at <strong>/s/&lt;id&gt;/welcome</strong>). The page paints the owner's header banner with the saved focus, and keeps member names off it.</p>
+                        <h3>Warnings, labels and inactivity</h3>
+                        <p>An owner can issue a <strong>warning</strong> with a reason; the member sees it as a banner until they acknowledge it, and the API keeps the record. <strong>Content labels</strong> on a channel (spoiler, NSFW, art, build, event) show as chips in the sidebar, and a spoiler channel asks before it opens. The <strong>inactivity</strong> read lists members with no message in 30–180 days; nobody is removed automatically.</p>
+                    </section>
+
+                    <section id="server-kit" data-group="Play">
+                        <h2>Server Kit</h2>
+                        <p>Owner tools that change how a server looks and reads, gathered on one pane of <strong>Server settings</strong>. Every write is owner-only and re-checks the ids against the server, so a channel from somewhere else can never be renamed, reordered or refiled.</p>
+                        <h3>Channels</h3>
+                        <p>Each channel can carry a four-character icon, up to three tags and a welcome line. The icon replaces the <code>#</code> in the channel list; the welcome line is a quiet system message at the top of the channel, above history, so it never looks like something a member said. The up and down buttons reorder channels and <strong>Save channels</strong> writes the whole order in one pass. Categories take an icon too.</p>
+                        <h3>Server identity</h3>
+                        <p><strong>Server tags</strong> (up to five) sit under the member count, and the <strong>game card</strong> adds an address and a short note — <code>play.example.net</code>, “Season 4, whitelist on”. The <strong>interface font</strong> choice switches the server page to a sans, mono, serif or rounded stack; no webfont is downloaded, so it works offline and adds no third-party request.</p>
+                        <h3>Appearance</h3>
+                        <p><strong>Server settings</strong> sets the accent, chat background and header banner. A <strong>banner focus</strong> slider (0–100, the same rule as profile banners) picks the vertical crop so a wide image does not cut off the server name, and <strong>Remove header banner</strong> / <strong>Remove chat background</strong> clear either field before you save.</p>
+                        <h3>Theme presets</h3>
+                        <p>A preset stores an accent, a background image and a font under a name, up to eight per server. <strong>Apply</strong> replaces the server theme; members keep their own cosmetic pack, and the preset never touches their account.</p>
+                        <h3>Invite page</h3>
+                        <p>Every server has a code, and <strong>/join/&lt;code&gt;</strong> is a public page with the name, description, tags, member count and rules, plus one Join button. Signing in first is the only requirement to join; the rules gate still applies afterwards. Directory cards copy that address, and a private card opens it as <strong>Invite page</strong>. The invite page reads only those fields — member lists and channels are never public.</p>
+                    </section>
+
+                    <section id="inbox" data-group="Play">
+                        <h2>Inbox, search and home</h2>
+                        <p>Three pages read across Cudic without opening each surface one by one. All three are scoped to what you can already open: a search never returns a channel you could not read, and the inbox never lists a DM you are not part of.</p>
+                        <h3>Inbox</h3>
+                        <p><strong>/inbox</strong> puts unread DMs beside every notification kind — mentions, replies, friend requests, invites, event reminders and moderation notices. DMs are unread until you open them in chat; notices stay after being read so the list is still a history. <strong>Mark all read</strong> clears both the notification rows and your DM read state.</p>
+                        <h3>Search</h3>
+                        <p><strong>/search</strong> looks through messages in your conversations and the public channels of servers you belong to, plus people, public servers and published games. Filter by type with the tabs, or narrow the URL with <code>?q=</code>. Two characters minimum; results link straight to the conversation or page.</p>
+                        <h3>Home</h3>
+                        <p><strong>/home</strong> is five cards: unread, your servers, upcoming events, your games and what friends are making. <strong>Hide</strong> on a card remembers that choice on your account, and <strong>Show all cards</strong> brings it back. Nothing on the dashboard is a new data store — it is the same rows the rest of the site reads.</p>
+                    </section>
+
                 <section id="chat" data-group="Community">
                     <h2>Chat &amp; servers</h2>
                     <p>A <strong>server</strong> holds channels; a <strong>channel</strong> holds messages. You can also message people directly. Chat history is permanent — messages stay unless a moderator removes them.</p>
@@ -784,73 +934,6 @@ function frame() {
                     <p>Owner tools open a server customisation page: <strong>accent and banner</strong>, two-level <strong>channel folders</strong> (drag-free filing, channels stay usable when unfiled), <strong>custom badges</strong> granted to members, a three-step <strong>welcome flow</strong>, and declarative <strong>/commands</strong> with a cooldown. Commands are data, never JavaScript, and all writes are owner/mod gated.</p>
                 </section>
 
-                <section id="signal-lost" data-group="Play">
-                    <h2>Signal Lost</h2>
-                    <p><a href="/signal-lost">/signal-lost</a> is a small arcade game built into the site: you are the last cursor in a corrupted build, deleting 404 ghosts, error toasts and pop-up ads with a patch gun while the cookie banner tries to stop you. Eight upgrades, four enemy types plus a boss, and a boss every fourth sector.</p>
-                    <ul>
-                        <li><strong>Controls:</strong> WASD or arrows to move, mouse to aim, click or space to fire, <strong>Shift</strong> to dash (brief invincibility), <strong>Esc</strong> or <strong>P</strong> to pause, <strong>M</strong> for sound. On touch, drag to move and fire at the nearest target; tap the right edge to dash.</li>
-                        <li>The best score is stored in this browser only. The game has no account, no coins and no leaderboard, so it cannot be farmed and playing it never touches the economy.</li>
-                    </ul>
-                </section>
-
-                <section id="projects" data-group="Play">
-                    <h2>Projects board</h2>
-                    <p><a href="/projects">/projects</a> is a public weekly board for things people made anywhere — a website, game, tool, piece of art, zine or small experiment. It is separate from the Cudic gallery; a project only needs a public URL.</p>
-                    <ul>
-                        <li><strong>Submit</strong> from the board's topbar or hero. Give it a name, public http(s) URL, optional one-line pitch, description, category, up to five tags and a preview image URL. A signed-in, email-confirmed account can submit five projects a day.</li>
-                        <li><strong>Vote once per project each week.</strong> Upvote or downvote, change the vote, or click the same arrow again to clear it. Your own project is visible but not votable by you. The weekly score is net votes since Monday 00:00 UTC, and the board resets then without deleting the lifetime score.</li>
-                        <li><strong>Ranking is earned.</strong> Highest net weekly score ranks first, then upvotes, then lifetime upvotes, then the older submission. All-time ranking uses the lifetime score. There is no paid placement or paid visibility.</li>
-                        <li><strong>Comments</strong> are public to read and open to signed-in, confirmed accounts. Each project page keeps the weekly score, the all-time upvotes and downvotes, the maker and the comment thread together.</li>
-                        <li>The board is additive: if the project tables are not installed, the API answers 503 and the page says the board is not set up rather than pretending it is empty.</li>
-                    </ul>
-                </section>
-
-                <section id="multi" data-group="Play">
-                    <h2>Playing together</h2>
-                    <p>With other members on Cudic in the same published game: many games run live rooms over Cudic's connection, so you play the real thing together — no extra downloads, no accounts at other services.</p>
-                    <ol class="steps">
-                        <li><strong>Open a game</strong> from the gallery. Games that support it show a live strip with the head-count and how to join.</li>
-                        <li><strong>Pick a room code</strong> if the game offers one; the default room everyone lands in is <code>main</code>.</li>
-                        <li><strong>Play.</strong> Positions, moves and chat-style messages move in real time while you stay on the page.</li>
-                    </ol>
-                    <h3>Who sees what</h3>
-                    <ul>
-                        <li><strong>Names come from Cudic, not the game.</strong> Signed-in players appear with their account name; everyone else is a <em>Guest</em>. A client can't fake a name or clone someone's session.</li>
-                        <li><strong>Rooms are anonymous on purpose</strong> — guests must be able to play along, so joining a room never requires an account.</li>
-                        <li>The game itself can only send small messages through the room; it never sees your session or your saves.</li>
-                    </ul>
-                    <div class="cards">
-                        <div class="card"><span class="mono">32</span><h3>Players per room</h3><p>The room cap per game — a server keeps any third player list honest.</p></div>
-                        <div class="card"><span class="mono">8 KB</span><h3>Message size cap</h3><p>Small packets only, so a game can't flood a room with data.</p></div>
-                        <div class="card"><span class="mono">~200 / 10s</span><h3>Send limit</h3><p>Generous for play, harsh for abuse: per-connection caps on messages and joins.</p></div>
-                    </div>
-                    <h3>Building multiplayer into your game</h3>
-                    <p>Your game uses <code>cudic-multi.js</code> — <code>CudicMulti.join('code')</code> gives you <code>net.send(obj)</code>, <code>net.on('msg')</code>, the peer list and <code>net.leave()</code>, and the platform does the connecting for you. Games running in the Studio preview get their own preview rooms so testing never collides with the published game's rooms. The full reference — the handle, its events, the limits and what an embed cannot do — is under <a href="#api-multi">CudicMulti</a>.</p>
-                    <div class="note"><p>Nothing in a room is stored, so a room's chat isn't reviewable after the fact. Report a player from the game page's live strip (by account); guests have no account to report — report the game and describe what happened in the note.</p></div>
-                </section>
-
-                <section id="collab" data-group="Play">
-                    <h2>Collab editing</h2>
-                    <p>Build together, Live Share-style. Everyone in a collab room sees the project's files in their own Studio, and edits merge live — even when two people type in the same file. Connections are peer-to-peer (browser&nbsp;→ browser), so a room barely touches Cudic's servers.</p>
-                    <ol class="steps">
-                        <li><strong>Start a session</strong> — in Studio, click the <em>people icon</em> on the left icon rail, or run <code>Cudic: Start collab session</code>. A room code appears in the panel header.</li>
-                        <li><strong>Share the code</strong> — the copy button puts it on the clipboard. Others run <code>Cudic: Join collab session…</code>, paste it, and their Studio joins the same room.</li>
-                        <li><strong>Build.</strong> Text files merge as everyone types, each person's cursor shows with their name on it, and the session panel carries the room's chat.</li>
-                    </ol>
-                    <h3>Names, chat and rejoining</h3>
-                    <ul>
-                        <li><strong>Names come from Cudic.</strong> Signed-in builders appear with their display name; guests get a temporary alias of two random words (<em>cosmic otter</em>, <em>zippy puffin</em>…) that sticks until they sign in.</li>
-                        <li>The people-icon panel holds the chat, the in-room list, the room code and a connection dot — green <code>●</code> means the room is live.</li>
-                        <li><strong>Reloading rejoins</strong> — a reload or crash recovery returns you to the same room with chat and peers intact. <code>Cudic: Leave collab session</code> is the real exit.</li>
-                    </ul>
-                    <div class="cards">
-                        <div class="card"><span class="mono">~20</span><h3>People per room</h3><p>A WebRTC mesh — every peer is in your browser, not on a relay server.</p></div>
-                        <div class="card"><span class="mono">P2P</span><h3>Server load</h3><p>The public signaling servers only broker each handshake; nothing after that flows through Cudic.</p></div>
-                        <div class="card"><span class="mono">TEXT</span><h3>What syncs</h3><p>Text files merge live. Images and audio stay local — a snapshot sent alongside carries bigger assets.</p></div>
-                    </div>
-                    <div class="note"><p>Handing someone the room code shares that session's files, not ownership of the project. If a playtest goes wrong, the owner has <a href="#commands">version history</a> as a safety net — save a snapshot before starting a big collab.</p></div>
-                </section>
-
                 <section id="friends" data-group="Community">
                     <h2>Following &amp; activity</h2>
                     <p>Following someone puts their news on your feed: when they publish a game or earn a badge or title, it lands in <strong>Activity</strong> on the <a href="/friends">Friends</a> page. Following is one-way — you decide who you see, and friendship isn't required.</p>
@@ -883,85 +966,6 @@ function frame() {
                     <div class="note"><p>Moderators can set the weekly theme manually on purpose (e.g. for a seasonal jam); otherwise it rotates on its own.</p></div>
                 </section>
 
-                <section id="race" data-group="Play">
-                    <h2>Creator race</h2>
-                    <p>The weekly creator race runs at <a href="/race">/race</a>. It measures the thing jams don't: whether people keep playing what you ship. Every unique player who starts one of your published games during the week — signed in or not — is one point for you. Nothing to enter: publishing a game puts you in the race.</p>
-                    <ol class="steps">
-                        <li><strong>Play scoring</strong> — one point per unique player per game per week. Replays from the same person don't stack, and the play counter still dedupes per browser per hour.</li>
-                        <li><strong>Watch the week end</strong> — the countdown on <a href="/race">/race</a> runs to Monday, the same clock the jam and the weekly digest email use. Scores reset at the rollover.</li>
-                        <li><strong>Collect</strong> — winners are paid automatically when the week settles: #1 banks 500 coins, #2 — 300, #3 — 150. #1 also gets the Race Champion title, #2/#3 the Race Podium badge, and everyone gets a notification + a line in the weekly digest.</li>
-                    </ol>
-                    <div class="cards">
-                        <div class="card"><span class="mono">1 POINT</span><h3>Per unique player</h3><p>Unique players only — the same viewer replaying the same game inside one week counts once, so sharing the link is the real scoring move.</p></div>
-                        <div class="card"><span class="mono">MON</span><h3>Weekly clock</h3><p>Monday 00:00 UTC reset, prizes bank through the coins ledger (reason <code>race:&lt;week&gt;</code>), titles and badges land as normal awards.</p></div>
-                        <div class="card"><span class="mono">DIGEST</span><h3>Your stats, mailed</h3><p>The Monday digest email now also tells you how your games did last week — race points, new hearts, remixes — plus the race winners.</p></div>
-                    </div>
-                    <div class="note"><p>Privacy note: race dedupe uses a salted hash of the viewer's IP — no account or IP is stored, and one point per household per week is the accepted bias.</p></div>
-                </section>
-
-                <section id="server-batch" data-group="Play">
-                        <h2>Server tools</h2>
-                        <p>A second owner-and-member toolkit, spread across the server page, its settings pane and <strong>/events</strong>. Channel types and bookmarks change how a channel behaves; polls, answered questions and the mod overview change what a room can do; backups keep an owner's setup recoverable.</p>
-                        <h3>Channel types</h3>
-                        <p><strong>Announcement</strong> channels let the owner and mods post while everyone else reads; the composer disappears for members and the send route refuses a client that re-enables it. <strong>Q&amp;A</strong> channels put an <strong>Answer</strong> action on every message — the asker or a mod marks one resolved, it carries an answered badge, and the channel's answered shelf keeps the resolutions at the top. <strong>Chat</strong> is the normal room. The type is set per channel in Server settings with a separate save action, so changing it is deliberate.</p>
-                        <h3>Polls</h3>
-                        <p>Owners and mods post a <strong>poll</strong> into any server channel; any member can post one in a <strong>DM</strong>. A poll has a question and two to ten options. Every member gets one vote, changing it replaces the old one, and an <strong>anonymous</strong> poll hides who voted while still counting each member once. A poll closes on its date or when a mod (or, in a DM, either participant) closes it, and the bars show counts and percentages. The poll dialog closes from its button, the backdrop or Escape. No response ever names another voter.</p>
-                        <h3>Bookmarks and the game card</h3>
-                        <p>The <strong>star</strong> in the channel bar saves a channel to a private <strong>Bookmarks</strong> group at the top of the sidebar — separate from favourites, and only ever visible to you. A server's <strong>game card</strong> (address and note) appears under its name with a copy button.</p>
-                        <h3>Join questions</h3>
-                        <p>An owner can ask up to three short questions before someone joins. The invite page shows them above the Join button, every answer is required, and owners and mods read the answers in the moderation overview. Answers are deleted with the membership.</p>
-                        <h3>Game feeds</h3>
-                        <p>A server can follow a game from Server settings: paste the game id, pick a channel and press <strong>Follow</strong>. The pane lists every feed with a Remove action. When that game publishes an update, one post lands in the chosen channel with a play link. Feeds are owner/mod-managed and capped, so a publish fans out once rather than per member.</p>
-                        <h3>Moderation dashboard</h3>
-                        <p><strong>/moderate</strong> now has a <strong>Server moderation</strong> section: one card per server you own or moderate, with member and mod counts, warnings (seen and unseen), bans, slow channels, recent audited actions and the latest join answers. It reads reports and server rows only — never a DM.</p>
-                        <h3>Backups</h3>
-                        <p>Owners can <strong>Back up now</strong> or turn on a <strong>weekly</strong> backup. A backup is one JSON file with the server identity, channels, member roles, events, presets, nights, LFG posts, suggestions and prompts; the last four are kept and each is downloadable from Server settings. Restoring is an import, so a backup never overwrites a live server by itself.</p>
-                        <h3>Public events and directory artwork</h3>
-                        <p><strong>/events</strong> lists every upcoming public game night and event across public servers, grouped by day in your timezone. Directory cards show a server's <strong>featured artwork</strong> when the owner sets one and fall back to the banner otherwise, plus the next public event.</p>
-                    </section>
-                    <section id="community-pack" data-group="Play">
-                        <h2>Community pack</h2>
-                        <p>Everything a server needs to feel like a place rather than a channel list. Open the <strong>Community</strong> dock from the floating pill at the bottom-right of the server page; the full page is still at <strong>/server-community?sid=…</strong>. Members write their own card; owners get prompts, titles, spotlights, warnings and an inactivity read. Nothing here creates a second copy of chat — the roster, votes and nights are their own small tables.</p>
-                        <h3>Opening it</h3>
-                        <p>The dock is the quick path from a channel, and the full page is the roomy version with the overview and longer forms. The full page runs without the site rail, keeps a <strong>Back</strong> button to the server, and uses the same signed-in session as the rest of Cudic. If the URL has no server id, it opens the last server you visited when it is still in your server list, otherwise your first server.</p>
-                        <h3>Dates and times</h3>
-                        <p>LFG and game-night start fields use your browser’s local time. The page converts them to UTC before sending, so a night saved at 8:00 PM stays 8:00 PM for you and appears at the right local time for everyone else. A blank field means “any time” for LFG.</p>
-                        <h3>In the server page</h3>
-                        <p>The dock has ten sections: <strong>Members</strong> (cards, roles, titles and join dates), <strong>My card</strong> (nickname, status, intro and tags), <strong>Spotlight</strong>, <strong>Prompts</strong>, <strong>Suggestions</strong>, <strong>LFG</strong>, <strong>Nights</strong>, <strong>Warnings</strong>, <strong>Inactive</strong> and <strong>Labels</strong>. It reads the same live API as the full page and only renders the forms your role can use. The full page carries Overview, Suggestions, LFG, Game nights, Members and My card; <strong>Labels</strong> is dock-only, and warnings are issued from Members on the full page and acknowledged in the dock.
-                        <h3>Member cards</h3>
-                        <p>Each member can set a <strong>nickname</strong>, a short <strong>status</strong> and an <strong>intro card</strong> with up to four tags, scoped to that server. Nicknames replace the account name on the server's messages. Owners can grant a <strong>title</strong>, which sits beside the name, and the roster shows how long each person has been a member — including a quiet “anniversary today” on the date they joined. One <strong>spotlight</strong> per server puts a member and a short blurb at the top of the page.</p>
-                        <h3>Prompts and suggestions</h3>
-                        <p>Owners set a <strong>daily prompt</strong> and a <strong>weekly topic</strong>; both render in the overview with the date they cover. From the dock or the full Community page the owner can also <strong>post a prompt into a chosen channel</strong>, with a one-click <strong>Post &amp; pin</strong> for the weekly topic. Any member can post a <strong>suggestion</strong> and <strong>vote</strong> once on anyone's; owners and mods move each one between open, planned, done and declined.</p>
-                        <h3>LFG and nights</h3>
-                        <p><strong>LFG</strong> posts carry a game, a note, a slot count and an optional start time, and can be removed by their author or a mod. <strong>Game nights</strong> are scheduled by owners and mods; a night marked public is also a <strong>public event</strong>, shown on the invite page and on the server's public preview at <strong>/preview/&lt;id&gt;</strong> (also served at <strong>/s/&lt;id&gt;/welcome</strong>). The page paints the owner's header banner with the saved focus, and keeps member names off it.</p>
-                        <h3>Warnings, labels and inactivity</h3>
-                        <p>An owner can issue a <strong>warning</strong> with a reason; the member sees it as a banner until they acknowledge it, and the API keeps the record. <strong>Content labels</strong> on a channel (spoiler, NSFW, art, build, event) show as chips in the sidebar, and a spoiler channel asks before it opens. The <strong>inactivity</strong> read lists members with no message in 30–180 days; nobody is removed automatically.</p>
-                    </section>
-                    <section id="server-kit" data-group="Play">
-                        <h2>Server Kit</h2>
-                        <p>Owner tools that change how a server looks and reads, gathered on one pane of <strong>Server settings</strong>. Every write is owner-only and re-checks the ids against the server, so a channel from somewhere else can never be renamed, reordered or refiled.</p>
-                        <h3>Channels</h3>
-                        <p>Each channel can carry a four-character icon, up to three tags and a welcome line. The icon replaces the <code>#</code> in the channel list; the welcome line is a quiet system message at the top of the channel, above history, so it never looks like something a member said. The up and down buttons reorder channels and <strong>Save channels</strong> writes the whole order in one pass. Categories take an icon too.</p>
-                        <h3>Server identity</h3>
-                        <p><strong>Server tags</strong> (up to five) sit under the member count, and the <strong>game card</strong> adds an address and a short note — <code>play.example.net</code>, “Season 4, whitelist on”. The <strong>interface font</strong> choice switches the server page to a sans, mono, serif or rounded stack; no webfont is downloaded, so it works offline and adds no third-party request.</p>
-                        <h3>Appearance</h3>
-                        <p><strong>Server settings</strong> sets the accent, chat background and header banner. A <strong>banner focus</strong> slider (0–100, the same rule as profile banners) picks the vertical crop so a wide image does not cut off the server name, and <strong>Remove header banner</strong> / <strong>Remove chat background</strong> clear either field before you save.</p>
-                        <h3>Theme presets</h3>
-                        <p>A preset stores an accent, a background image and a font under a name, up to eight per server. <strong>Apply</strong> replaces the server theme; members keep their own cosmetic pack, and the preset never touches their account.</p>
-                        <h3>Invite page</h3>
-                        <p>Every server has a code, and <strong>/join/&lt;code&gt;</strong> is a public page with the name, description, tags, member count and rules, plus one Join button. Signing in first is the only requirement to join; the rules gate still applies afterwards. Directory cards copy that address, and a private card opens it as <strong>Invite page</strong>. The invite page reads only those fields — member lists and channels are never public.</p>
-                    </section>
-                    <section id="inbox" data-group="Play">
-                        <h2>Inbox, search and home</h2>
-                        <p>Three pages read across Cudic without opening each surface one by one. All three are scoped to what you can already open: a search never returns a channel you could not read, and the inbox never lists a DM you are not part of.</p>
-                        <h3>Inbox</h3>
-                        <p><strong>/inbox</strong> puts unread DMs beside every notification kind — mentions, replies, friend requests, invites, event reminders and moderation notices. DMs are unread until you open them in chat; notices stay after being read so the list is still a history. <strong>Mark all read</strong> clears both the notification rows and your DM read state.</p>
-                        <h3>Search</h3>
-                        <p><strong>/search</strong> looks through messages in your conversations and the public channels of servers you belong to, plus people, public servers and published games. Filter by type with the tabs, or narrow the URL with <code>?q=</code>. Two characters minimum; results link straight to the conversation or page.</p>
-                        <h3>Home</h3>
-                        <p><strong>/home</strong> is five cards: unread, your servers, upcoming events, your games and what friends are making. <strong>Hide</strong> on a card remembers that choice on your account, and <strong>Show all cards</strong> brings it back. Nothing on the dashboard is a new data store — it is the same rows the rest of the site reads.</p>
-                    </section>
-
                 <section id="awards" data-group="Community">
                     <h2>Badges, flairs &amp; titles</h2>
                     <p>Awards are the three ways you show off on Cudic. They appear next to your name on your public page and in your profile preview.</p>
@@ -976,6 +980,18 @@ function frame() {
                         <li><strong>Save awards.</strong> Caps: <strong>5 badges, 10 flairs, 2 titles</strong> at once — the server checks ownership and caps, so nobody can equip what they haven't earned.</li>
                     </ol>
                     <div class="note"><p>Every badge and title you earn is announced on your followers' feed. Flairs stay quiet — they're for you.</p></div>
+                </section>
+
+                <section id="reports" data-group="Community">
+                    <h2>Reports</h2>
+                    <p>Published games, theme packs, chat messages, players in multiplayer rooms, and users can all be reported: pick the reason and add what's going on. Packs can include a screenshot. Reports go to the moderators, not to the person who made the thing.</p>
+                    <ul>
+                        <li><strong>Messages</strong> — the report button arms on every message you can see, and a report must say where you saw it.</li>
+                        <li><strong>Players</strong> — reported from the game page's live strip, by account. Guests are anonymous, so put what happened in the note and report the game if a guest is the problem.</li>
+                        <li><strong>Users</strong> — you can't report yourself, by design.</li>
+                        <li><strong>Rate</strong> — up to 20 reports an hour per person, which is plenty.</li>
+                        <li>Moderators work the queue at <a href="/moderate.html">/moderate</a>: review, dismiss or act, and act on a report can unpublish a game or delete a message.</li>
+                    </ul>
                 </section>
 
                 <section id="themes" data-group="Shop">
@@ -1034,18 +1050,6 @@ function frame() {
                         <li><strong>Verified by email?</strong> You also get the Cudic weekly — one email every Monday with the new jam theme, last week's winners, and the newest games from creators you follow. That's the only marketing email we ever send.</li>
                     </ul>
                     <p>Your balance and every transaction are listed in the same panel, so you can always see where coins came from and went.</p>
-                </section>
-
-                <section id="reports" data-group="Community">
-                    <h2>Reports</h2>
-                    <p>Published games, theme packs, chat messages, players in multiplayer rooms, and users can all be reported: pick the reason and add what's going on. Packs can include a screenshot. Reports go to the moderators, not to the person who made the thing.</p>
-                    <ul>
-                        <li><strong>Messages</strong> — the report button arms on every message you can see, and a report must say where you saw it.</li>
-                        <li><strong>Players</strong> — reported from the game page's live strip, by account. Guests are anonymous, so put what happened in the note and report the game if a guest is the problem.</li>
-                        <li><strong>Users</strong> — you can't report yourself, by design.</li>
-                        <li><strong>Rate</strong> — up to 20 reports an hour per person, which is plenty.</li>
-                        <li>Moderators work the queue at <a href="/moderate.html">/moderate</a>: review, dismiss or act, and act on a report can unpublish a game or delete a message.</li>
-                    </ul>
                 </section>
 
                 <section id="ai" data-group="Account">

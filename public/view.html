@@ -448,6 +448,9 @@ var myPeerId = null;     // server-assigned peer id once joined
 // hidden tabs.
 setInterval(function () {
   if (document.hidden || multiPeers !== null || !id) return;
+  // Once a game is in the card the page is in play view, where this pill is not
+  // on screen — so a count nobody can read is not worth a request every 15 s.
+  if (document.querySelector('#playerCard iframe')) return;
   fetch(apiBase() + '/api/games/' + encodeURIComponent(id) + '/live')
     .then(function (r) { return r.json(); })
     .then(function (d) {
@@ -1046,17 +1049,30 @@ setInterval(function () {
       .then(function(r){
         var t = (window.performance && performance.now) ? performance.now() : Date.now();
         var url = r.url;
-        return r.json().then(function(j){
+        // Resource timing reports 0 for a cross-origin response that does not
+        // send Timing-Allow-Origin, and the API lives on another host — which
+        // is why the overlay's payload line read "—" on every game. The body is
+        // read here anyway, and Content-Length is a safelisted header, so both
+        // numbers come from the response itself.
+        var wire = 0;
+        try { wire = parseInt(r.headers.get('content-length') || '0', 10) || 0; } catch (err) {}
+        return r.text().then(function(text){
           loadTiming.jsonMs = Math.round(((window.performance && performance.now) ? performance.now() : Date.now()) - t);
+          loadTiming.wireBytes = wire;
+          try {
+            loadTiming.payloadBytes = (typeof TextEncoder === 'function')
+              ? new TextEncoder().encode(text).length
+              : text.length;
+          } catch (err) { loadTiming.payloadBytes = text.length; }
           try {
             var entries = performance.getEntriesByName(url) || [];
             var e = entries[entries.length - 1];
             if (e) {
-              loadTiming.wireBytes = e.transferSize || e.encodedBodySize || 0;
-              loadTiming.payloadBytes = e.decodedBodySize || 0;
+              if (!loadTiming.wireBytes) loadTiming.wireBytes = e.transferSize || e.encodedBodySize || 0;
+              if (!loadTiming.payloadBytes && e.decodedBodySize) loadTiming.payloadBytes = e.decodedBodySize;
             }
           } catch (err) {}
-          return j;
+          return JSON.parse(text);
         });
       })
       .then(function(d){
@@ -1502,8 +1518,10 @@ setInterval(function () {
           try { localStorage.setItem('cudic-seen:' + id, '1'); } catch (e) {}
           f.src = embedUrl || '/run.html?v=12';
           if (!f.isConnected) card.appendChild(f);
-          // The phone's Stats button only makes sense once a game is in the card.
-          card.classList.add('has-player');
+          // The phone's Stats button only makes sense once a game is in the card —
+          // and an embed's frame is someone else's document, where Cudic's overlay
+          // does not exist, so a button there would do nothing.
+          if (!embedUrl) card.classList.add('has-player');
           try { if (window.cudicTrack) window.cudicTrack('play_start', { game_id: id, surface: 'view' }); } catch (e) {}
           // An external frame never sends the player's ready message, so this
           // page counts the play itself.

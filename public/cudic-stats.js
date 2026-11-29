@@ -231,6 +231,11 @@
     build();
     visible = true;
     host.style.display = '';
+    // Sampling starts when the overlay opens: a closed overlay has no reason
+    // to take a callback every frame of the game's own budget. CudicPerf is
+    // already measuring, so the first paint is real rather than empty.
+    if (window.CudicPerf) { fps = CudicPerf.fps || 0; lowFps = CudicPerf.low || 0; }
+    if (!raf) { samples = []; windowStart = 0; lastT = 0; raf = requestAnimationFrame(loop); }
     paint();
     if (!timer) timer = setInterval(function () { if (visible) paint(); }, 500);
   }
@@ -239,14 +244,16 @@
     visible = false;
     if (host) host.style.display = 'none';
     if (timer) { clearInterval(timer); timer = 0; }
+    if (raf) { cancelAnimationFrame(raf); raf = 0; }
   }
 
   function toggle() {
     if (visible) hide(); else show();
   }
 
-  // Frames are cheap to count; the DOM work only happens while open.
-  raf = requestAnimationFrame(loop);
+  // One frame is sampled at boot so the "first frame" row has its moment;
+  // after that the loop only runs while the overlay is open.
+  requestAnimationFrame(function () { if (!firstFrameAt) firstFrameAt = Date.now(); });
 
   window.addEventListener('keydown', function (e) {
     if (!e.altKey || !e.shiftKey) return;
