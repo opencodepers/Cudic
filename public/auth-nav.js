@@ -61,7 +61,8 @@
             var d = await res.json();
             if (d && d.profile && d.profile.display_name) name = d.profile.display_name;
         } catch (e) {}
-        if (!name) name = 'Account';
+        var tr = function (k, fallback) { try { return (window.CudicI18n && CudicI18n.t) ? CudicI18n.t(k) : fallback; } catch (e) { return fallback; } };
+        if (!name) name = tr('account.account', 'Account');
         targets().forEach(function (anchor) {
             var wrap = document.createElement('span');
             wrap.className = 'auth-nav';
@@ -73,10 +74,12 @@
             menu.className = 'auth-menu';
             var dash = document.createElement('a');
             dash.href = '/profile';
-            dash.textContent = 'Dashboard';
+            dash.textContent = tr('account.dashboard', 'Dashboard');
+            dash.setAttribute('data-i18n', 'account.dashboard');
             var logout = document.createElement('button');
             logout.type = 'button';
-            logout.textContent = 'Logout';
+            logout.textContent = tr('account.logout', 'Logout');
+            logout.setAttribute('data-i18n', 'account.logout');
             logout.addEventListener('click', async function () {
                 try {
                     if (typeof getSupabase === 'function') {

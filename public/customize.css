@@ -24,17 +24,20 @@ html[data-chan-layout="grid"] .chan-folder-head { grid-column: 1 / -1; }
 .chan-folder-body { padding-left: 8px; }
 
 html.rail-labels .sidebar { width: 188px; }
-html.rail-labels .sidebar .sidebar-item { justify-content: flex-start; gap: 10px; padding: 8px 12px; }
+html.rail-labels .sidebar .sidebar-item { justify-content: flex-start; gap: 10px; padding: 8px 12px; height: auto; }
 html.rail-labels .sidebar .sidebar-item span { opacity: 1; max-width: 140px; pointer-events: auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 html.rail-labels .sidebar .nav-section-label { text-align: left; }
+/* The floating account pill clears the rail, which is 188px wide in this mode. */
+html.rail-labels #accountRow { left: 204px; }
 html.rail-labels .sidebar-nav-card { align-items: stretch; }
 html.rail-labels .rail-brand { justify-content: flex-start; padding-left: 12px; }
 html.rail-floating .sidebar { box-shadow: 8px 0 24px rgba(0, 0, 0, .14); z-index: 40; }
 html.rail-floating .sidebar-nav-card { border-radius: 0 14px 14px 0; }
 @media (max-width: 760px) {
   html.rail-labels .sidebar { width: 60px; }
-  html.rail-labels .sidebar .sidebar-item { justify-content: center; padding: 8px 0; }
+  html.rail-labels .sidebar .sidebar-item { justify-content: center; padding: 8px 0; height: 36px; }
   html.rail-labels .sidebar .sidebar-item span { opacity: 0; max-width: 0; }
+  html.rail-labels #accountRow { left: 76px; }
 }
 
 html.glass-on .sidebar-nav-card,

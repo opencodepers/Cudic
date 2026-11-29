@@ -39,8 +39,15 @@
     function paint() {
       label.textContent = sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : '';
       var opts = menu.querySelectorAll('button');
-      for (var i = 0; i < opts.length; i++) opts[i].classList.toggle('sel', opts[i].getAttribute('data-v') === sel.value);
+      for (var i = 0; i < opts.length; i++) {
+        // The <option> text is the source of truth: a language change rewrites
+        // it, so the copy in the custom menu has to follow on the next paint.
+        var o = sel.options[i];
+        if (o && opts[i].textContent !== o.text) opts[i].textContent = o.text;
+        opts[i].classList.toggle('sel', opts[i].getAttribute('data-v') === sel.value);
+      }
     }
+    sel._cselPaint = paint;
     for (var i = 0; i < sel.options.length; i++) {
       (function (opt) {
         var b = document.createElement('button');
@@ -71,4 +78,5 @@
   }
   window.enhanceSelect = enhanceSelect;
   window.closeCsel = closeCsel;
+  window.refreshCsel = function (sel) { if (sel && sel._cselPaint) sel._cselPaint(); };
 })();

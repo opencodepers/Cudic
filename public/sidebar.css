@@ -208,7 +208,16 @@ body {
 /* Rail footer: Cookie settings is a button, not a link — strip the UA chrome
    but keep the .sidebar-item hover and focus treatment. */
 .sidebar button.sidebar-item { background: transparent; border: 0; border-left: 2px solid transparent; font: inherit; width: 100%; }
-.sidebar .sidebar-item span { opacity: 0; max-width: 0; overflow: hidden; pointer-events: none; }
+.sidebar .sidebar-item span { opacity: 0; max-width: 0; overflow: hidden; pointer-events: none; white-space: nowrap; }
+/* A translated label can be longer than the 60px rail and, if a stale sheet or
+   a rail-mode class leaves the hide rule out, it paints straight over the page.
+   Clipping the row and the card means no language can spill, whatever the
+   state: the label is either shown inside a 188px rail mode or not at all. */
+/* One fixed row height. A hidden label still occupies height when it wraps —
+   CJK breaks at every character, English at its spaces — which used to stretch
+   single rows (up to 100px tall) and leave random gaps between the icons. */
+.sidebar .sidebar-item { overflow: hidden; height: 36px; box-sizing: border-box; }
+.sidebar .sidebar-nav-card { overflow-x: hidden; }
 .sidebar #serverList > div { display: none; }
 .sidebar #serverList .sidebar-item span:first-child { opacity: 1; max-width: none; }
 

@@ -123,10 +123,15 @@
   };
 
   var qs=window.location.search;
+  // Rail labels come from /locales/<lang>/common.json. The fallback in the HTML
+  // is the English text, so a page without i18n.js still reads correctly.
+  function tr(k,fallback){ try{ return (window.CudicI18n&&CudicI18n.t)?CudicI18n.t(k):fallback; }catch(e){ return fallback; } }
+  var NAV_KEY={home:'nav.home',chat:'nav.chat',inbox:'nav.inbox',search:'nav.search',updates:'nav.updates',friends:'nav.friends',notifs:'nav.notifications',servers:'nav.servers',games:'nav.games',projects:'nav.projects',race:'nav.race',forums:'nav.forums',quests:'nav.quests',shop:'nav.shop',themes:'nav.themes'};
   function sbItem(href,key,icon,label){
     var dest=href+(key!=='home'?qs:'');
+    var k=NAV_KEY[key];
     return '<a class="sidebar-item" data-p="'+key+'" href="'+dest+'">'
-      +icons[icon]+'<span>'+label+'</span></a>';
+      +icons[icon]+'<span'+(k?' data-i18n="'+k+'"':'')+'>'+label+'</span></a>';
   }
 
   // Servers icon
@@ -157,7 +162,7 @@
   // Account customisation: one CSS file and one runtime on every rail page.
   // The runtime reads prefs from cache immediately, then refreshes from API.
   (function(){
-    var l=document.createElement('link');l.rel='stylesheet';l.href='/customize.css?v=2';document.head.appendChild(l);
+    var l=document.createElement('link');l.rel='stylesheet';l.href='/customize.css?v=3';document.head.appendChild(l);
     var s=document.createElement('script');s.src='/customize-runtime.js?v=2';s.defer=true;document.head.appendChild(s);
   })();
 
@@ -212,7 +217,7 @@
   nav.innerHTML=''
     +'<div class="sidebar-nav-card">'
       +'<a class="rail-brand" id="railBrand" href="/" aria-label="Cudic home"><img src="/cudic_sfsvg.svg" alt="Cudic" width="36" height="36" style="max-width:100%;object-fit:contain;"></a>'
-      +'<div class="nav-section-label">Navigate</div>'
+      +'<div class="nav-section-label" data-i18n="rail.navigate">Navigate</div>'
       +sbItem('/home','home','home','Home')
       +sbItem('/chat','chat','chat','Chat')
       +sbItem('/inbox','inbox','inbox','Inbox')
@@ -231,13 +236,25 @@
       +'<a class="sidebar-item" data-p="discord" href="https://discord.gg/rAar6AJ3N" target="_blank" rel="noopener" aria-label="Join our Discord server">'+icons.discord+'<span>Discord</span></a>'
       +'<a class="sidebar-item" data-p="github" href="https://github.com/opencodepers/Cudic" target="_blank" rel="noopener" aria-label="Cudic on GitHub">'+icons.github+'<span>GitHub</span></a>'
       +'<div id="serversSection" style="margin-top:16px">'
-        +'<div class="nav-section-label" style="display:flex;align-items:center;justify-content:space-between">Your servers <span id="serverCount" style="font-size:0.7rem;color:var(--text-tertiary)">0/50</span></div>'
+        +'<div class="nav-section-label" style="display:flex;align-items:center;justify-content:space-between"><span data-i18n="rail.yourServers">Your servers</span> <span id="serverCount" style="font-size:0.7rem;color:var(--text-tertiary)">0/50</span></div>'
         +'<div id="serverList"></div>'
       +'</div>'
       +'<div style="flex:1"></div>'
       +'<div class="nav-section-label"></div>'
-      +'<button type="button" class="sidebar-item" data-consent-settings aria-label="Cookie settings" title="Cookie settings">'+icons.cookie+'<span>Cookie settings</span></button>'
+      +'<button type="button" class="sidebar-item" id="langBtn" aria-label="Language" title="Language">'
+        +'<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-languages" aria-hidden="true" focusable="false"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>'
+        +'<span data-i18n="account.language">Language</span></button>'
+      +'<button type="button" class="sidebar-item" data-consent-settings aria-label="Cookie settings" title="Cookie settings" data-i18n-aria="rail.cookieSettings" data-i18n-title="rail.cookieSettings">'+icons.cookie+'<span data-i18n="rail.cookieSettings">Cookie settings</span></button>'
     +'</div>';
+
+  // The rail's language row opens the picker; changing language rewrites this
+  // page in place (no reload, no /es/ copy of anything).
+  nav.addEventListener('click',function(e){
+    var b=e.target&&e.target.closest?e.target.closest('#langBtn'):null;
+    if(!b)return;
+    e.preventDefault();
+    if(window.CudicI18n&&CudicI18n.picker)CudicI18n.picker();
+  });
 
   if(!noRail)document.body.insertBefore(nav,document.body.firstChild);
 
@@ -269,10 +286,10 @@
   var accountHtml='<div class="account-row" id="accountRow" style="position:fixed;cursor:pointer">'
     +'<div class="ava-wrap"><div class="avatar" id="sbAvatar">?</div><span id="sbDot"></span></div>'
     +'<div>'
-      +'<div class="account-name" id="sbName">Guest</div>'
-      +'<div class="account-status" id="sbStatus">Not signed in</div>'
+      +'<div class="account-name" id="sbName" data-i18n="account.guest">Guest</div>'
+      +'<div class="account-status" id="sbStatus" data-i18n="account.notSignedIn">Not signed in</div>'
     +'</div>'
-    +'<button class="iconbtn" id="themeBtn" title="Toggle theme"><svg id="themeSun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></svg><svg id="themeMoon" viewBox="0 0 24 24" style="display:none"><path d="M20 13.2A8 8 0 1 1 10.8 4 6.6 6.6 0 0 0 20 13.2Z" fill="currentColor" stroke="none"/></svg></button>'
+    +'<button class="iconbtn" id="themeBtn" title="Switch to light mode" data-i18n-title="action.toggleTheme"><svg id="themeSun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></svg><svg id="themeMoon" viewBox="0 0 24 24" style="display:none"><path d="M20 13.2A8 8 0 1 1 10.8 4 6.6 6.6 0 0 0 20 13.2Z" fill="currentColor" stroke="none"/></svg></button>'
     +'<div id="logoutBtn" style="display:none;position:absolute;right:0;bottom:100%;background:var(--panel-raised);border:1px solid var(--line);border-radius:var(--radius-sm);padding:8px 14px;font-size:0.75rem;color:var(--danger);cursor:pointer;white-space:nowrap;z-index:10;box-shadow:0 4px 12px rgba(0,0,0,0.15)" onmouseover="this.style.borderColor=\'var(--danger)\'" onmouseout="this.style.borderColor=\'var(--line)\'">Logout</div>'
   +'</div>';
   if(!noRail)document.body.insertAdjacentHTML('beforeend',accountHtml);
@@ -426,7 +443,7 @@
       var initials=initialsOf(name);
       document.getElementById('sbAvatar').textContent=initials;
       document.getElementById('sbName').textContent=name;
-      document.getElementById('sbStatus').textContent='Signed in';
+      document.getElementById('sbStatus').textContent=tr('account.signedIn','Signed in');
       window.currentToken=access_token;
       window.currentUser={id:payload.sub,email:payload.email,name:name};
       var sbDot=document.getElementById('sbDot');if(sbDot)sbDot.classList.add('on');
@@ -493,7 +510,7 @@
       var loggedIn=false;
       try{var raw=localStorage.getItem('sb-qgcydphkaujomxyzwcht-auth-token');if(raw){var s=JSON.parse(raw);loggedIn=!!(s&&s.access_token);}}catch(e){}
       if(loggedIn){
-        logoutBtn.textContent='Logout';
+        logoutBtn.textContent=tr('account.logout','Logout');
         logoutBtn.onclick=function(e){
           e.stopPropagation();
           try{if(typeof getSupabase==='function'){getSupabase().then(function(db){if(db){try{db.auth.signOut();}catch(x){}}}).catch(function(){});}}catch(x){}
@@ -501,7 +518,7 @@
           window.location.href='/';
         };
       }else{
-        logoutBtn.textContent='Login';
+        logoutBtn.textContent=tr('account.login','Login');
         logoutBtn.onclick=function(e){e.stopPropagation();window.location.href='/login';};
       }
       logoutBtn.style.display='block';
@@ -515,8 +532,11 @@
       var sun = document.getElementById('themeSun'), moon = document.getElementById('themeMoon'), btn = document.getElementById('themeBtn');
       if (sun) sun.style.display = dark ? '' : 'none';
       if (moon) moon.style.display = dark ? 'none' : '';
-      if (btn) btn.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+      if (btn) btn.title = tr(dark ? 'action.toggleTheme' : 'action.switchToDark', dark ? 'Switch to light mode' : 'Switch to dark mode');
     }
+    // The theme button's tooltip is repainted by hand, so it needs the same
+    // refresh the data-i18n sweep gives everything else.
+    document.addEventListener('cudic:lang', paintThemeIcon);
     var themeBtn = document.getElementById('themeBtn');
     /* Animated swap (Magic UI pattern) lives in theme-toggle.js; fallback = the instant swap below. */
     if (themeBtn) themeBtn.addEventListener('click', function (e) {
@@ -531,7 +551,7 @@
     });
     paintThemeIcon();
     accountRow.addEventListener('mouseenter',function(){
-      var n='Account';
+      var n=tr('account.account','Account');
       try{if(window.currentUser&&window.currentUser.name)n=window.currentUser.name;}catch(e){}
       showRailTip(accountRow,n);
     });

@@ -8,6 +8,18 @@ fixed. Commits are referenced by short hash.
 
 ## Unreleased
 
+**Cudic speaks eleven languages, from one set of pages** (`public/i18n.js`, `public/locales/`)
+
+- English, Spanish, Portuguese, French, German, Polish, Dutch, Italian, Japanese, Korean and Simplified Chinese dictionaries in `public/locales/<code>/common.json`. No translated copies of pages and no URL per language: `t()` rewrites the page that is already open.
+- The rail's new **Language** row opens a picker. Choosing a language rewrites the page in place, sets `<html lang>` and `dir`, and keeps the choice; `?lang=` works for a shared link.
+- `localStorage['cudic.lang']` is the preference and every change overwrites it. Other open tabs follow through a `storage` listener, and an unknown code is ignored instead of stored.
+- The rail, the account name and status, the theme tooltip, the Log in / Log out row and the sign-in menu read their words from the dictionaries, with the English text still in the markup as the fallback.
+- Every served page loads `i18n.js` — the 34 rail pages before `sidebar.js`, the rest before `</body>`.
+- **The gallery speaks it too:** title, both tabs (count kept), the hero and its two buttons, the weekly prompt tag and its button, the search box, Clear filters, and all five sort options. Game titles and descriptions stay as their creators wrote them.
+- Dictionaries are cached per version (`locales/<code>/common.json?v=<LOCALE_V>`) and in `localStorage` under the same version. Without that, a browser kept the old English file after new keys landed and the page printed raw keys like `gallery.title` — the bug this release fixes. Bump `LOCALE_V` and `i18n.js?v=` together when keys change.
+- The rail clips its own labels (`.sidebar .sidebar-item { overflow: hidden }`, `sidebar.css?v=28`), so a stale sheet or a narrow rail can never paint a long translation over the page.
+- **Rail rows keep one height in every language.** The hidden label was still laid out, and Korean, Japanese and Chinese break between characters, so a single row grew to 40–100 px and left random gaps between the icons; English words wrapped at their spaces. Rows are now a fixed 36 px with `white-space: nowrap` on the label (`sidebar.css?v=28`). In the labels rail mode the floating account pill now clears the 188 px rail instead of covering its bottom rows (`customize.css?v=3`).
+
 **The stats overlay measures the download again** (`public/view.html`)
 
 - The overlay's `payload` row read “—” on every game. The numbers came from resource timing, which reports 0 for a cross-origin response that does not send `Timing-Allow-Origin` — and the API lives on another host. They now come from the response itself: the decoded body size and the safelisted `Content-Length`, with resource timing kept as a same-origin fallback. 2048 reports 72.0 KB · 47.5 KB wire, so the gzip saving is finally visible.
