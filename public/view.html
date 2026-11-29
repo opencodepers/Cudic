@@ -690,6 +690,9 @@ setInterval(function () {
     shareModal.addEventListener('click', function(e){ if (e.target === shareModal) shareModal.classList.remove('open'); });
     // Owner check: only the owner gets the Studio button (server still enforces on save)
     var isOwner = false;
+    // Set once the game loads: an embed_url row is a build hosted elsewhere,
+    // so it has no files to edit, fork or record inside this page.
+    var externalGame = false;
     function checkOwner(ownerId) {
       try {
         getSupabase().then(function(db){
@@ -698,10 +701,12 @@ setInterval(function () {
             var uid = (r.data && r.data.session && r.data.session.user && r.data.session.user.id) || null;
             if (uid && ownerId && uid === ownerId) {
               isOwner = true;
-              document.getElementById('studioBtn').style.display = '';
-              document.getElementById('editGameBtn').style.display = '';
-              var ptCard = document.getElementById('playtestCard');
-              if (ptCard) ptCard.style.display = '';
+              if (!externalGame) {
+                document.getElementById('studioBtn').style.display = '';
+                document.getElementById('editGameBtn').style.display = '';
+                var ptCard = document.getElementById('playtestCard');
+                if (ptCard) ptCard.style.display = '';
+              }
               var fbCard = document.getElementById('feedbackCard');
               if (fbCard) fbCard.style.display = 'none';
               // Devlog composer lives in the game-load closure; the event is
@@ -1043,8 +1048,17 @@ setInterval(function () {
         }
         var files = game.files;
         if (typeof files === 'string') { try { files = JSON.parse(files); } catch (e) { files = null; } }
+        // A build hosted elsewhere (itch.io and the like) is played straight
+        // from its own page: the row carries embed_url and no files. Only an
+        // https URL is framed, so a stored value can never become javascript:.
+        var embedUrl = '';
+        try { embedUrl = String(game.embed_url || ''); } catch (e) { embedUrl = ''; }
+        if (!/^https:\/\//i.test(embedUrl)) embedUrl = '';
+        externalGame = !!embedUrl;
         // scene-JSON games open in Studio, which converts them to files on boot
-        if (!files || !Object.keys(files).length) { location.href = '/studio?id=' + encodeURIComponent(id); return; }
+        if (!files || !Object.keys(files).length) {
+          if (!embedUrl) { location.href = '/studio?id=' + encodeURIComponent(id); return; }
+        }
         document.title = (game.title || 'Untitled') + ' — Cudic';
         document.getElementById('gameTitle').textContent = game.title || 'Untitled Game';
         initRelease(game);
@@ -1377,7 +1391,7 @@ setInterval(function () {
         // Fork is visible to everyone (guests included) — signing in is asked
         // at click time, so every visitor sees the remix loop, not just users.
         var fb = document.getElementById('forkBtn');
-        fb.style.display = '';
+        fb.style.display = embedUrl ? 'none' : '';
         fb.addEventListener('click', function(){
           getSession().then(function(s){
             if (!s) { window.location.href = '/login'; return; }
@@ -1398,7 +1412,8 @@ setInterval(function () {
         var ib = document.getElementById('insideBtn');
         if (game && game.published) {
           ib.href = '/studio?id=' + encodeURIComponent(id) + '&readonly=1';
-          ib.style.display = '';
+          // No code to read when the build lives on the creator's own host.
+          if (!embedUrl) ib.style.display = '';
         }
         document.getElementById('content').style.display = 'block';
         // Mod spotlight: harnesses the moderators table. The button is only
@@ -1437,9 +1452,18 @@ setInterval(function () {
         var card = document.getElementById('playerCard');
         document.getElementById('overlay').remove();
         var f = document.createElement('iframe');
-        f.setAttribute('sandbox', 'allow-scripts allow-pointer-lock'); // pointer-lock sandbox token is the grant; no allow-same-origin, so the frame never sees this page's origin/localStorage (auth token)
-        f.setAttribute('allowfullscreen', 'true');
-        f.setAttribute('scrolling', 'no');
+        if (embedUrl) {
+          // The host's own build needs storage and Cache Storage, which a
+          // sandbox without allow-same-origin disables (its Unity loader then
+          // dies before the first frame). The frame is cross-origin anyway, so
+          // it still cannot read this page's origin or token.
+          f.setAttribute('allow', 'autoplay; fullscreen; gamepad; clipboard-write');
+          f.setAttribute('allowfullscreen', 'true');
+        } else {
+          f.setAttribute('sandbox', 'allow-scripts allow-pointer-lock'); // pointer-lock sandbox token is the grant; no allow-same-origin, so the frame never sees this page's origin/localStorage (auth token)
+          f.setAttribute('allowfullscreen', 'true');
+          f.setAttribute('scrolling', 'no');
+        }
         // Keyboard control needs the frame focused; a game that boots to a
         // menu can otherwise ignore WASD until the player clicks it.
         f.addEventListener('load', function () { try { f.focus(); } catch (e) {} });
@@ -1454,10 +1478,13 @@ setInterval(function () {
           var cover = document.getElementById('firstRun');
           if (cover) cover.hidden = true;
           try { localStorage.setItem('cudic-seen:' + id, '1'); } catch (e) {}
-          f.src = '/run.html?v=12';
+          f.src = embedUrl || '/run.html?v=12';
           if (!f.isConnected) card.appendChild(f);
           try { if (window.cudicTrack) window.cudicTrack('play_start', { game_id: id, surface: 'view' }); } catch (e) {}
-          setTimeout(function () {
+          // An external frame never sends the player's ready message, so this
+          // page counts the play itself.
+          if (embedUrl) countPlay();
+          else setTimeout(function () {
             if (!playerStarted) playerFail('Player did not start. Hard-refresh (Ctrl+Shift+R); if it persists, open the project in Studio and re-save.');
           }, 6000);
         }
@@ -1465,7 +1492,7 @@ setInterval(function () {
         var firstVisit = false;
         try { firstVisit = !localStorage.getItem('cudic-seen:' + id); } catch (e) { firstVisit = false; }
         var firstRunEl = document.getElementById('firstRun');
-        if (firstVisit && firstRunEl) {
+        if (!embedUrl && firstVisit && firstRunEl) {
           var gameName = (document.getElementById('gameTitle').textContent || '').trim();
           document.getElementById('frTitle').textContent = gameName || 'This game';
           document.getElementById('frPlay').addEventListener('click', beginPlay);
@@ -1794,6 +1821,9 @@ setInterval(function () {
             // The player frame tells us whether it can record at all (no
             // MediaRecorder, or an old player build): only then show Clip.
             if (d.can) clipBtn.style.display = '';
+            // Nothing to record on this page when the build runs on its own
+            // host: the clip recorder lives in Cudic's player frame.
+            if (embedUrl) clipBtn.style.display = 'none';
             return;
           }
           if (d.type === 'cudic-clip-done') {

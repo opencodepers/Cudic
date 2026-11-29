@@ -97,6 +97,9 @@ alter table public.games add column if not exists files jsonb;
 -- assets manifest: { "logo.png": "game-assets/<gameId>/logo.png", ... }
 -- (blobs live in the game-assets bucket; files JSON stays strings-only)
 alter table public.games add column if not exists assets jsonb;
+-- external games: { embed_url } frames a build hosted elsewhere (itch.io); no files
+-- files are stored, so the host keeps serving (and can remove) its own build.
+alter table public.games add column if not exists embed_url text;
 
 -- Game assets bucket (images, audio, models referenced by projects)
 insert into storage.buckets (id, name, public)
