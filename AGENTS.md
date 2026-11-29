@@ -1321,7 +1321,8 @@ legacy single-file games. `assemble()` / `injectAssetUrls()` / `previewHtmlFor()
   `/cudic-stats.js?v=1` (the Alt+Shift+S overlay, which reports that preset).
   The perf object is serialised **before** `document.write` — it cannot be
   appended after the player posts `ready` — and `view.html` forwards the
-  shortcut for the case where the page, not the frame, holds focus.
+  shortcut for the case where the page, not the frame, holds focus, with the
+  same `cudic-stats-toggle` message its phone-only **Stats** button posts.
 - **Legacy scene games**: classic-editor rows carry code in `scene` with no
   `files`; Studio `bootProject` converts them on the fly via `sceneToFiles`
   (same module) into an editable single-file game — saving persists it.

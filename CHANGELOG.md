@@ -8,6 +8,23 @@ fixed. Commits are referenced by short hash.
 
 ## Unreleased
 
+**Stats have a button on a phone** (`public/view.html`, `public/docs.html`, `AGENTS.md`)
+
+- The stats overlay had one way in, **Alt+Shift+S**, which a touch screen does not have — so on a phone there was no way to open it at all. A small **Stats** button now sits in the player's top-right corner once a game is running, in the corner the overlay itself does not use. It posts the same toggle the shortcut posts, shows an orange border while the overlay is open, and is hidden on a desktop, where the keys are already there.
+- The Play docs now say how to open it on a computer and on a phone, and that nothing is entered beforehand: every line is a reading the platform takes while the game runs. A game that wants the numbers behind its own menu can call `CudicStats.toggle()`, `show()`, `hide()` and `isOpen()`.
+
+**The project picker wears the current brand** (`studio/src/projects.ts`)
+
+- The project picker still painted the retired v2 palette — a near-black panel, a lime kicker, a radial glow behind the title, a gradient thumbnail and a filled pill on every row. It now matches `design.md` v3: a `#222` window at 16 px, hairline-separated rows on one surface, Geist and Geist Mono, 6 px controls, and exactly one orange — the sign-in button, or the current project's 2 px edge and 14% tint.
+- Status stopped writing over the count. Renaming, duplicating or a failed save used to replace “4 projects” with a sentence; it now has its own line, and the count stays put.
+- Sign in opens in a new tab, because a same-tab hop threw away the project Studio had open, and the list refills itself when that tab signs in. A row's Published/Draft status prints once instead of twice.
+
+**Studio's side panels wear the current brand** (`studio/src/collab.ts`, `studio/src/source-control.ts`, `studio/src/activity-bar.ts`, `studio/src/main.ts`)
+
+- The Collab and Source Control panels still painted the retired v2 palette — ink canvas, lime buttons, square corners. They now use `design.md` v3: charcoal `#222` panel, `#FF8C1A` for the one primary action, `#343434` inputs and hairlines, Geist/Geist Mono labels, 6px radii.
+- The activity-bar strip and the title-bar buttons use the same tokens, so the tabs, the panels and Save agree on the accent instead of mixing lime with the site's orange.
+- Opening Collab while Source Control was open (or the reverse) left the second panel underneath the first, so its tab looked like it did nothing. Each Cudic tab now closes the other panel first.
+
 **Cudic is source-available, not proprietary** (`LICENSE`, `LICENSE.md`, `README.md`, `public/credits.html`, `cli/package.json`)
 
 - The all-rights-reserved notice is replaced by the [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0): anyone may read, modify and share Cudic's code for noncommercial purposes — personal projects, study, teaching, hobby games, charities and public bodies — but nobody may sell it or build a paid, ad-supported or otherwise commercial product from it.

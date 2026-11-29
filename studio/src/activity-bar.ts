@@ -36,11 +36,22 @@ let watchdog: ReturnType<typeof setInterval> | null = null;
 
 const closers: Array<() => void> = [];
 const tabs: HTMLButtonElement[] = [];
+const panelClosers = new Map<string, () => void>();
 
 /**
- * Point the workbench at Cudic's palette (same tokens as the site and the
- * panels). VS Code reads these variables on `.monaco-workbench`, which is the
- * supported way to recolour a part without out-specificity hacks.
+ * Register a sidebar panel's hide() under the tab that owns it. Choosing any
+ * other Cudic tab then closes it first: both panels are absolutely positioned
+ * overlays at the same z-index, so without this the second panel opens
+ * underneath the first and its tab looks like it does nothing.
+ */
+export function registerPanel(tabId: string, hide: () => void): void {
+  panelClosers.set(tabId, hide);
+}
+
+/**
+ * Point the workbench at Cudic's palette (design.md v3: charcoal rail, one
+ * orange signal). VS Code reads these variables on `.monaco-workbench`, which
+ * is the supported way to recolour a part without out-specificity hacks.
  */
 export function styleActivityBar(sr: ShadowRoot): void {
   root = sr;
@@ -50,14 +61,14 @@ export function styleActivityBar(sr: ShadowRoot): void {
   style.id = 'cudic-activitybar-theme';
   style.textContent =
     '.monaco-workbench{' +
-    '--vscode-activityBar-background:#0d0e10;' +
-    '--vscode-activityBar-foreground:#9a9a94;' +
-    '--vscode-activityBar-inactiveForeground:#8b8d94;' +
-    '--vscode-activityBar-activeBorder:#b8f23a;' +
-    '--vscode-activityBar-activeBackground:rgba(184,242,58,.08);' +
-    '--vscode-activityBar-dropBorder:#b8f23a;' +
-    '--vscode-activityBarBadge-background:#b8f23a;' +
-    '--vscode-activityBarBadge-foreground:#0d0e10;' +
+    '--vscode-activityBar-background:#222222;' +
+    '--vscode-activityBar-foreground:#8c8c8c;' +
+    '--vscode-activityBar-inactiveForeground:#8c8c8c;' +
+    '--vscode-activityBar-activeBorder:#ff8c1a;' +
+    '--vscode-activityBar-activeBackground:rgba(255,140,26,.14);' +
+    '--vscode-activityBar-dropBorder:#ff8c1a;' +
+    '--vscode-activityBarBadge-background:#ff8c1a;' +
+    '--vscode-activityBarBadge-foreground:#1b1712;' +
     '}' +
     '#cudic-activity-tabs{' +
     'display:flex;flex-direction:column;flex:0 0 auto;width:100%;' +
@@ -66,17 +77,17 @@ export function styleActivityBar(sr: ShadowRoot): void {
     '#cudic-activity-tabs .cudic-tab{' +
     'width:100%;height:48px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;' +
     'padding:0;background:transparent;border:0;border-left:2px solid transparent;' +
-    'color:var(--vscode-activityBar-inactiveForeground,#8b8d94);cursor:pointer;' +
-    'transition:color .12s steps(2),background .12s steps(2);' +
+    'color:var(--vscode-activityBar-inactiveForeground,#8c8c8c);cursor:pointer;' +
+    'transition:color 160ms ease-out,background-color 160ms ease-out;' +
     '}' +
     '#cudic-activity-tabs .cudic-tab:hover{' +
-    'color:#f7f5ec;background:rgba(184,242,58,.06);' +
+    'color:#ffffff;background:#2e2e2e;' +
     '}' +
     '#cudic-activity-tabs .cudic-tab.on{' +
-    'color:#f7f5ec;background:rgba(184,242,58,.08);border-left-color:#b8f23a;' +
+    'color:#ffffff;background:rgba(255,140,26,.14);border-left-color:#ff8c1a;' +
     '}' +
-    '#cudic-activity-tabs .cudic-tab svg{width:22px;height:22px;display:block;color:inherit}' +
-    '#cudic-activity-tabs .cudic-tab:focus-visible{outline:1px solid #b8f23a;outline-offset:-2px}' +
+    '#cudic-activity-tabs .cudic-tab svg{width:20px;height:20px;display:block;color:inherit}' +
+    '#cudic-activity-tabs .cudic-tab:focus-visible{outline:2px solid #ff8c1a;outline-offset:-2px}' +
     '#cudic-activitybar-theme{display:none}';
   sr.appendChild(style);
 }
@@ -164,7 +175,19 @@ export function mountTab(sr: ShadowRoot, act: HTMLElement, o: TabOptions): HTMLB
   btn.title = o.title;
   btn.setAttribute('aria-label', o.title);
   btn.innerHTML = o.svg;
-  btn.addEventListener('click', () => o.onClick());
+  btn.addEventListener('click', () => {
+    // Close the other Cudic panel before this tab acts. The owning tab is
+    // skipped so its own onClick can keep toggling itself.
+    for (const [tabId, hide] of panelClosers) {
+      if (tabId === o.id) continue;
+      try {
+        hide();
+      } catch {
+        /* one panel failing to close must not eat the click */
+      }
+    }
+    o.onClick();
+  });
   wrap.appendChild(btn);
   tabs.push(btn);
 
@@ -179,7 +202,7 @@ export function mountTab(sr: ShadowRoot, act: HTMLElement, o: TabOptions): HTMLB
   return btn;
 }
 
-/** Active state: left accent bar + faint tint, on the site's lime. */
+/** Active state: left accent bar + the signal tint, per design.md v3. */
 export function setTabActive(btn: HTMLButtonElement | null, on: boolean): void {
   if (btn == null) return;
   btn.classList.toggle('on', on);

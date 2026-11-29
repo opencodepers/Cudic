@@ -36,7 +36,7 @@ import {
   type CommitInfo,
   type RepoView
 } from './git-repo';
-import { mountTab, onOtherTabSelected, setTabActive as setActive } from './activity-bar';
+import { mountTab, onOtherTabSelected, registerPanel, setTabActive as setActive } from './activity-bar';
 import { icon } from './icons';
 
 let sr: ShadowRoot | null = null;
@@ -444,62 +444,71 @@ function buildPanel(): boolean {
   panel.id = 'cudic-source-control';
   panel.style.cssText =
     'position:absolute;inset:0;display:none;flex-direction:column;overflow:hidden;z-index:100;' +
-    '--bg:#0d0e10;--panel:#14161b;--line:#262a33;--ink:#f7f5ec;--mute:#9a9a94;--lime:#b8f23a;' +
+    '--panel:#222222;--raised:#343434;--line:#343434;--line-soft:#2e2e2e;--ink:#ffffff;--ash:#a6a6a6;' +
+    '--mute:#8c8c8c;--signal:#ff8c1a;--signal-hover:#e67a00;--on-signal:#1b1712;--tint:rgba(255,140,26,.14);' +
     'font:400 13px/1.5 "Geist",system-ui,sans-serif;color:var(--ink);background:var(--panel);';
   panel.innerHTML =
     '<style>' +
     '#cudic-source-control .sc-head{display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line)}' +
-    '#cudic-source-control .sc-sec{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);' +
-    'font-family:' + MONO + ';font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}' +
-    '#cudic-source-control .sc-count{font-family:' + MONO + ';font-size:10px;color:#0d0e10;background:var(--lime);padding:0 6px;' +
-    'line-height:16px;display:none}' +
+    '#cudic-source-control .sc-sec{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line-soft);' +
+    'font-family:' + MONO + ';font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--mute)}' +
+    '#cudic-source-control .sc-count{font-family:' + MONO + ';font-size:10px;color:var(--ash);background:var(--raised);' +
+    'border-radius:3px;padding:0 6px;line-height:16px;display:none}' +
     '#cudic-source-control .sc-body{flex:1;overflow-y:auto;display:flex;flex-direction:column}' +
     '#cudic-source-control .sc-file{display:flex;align-items:center;gap:8px;padding:5px 12px;cursor:pointer}' +
-    '#cudic-source-control .sc-file:hover{background:rgba(247,245,236,.05)}' +
+    '#cudic-source-control .sc-file:hover{background:var(--raised)}' +
     '#cudic-source-control .sc-badge{font-family:' + MONO + ';font-size:10px;font-weight:600;width:14px;text-align:center;flex:none}' +
     '#cudic-source-control .sc-badge.u{color:#73c991}#cudic-source-control .sc-badge.m{color:#e2c08d}' +
     '#cudic-source-control .sc-badge.d{color:#f48771}' +
     '#cudic-source-control .sc-path{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}' +
-    '#cudic-source-control .sc-empty{padding:8px 12px;font-size:12px;color:var(--mute);line-height:1.5}' +
+    '#cudic-source-control .sc-empty{padding:8px 12px;font-size:12px;color:var(--ash);line-height:1.5}' +
     '#cudic-source-control .sc-commit{padding:10px 12px;border-bottom:1px solid var(--line)}' +
-    '#cudic-source-control #scMsg{width:100%;box-sizing:border-box;background:var(--bg);color:var(--ink);border:1px solid var(--line);' +
-    'font:inherit;font-size:12px;padding:7px 9px;outline:none}' +
-    '#cudic-source-control #scMsg:focus{border-color:var(--lime)}' +
-    '#cudic-source-control #scCommit{margin-top:8px;width:100%;padding:7px 10px;background:var(--lime);color:#0d0e10;border:1px solid var(--lime);' +
-    'font-family:' + MONO + ';font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;cursor:pointer}' +
-    '#cudic-source-control #scCommit:hover:not(:disabled){background:var(--ink);border-color:var(--ink)}' +
+    '#cudic-source-control #scMsg{width:100%;box-sizing:border-box;height:32px;background:var(--raised);color:var(--ink);' +
+    'border:1px solid var(--line);border-radius:6px;font:inherit;font-size:12.5px;padding:0 10px;outline:none}' +
+    '#cudic-source-control #scMsg::placeholder{color:var(--mute)}' +
+    '#cudic-source-control #scMsg:focus{border-color:var(--signal)}' +
+    '#cudic-source-control #scMsg:focus-visible{outline:2px solid var(--signal);outline-offset:2px}' +
+    '#cudic-source-control #scCommit{margin-top:8px;width:100%;height:32px;padding:0 12px;background:var(--signal);color:var(--on-signal);' +
+    'border:1px solid var(--signal);border-radius:6px;font-family:"Geist",system-ui,sans-serif;font-size:13px;font-weight:500;' +
+    'letter-spacing:-.01em;cursor:pointer;transition:background-color 160ms ease-out,border-color 160ms ease-out}' +
+    '#cudic-source-control #scCommit:hover:not(:disabled){background:var(--signal-hover);border-color:var(--signal-hover)}' +
     '#cudic-source-control #scCommit:disabled{opacity:.45;cursor:default}' +
-    '#cudic-source-control .sc-hint{padding:8px 12px;font-size:11px;color:var(--mute);border-bottom:1px solid var(--line);min-height:16px}' +
+    '#cudic-source-control .sc-hint{padding:8px 12px;font-size:11px;color:var(--mute);border-bottom:1px solid var(--line-soft);min-height:16px}' +
     '#cudic-source-control .sc-rev{display:flex;gap:8px;padding:7px 12px;position:relative}' +
     '#cudic-source-control .sc-rev:before{content:"";position:absolute;left:17px;top:0;bottom:0;width:1px;background:var(--line)}' +
     '#cudic-source-control .sc-dot{width:7px;height:7px;border-radius:50%;background:var(--panel);border:1px solid var(--mute);' +
     'margin-top:6px;flex:none;position:relative;z-index:1}' +
-    '#cudic-source-control .sc-dot.head{background:var(--lime);border-color:var(--lime)}' +
+    '#cudic-source-control .sc-dot.head{background:var(--signal);border-color:var(--signal)}' +
     '#cudic-source-control .sc-rev-tx{min-width:0}' +
     '#cudic-source-control .sc-rev-label{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
     '#cudic-source-control .sc-rev-meta{font-family:' + MONO + ';font-size:10px;color:var(--mute)}' +
     '#cudic-source-control .sc-rev-meta code{color:var(--mute)}' +
     '#cudic-source-control .sc-init{padding:14px 12px;display:none;flex-direction:column;gap:10px}' +
-    '#cudic-source-control .sc-init p{margin:0;font-size:12px;color:var(--mute);line-height:1.55}' +
-    '#cudic-source-control #scInitBtn,#cudic-source-control #scSetRemote{font-family:' + MONO + ';font-size:11px;' +
-    'text-transform:uppercase;letter-spacing:.06em;cursor:pointer;padding:6px 10px}' +
-    '#cudic-source-control #scInitBtn{background:var(--lime);color:#0d0e10;border:1px solid var(--lime)}' +
-    '#cudic-source-control #scInitBtn:hover{background:var(--ink);border-color:var(--ink)}' +
+    '#cudic-source-control .sc-init p{margin:0;font-size:12px;color:var(--ash);line-height:1.55}' +
+    '#cudic-source-control #scInitBtn,#cudic-source-control #scSetRemote{font-family:"Geist",system-ui,sans-serif;font-size:13px;' +
+    'font-weight:500;letter-spacing:-.01em;height:32px;padding:0 12px;border-radius:6px;cursor:pointer;' +
+    'transition:background-color 160ms ease-out,border-color 160ms ease-out}' +
+    '#cudic-source-control #scInitBtn{background:var(--signal);color:var(--on-signal);border:1px solid var(--signal)}' +
+    '#cudic-source-control #scInitBtn:hover{background:var(--signal-hover);border-color:var(--signal-hover)}' +
     '#cudic-source-control #scSetRemote{background:transparent;color:var(--ink);border:1px solid var(--line)}' +
-    '#cudic-source-control #scSetRemote:hover{border-color:var(--ink)}' +
-    '#cudic-source-control #scBranch{display:inline-flex;align-items:center;gap:4px;background:transparent;border:1px solid var(--line);' +
-    'color:var(--ink);cursor:pointer;font-family:' + MONO + ';font-size:11px;padding:2px 8px;max-width:46%;overflow:hidden;' +
-    'text-overflow:ellipsis;white-space:nowrap}' +
-    '#cudic-source-control #scBranch:hover{border-color:var(--ink)}' +
-    '#cudic-source-control #scPush{margin-top:6px;width:100%;padding:7px 10px;background:transparent;color:var(--ink);' +
-    'border:1px solid var(--ink);font-family:' + MONO + ';font-size:11px;text-transform:uppercase;letter-spacing:.06em;cursor:pointer}' +
-    '#cudic-source-control #scPush:hover:not(:disabled){background:var(--ink);color:var(--bg)}' +
+    '#cudic-source-control #scSetRemote:hover{border-color:#4a4a4a;background:var(--raised)}' +
+    '#cudic-source-control #scBranch{display:inline-flex;align-items:center;gap:4px;height:24px;background:transparent;border:1px solid var(--line);' +
+    'border-radius:6px;color:var(--ash);cursor:pointer;font-family:' + MONO + ';font-size:11px;padding:0 8px;max-width:46%;' +
+    'overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
+    '#cudic-source-control #scBranch:hover{color:var(--ink);border-color:#4a4a4a;background:var(--raised)}' +
+    '#cudic-source-control #scPush{margin-top:6px;width:100%;height:32px;padding:0 12px;background:transparent;color:var(--ink);' +
+    'border:1px solid var(--line);border-radius:6px;font-family:"Geist",system-ui,sans-serif;font-size:13px;font-weight:500;' +
+    'letter-spacing:-.01em;cursor:pointer;transition:background-color 160ms ease-out,border-color 160ms ease-out}' +
+    '#cudic-source-control #scPush:hover:not(:disabled){background:var(--raised);border-color:#4a4a4a}' +
     '#cudic-source-control #scPush:disabled{opacity:.4;cursor:default}' +
     '#cudic-source-control #scCreateRepo{background:transparent;color:var(--ink);border:1px solid var(--line);' +
-    'font-family:' + MONO + ';font-size:11px;text-transform:uppercase;letter-spacing:.06em;cursor:pointer;padding:6px 10px}' +
-    '#cudic-source-control #scCreateRepo:hover{border-color:var(--ink)}' +
-    '#cudic-source-control .sc-icon{display:inline-flex;align-items:center;gap:4px;background:transparent;border:none;color:inherit;' +
-    'opacity:.7;cursor:pointer;font-size:14px;padding:2px}' +
+    'font-family:"Geist",system-ui,sans-serif;font-size:13px;font-weight:500;letter-spacing:-.01em;height:32px;' +
+    'padding:0 12px;border-radius:6px;cursor:pointer;transition:background-color 160ms ease-out,border-color 160ms ease-out}' +
+    '#cudic-source-control #scCreateRepo:hover{border-color:#4a4a4a;background:var(--raised)}' +
+    '#cudic-source-control .sc-icon{display:inline-flex;align-items:center;gap:4px;background:transparent;border:none;color:var(--mute);' +
+    'cursor:pointer;font-size:14px;padding:2px;transition:color 160ms ease-out}' +
+    '#cudic-source-control .sc-icon:hover{color:var(--ink)}' +
+    '#cudic-source-control button:focus-visible{outline:2px solid var(--signal);outline-offset:2px}' +
     '#cudic-source-control .sc-icon svg{width:13px;height:13px;display:block}' +
     '</style>' +
     '<div class="sc-head">' +
@@ -605,6 +614,7 @@ export function registerSourceControl(shadowRoot: ShadowRoot): void {
   sr = shadowRoot;
   // Step aside when another activity-bar tab is picked, same as Collab.
   onOtherTabSelected(hidePanel);
+  registerPanel('cudic-source-control-tab', hidePanel);
   // The panel only re-read the repository when it opened, refreshed or acted,
   // so a file saved underneath it kept the old list — and the old "no changes"
   // line that disables Commit. Every save now re-reads while the panel is up.

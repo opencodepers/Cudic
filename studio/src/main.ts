@@ -402,22 +402,24 @@ function topAction(
   b.append(text);
   b.title = title;
   b.setAttribute('aria-label', title);
+  // design.md v3: the one primary action in the title bar is orange, the rest
+  // are ghost buttons on the same hairline.
   const paint = (hover: boolean): void => {
     b.style.background = primary
       ? hover
-        ? '#f7f5ec'
-        : '#b8f23a'
+        ? '#e67a00'
+        : '#ff8c1a'
       : hover
-        ? 'rgba(184,242,58,.10)'
+        ? '#343434'
         : 'transparent';
-    b.style.borderColor = primary ? (hover ? '#f7f5ec' : '#b8f23a') : hover ? '#b8f23a' : '#2b2f38';
-    b.style.color = primary ? '#0d0e10' : hover ? '#f7f5ec' : '#dbe4ff';
+    b.style.borderColor = primary ? (hover ? '#e67a00' : '#ff8c1a') : hover ? '#4a4a4a' : '#343434';
+    b.style.color = primary ? '#1b1712' : hover ? '#ffffff' : '#a6a6a6';
   };
   b.style.cssText =
-    'font:500 11px/1 "Geist Mono",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.06em;' +
-    'padding:0 10px;height:24px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;border-radius:0;' +
-    'border:1px solid #2b2f38;background:transparent;color:#dbe4ff;' +
-    'transition:background .12s steps(2),color .12s steps(2),border-color .12s steps(2);';
+    'font:500 12px/1 "Geist",system-ui,sans-serif;letter-spacing:-.01em;' +
+    'padding:0 11px;height:26px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;border-radius:6px;' +
+    'border:1px solid #343434;background:transparent;color:#a6a6a6;' +
+    'transition:background-color 160ms ease-out,color 160ms ease-out,border-color 160ms ease-out;';
   paint(primary);
   b.onmouseenter = () => paint(true);
   b.onmouseleave = () => paint(false);
@@ -473,7 +475,7 @@ async function mountTitleBarActions(): Promise<void> {
       const word = document.createElement('span');
       word.textContent = 'CIDE';
       word.style.cssText =
-        'font:600 12px/1 "Geist Mono",ui-monospace,monospace;letter-spacing:.14em;color:#f7f5ec;';
+        'font:600 12px/1 "Geist Mono",ui-monospace,monospace;letter-spacing:.14em;color:#ffffff;';
       brand.append(img, word);
       const left =
         titleBar.querySelector('[class*="navigation"]') ??

@@ -20,7 +20,7 @@ import {
 import { collectTextFiles } from './project';
 import { getProjectId } from './project';
 import { icon } from './icons';
-import { mountTab, onOtherTabSelected, setTabActive as setActive } from './activity-bar';
+import { mountTab, onOtherTabSelected, registerPanel, setTabActive as setActive } from './activity-bar';
 
 let doc: Y.Doc | null = null;
 let provider: WebrtcProvider | null = null;
@@ -28,7 +28,7 @@ let filesMap: Y.Map<string> | null = null;
 let chatArr: Y.Array<{ name: string; color: string; text: string; ts: number }> | null = null;
 let roomCode = '';
 let localName = 'guest';
-let localColor = '#b8f23a';
+let localColor = '#ff8c1a';
 let applyingRemote = false;
 let flushTimer: ReturnType<typeof setTimeout> | null = null;
 let lastSent = new Map<string, string>();
@@ -42,7 +42,7 @@ let disposed = false;
 // Workbench shadow root, injected from main.ts (same pattern as registerCudicAi).
 let sr: ShadowRoot | null = null;
 
-const PALETTE = ['#b8f23a', '#3f7cff', '#9fd0ff', '#ff8c1a', '#ff5b3d', '#c77dff', '#f2c94c', '#5bd695'];
+const PALETTE = ['#ff8c1a', '#3f7cff', '#9fd0ff', '#ff5b3d', '#c77dff', '#f2c94c', '#5bd695', '#ff9d6b'];
 
 const GUEST_ADJ = ['brave', 'zippy', 'quiet', 'cosmic', 'lucky', 'fuzzy', 'bold', 'pixel', 'mellow', 'tidy', 'noble', 'nimble', 'snappy', 'soft'];
 const GUEST_NOUN = ['otter', 'tortoise', 'falcon', 'gecko', 'panda', 'ferret', 'walrus', 'raven', 'axolotl', 'lemur', 'puffin', 'badger', 'ocelot', 'ibex'];
@@ -280,47 +280,60 @@ function buildSidebarPanel(code: string) {
   // Panel overlays the sidebar content (Explorer etc.) while visible.
   if (panel) { panel.style.display = 'flex'; setTabActive(true); return true; }
 
-  // Cudic brand tokens (same set as brand.html / design.md v2), declared on the
-  // panel itself so they resolve inside the workbench shadow root.
+  // Cudic brand tokens (design.md v3, orange on steel), declared on the panel
+  // itself so they resolve inside the workbench shadow root.
   panel = document.createElement('div');
   panel.id = 'cudic-collab-panel';
   panel.style.cssText =
     'position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;z-index:100;' +
-    '--bg:#0d0e10;--panel:#14161b;--line:#262a33;--ink:#f7f5ec;--mute:#9a9a94;--lime:#b8f23a;' +
+    '--panel:#222222;--raised:#343434;--line:#343434;--line-soft:#2e2e2e;--ink:#ffffff;--ash:#a6a6a6;' +
+    '--mute:#8c8c8c;--signal:#ff8c1a;--signal-hover:#e67a00;--on-signal:#1b1712;--tint:rgba(255,140,26,.14);' +
     'font:400 13px/1.5 "Geist",system-ui,sans-serif;color:var(--ink);background:var(--panel);';
 
   const MONO = '"Geist Mono",ui-monospace,monospace';
   const BTN =
-    'font-family:' + MONO + ';font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;' +
-    'cursor:pointer;border-radius:0;transition:background .12s steps(2),color .12s steps(2),border-color .12s steps(2);';
+    'font-family:"Geist",system-ui,sans-serif;font-size:13px;font-weight:500;letter-spacing:-.01em;' +
+    'border-radius:6px;cursor:pointer;' +
+    'transition:background-color 160ms ease-out,border-color 160ms ease-out,color 160ms ease-out;';
   panel.innerHTML =
     '<style>' +
-    '#cudic-collab-panel .cl-row{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line)}' +
-    '#collabChatInput{flex:1;min-width:0;background:var(--bg);color:var(--ink);border:1px solid var(--line);' +
-    'border-radius:0;font:inherit;padding:7px 10px;outline:none}' +
-    '#collabChatInput:focus{border-color:var(--lime)}' +
-    '#collabSend{background:var(--lime);color:#0d0e10;border:1px solid var(--lime);padding:8px 14px;' + BTN + '}' +
-    '#collabSend:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}' +
-    '#collabCopy{background:var(--panel);color:var(--ink);border:1px solid var(--ink);padding:5px 10px;' + BTN + '}' +
-    '#collabCopy:hover{background:var(--ink);color:var(--bg)}' +
-    '#collabLeave{background:transparent;color:var(--ink);border:1px solid var(--ink);padding:8px 14px;width:100%;' + BTN + '}' +
-    '#collabLeave:hover{background:var(--ink);color:var(--bg)}' +
-    '#collabMsgs{flex:1;margin:0;padding:10px 12px;list-style:none;overflow-y:auto;background:var(--bg)}' +
-    '#collabMsgs li{margin:0 0 10px;font-size:12px}' +
-    '#collabMsgs b{font-weight:600}' +
-    '#collabMsgs .t{font-family:' + MONO + ';font-size:10px;color:var(--mute);margin-left:6px}' +
+    '#cudic-collab-panel .cl-row{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line-soft)}' +
+    '#cudic-collab-panel .cl-mark{width:7px;height:7px;flex:none;border-radius:2px;background:var(--signal)}' +
+    '#cudic-collab-panel .cl-title{font-weight:500;letter-spacing:-.02em;font-size:14px}' +
+    '#cudic-collab-panel .cl-stamp{font-family:' + MONO + ';font-size:10px;letter-spacing:.12em;' +
+    'text-transform:uppercase;color:var(--mute)}' +
+    '#cudic-collab-panel .cl-people{font-family:' + MONO + ';font-size:11px;letter-spacing:.02em;color:var(--mute)}' +
+    '#collabCode{flex:1;min-width:0;height:24px;line-height:22px;padding:0 8px;border-radius:6px;' +
+    'font-family:' + MONO + ';font-size:11px;letter-spacing:.04em;color:var(--ash);' +
+    'background:var(--raised);border:1px solid var(--line);' +
+    'white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+    '#collabChatInput{flex:1;min-width:0;height:32px;background:var(--raised);color:var(--ink);border:1px solid var(--line);' +
+    'border-radius:6px;font:inherit;padding:0 10px;outline:none}' +
+    '#collabChatInput::placeholder{color:var(--mute)}' +
+    '#collabChatInput:focus{border-color:var(--signal)}' +
+    '#collabChatInput:focus-visible{outline:2px solid var(--signal);outline-offset:2px}' +
+    '#collabSend{height:32px;padding:0 14px;background:var(--signal);color:var(--on-signal);border:1px solid var(--signal);' + BTN + '}' +
+    '#collabSend:hover{background:var(--signal-hover);border-color:var(--signal-hover)}' +
+    '#collabCopy{height:24px;padding:0 9px;background:transparent;color:var(--ash);border:1px solid var(--line);' +
+    'border-radius:6px;font-family:' + MONO + ';font-size:10px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}' +
+    '#collabCopy:hover{color:var(--ink);border-color:#4a4a4a;background:var(--raised)}' +
+    '#collabSend:focus-visible,#collabCopy:focus-visible,#collabLeave:focus-visible{outline:2px solid var(--signal);outline-offset:2px}' +
+    '#collabLeave{width:100%;height:32px;background:transparent;color:var(--ink);border:1px solid var(--line);' + BTN + '}' +
+    '#collabLeave:hover{border-color:#4a4a4a;background:var(--raised)}' +
+    '#collabMsgs{flex:1;margin:0;padding:10px 12px;list-style:none;overflow-y:auto;background:var(--panel)}' +
+    '#collabMsgs li{margin:0 0 10px;font-size:12.5px}' +
+    '#collabMsgs b{font-weight:600;color:var(--ink)}' +
+    '#collabMsgs .t{font-family:' + MONO + ';font-size:10px;letter-spacing:.06em;color:var(--mute);margin-left:6px}' +
     '</style>' +
     '<div class="cl-row">' +
-    '<span aria-hidden="true" style="width:8px;height:8px;background:var(--lime);flex:none"></span>' +
-    '<b style="font-weight:500;letter-spacing:-.02em;font-size:14px">Collab</b>' +
-    '<code id="collabCode" title="' + code + '" style="flex:1;min-width:0;font-family:' + MONO + ';font-size:11px;' +
-    'letter-spacing:.02em;color:var(--mute);background:var(--bg);border:1px solid var(--line);padding:3px 8px;' +
-    'white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + code + '</code>' +
+    '<span aria-hidden="true" class="cl-mark"></span>' +
+    '<b class="cl-title">Collab</b>' +
+    '<code id="collabCode" title="' + code + '">' + code + '</code>' +
     '<button id="collabCopy" title="Copy room code" aria-label="Copy room code" style="display:inline-flex;align-items:center;gap:4px">' +
     icon('copy', 12, 1.8) + 'copy</button>' +
-    '<span id="collabStatus" title="Connection status" style="font-family:' + MONO + ';font-size:10px;color:var(--mute)">…</span>' +
+    '<span id="collabStatus" class="cl-stamp" title="Connection status">…</span>' +
     '</div>' +
-    '<div id="collabPeople" class="cl-row" style="font-family:' + MONO + ';font-size:11px;color:var(--mute)"></div>' +
+    '<div id="collabPeople" class="cl-row cl-people"></div>' +
     '<ul id="collabMsgs"></ul>' +
     '<div class="cl-row" style="border-bottom:0">' +
     '<input id="collabChatInput" placeholder="Message…"/>' +
@@ -467,16 +480,20 @@ function defaultRoom(): string {
   return 'r-' + rnd;
 }
 
+function hideCollabPanel(): void {
+  if (panel != null && panel.style.display !== 'none') {
+    panel.style.display = 'none';
+    setTabActive(false);
+  }
+}
+
 export function registerCollabCommands(shadowRoot: ShadowRoot): void {
   sr = shadowRoot;
   // The panel covers the sidebar, so choosing Explorer/Search/Source Control
-  // has to remove it — otherwise those tabs look like they do nothing.
-  onOtherTabSelected(() => {
-    if (panel != null && panel.style.display !== 'none') {
-      panel.style.display = 'none';
-      setTabActive(false);
-    }
-  });
+  // has to remove it — otherwise those tabs look like they do nothing. The
+  // Source Control tab is registered separately so it closes this panel too.
+  onOtherTabSelected(hideCollabPanel);
+  registerPanel('cudic-collab-tab', hideCollabPanel);
   // The panel uses the Cudic brand type (Geist / Geist Mono) — load once per page.
   try {
     if (!document.querySelector('link[data-cudic-fonts]')) {

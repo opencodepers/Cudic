@@ -429,7 +429,8 @@ confetti({ particleCount: 120 })</pre>
 
                 <section id="perf" data-group="Play">
                     <h2>FPS &amp; load stats</h2>
-                    <p>Any game on Cudic can show its own performance numbers. Press <strong>Alt+Shift+S</strong> while a game is running — or while its frame has focus — to open the overlay, and the same keys to close it. It is drawn inside the game's frame, so it never changes the game's layout, and it ignores the mouse so it cannot steal a click.</p>
+                    <p>Any game on Cudic can show its own performance numbers. On a computer, press <strong>Alt+Shift+S</strong> while a game is running — or while its frame has focus — to open the overlay, and the same keys to close it. On a phone or tablet, tap <strong>Stats</strong> in the top-right corner of the player. It is drawn inside the game's frame, so it never changes the game's layout, and it ignores the mouse so it cannot steal a click.</p>
+                    <p>The overlay only exists while a game is loaded — there is nothing to open on the gallery, and nothing to fill in beforehand. Every line comes from the platform and your browser as the game runs.</p>
                     <h3>What it shows</h3>
                     <ul>
                         <li><strong>FPS, frame time and 1% low</strong> over the last couple of seconds. The low is the number that says whether a game stutters, where the average says nothing.</li>
@@ -438,6 +439,13 @@ confetti({ particleCount: 120 })</pre>
                         <li><strong>GPU</strong> as the browser reports it, and JS heap where the browser exposes it.</li>
                         <li><strong>This run's load:</strong> build payload, bytes over the wire, JSON parse, asset decode, HTML rewrite and time to the first frame.</li>
                     </ul>
+                    <h3>Opening it from your game</h3>
+                    <p>The player frame exposes the same switch to your code, so a game can put the numbers behind its own menu button instead of asking for a keyboard:</p>
+                    <pre>CudicStats.toggle();   // open it, or close it if it is already open
+CudicStats.show();     // force it open
+CudicStats.hide();     // force it closed
+CudicStats.isOpen();   // true while the overlay is on screen</pre>
+                    <p>Leave a way to hide it as well — an overlay nobody can dismiss is worse than no overlay. Alt+Shift+S and the phone's Stats button keep working either way.</p>
                     <div class="note"><p>Numbers are per-run and stay in your browser — nothing is uploaded. If a game feels slow, frame time and canvas size usually say why, and the payload line says whether the download is the problem.</p></div>
                 </section>
 

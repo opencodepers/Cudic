@@ -30,6 +30,7 @@ let dialogEl: HTMLDialogElement | null = null;
 let listEl: HTMLElement | null = null;
 let searchEl: HTMLInputElement | null = null;
 let countEl: HTMLElement | null = null;
+let statusEl: HTMLElement | null = null;
 let projects: MineProject[] = [];
 let baseUrl = '';
 let loadRun = 0;
@@ -65,163 +66,253 @@ function ensureStyle(): void {
   style.id = 'cudic-projects-style';
   style.textContent = `
 #cudic-projects-dialog {
-  width: min(620px, calc(100vw - 32px));
-  max-height: min(720px, calc(100vh - 64px));
+  --cp-panel: #222222;
+  --cp-raised: #343434;
+  --cp-line: #343434;
+  --cp-line-soft: #2e2e2e;
+  --cp-white: #ffffff;
+  --cp-ash: #a6a6a6;
+  --cp-mute: #8c8c8c;
+  --cp-signal: #ff8c1a;
+  --cp-signal-hover: #e67a00;
+  --cp-tint: rgba(255, 140, 26, .14);
+  --cp-on-signal: #1b1712;
+  width: min(480px, calc(100vw - 32px));
+  max-height: min(80vh, 640px);
   margin: auto;
   padding: 0;
-  border: 1px solid #2f3540;
-  border-radius: 10px;
+  border: 1px solid #3d3d3d;
+  border-radius: 16px;
   overflow: hidden;
-  background: #14161b;
-  color: #f7f5ec;
-  font: 400 13px/1.5 "Geist", system-ui, sans-serif;
-  box-shadow: 0 30px 90px rgba(0, 0, 0, .65);
+  background: var(--cp-panel);
+  color: var(--cp-white);
+  font: 400 13px/1.5 "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  box-shadow: 0 40px 100px -36px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 140, 26, .22);
 }
-#cudic-projects-dialog::backdrop { background: rgba(5, 6, 8, .72); backdrop-filter: blur(6px); }
-#cudic-projects-dialog[open] { display: flex; flex-direction: column; }
-#cudic-projects-dialog .cp-head {
-  padding: 20px 22px 16px;
-  border-bottom: 1px solid #262a33;
-  background: radial-gradient(520px 180px at 0% 0%, rgba(184, 242, 58, .10), transparent 68%);
+#cudic-projects-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  animation: cp-dialog-in 260ms cubic-bezier(.22, 1, .36, 1) both;
 }
+@keyframes cp-dialog-in { from { opacity: 0; transform: translateY(12px); } }
+#cudic-projects-dialog::backdrop {
+  background: rgba(10, 14, 20, .58);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+#cudic-projects-dialog[open]::backdrop { animation: cp-veil-in 220ms ease-out both; }
+@keyframes cp-veil-in { from { background: rgba(10, 14, 20, 0); } }
+@media (prefers-reduced-motion: reduce) {
+  #cudic-projects-dialog[open],
+  #cudic-projects-dialog[open]::backdrop { animation: none; }
+}
+#cudic-projects-dialog :focus-visible { outline: 2px solid var(--cp-signal); outline-offset: 2px; }
+#cudic-projects-dialog .cp-hit:focus-visible { outline-offset: -2px; }
+
+/* head — a mono stamp, the name, then the one field */
+#cudic-projects-dialog .cp-head { padding: 16px 20px; border-bottom: 1px solid var(--cp-line-soft); }
+#cudic-projects-dialog .cp-top { display: flex; align-items: center; gap: 8px; }
 #cudic-projects-dialog .cp-kicker {
-  margin-bottom: 7px;
-  color: #b8f23a;
-  font: 600 10px/1 "Geist Mono", ui-monospace, monospace;
-  letter-spacing: .14em;
+  flex: 1;
+  color: var(--cp-mute);
+  font: 400 11px/1.3 "Geist Mono", ui-monospace, monospace;
+  letter-spacing: .12em;
   text-transform: uppercase;
 }
-#cudic-projects-dialog .cp-title-row { display: flex; align-items: center; gap: 8px; }
-#cudic-projects-dialog h2 { margin: 0; flex: 1; font-size: 21px; font-weight: 600; letter-spacing: -.03em; }
-#cudic-projects-dialog .cp-sub { margin: 5px 0 0; color: #9a9a94; font-size: 12px; }
-#cudic-projects-dialog .cp-new {
-  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
-  height: 30px; flex: 0 0 auto; padding: 0 10px;
-  border: 1px solid #3a404b; border-radius: 5px;
-  background: #1c1f26; color: #f7f5ec; cursor: pointer;
-  font: 600 10px/1 "Geist Mono", ui-monospace, monospace;
-  letter-spacing: .04em; text-transform: uppercase;
-}
-#cudic-projects-dialog .cp-new:hover { border-color: #b8f23a; color: #b8f23a; }
 #cudic-projects-dialog .cp-close {
   display: inline-flex; align-items: center; justify-content: center;
-  width: 30px; height: 30px; flex: 0 0 auto; padding: 0;
-  border: 1px solid transparent; border-radius: 5px;
-  background: transparent; color: #9a9a94; cursor: pointer;
+  width: 28px; height: 28px; flex: 0 0 auto; padding: 0;
+  border: 1px solid transparent; border-radius: 6px;
+  background: none; color: var(--cp-ash); cursor: pointer;
+  transition: background-color 160ms ease-out, color 160ms ease-out;
 }
-#cudic-projects-dialog .cp-close:hover { border-color: #2f3540; background: #1c1f26; color: #f7f5ec; }
+#cudic-projects-dialog .cp-close:hover { background: var(--cp-raised); color: var(--cp-white); }
+#cudic-projects-dialog .cp-title-row { display: flex; align-items: center; gap: 12px; margin-top: 5px; }
+#cudic-projects-dialog h2 {
+  flex: 1; min-width: 0; margin: 0;
+  font: 600 20px/1.25 "Geist", system-ui, sans-serif;
+  letter-spacing: -.02em;
+}
+#cudic-projects-dialog .cp-new {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 32px; flex: 0 0 auto; padding: 0 11px;
+  border: 1px solid var(--cp-line); border-radius: 6px;
+  background: transparent; color: var(--cp-white); cursor: pointer;
+  font: 500 13px/1 "Geist", system-ui, sans-serif; letter-spacing: -.01em;
+  transition: background-color 160ms ease-out, border-color 160ms ease-out;
+}
+#cudic-projects-dialog .cp-new svg { width: 15px; height: 15px; }
+#cudic-projects-dialog .cp-new:hover { border-color: #4a4a4a; background: var(--cp-raised); }
+#cudic-projects-dialog .cp-sub { margin: 6px 0 0; color: var(--cp-ash); font-size: 13px; line-height: 1.5; text-wrap: pretty; }
 #cudic-projects-dialog .cp-search {
-  display: flex; align-items: center; gap: 9px;
-  padding: 0 22px; height: 45px; flex: 0 0 auto;
-  border-bottom: 1px solid #262a33; color: #777b84;
+  display: flex; align-items: center; gap: 8px;
+  margin-top: 14px; padding: 0 10px; height: 34px;
+  border: 1px solid var(--cp-line); border-radius: 6px;
+  background: #1f1f1f; color: var(--cp-mute);
+  transition: border-color 160ms ease-out, box-shadow 160ms ease-out, color 160ms ease-out;
 }
+#cudic-projects-dialog .cp-search:focus-within {
+  border-color: rgba(255, 140, 26, .6);
+  box-shadow: 0 0 0 2px rgba(255, 140, 26, .16);
+  color: var(--cp-ash);
+}
+#cudic-projects-dialog .cp-search svg { width: 15px; height: 15px; flex: 0 0 auto; }
 #cudic-projects-dialog .cp-search input {
   width: 100%; min-width: 0; padding: 0;
-  border: 0; outline: 0; background: transparent;
-  color: #f7f5ec; font: inherit;
+  border: 0; outline: 0; background: none;
+  color: var(--cp-white);
+  font: 400 13px/1 "Geist", system-ui, sans-serif;
 }
-#cudic-projects-dialog .cp-search input::placeholder { color: #6f747e; }
-#cudic-projects-dialog .cp-search:focus-within { color: #b8f23a; }
+#cudic-projects-dialog .cp-search input::placeholder { color: var(--cp-mute); }
+#cudic-projects-dialog .cp-search input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+
+/* the list — one surface, hairlines between rows, no per-row cards */
 #cudic-projects-dialog .cp-list {
-  flex: 1; min-height: 140px; overflow-y: auto;
-  padding: 8px; background: #101216;
+  flex: 1; min-height: 120px; overflow-y: auto; overscroll-behavior: contain;
+  scrollbar-color: #3b3b3b transparent; scrollbar-width: thin;
 }
+#cudic-projects-dialog .cp-list::-webkit-scrollbar { width: 10px; height: 10px; }
+#cudic-projects-dialog .cp-list::-webkit-scrollbar-thumb { background: #3b3b3b; border: 2px solid var(--cp-panel); border-radius: 999px; }
 #cudic-projects-dialog .cp-row {
-  display: flex; align-items: stretch; width: 100%;
-  margin: 0 0 3px; border: 1px solid transparent; border-radius: 6px;
-  background: transparent;
+  position: relative; display: flex; align-items: stretch;
+  border-top: 1px solid var(--cp-line-soft);
+  transition: background-color 140ms ease-out;
 }
-#cudic-projects-dialog .cp-row:hover { border-color: #2f3540; background: #181b21; }
-#cudic-projects-dialog .cp-row.is-current { border-color: rgba(184, 242, 58, .36); background: rgba(184, 242, 58, .055); }
-#cudic-projects-dialog .cp-row.is-busy { opacity: .62; }
+#cudic-projects-dialog .cp-row:first-child { border-top: 0; }
+#cudic-projects-dialog .cp-row:hover { background: var(--cp-raised); }
+#cudic-projects-dialog .cp-row.is-current { background: var(--cp-tint); }
+#cudic-projects-dialog .cp-row.is-busy { opacity: .6; }
+#cudic-projects-dialog .cp-row.is-current::before {
+  content: ""; position: absolute; left: 0; top: 8px; bottom: 8px;
+  width: 2px; border-radius: 0 2px 2px 0; background: var(--cp-signal);
+}
 #cudic-projects-dialog .cp-hit {
-  display: grid; grid-template-columns: 42px minmax(0, 1fr) auto;
-  align-items: center; gap: 12px; flex: 1; min-width: 0; width: 100%;
-  padding: 8px 11px; border: 0; background: transparent;
-  color: inherit; text-align: left; font: inherit; cursor: pointer;
+  display: grid; grid-template-columns: 40px minmax(0, 1fr) auto;
+  align-items: center; gap: 12px; flex: 1; min-width: 0;
+  padding: 10px 10px 10px 18px;
+  border: 0; background: none; color: inherit;
+  text-align: left; font: inherit; cursor: pointer;
 }
-#cudic-projects-dialog .cp-hit:focus-visible { outline: 1px solid #b8f23a; outline-offset: -3px; border-radius: 5px; }
 #cudic-projects-dialog .cp-hit-editing { cursor: default; }
+#cudic-projects-dialog .cp-hit-editing .cp-flag { display: none; }
+#cudic-projects-dialog .cp-row.is-editing .cp-actions { display: none; }
 #cudic-projects-dialog .cp-thumb {
   position: relative; display: flex; align-items: center; justify-content: center;
-  width: 42px; height: 42px; overflow: hidden; border-radius: 5px;
-  border: 1px solid #303540; background: linear-gradient(145deg, #232832, #15181e);
-  color: #b8f23a; font: 600 15px/1 "Geist Mono", ui-monospace, monospace;
+  width: 40px; height: 40px; overflow: hidden;
+  border: 1px solid var(--cp-line); border-radius: 6px;
+  background: #191919; color: var(--cp-ash);
+  font: 500 14px/1 "Geist Mono", ui-monospace, monospace;
 }
 #cudic-projects-dialog .cp-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-#cudic-projects-dialog .cp-copy { display: flex; min-width: 0; flex-direction: column; gap: 2px; }
-#cudic-projects-dialog .cp-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 500; }
+#cudic-projects-dialog .cp-copy { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+#cudic-projects-dialog .cp-name {
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  color: var(--cp-white); font-size: 13.5px; font-weight: 500; letter-spacing: -.01em;
+}
 #cudic-projects-dialog .cp-meta {
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  color: #8c919b; font: 400 10px/1.4 "Geist Mono", ui-monospace, monospace;
+  color: var(--cp-mute);
+  font: 400 11px/1.4 "Geist Mono", ui-monospace, monospace;
+  letter-spacing: .08em; text-transform: uppercase;
 }
-#cudic-projects-dialog .cp-tail { display: flex; align-items: center; gap: 6px; }
-#cudic-projects-dialog .cp-pill {
-  padding: 2px 7px; border-radius: 999px; font: 600 9px/1.5 "Geist Mono", ui-monospace, monospace;
-  letter-spacing: .04em; text-transform: uppercase; white-space: nowrap;
+#cudic-projects-dialog .cp-flag {
+  flex: 0 0 auto;
+  color: var(--cp-signal);
+  font: 500 11px/1.4 "Geist Mono", ui-monospace, monospace;
+  letter-spacing: .1em; text-transform: uppercase;
 }
-#cudic-projects-dialog .cp-pill.pub { background: rgba(184, 242, 58, .13); color: #b8f23a; }
-#cudic-projects-dialog .cp-pill.draft { background: #20242c; color: #9a9a94; }
-#cudic-projects-dialog .cp-current { display: inline-flex; align-items: center; gap: 4px; color: #b8f23a; font: 500 10px/1.4 "Geist Mono", ui-monospace, monospace; }
-#cudic-projects-dialog .cp-open { color: #f7f5ec; opacity: 0; font: 500 10px/1.4 "Geist Mono", ui-monospace, monospace; text-transform: uppercase; letter-spacing: .05em; }
-#cudic-projects-dialog .cp-row:hover .cp-open, #cudic-projects-dialog .cp-row:focus-within .cp-open { opacity: 1; }
 #cudic-projects-dialog .cp-actions {
-  display: flex; align-items: center; gap: 2px; padding: 0 7px 0 0;
-  opacity: 0; transition: opacity .12s ease;
+  display: flex; align-items: center; gap: 2px; padding: 0 8px 0 0;
+  opacity: 0; transition: opacity 140ms ease-out;
 }
-#cudic-projects-dialog .cp-row:hover .cp-actions, #cudic-projects-dialog .cp-row:focus-within .cp-actions { opacity: 1; }
+#cudic-projects-dialog .cp-row:hover .cp-actions,
+#cudic-projects-dialog .cp-row:focus-within .cp-actions { opacity: 1; }
 #cudic-projects-dialog .cp-actions button {
   display: inline-flex; align-items: center; justify-content: center;
-  width: 27px; height: 27px; padding: 0;
-  border: 1px solid transparent; border-radius: 4px;
-  background: transparent; color: #8c919b; cursor: pointer;
+  width: 28px; height: 28px; padding: 0;
+  border: 1px solid transparent; border-radius: 6px;
+  background: none; color: var(--cp-ash); cursor: pointer;
+  transition: border-color 160ms ease-out, color 160ms ease-out;
 }
-#cudic-projects-dialog .cp-actions button:hover { border-color: #2f3540; background: #1c1f26; color: #f7f5ec; }
+#cudic-projects-dialog .cp-actions button:hover { border-color: #4a4a4a; color: var(--cp-white); }
 #cudic-projects-dialog .cp-actions button:disabled { opacity: .4; cursor: default; }
-#cudic-projects-dialog .cp-rename { display: flex; align-items: center; gap: 5px; min-width: 0; }
+
+/* rename — an input and two buttons, no orange (the current row owns it) */
+#cudic-projects-dialog .cp-rename { display: flex; align-items: center; gap: 6px; width: 100%; min-width: 0; }
 #cudic-projects-dialog .cp-rename input {
-  width: 100%; min-width: 0; height: 27px; padding: 0 7px;
-  border: 1px solid #4a5260; border-radius: 4px;
-  outline: 0; background: #0d0f13; color: #f7f5ec;
-  font: 500 12px/1 "Geist", system-ui, sans-serif;
+  flex: 1; min-width: 0; height: 30px; padding: 0 9px;
+  border: 1px solid var(--cp-line); border-radius: 6px;
+  outline: 0; background: #262626; color: var(--cp-white);
+  font: 400 13px/1 "Geist", system-ui, sans-serif;
 }
-#cudic-projects-dialog .cp-rename input:focus { border-color: #b8f23a; }
+#cudic-projects-dialog .cp-rename input:focus {
+  border-color: rgba(255, 140, 26, .6);
+  box-shadow: 0 0 0 2px rgba(255, 140, 26, .16);
+}
 #cudic-projects-dialog .cp-rename button {
-  height: 27px; flex: 0 0 auto; padding: 0 8px;
-  border: 1px solid #3a404b; border-radius: 4px;
-  background: transparent; color: #f7f5ec; cursor: pointer;
-  font: 600 9px/1 "Geist Mono", ui-monospace, monospace;
-  letter-spacing: .04em; text-transform: uppercase;
+  height: 30px; flex: 0 0 auto; padding: 0 10px;
+  border-radius: 6px; cursor: pointer;
+  font: 500 12px/1 "Geist", system-ui, sans-serif; letter-spacing: -.01em;
 }
-#cudic-projects-dialog .cp-rename .cp-rename-save { border-color: #b8f23a; background: #b8f23a; color: #0d0e10; }
+#cudic-projects-dialog .cp-rename-save { border: 1px solid var(--cp-raised); background: var(--cp-raised); color: var(--cp-white); }
+#cudic-projects-dialog .cp-rename-save:hover { border-color: #4a4a4a; }
+#cudic-projects-dialog .cp-rename-cancel { border: 1px solid var(--cp-line); background: transparent; color: var(--cp-ash); }
+#cudic-projects-dialog .cp-rename-cancel:hover { background: var(--cp-raised); color: var(--cp-white); }
 #cudic-projects-dialog .cp-rename button:disabled { opacity: .5; cursor: default; }
-#cudic-projects-dialog .cp-state, #cudic-projects-dialog .cp-empty {
-  padding: 30px 22px; color: #8c919b; text-align: center; font-size: 12px;
+
+/* states — a sentence, then the one thing to press */
+#cudic-projects-dialog .cp-empty {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 34px 28px 38px; text-align: center;
 }
-#cudic-projects-dialog .cp-empty { display: flex; flex-direction: column; align-items: center; gap: 7px; }
-#cudic-projects-dialog .cp-empty strong { color: #f7f5ec; font-size: 13px; font-weight: 500; }
+#cudic-projects-dialog .cp-empty strong {
+  color: var(--cp-white); font-size: 16px; font-weight: 600; letter-spacing: -.02em;
+}
+#cudic-projects-dialog .cp-empty span {
+  margin-top: 6px; max-width: 32ch;
+  color: var(--cp-ash); font-size: 13px; line-height: 1.55; text-wrap: pretty;
+}
+#cudic-projects-dialog .cp-state { padding: 32px 20px; color: var(--cp-mute); text-align: center; font-size: 13px; }
 #cudic-projects-dialog .cp-cta {
   display: inline-flex; align-items: center; justify-content: center;
-  margin-top: 4px; padding: 6px 12px; border: 1px solid #b8f23a;
-  border-radius: 4px; background: #b8f23a; color: #0d0e10;
-  font: 600 10px/1.4 "Geist Mono", ui-monospace, monospace;
-  letter-spacing: .05em; text-decoration: none; text-transform: uppercase; cursor: pointer;
+  height: 32px; margin-top: 16px; padding: 0 14px;
+  border: 1px solid var(--cp-signal); border-radius: 6px;
+  background: var(--cp-signal); color: var(--cp-on-signal);
+  font: 500 13px/1 "Geist", system-ui, sans-serif; letter-spacing: -.01em;
+  text-decoration: none; cursor: pointer;
+  transition: background-color 160ms ease-out, border-color 160ms ease-out;
 }
-#cudic-projects-dialog .cp-cta:hover { background: #f7f5ec; border-color: #f7f5ec; }
+#cudic-projects-dialog .cp-cta:hover { background: var(--cp-signal-hover); border-color: var(--cp-signal-hover); }
 #cudic-projects-dialog .cp-retry {
-  margin-top: 4px; padding: 6px 12px; border: 1px solid #3a404b; border-radius: 4px;
-  background: transparent; color: #f7f5ec; font: inherit; font-size: 12px; cursor: pointer;
+  height: 32px; margin-top: 16px; padding: 0 12px;
+  border: 1px solid var(--cp-line); border-radius: 6px;
+  background: transparent; color: var(--cp-white); cursor: pointer;
+  font: 500 13px/1 "Geist", system-ui, sans-serif; letter-spacing: -.01em;
 }
-#cudic-projects-dialog .cp-retry:hover { border-color: #b8f23a; }
+#cudic-projects-dialog .cp-retry:hover { border-color: #4a4a4a; background: var(--cp-raised); }
+
+/* foot — where you are, what just happened, how many */
 #cudic-projects-dialog .cp-foot {
-  display: flex; align-items: center; gap: 8px; padding: 9px 16px;
-  border-top: 1px solid #262a33; background: #14161b;
-  color: #777b84; font: 400 10px/1.4 "Geist Mono", ui-monospace, monospace;
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 18px 10px; border-top: 1px solid var(--cp-line-soft);
 }
-#cudic-projects-dialog .cp-foot b { color: #b8f23a; font-weight: 500; }
+#cudic-projects-dialog .cp-who {
+  max-width: 40%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  color: var(--cp-ash); font: 400 12px/1.4 "Geist", system-ui, sans-serif;
+}
+#cudic-projects-dialog .cp-status {
+  flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  color: var(--cp-mute);
+  font: 400 11px/1.4 "Geist Mono", ui-monospace, monospace; letter-spacing: .04em;
+}
+#cudic-projects-dialog .cp-status.is-bad { color: var(--cp-white); }
+#cudic-projects-dialog .cp-count {
+  flex: 0 0 auto; color: var(--cp-mute);
+  font: 400 11px/1.4 "Geist Mono", ui-monospace, monospace;
+  letter-spacing: .1em; text-transform: uppercase;
+}
 @media (hover: none) {
   #cudic-projects-dialog .cp-actions { opacity: 1; }
-  #cudic-projects-dialog .cp-open { opacity: 1; }
 }
 `;
   document.head.appendChild(style);
@@ -231,18 +322,14 @@ function rowHtml(p: MineProject, base: string): string {
   const title = projectName(p);
   const current = p.id === getProjectId();
   const when = timeAgo(p.updated_at || p.created_at);
-  const meta = when ? 'Updated ' + when : 'Not saved yet';
+  // Status prints once. It used to sit in a pill and again in the same line.
+  const meta =
+    (p.published ? 'Published' : 'Draft') + ' · ' + (when ? 'Updated ' + when : 'Not saved yet');
   const thumb =
     '<span aria-hidden="true">' + esc(title.charAt(0).toUpperCase()) + '</span>' +
     (p.has_thumb
       ? '<img src="' + esc(base + '/api/games/' + encodeURIComponent(p.id) + '/thumbnail') + '" alt="" loading="lazy">'
       : '');
-  const state =
-    '<span class="cp-tail">' + (current
-      ? '<span class="cp-current">' + icon('check', 12, 2.2) + 'Current</span>'
-      : '<span class="cp-pill ' + (p.published ? 'pub' : 'draft') + '">' + (p.published ? 'Published' : 'Draft') + '</span>' +
-        '<span class="cp-open">Open</span>') +
-    '</span>';
   return (
     '<div class="cp-row' + (current ? ' is-current' : '') + '" data-project-id="' + esc(p.id) + '">' +
       '<button type="button" class="cp-hit" data-act="open"' +
@@ -250,8 +337,8 @@ function rowHtml(p: MineProject, base: string): string {
       ' aria-label="' + (current ? 'Current project: ' : 'Open ') + esc(title) + '">' +
         '<span class="cp-thumb">' + thumb + '</span>' +
         '<span class="cp-copy"><span class="cp-name">' + esc(title) + '</span>' +
-        '<span class="cp-meta">' + esc(meta) + ' · ' + (p.published ? 'Published' : 'Draft') + '</span></span>' +
-        state +
+        '<span class="cp-meta">' + esc(meta) + '</span></span>' +
+        (current ? '<span class="cp-flag">Current</span>' : '') +
       '</button>' +
       '<span class="cp-actions">' +
         '<button type="button" data-act="rename" title="Rename project" aria-label="Rename ' + esc(title) + '">' +
@@ -263,8 +350,31 @@ function rowHtml(p: MineProject, base: string): string {
   );
 }
 
+/** Signed out: one sentence and the one thing to press. */
+function signInState(): string {
+  // A same-tab hop to /login would throw away the project Studio has open, so
+  // the sign-in page opens beside this one; the storage listener refills the list.
+  return (
+    '<div class="cp-empty"><strong>Sign in to switch projects</strong>' +
+    '<span>Your projects are tied to your Cudic account. Sign in in a new tab and they show up here.</span>' +
+    '<a class="cp-cta" href="/login" target="_blank" rel="noopener">Sign in</a></div>'
+  );
+}
+
 function setFooter(text: string): void {
   if (countEl != null) countEl.textContent = text;
+}
+
+/**
+ * The footer's middle line: what just happened.
+ *
+ * It used to be written into the count, so one rename replaced "6 projects"
+ * with a sentence. Failures go white — orange means pressable, not wrong.
+ */
+function setStatus(text: string, bad = false): void {
+  if (statusEl == null) return;
+  statusEl.textContent = text;
+  statusEl.classList.toggle('is-bad', bad);
 }
 
 function paintList(): void {
@@ -272,7 +382,7 @@ function paintList(): void {
   const q = (searchEl?.value || '').trim().toLowerCase();
   if (projects.length === 0) {
     listEl.innerHTML =
-      '<div class="cp-empty"><strong>No projects yet.</strong>' +
+      '<div class="cp-empty"><strong>No projects yet</strong>' +
       '<span>Start from a template and it will show up here.</span>' +
       '<button type="button" class="cp-cta" data-act="new">New project</button></div>';
     setFooter('0 projects');
@@ -301,16 +411,14 @@ async function loadProjects(): Promise<void> {
   projects = [];
   showState('<div class="cp-state">Loading your projects…</div>');
   setFooter('Loading…');
+  setStatus('');
 
   const token = await liveToken();
   if (run !== loadRun) return;
   if (token == null) {
-    showState(
-      '<div class="cp-empty"><strong>Sign in to switch projects.</strong>' +
-      '<span>Your projects are tied to your Cudic account.</span>' +
-      '<a class="cp-cta" href="/login">Sign in</a></div>'
-    );
-    setFooter('Signed out');
+    showState(signInState());
+    setFooter('—');
+    setStatus('Signed out');
     return;
   }
 
@@ -323,12 +431,9 @@ async function loadProjects(): Promise<void> {
     });
     if (run !== loadRun) return;
     if (res.status === 401) {
-      showState(
-        '<div class="cp-empty"><strong>Sign in to switch projects.</strong>' +
-        '<span>Your projects are tied to your Cudic account.</span>' +
-        '<a class="cp-cta" href="/login">Sign in</a></div>'
-      );
-      setFooter('Signed out');
+      showState(signInState());
+      setFooter('—');
+      setStatus('Signed out');
       return;
     }
     if (!res.ok) throw new Error('Projects request failed (' + res.status + ').');
@@ -342,11 +447,12 @@ async function loadProjects(): Promise<void> {
   } catch (e) {
     if (run !== loadRun) return;
     showState(
-      '<div class="cp-empty"><strong>Couldn’t load your projects.</strong>' +
+      '<div class="cp-empty"><strong>Couldn’t load your projects</strong>' +
       '<span>' + esc((e as Error).message || 'Check your connection and try again.') + '</span>' +
       '<button type="button" class="cp-retry" id="cpRetry">Try again</button></div>'
     );
-    setFooter('Load failed');
+    setFooter('—');
+    setStatus('Load failed', true);
     listEl.querySelector('#cpRetry')?.addEventListener('click', () => void loadProjects());
   }
 }
@@ -374,7 +480,7 @@ async function saveOpenProject(): Promise<boolean> {
 
 async function startNewProject(): Promise<void> {
   if (!(await saveOpenProject())) {
-    setFooter('Save failed — staying on the current project');
+    setStatus('Save failed — staying on the current project', true);
     return;
   }
   dialogEl?.close();
@@ -384,7 +490,7 @@ async function startNewProject(): Promise<void> {
 async function renameProject(p: MineProject, title: string): Promise<boolean> {
   const token = await liveToken();
   if (token == null) {
-    setFooter('Sign in to rename projects.');
+    setStatus('Sign in to rename projects', true);
     return false;
   }
   try {
@@ -400,7 +506,7 @@ async function renameProject(p: MineProject, title: string): Promise<boolean> {
     if (p.id === getProjectId()) setProjectTitle(p.title);
     return true;
   } catch (e) {
-    setFooter('Rename failed: ' + ((e as Error).message || 'try again.'));
+    setStatus('Rename failed: ' + ((e as Error).message || 'try again'), true);
     return false;
   }
 }
@@ -415,6 +521,7 @@ function beginRename(row: HTMLElement, p: MineProject): void {
   // are not nested inside a button, which browsers treat as invalid markup.
   const form = document.createElement('div');
   form.className = 'cp-hit cp-hit-editing';
+  row.classList.add('is-editing');
   while (hit.firstChild != null) form.appendChild(hit.firstChild);
   hit.replaceWith(form);
   const copy = form.querySelector('.cp-copy');
@@ -456,10 +563,10 @@ function beginRename(row: HTMLElement, p: MineProject): void {
     if (await renameProject(p, next)) {
       paintList();
       if (p.id === getProjectId()) {
-        const currentLabel = dialogEl?.querySelector<HTMLElement>('.cp-foot b');
+        const currentLabel = dialogEl?.querySelector<HTMLElement>('.cp-who');
         if (currentLabel != null) currentLabel.textContent = p.title || next;
       }
-      setFooter('Renamed to “' + next + '”.');
+      setStatus('Renamed to “' + next + '”');
       return;
     }
     input.disabled = false;
@@ -490,16 +597,16 @@ async function duplicateProject(row: HTMLElement, p: MineProject): Promise<void>
   if (row.classList.contains('is-busy')) return;
   const token = await liveToken();
   if (token == null) {
-    setFooter('Sign in to duplicate projects.');
+    setStatus('Sign in to duplicate projects', true);
     return;
   }
   if (p.id === getProjectId() && !(await saveOpenProject())) {
-    setFooter('Save failed — nothing was duplicated');
+    setStatus('Save failed — nothing was duplicated', true);
     return;
   }
 
   setRowBusy(row, true);
-  setFooter('Duplicating “' + projectName(p) + '”…');
+  setStatus('Duplicating “' + projectName(p) + '”…');
   try {
     const base = await apiBase();
     const res = await fetch(base + '/api/games/' + encodeURIComponent(p.id) + '/fork', {
@@ -525,16 +632,16 @@ async function duplicateProject(row: HTMLElement, p: MineProject): Promise<void>
     await loadProjects();
     if (dialogEl != null) {
       const listed = projects.some((project) => project.id === d.game?.id);
-      setFooter(
+      setStatus(
         listed
-          ? 'Duplicated — “' + (named ? copyTitle : projectName(p) + ' (fork)') + '” is ready to open.'
-          : 'Duplicated — refresh the list to see the copy.'
+          ? 'Duplicated — “' + (named ? copyTitle : projectName(p) + ' (fork)') + '” is ready to open'
+          : 'Duplicated — refresh the list to see the copy'
       );
     }
   } catch (e) {
     if (dialogEl != null) {
       setRowBusy(row, false);
-      setFooter('Duplicate failed: ' + ((e as Error).message || 'try again.'));
+      setStatus('Duplicate failed: ' + ((e as Error).message || 'try again'), true);
     }
   }
 }
@@ -545,15 +652,12 @@ async function chooseProject(row: HTMLElement, p: MineProject): Promise<void> {
     return;
   }
 
-  const open = row.querySelector('.cp-open');
   setRowBusy(row, true);
-  if (open != null) open.textContent = 'Saving…';
-  setFooter(READ_ONLY ? 'Opening…' : 'Saving the current project…');
+  setStatus(READ_ONLY ? 'Opening…' : 'Saving the current project…');
 
   if (!(await saveOpenProject())) {
     setRowBusy(row, false);
-    if (open != null) open.textContent = 'Open';
-    setFooter('Save failed — staying on the current project');
+    setStatus('Save failed — staying on the current project', true);
     return;
   }
 
@@ -574,38 +678,50 @@ export function openProjectPicker(): void {
   const current = getProjectTitle();
   dlg.innerHTML =
     '<div class="cp-head">' +
-      '<div class="cp-kicker">Cudic Studio</div>' +
+      '<div class="cp-top"><span class="cp-kicker">Cudic Studio</span>' +
+        '<button type="button" class="cp-close" id="cpClose" title="Close" aria-label="Close project picker">' +
+        icon('x', 16, 1.8) + '</button></div>' +
       '<div class="cp-title-row"><h2 id="cudic-projects-title">Your projects</h2>' +
-      '<button type="button" class="cp-new" id="cpNew">' + icon('plus', 13, 1.8) + '<span>New project</span></button>' +
-      '<button type="button" class="cp-close" id="cpClose" title="Close" aria-label="Close project picker">' +
-      icon('x', 16, 1.8) + '</button></div>' +
+        '<button type="button" class="cp-new" id="cpNew">' + icon('plus', 15, 1.8) +
+        '<span>New project</span></button></div>' +
       '<p class="cp-sub">Open another project, start a new one, or manage a copy. ' +
       (READ_ONLY ? 'This view is read-only.' : 'Studio saves the open one first.') + '</p>' +
+      '<label class="cp-search">' + icon('search', 15, 1.8) +
+        '<input type="search" placeholder="Filter projects" aria-label="Filter projects" autocomplete="off"></label>' +
     '</div>' +
-    '<label class="cp-search">' + icon('search', 14, 1.8) +
-      '<input type="search" placeholder="Filter projects" aria-label="Filter projects" autocomplete="off"></label>' +
     '<div class="cp-list" aria-live="polite"></div>' +
-    '<div class="cp-foot"><b>' + esc(current) + '</b><span>· ' +
-      (READ_ONLY ? 'read-only view' : 'saved before switching') +
-      '</span><span style="flex:1"></span><span id="cpCount">Loading…</span></div>';
+    '<div class="cp-foot"><span class="cp-who">' + esc(current) + '</span>' +
+      '<span class="cp-status" id="cpStatus"></span>' +
+      '<span class="cp-count" id="cpCount">Loading…</span></div>';
 
   document.body.appendChild(dlg);
   dialogEl = dlg;
   listEl = dlg.querySelector('.cp-list');
   searchEl = dlg.querySelector('.cp-search input');
   countEl = dlg.querySelector('#cpCount');
+  statusEl = dlg.querySelector('#cpStatus');
 
   dlg.querySelector('#cpClose')?.addEventListener('click', () => dlg.close());
   dlg.querySelector('#cpNew')?.addEventListener('click', () => void startNewProject());
   dlg.addEventListener('click', (ev) => {
     if (ev.target === dlg) dlg.close();
   });
+  // Signing in happens in the tab the CTA opened, which writes the session key
+  // to localStorage — watch it so this dialog fills itself in.
+  const onStorage = (ev: StorageEvent): void => {
+    if (ev.key != null && ev.key.startsWith('sb-') && ev.key.endsWith('-auth-token')) {
+      void loadProjects();
+    }
+  };
+  window.addEventListener('storage', onStorage);
   dlg.addEventListener('close', () => {
+    window.removeEventListener('storage', onStorage);
     dlg.remove();
     if (dialogEl === dlg) dialogEl = null;
     listEl = null;
     searchEl = null;
     countEl = null;
+    statusEl = null;
     projects = [];
   });
   searchEl?.addEventListener('input', paintList);
