@@ -83,7 +83,7 @@ html.glass-on .preview-card { background-color: color-mix(in srgb, var(--panel) 
 .cz-card .sub { color: var(--text-tertiary); font-size: 0.76rem; margin-bottom: 12px; }
 .cz-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid var(--line); font-size: 0.82rem; }
 .cz-row:first-of-type { border-top: 0; }
-.cz-row label { color: var(--text-secondary); }
+.cz-row label { color: var(--text-secondary); word-break: keep-all; overflow-wrap: anywhere; flex: 0 0 auto; max-width: 46%; }
 .cz-row input[type="range"] { width: 130px; }
 .cz-card input[type="text"], .cz-card input[type="url"], .cz-card input[type="number"],
 .cz-card select, .cz-card textarea {

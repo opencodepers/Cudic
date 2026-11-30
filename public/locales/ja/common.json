@@ -50,5 +50,17 @@
   "gallery.sortTrending": "人気",
   "gallery.sortMostPlayed": "プレイ数",
   "gallery.sortOldest": "古い順",
-  "gallery.sortAZ": "A–Z"
+  "gallery.sortAZ": "A–Z",
+  "doc.onThisPage": "このページ",
+  "doc.back": "戻る",
+  "consent.title": "Cookie の選択",
+  "consent.body": "Cookie はログイン状態と設定を保持します。分析と広告は同意した場合のみ動作します。",
+  "consent.bodyAds": "Cookie はログイン状態と設定を保持します。広告は同意した場合のみ動作します。",
+  "consent.privacy": "プライバシーポリシー",
+  "consent.accept": "すべて同意",
+  "consent.reject": "すべて拒否",
+  "consent.close": "閉じる",
+  "consent.statusOn": "広告は現在オンです。",
+  "consent.statusOff": "広告は現在オフです。",
+  "ad.label": "広告"
 }

@@ -50,5 +50,17 @@
   "gallery.sortTrending": "Tendencias",
   "gallery.sortMostPlayed": "Más jugados",
   "gallery.sortOldest": "Más antiguos",
-  "gallery.sortAZ": "A–Z"
+  "gallery.sortAZ": "A–Z",
+  "doc.onThisPage": "En esta página",
+  "doc.back": "Atrás",
+  "consent.title": "Tu elección de cookies",
+  "consent.body": "Las cookies te mantienen conectado y recuerdan tus ajustes. La analítica y los anuncios solo se activan si aceptas.",
+  "consent.bodyAds": "Las cookies te mantienen conectado y recuerdan tus ajustes. Los anuncios solo se activan si aceptas.",
+  "consent.privacy": "Política de privacidad",
+  "consent.accept": "Aceptar todo",
+  "consent.reject": "Rechazar todo",
+  "consent.close": "Cerrar",
+  "consent.statusOn": "La publicidad está activada.",
+  "consent.statusOff": "La publicidad está desactivada.",
+  "ad.label": "Publicidad"
 }

@@ -1,0 +1,22 @@
+{
+  "updlog.bodyPh": "Wat er veranderd is, in gewone woorden.",
+  "updlog.empty": "Nog niets geplaatst.",
+  "updlog.failed": "Mislukt.",
+  "updlog.formH": "Update plaatsen (alleen moderators)",
+  "updlog.h1": "Wijzigingslog",
+  "updlog.kindChange": "Wijziging",
+  "updlog.kindFeature": "Functie",
+  "updlog.kindFix": "Fix",
+  "updlog.kindImprovement": "Verbetering",
+  "updlog.loadError": "De log kon niet geladen worden.",
+  "updlog.note": "Automatisch bijwerken: voeg een GitHub-webhook toe (Payload-URL <code>https://glox-o7rr.onrender.com/api/webhooks/github</code>, content type JSON, secret = omgevingsvariabele <code>GITHUB_WEBHOOK_SECRET</code>, event: push) en elke volgende push plaatst zichzelf. Of gebruik <em>Synchroniseren met GitHub</em> om de laatste 100 commits op verzoek op te halen. Het werkt tokenloos op de publieke repo; GitHub koppelen (of <code>GITHUB_PAT</code> instellen) verhoogt de limiet.",
+  "updlog.pageTitle": "Cudic — Wijzigingslog",
+  "updlog.post": "Plaatsen",
+  "updlog.posted": "Geplaatst.",
+  "updlog.sub": "Wat er nieuw is in Cudic — functies, fixes en verbeteringen. Het publiceert zichzelf; moderators voegen items toe zodra ze verschijnen. <a href='/updlog.xml' style='color:var(--signal);font-weight:600'>Abonneren (RSS)</a>",
+  "updlog.sync": "Synchroniseren met GitHub",
+  "updlog.synced": "Gesynchroniseerd — {n} nieuwe items ({m} opgehaald).",
+  "updlog.syncing": "Synchroniseren…",
+  "updlog.team": "team",
+  "updlog.titlePh": "Titel (kort)"
+}

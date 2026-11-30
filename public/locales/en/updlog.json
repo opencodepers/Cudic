@@ -1,0 +1,22 @@
+{
+  "updlog.bodyPh": "What changed, in plain words.",
+  "updlog.empty": "Nothing posted yet.",
+  "updlog.failed": "Failed.",
+  "updlog.formH": "Post an update (moderators only)",
+  "updlog.h1": "Update log",
+  "updlog.kindChange": "Change",
+  "updlog.kindFeature": "Feature",
+  "updlog.kindFix": "Fix",
+  "updlog.kindImprovement": "Improvement",
+  "updlog.loadError": "Could not load the log.",
+  "updlog.note": "Auto-update: add a GitHub webhook (Payload URL <code>https://glox-o7rr.onrender.com/api/webhooks/github</code>, content type JSON, secret = <code>GITHUB_WEBHOOK_SECRET</code> env var, event: push) and every future push posts itself. Or use <em>Sync from GitHub</em> to pull the latest 100 commits on demand. It works tokenless on the public repo; connecting GitHub (or setting <code>GITHUB_PAT</code>) raises the rate limit.",
+  "updlog.pageTitle": "Cudic — Update log",
+  "updlog.post": "Post",
+  "updlog.posted": "Posted.",
+  "updlog.sub": "What's new in Cudic — features, fixes, and improvements. Posts itself; moderators add entries as they ship. <a href='/updlog.xml' style='color:var(--signal);font-weight:600'>Subscribe (RSS)</a>",
+  "updlog.sync": "Sync from GitHub",
+  "updlog.synced": "Synced — {n} new entries ({m} fetched).",
+  "updlog.syncing": "Syncing…",
+  "updlog.team": "team",
+  "updlog.titlePh": "Title (short)"
+}

@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-i18n-ns="search" data-i18n-page-title="search.pageTitle">
 <head>
 <meta name="color-scheme" content="light dark">
-  <script src="/consent.js?v=3"></script>
+  <script src="/consent.js?v=4"></script>
   <script>try{if(localStorage.getItem('glox_theme')!=='light')document.documentElement.dataset.theme='dark';}catch(e){}try{var _cudicScheme=document.querySelector('meta[name="color-scheme"]');if(_cudicScheme)_cudicScheme.setAttribute('content',document.documentElement.dataset.theme==='light'?'light':'dark');}catch(e){}</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -19,32 +19,33 @@
 <div class="page-panel"><div class="hub-layout"><main class="hub-scroll">
   <div class="hub-head">
     <div>
-      <h1>Search</h1>
-      <p>Only what you can already open: your DMs, your channels, public servers and published games.</p>
+      <h1 data-i18n="search.title">Search</h1>
+      <p data-i18n="search.sub">Only what you can already open: your DMs, your channels, public servers and published games.</p>
     </div>
   </div>
   <form class="sr-box" id="srForm" role="search">
-    <input type="search" id="srInput" placeholder="Search messages, people, servers, games" aria-label="Search Cudic" autocomplete="off" maxlength="60" autofocus>
-    <button class="hub-btn primary" type="submit">Search</button>
+    <input type="search" id="srInput" placeholder="Search messages, people, servers, games" data-i18n-ph="search.ph" aria-label="Search Cudic" data-i18n-aria="search.aria" autocomplete="off" maxlength="60" autofocus>
+    <button class="hub-btn primary" type="submit" data-i18n="search.button">Search</button>
   </form>
-  <div class="sr-tabs" role="tablist" aria-label="Result type">
-    <button class="sr-tab" data-kind="all" aria-selected="true" role="tab">All</button>
-    <button class="sr-tab" data-kind="messages" aria-selected="false" role="tab">Messages</button>
-    <button class="sr-tab" data-kind="people" aria-selected="false" role="tab">People</button>
-    <button class="sr-tab" data-kind="servers" aria-selected="false" role="tab">Servers</button>
-    <button class="sr-tab" data-kind="games" aria-selected="false" role="tab">Games</button>
+  <div class="sr-tabs" role="tablist" aria-label="Result type" data-i18n-aria="search.resultType">
+    <button class="sr-tab" data-kind="all" aria-selected="true" role="tab" data-i18n="search.all">All</button>
+    <button class="sr-tab" data-kind="messages" aria-selected="false" role="tab" data-i18n="search.messages">Messages</button>
+    <button class="sr-tab" data-kind="people" aria-selected="false" role="tab" data-i18n="search.people">People</button>
+    <button class="sr-tab" data-kind="servers" aria-selected="false" role="tab" data-i18n="search.servers">Servers</button>
+    <button class="sr-tab" data-kind="games" aria-selected="false" role="tab" data-i18n="search.games">Games</button>
   </div>
   <p class="hub-err" id="srErr" role="status" aria-live="polite"></p>
-  <div id="srResults"><p class="hub-empty">Type two characters or more.</p></div>
+  <div id="srResults"><p class="hub-empty" data-i18n="search.hint">Type two characters or more.</p></div>
 </main></div></div>
 <script src="/config.js"></script>
 <script src="/auth.js"></script>
-<script src="/i18n.js?v=2"></script>
-<script src="/sidebar.js?v=38"></script>
+<script src="/i18n.js?v=4"></script>
+<script src="/sidebar.js?v=39"></script>
 <script src="/hub-common.js?v=1"></script>
 <script>
 (function () {
   var esc = hub.esc;
+  function tt(k, vars) { try { return (window.CudicI18n ? window.CudicI18n.t(k, vars) : k); } catch (e) { return k; } }
   var input = document.getElementById('srInput');
   var out = document.getElementById('srResults');
   var err = document.getElementById('srErr');
@@ -61,35 +62,35 @@
     var r = (data && data.results) || {};
     var groups = [];
     if ((r.messages || []).length) {
-      groups.push('<div class="sr-group"><h2>Messages · ' + r.messages.length + '</h2>'
+      groups.push('<div class="sr-group"><h2>' + esc(tt('search.groupMessages', { n: r.messages.length })) + '</h2>'
         + r.messages.map(function (m) {
-          return hit(m.href, m.display_name, m.text, (m.kind === 'dm' ? 'Direct message' : 'Channel') + ' · ' + hub.when(m.created_at));
+          return hit(m.href, m.display_name, m.text, tt(m.kind === 'dm' ? 'search.dm' : 'search.channel') + ' · ' + hub.when(m.created_at));
         }).join('') + '</div>');
     }
     if ((r.people || []).length) {
-      groups.push('<div class="sr-group"><h2>People · ' + r.people.length + '</h2>'
+      groups.push('<div class="sr-group"><h2>' + esc(tt('search.groupPeople', { n: r.people.length })) + '</h2>'
         + r.people.map(function (p) {
           return hit(p.href, p.display_name, p.bio || '', p.user_id ? '#' + p.user_id : '');
         }).join('') + '</div>');
     }
     if ((r.servers || []).length) {
-      groups.push('<div class="sr-group"><h2>Servers · ' + r.servers.length + '</h2>'
+      groups.push('<div class="sr-group"><h2>' + esc(tt('search.groupServers', { n: r.servers.length })) + '</h2>'
         + r.servers.map(function (s) {
-          return hit(s.href, s.name, s.description || '', s.visibility === 'private' ? 'Private' : 'Public server');
+          return hit(s.href, s.name, s.description || '', tt(s.visibility === 'private' ? 'search.private' : 'search.public'));
         }).join('') + '</div>');
     }
     if ((r.games || []).length) {
-      groups.push('<div class="sr-group"><h2>Games · ' + r.games.length + '</h2>'
+      groups.push('<div class="sr-group"><h2>' + esc(tt('search.groupGames', { n: r.games.length })) + '</h2>'
         + r.games.map(function (g) {
-          return hit(g.href, g.title, g.blurb || '', g.creator + ' · ' + (g.play_count || 0) + ' plays');
+          return hit(g.href, g.title, g.blurb || '', g.creator + ' · ' + tt('search.plays', { n: g.play_count || 0 }));
         }).join('') + '</div>');
     }
-    out.innerHTML = groups.length ? groups.join('') : '<p class="hub-empty">Nothing matched “' + esc(data.q) + '”.</p>';
+    out.innerHTML = groups.length ? groups.join('') : '<p class="hub-empty">' + esc(tt('search.noMatch', { q: data.q })) + '</p>';
   }
 
   function run() {
     var q = input.value.trim();
-    if (q.length < 2) { out.innerHTML = '<p class="hub-empty">Type two characters or more.</p>'; err.textContent = ''; return; }
+    if (q.length < 2) { out.innerHTML = '<p class="hub-empty">' + esc(tt('search.hint')) + '</p>'; err.textContent = ''; return; }
     var seq = ++state.seq;
     err.textContent = '';
     var url = '/api/search/all?q=' + encodeURIComponent(q) + (state.kind === 'all' ? '' : '&kind=' + encodeURIComponent(state.kind));
@@ -100,7 +101,7 @@
     }).catch(function (e) {
       if (seq !== state.seq || e.message === 'Signed out') return;
       err.textContent = e.message;
-      out.innerHTML = '<p class="hub-empty">Could not search right now.</p>';
+      out.innerHTML = '<p class="hub-empty">' + esc(tt('search.error')) + '</p>';
     });
   }
 
@@ -119,7 +120,14 @@
   });
 
   var initial = new URLSearchParams(location.search).get('q');
-  if (initial && initial.trim().length >= 2) { input.value = initial.trim(); run(); }
+  var started = false;
+  function boot() {
+    if (started) return;
+    started = true;
+    if (initial && initial.trim().length >= 2) { input.value = initial.trim(); run(); }
+  }
+  document.addEventListener('cudic:lang', function () { if (started) run(); });
+  if (window.CudicI18n && CudicI18n.ready) { CudicI18n.ready().then(boot); } else { boot(); }
 })();
 </script>
 </body>

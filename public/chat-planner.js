@@ -7,6 +7,7 @@
  */
 (function () {
   var panel = null, token = null, open = false, cols = [], items = [];
+  function tt(k, vars) { try { return window.CudicI18n ? CudicI18n.t(k, vars) : k; } catch (e) { return k; } }
   var openCol = null;
   function cur() { return window.current || null; }
   function apiHost() { return (typeof WS_URL !== 'undefined' && WS_URL) ? WS_URL.replace(/^wss?:\/\//, 'https://') : ''; }
@@ -29,7 +30,7 @@
     opts.headers = Object.assign({ 'Authorization': 'Bearer ' + token }, opts.headers || {});
     var r = await fetch(apiHost() + path, opts);
     var d = await r.json().catch(function () { return {}; });
-    if (!r.ok) throw new Error((d && d.text) || (d && d.error) || 'Request failed.');
+    if (!r.ok) throw new Error((d && d.text) || (d && d.error) || tt('plan.requestFailed'));
     return d;
   }
   function say(text) { if (typeof window.addSystemMessage === 'function') window.addSystemMessage(text); }
@@ -39,20 +40,20 @@
     var c = cur();
     var server = c && c.kind !== 'dm' && c.server_id;
     var html = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">'
-      + '<b style="font-family:var(--font-head);font-size:0.9rem">Plan</b>'
-      + '<button type="button" data-cp="close" style="padding:3px 8px;border:1px solid var(--line);border-radius:4px;background:var(--panel-raised);color:var(--text-primary);cursor:pointer;font-size:0.72rem">Close</button></div>';
+      + '<b style="font-family:var(--font-head);font-size:0.9rem">' + esc(tt('plan.panelTitle')) + '</b>'
+      + '<button type="button" data-cp="close" style="padding:3px 8px;border:1px solid var(--line);border-radius:4px;background:var(--panel-raised);color:var(--text-primary);cursor:pointer;font-size:0.72rem">' + esc(tt('plan.close')) + '</button></div>';
     html += '<div style="border-top:1px solid var(--line);padding-top:7px;margin-bottom:8px">'
-      + '<div style="font-size:0.74rem;color:var(--text-tertiary);margin-bottom:3px">Schedule a message</div>'
-      + '<textarea id="cpText" maxlength="2000" rows="2" placeholder="' + (c ? 'Message ' + esc(c.display) : 'Open a conversation first') + '" style="width:100%;box-sizing:border-box;background:var(--panel-raised);border:1px solid var(--line);border-radius:4px;color:var(--text-primary);font:inherit;font-size:0.8rem;padding:6px 8px"></textarea>'
+      + '<div style="font-size:0.74rem;color:var(--text-tertiary);margin-bottom:3px">' + esc(tt('plan.scheduleMessage')) + '</div>'
+      + '<textarea id="cpText" maxlength="2000" rows="2" placeholder="' + (c ? esc(tt('plan.messagePh', { name: c.display })) : esc(tt('plan.openFirst'))) + '" style="width:100%;box-sizing:border-box;background:var(--panel-raised);border:1px solid var(--line);border-radius:4px;color:var(--text-primary);font:inherit;font-size:0.8rem;padding:6px 8px"></textarea>'
       + '<div style="display:flex;gap:5px;align-items:center;margin-top:4px;flex-wrap:wrap">'
-      + '<label style="font-size:0.74rem">in <input id="cpMins" type="number" min="1" max="43200" value="60" style="width:64px;padding:3px 5px;border:1px solid var(--line);border-radius:4px;background:var(--panel-raised);color:var(--text-primary);font:inherit"> min</label>'
-      + (server ? '<label style="font-size:0.74rem"><input id="cpAnnounce" type="checkbox"> announcement (owner)</label>' : '')
-      + '<button type="button" data-cp="schedule" style="padding:3px 9px;font-size:0.74rem">Schedule</button></div>'
+      + '<label style="font-size:0.74rem">' + esc(tt('plan.in')) + ' <input id="cpMins" type="number" min="1" max="43200" value="60" style="width:64px;padding:3px 5px;border:1px solid var(--line);border-radius:4px;background:var(--panel-raised);color:var(--text-primary);font:inherit"> ' + esc(tt('plan.minutesShort')) + '</label>'
+      + (server ? '<label style="font-size:0.74rem"><input id="cpAnnounce" type="checkbox"> ' + esc(tt('plan.announcement')) + '</label>' : '')
+      + '<button type="button" data-cp="schedule" style="padding:3px 9px;font-size:0.74rem">' + esc(tt('plan.schedule')) + '</button></div>'
       + '<div id="cpScheduled" style="font-size:0.74rem;color:var(--text-secondary);margin-top:5px"></div></div>';
     html += '<div style="border-top:1px solid var(--line);padding-top:7px">'
-      + '<div style="font-size:0.74rem;color:var(--text-tertiary);margin-bottom:3px">Collections</div>'
-      + '<div style="display:flex;gap:4px;margin-bottom:4px"><input id="cpColName" maxlength="32" placeholder="New collection" style="flex:1;padding:4px 6px;border:1px solid var(--line);border-radius:4px;background:var(--panel-raised);color:var(--text-primary);font:inherit;font-size:0.76rem">'
-      + '<button type="button" data-cp="colnew" style="padding:3px 8px;font-size:0.74rem">Add</button></div>'
+      + '<div style="font-size:0.74rem;color:var(--text-tertiary);margin-bottom:3px">' + esc(tt('plan.collections')) + '</div>'
+      + '<div style="display:flex;gap:4px;margin-bottom:4px"><input id="cpColName" maxlength="32" placeholder="' + esc(tt('plan.newCollectionPh')) + '" style="flex:1;padding:4px 6px;border:1px solid var(--line);border-radius:4px;background:var(--panel-raised);color:var(--text-primary);font:inherit;font-size:0.76rem">'
+      + '<button type="button" data-cp="colnew" style="padding:3px 8px;font-size:0.74rem">' + esc(tt('plan.add')) + '</button></div>'
       + '<div id="cpCols" style="display:flex;flex-wrap:wrap;gap:4px"></div>'
       + '<div id="cpColItems" style="font-size:0.74rem;color:var(--text-secondary);margin-top:4px"></div></div>';
     html += '<div id="cpStatus" style="font-size:0.74rem;color:var(--text-tertiary);margin-top:6px"></div>';
@@ -69,8 +70,8 @@
     var text = (document.getElementById('cpText') || {}).value || '';
     var mins = parseInt((document.getElementById('cpMins') || {}).value || '0', 10);
     var ann = document.getElementById('cpAnnounce');
-    if (!c || !text.trim()) { return status('Message and open conversation required.', true); }
-    if (!(mins >= 1 && mins <= 43200)) { return status('Pick 1 to 43200 minutes.', true); }
+    if (!c || !text.trim()) { return status(tt('plan.needConv'), true); }
+    if (!(mins >= 1 && mins <= 43200)) { return status(tt('plan.pickMinutes'), true); }
     try {
       await req('/api/scheduled', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -80,7 +81,7 @@
         }),
       });
       document.getElementById('cpText').value = '';
-      status('Scheduled.');
+      status(tt('plan.scheduled'));
       loadScheduled();
     } catch (e) { status(e.message, true); }
   }
@@ -101,8 +102,8 @@
       box.innerHTML = rows.length ? rows.map(function (s) {
         return '<div style="display:flex;gap:5px;align-items:center;padding:2px 0"><span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'
           + esc(s.text).substring(0, 50) + ' · ' + esc(new Date(s.send_at).toLocaleString()) + '</span>'
-          + '<button type="button" data-cp-cancel="' + esc(s.id) + '" aria-label="Cancel scheduled message" style="background:none;border:0;color:var(--text-tertiary);cursor:pointer"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>';
-      }).join('') : '<div style="color:var(--text-tertiary)">Nothing scheduled.</div>';
+          + '<button type="button" data-cp-cancel="' + esc(s.id) + '" aria-label="' + esc(tt('plan.cancelAria')) + '" style="background:none;border:0;color:var(--text-tertiary);cursor:pointer"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>';
+      }).join('') : '<div style="color:var(--text-tertiary)">' + esc(tt('plan.nothingScheduled')) + '</div>';
       box.querySelectorAll('[data-cp-cancel]').forEach(function (b) {
         b.onclick = async function () {
           try { await req('/api/scheduled/' + b.getAttribute('data-cp-cancel'), { method: 'DELETE' }); loadScheduled(); }
@@ -127,8 +128,8 @@
       return '<span style="display:inline-flex;align-items:center;gap:1px">'
         + '<button type="button" data-cp-col="' + esc(c.id) + '" style="padding:3px 7px;font-size:0.73rem;border:1px solid var(--line);border-radius:4px;background:var(--panel-raised);color:var(--text-primary);cursor:pointer">'
         + esc(c.name) + ' ' + (c.count || 0) + '</button>'
-        + '<button type="button" data-cp-coldel="' + esc(c.id) + '" aria-label="Delete collection" style="background:none;border:0;color:var(--text-tertiary);cursor:pointer"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></span>';
-    }).join('') : '<span style="font-size:0.74rem;color:var(--text-tertiary)">No collections yet.</span>';
+        + '<button type="button" data-cp-coldel="' + esc(c.id) + '" aria-label="' + esc(tt('plan.deleteCollection')) + '" style="background:none;border:0;color:var(--text-tertiary);cursor:pointer"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></span>';
+    }).join('') : '<span style="font-size:0.74rem;color:var(--text-tertiary)">' + esc(tt('plan.noCollections')) + '</span>';
     box.querySelectorAll('[data-cp-col]').forEach(function (b) {
       b.onclick = function () { openCol = b.getAttribute('data-cp-col'); loadColItems(); };
     });
@@ -161,8 +162,8 @@
       items = d.items || [];
       box.innerHTML = items.length ? items.map(function (i) {
         return '<div style="display:flex;gap:4px;padding:2px 0"><span style="flex:1"><b>' + esc(i.display_name) + '</b>: ' + esc(i.text).substring(0, 70) + '</span>'
-          + '<button type="button" data-cp-itemdel="' + esc(i.message_id) + '" aria-label="Remove saved message" style="background:none;border:0;color:var(--text-tertiary);cursor:pointer"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>';
-      }).join('') : '<div style="color:var(--text-tertiary)">Empty — use Collect on a message.</div>';
+          + '<button type="button" data-cp-itemdel="' + esc(i.message_id) + '" aria-label="' + esc(tt('plan.removeSaved')) + '" style="background:none;border:0;color:var(--text-tertiary);cursor:pointer"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>';
+      }).join('') : '<div style="color:var(--text-tertiary)">' + esc(tt('plan.emptyCollection')) + '</div>';
       box.querySelectorAll('[data-cp-itemdel]').forEach(function (b) {
         b.onclick = async function () {
           try {
@@ -175,7 +176,7 @@
   }
 
   async function collect(mid) {
-    var name = prompt('Collection name (a new one is created if needed):', 'Saved messages');
+    var name = prompt(tt('plan.collectPrompt'), tt('plan.savedMessages'));
     if (!name || !name.trim()) return;
     try {
       var d = await req('/api/message-collections');
@@ -192,21 +193,21 @@
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ messageId: mid }),
       });
-      say('Saved to ' + found.name + '.');
+      say(tt('plan.savedTo', { name: found.name }));
       loadCollections();
     } catch (e) { say(e.message); }
   }
 
   async function editMessage(mid) {
     var row = document.querySelector('.msg[data-mid="' + mid + '"] .msg-text');
-    var next = prompt('Edit message:', row ? row.textContent : '');
+    var next = prompt(tt('plan.editPrompt'), row ? row.textContent : '');
     if (next == null) return;
     try {
       await req('/api/messages/' + mid + '/edit', {
         method: 'PUT', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ text: next }),
       });
-      say('Message edited.');
+      say(tt('plan.edited'));
     } catch (e) { say(e.message); }
   }
 
@@ -216,7 +217,7 @@
       var rows = d.edits || [];
       alert(rows.length ? rows.map(function (e, i) {
         return 'v' + (rows.length - i) + ' · ' + new Date(e.edited_at).toLocaleString() + '\n' + e.body;
-      }).join('\n\n') : 'No earlier versions.');
+      }).join('\n\n') : tt('plan.noEarlier'));
     } catch (e) { alert(e.message); }
   }
 
@@ -226,7 +227,7 @@
     var anchor = document.getElementById('organiseBtn') || document.getElementById('extrasBtn');
     var btn = document.createElement('button');
     btn.type = 'button'; btn.id = 'planBtn'; btn.className = 'btn btn-secondary';
-    btn.textContent = 'Plan'; btn.title = 'Scheduled messages, collections and edit history';
+    btn.textContent = tt('plan.panelTitle'); btn.title = tt('plan.scheduledTitle');
     btn.style.cssText = 'padding:6px 12px;font-size:0.78rem';
     if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(btn, anchor.nextSibling);
     panel = document.createElement('div');
@@ -251,6 +252,11 @@
     });
   }
 
+  document.addEventListener('cudic:lang', function () {
+    if (!open || !panel) return;
+    render();
+    loadCollections();
+  });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();

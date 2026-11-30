@@ -16,6 +16,7 @@
 
   var polls = [];
   var styleReady = false;
+  function tt(k, vars) { try { return window.CudicI18n ? CudicI18n.t(k, vars) : k; } catch (e) { return k; } }
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -36,7 +37,7 @@
     if (opts.body) headers['Content-Type'] = 'application/json';
     var r = await fetch(host() + path, Object.assign({}, opts, { headers: headers }));
     var d = await r.json().catch(function () { return {}; });
-    if (!r.ok) throw new Error(d.text || d.error || 'Request failed.');
+    if (!r.ok) throw new Error(d.text || d.error || tt('polls.requestFailed'));
     return d;
   }
 
@@ -73,17 +74,17 @@
   function render() {
     if (!isDM() || !polls.length) { shelf.hidden = true; shelf.replaceChildren(); return; }
     shelf.hidden = false;
-    shelf.innerHTML = '<div class="cp-title">Polls</div>' + polls.map(function (poll) {
+    shelf.innerHTML = '<div class="cp-title">' + esc(tt('polls.title')) + '</div>' + polls.map(function (poll) {
       return '<div class="cp-poll" data-poll="' + esc(poll.id) + '"><div class="cp-q">' + esc(poll.question)
-        + (poll.anonymous ? ' <span style="font-size:.66rem;color:var(--text-tertiary)">anonymous</span>' : '')
+        + (poll.anonymous ? ' <span style="font-size:.66rem;color:var(--text-tertiary)">' + esc(tt('polls.anonymous')) + '</span>' : '')
         + '</div><div class="cp-opts">' + (poll.options || []).map(function (o, i) {
           var n = (poll.counts && poll.counts[i]) || 0;
           var pct = poll.total ? Math.round((n / poll.total) * 100) : 0;
           return '<button type="button" class="cp-opt' + (poll.mine === i ? ' on' : '') + '" data-cp-vote="' + i + '"' + (poll.closed ? ' disabled' : '') + '>'
             + '<span class="fill" style="width:' + pct + '%"></span><span>' + esc(o) + '</span><em>' + n + ' · ' + pct + '%</em></button>';
-        }).join('') + '</div><div class="cp-meta"><span>' + poll.total + ' vote' + (poll.total === 1 ? '' : 's') + '</span>'
-        + (poll.mine !== null ? '<span>You voted</span>' : '')
-        + (!poll.closed ? '<button type="button" data-cp-close="1">Close poll</button>' : '<span>Closed</span>')
+        }).join('') + '</div><div class="cp-meta"><span>' + esc(tt(poll.total === 1 ? 'polls.voteOne' : 'polls.voteMany', { n: poll.total })) + '</span>'
+        + (poll.mine !== null ? '<span>' + esc(tt('polls.youVoted')) + '</span>' : '')
+        + (!poll.closed ? '<button type="button" data-cp-close="1">' + esc(tt('polls.closePoll')) + '</button>' : '<span>' + esc(tt('polls.closed')) + '</span>')
         + '</div></div>';
     }).join('');
 
@@ -145,12 +146,12 @@
     d.setAttribute('role', 'dialog');
     d.setAttribute('aria-modal', 'true');
     d.setAttribute('aria-labelledby', 'cpTitle');
-    d.innerHTML = '<form class="cp-card"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><h2 id="cpTitle">Poll in this DM</h2><button type="button" id="cpX" style="border:0;background:none;color:var(--text-secondary);font:inherit;cursor:pointer">Close</button></div>'
-      + '<input class="cp-input" id="cpQ" maxlength="160" placeholder="Question" aria-label="Poll question">'
-      + '<div id="cpOpts"><input class="cp-input cp-option" maxlength="60" placeholder="Option 1" aria-label="Option 1"><input class="cp-input cp-option" maxlength="60" placeholder="Option 2" aria-label="Option 2"></div>'
-      + '<button type="button" id="cpAdd" style="margin:2px 0 10px;padding:5px 9px;border:1px solid var(--line);border-radius:6px;background:var(--panel-raised);color:var(--text-secondary);font:inherit;font-size:.75rem;cursor:pointer">Add option</button>'
-      + '<label style="display:flex;gap:6px;align-items:center;font-size:.8rem;color:var(--text-secondary)"><input type="checkbox" id="cpAnon"> Anonymous votes</label>'
-      + '<div class="cp-actions"><button type="button" id="cpCancel">Cancel</button><button type="submit" class="primary">Create poll</button></div>'
+    d.innerHTML = '<form class="cp-card"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><h2 id="cpTitle">' + esc(tt('polls.dialogTitle')) + '</h2><button type="button" id="cpX" style="border:0;background:none;color:var(--text-secondary);font:inherit;cursor:pointer">' + esc(tt('polls.close')) + '</button></div>'
+      + '<input class="cp-input" id="cpQ" maxlength="160" placeholder="' + esc(tt('polls.questionPh')) + '" aria-label="' + esc(tt('polls.questionAria')) + '">'
+      + '<div id="cpOpts"><input class="cp-input cp-option" maxlength="60" placeholder="' + esc(tt('polls.optionN', { n: 1 })) + '" aria-label="' + esc(tt('polls.optionN', { n: 1 })) + '"><input class="cp-input cp-option" maxlength="60" placeholder="' + esc(tt('polls.optionN', { n: 2 })) + '" aria-label="' + esc(tt('polls.optionN', { n: 2 })) + '"></div>'
+      + '<button type="button" id="cpAdd" style="margin:2px 0 10px;padding:5px 9px;border:1px solid var(--line);border-radius:6px;background:var(--panel-raised);color:var(--text-secondary);font:inherit;font-size:.75rem;cursor:pointer">' + esc(tt('polls.addOption')) + '</button>'
+      + '<label style="display:flex;gap:6px;align-items:center;font-size:.8rem;color:var(--text-secondary)"><input type="checkbox" id="cpAnon"> ' + esc(tt('polls.anonVotes')) + '</label>'
+      + '<div class="cp-actions"><button type="button" id="cpCancel">' + esc(tt('polls.cancel')) + '</button><button type="submit" class="primary">' + esc(tt('polls.create')) + '</button></div>'
       + '<p class="cp-err" id="cpErr" role="alert"></p></form>';
     document.body.appendChild(d);
 
@@ -158,7 +159,7 @@
     function syncAdd() {
       var add = document.getElementById('cpAdd');
       add.disabled = count() >= 10;
-      add.textContent = count() >= 10 ? '10 options max' : 'Add option';
+      add.textContent = tt(count() >= 10 ? 'polls.maxOptions' : 'polls.addOption');
     }
     document.getElementById('cpAdd').onclick = function () {
       if (count() >= 10) return;
@@ -166,8 +167,8 @@
       var n = count() + 1;
       input.className = 'cp-input cp-option';
       input.maxLength = 60;
-      input.placeholder = 'Option ' + n;
-      input.setAttribute('aria-label', 'Option ' + n);
+      input.placeholder = tt('polls.optionN', { n: n });
+      input.setAttribute('aria-label', tt('polls.optionN', { n: n }));
       document.getElementById('cpOpts').appendChild(input);
       input.focus();
       syncAdd();
@@ -179,7 +180,7 @@
     d.querySelector('form').onsubmit = async function (ev) {
       ev.preventDefault();
       var opts = [].slice.call(d.querySelectorAll('.cp-option')).map(function (i) { return i.value.trim(); }).filter(Boolean);
-      if (opts.length < 2) { document.getElementById('cpErr').textContent = 'Add at least two options.'; return; }
+      if (opts.length < 2) { document.getElementById('cpErr').textContent = tt('polls.needTwo'); return; }
       try {
         await req('/api/lobbies/' + encodeURIComponent(cid) + '/polls', {
           method: 'POST',
@@ -187,12 +188,13 @@
         });
         closeDialog();
         await load();
-        addSys('Poll posted.');
+        addSys(tt('polls.posted'));
       } catch (e) { document.getElementById('cpErr').textContent = e.message; }
     };
     document.getElementById('cpQ').focus();
   }
 
+  document.addEventListener('cudic:lang', function () { if (isDM()) render(); });
   btn.onclick = openDialog;
   window.cudicChatPolls = {
     onConv: function () {

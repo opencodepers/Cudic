@@ -1,0 +1,22 @@
+{
+  "polls.title": "Polls",
+  "polls.anonymous": "anonymous",
+  "polls.voteOne": "{n} vote",
+  "polls.voteMany": "{n} votes",
+  "polls.youVoted": "You voted",
+  "polls.closePoll": "Close poll",
+  "polls.closed": "Closed",
+  "polls.dialogTitle": "Poll in this DM",
+  "polls.close": "Close",
+  "polls.questionPh": "Question",
+  "polls.questionAria": "Poll question",
+  "polls.optionN": "Option {n}",
+  "polls.addOption": "Add option",
+  "polls.maxOptions": "10 options max",
+  "polls.anonVotes": "Anonymous votes",
+  "polls.cancel": "Cancel",
+  "polls.create": "Create poll",
+  "polls.needTwo": "Add at least two options.",
+  "polls.posted": "Poll posted.",
+  "polls.requestFailed": "Request failed."
+}

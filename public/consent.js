@@ -36,6 +36,30 @@
   }
   function allowed(c) { return !!(c && (c.analytics === true || c.advertising === true)); }
 
+  // Chrome strings live in the always-loaded common namespace, so this file
+  // works on pages that never declared a dictionary of their own (the landing
+  // page keeps its English body and only its chrome switches).
+  function ct(key, en) {
+    try {
+      var v = window.CudicI18n && CudicI18n.t ? CudicI18n.t(key) : '';
+      return v && v !== key ? v : en;
+    } catch (e) { return en; }
+  }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  // Every ad slot carries the same caption; paint them from one place so the
+  // twelve pages that hard-code it do not each need a dictionary attribute.
+  function paintAdCaps() {
+    var label = ct('ad.label', 'Advertisement');
+    var caps = document.querySelectorAll('.ad-cap');
+    for (var i = 0; i < caps.length; i++) {
+      if (caps[i].textContent !== label) caps[i].textContent = label;
+    }
+  }
+
   function loadGtm() {
     if (window.__cudicGtm) return;
     window.__cudicGtm = true;
@@ -173,25 +197,28 @@
     // Reopened from a page control: say what the answer is now, so opening it
     // is not a blind first choice. The current button carries the ring.
     var current = saved ? (saved.advertising === true ? 'accept' : 'reject') : '';
+    var body = ct('consent.body', 'Cookies keep you signed in and remember your settings. Analytics and ads run only if you accept.');
+    var status = saved
+      ? ' ' + ct(saved.advertising === true ? 'consent.statusOn' : 'consent.statusOff',
+        saved.advertising === true ? 'Advertising is currently on.' : 'Advertising is currently off.')
+      : '';
     bar.innerHTML =
       '<div class="cc-handle" aria-hidden="true"></div>' +
       '<div class="cc-inner">' +
         '<div class="cc-head">' +
           COOKIE_ICON +
           '<div>' +
-            '<h2 id="cudicConsentTitle">Your cookie choice</h2>' +
-            '<p id="cudicConsentBody">Cookies keep you signed in and remember your settings. ' +
-              'Analytics and ads run only if you accept. ' +
-              (saved ? 'Advertising is currently ' + (saved.advertising === true ? 'on' : 'off') + '. ' : '') +
-              '<a href="/privacy">Privacy policy</a></p>' +
+            '<h2 id="cudicConsentTitle">' + esc(ct('consent.title', 'Your cookie choice')) + '</h2>' +
+            '<p id="cudicConsentBody">' + esc(body) + esc(status) + ' ' +
+              '<a href="/privacy">' + esc(ct('consent.privacy', 'Privacy policy')) + '</a></p>' +
           '</div>' +
         '</div>' +
         '<div class="cc-actions">' +
           // Reject carries the same weight and size as Accept: PECR wants the
           // refusal as easy as the consent, not a grey link beside a big button.
-          '<button type="button" id="cudicConsentReject" aria-pressed="' + (current === 'reject') + '">Reject all</button>' +
-          '<button type="button" id="cudicConsentAccept" class="cc-primary" aria-pressed="' + (current === 'accept') + '">Accept all</button>' +
-          (saved ? '<button type="button" id="cudicConsentClose" class="cc-close">Close</button>' : '') +
+          '<button type="button" id="cudicConsentReject" aria-pressed="' + (current === 'reject') + '">' + esc(ct('consent.reject', 'Reject all')) + '</button>' +
+          '<button type="button" id="cudicConsentAccept" class="cc-primary" aria-pressed="' + (current === 'accept') + '">' + esc(ct('consent.accept', 'Accept all')) + '</button>' +
+          (saved ? '<button type="button" id="cudicConsentClose" class="cc-close">' + esc(ct('consent.close', 'Close')) + '</button>' : '') +
         '</div>' +
       '</div>';
     document.body.appendChild(bar);
@@ -223,8 +250,16 @@
   // event; the cookie is the single source of truth, so re-read it.
   window.addEventListener('cudic-consent', function () { apply(read()); });
 
+  // A language switch repaints the open bar in place; the answer itself is
+  // untouched. The landing page's own bar is translated by data-i18n instead.
+  document.addEventListener('cudic:lang', function () {
+    paintAdCaps();
+    if (document.getElementById(BAR_ID)) showBar(true);
+  });
+
   function boot() {
     barCss();   // the landing page draws its own bar with the same classes
+    paintAdCaps();
     var c = read();
     if (c) apply(c);
     else showBar();

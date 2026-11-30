@@ -1,9 +1,9 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-i18n-ns="themes" data-i18n-page-title="themes.pageTitle">
 
 <head>
 <meta name="color-scheme" content="light dark">
-    <script src="/consent.js?v=3"></script>
+    <script src="/consent.js?v=4"></script>
     <script src="/ads.js?v=1" defer></script>
 <script>try{if(localStorage.getItem('glox_theme')!=='light')document.documentElement.dataset.theme='dark';}catch(e){}try{var _cudicScheme=document.querySelector('meta[name="color-scheme"]');if(_cudicScheme)_cudicScheme.setAttribute('content',document.documentElement.dataset.theme==='light'?'light':'dark');}catch(e){}</script>
     <meta charset="UTF-8">
@@ -199,26 +199,26 @@
 <body data-page="themes">
     <div class="themes-layout page-panel">
         <div class="topbar">
-            <div class="page-title" style="font-family:var(--font-head);font-size:20px;font-weight:600;line-height:normal;margin:0;color:inherit">Theme packs</div>
-            <button id="resetPack" class="btn btn-secondary" style="display:none;width:auto">Reset to default</button>
+            <div class="page-title" style="font-family:var(--font-head);font-size:20px;font-weight:600;line-height:normal;margin:0;color:inherit" data-i18n="themes.title">Theme packs</div>
+            <button id="resetPack" class="btn btn-secondary" style="display:none;width:auto" data-i18n="themes.resetDefault">Reset to default</button>
         </div>
         <div class="themes-content">
             <section class="hero">
-                <h1>Dress up Cudic.</h1>
-                <p>Theme packs reskin the rail, the palette, and the mood. One click to try, one click to go back.</p>
+                <h1 data-i18n="themes.heroTitle">Dress up Cudic.</h1>
+                <p data-i18n="themes.heroP">Theme packs reskin the rail, the palette, and the mood. One click to try, one click to go back.</p>
                 <div class="hero-actions">
-                    <button class="btn btn-primary" id="browsePacksBtn">Browse packs</button>
-                    <button class="btn btn-secondary" id="makePackBtn">Make a pack</button>
-                    <a class="btn btn-secondary" href="/themes-download" style="text-decoration:none;width:auto">Download theme files</a>
+                    <button class="btn btn-primary" id="browsePacksBtn" data-i18n="themes.browsePacks">Browse packs</button>
+                    <button class="btn btn-secondary" id="makePackBtn" data-i18n="themes.makePack">Make a pack</button>
+                    <a class="btn btn-secondary" href="/themes-download" style="text-decoration:none;width:auto" data-i18n="themes.downloadFiles">Download theme files</a>
                 </div>
             </section>
             <div class="ad-frame ad-leaderboard" data-ad-key="aa54ebd8c3acf5d1bbeb740803efce87" data-ad-format="iframe" data-ad-width="728" data-ad-height="90"><span class="ad-cap" aria-hidden="true">Advertisement</span></div>
             <div class="sec-head">
                 <h2 id="packTitle">Theme packs</h2>
-                <select class="sortsel" id="packSort" aria-label="Sort packs">
-                    <option value="featured">Featured</option>
-                    <option value="installed">Installed first</option>
-                    <option value="az">A–Z</option>
+                <select class="sortsel" id="packSort" aria-label="Sort packs" data-i18n-aria="themes.sortAria">
+                    <option value="featured" data-i18n="themes.sortFeatured">Featured</option>
+                    <option value="installed" data-i18n="themes.sortInstalled">Installed first</option>
+                    <option value="az" data-i18n="themes.sortAz">A–Z</option>
                 </select>
             </div>
             <div class="pack-grid" id="packGrid">
@@ -228,128 +228,128 @@
             </div>
             <section class="builder">
                 <div id="builderWrap" style="display:none">
-                <div class="builder-top"><button type="button" class="btn btn-secondary" id="builderBack" style="width:auto"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Back to packs</button><h2>New theme pack</h2></div>
+                <div class="builder-top"><button type="button" class="btn btn-secondary" id="builderBack" style="width:auto"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><path d="M19 12H5M11 18l-6-6 6-6"/></svg><span data-i18n="themes.backToPacks">Back to packs</span></button><h2 data-i18n="themes.newPack">New theme pack</h2></div>
                 <div id="builderGate" class="pack-card"><div class="pack-info">
-                    <div class="pack-desc">Sign in to create packs, set a price in coins, and sell them to everyone.</div>
-                    <a class="btn btn-primary" href="/login" style="text-decoration:none;display:inline-block">Sign in</a>
+                    <div class="pack-desc" data-i18n="themes.signInToCreate">Sign in to create packs, set a price in coins, and sell them to everyone.</div>
+                    <a class="btn btn-primary" href="/login" style="text-decoration:none;display:inline-block" data-i18n="themes.signIn">Sign in</a>
                 </div></div>
                 <div id="builderBody" style="display:none">
                     <div class="pack-card builder-panel">
-                    <div class="ctabs" role="tablist" aria-label="Builder mode">
-                        <button type="button" class="ctab active" data-btab="design" role="tab" aria-selected="true">Design</button>
+                    <div class="ctabs" role="tablist" aria-label="Builder mode" data-i18n-aria="themes.builderAria">
+                        <button type="button" class="ctab active" data-btab="design" role="tab" aria-selected="true" data-i18n="themes.tabDesign">Design</button>
                         <button type="button" class="ctab" data-btab="code" role="tab" aria-selected="false">.ctheme</button>
-                        <button type="button" class="ctab" data-btab="advanced" role="tab" aria-selected="false">Advanced</button>
+                        <button type="button" class="ctab" data-btab="advanced" role="tab" aria-selected="false" data-i18n="themes.tabAdvanced">Advanced</button>
                     </div>
                     <div class="bpage" data-bpage="design">
                     <div class="builder-grid">
                         <div class="builder-form">
-                            <div class="field"><label>Pack name</label><input type="text" id="bName" maxlength="40" placeholder="Midnight Diner"></div>
-                            <div class="field"><label>Description</label><input type="text" id="bDesc" maxlength="500" placeholder="What mood is this?"></div>
+                            <div class="field"><label data-i18n="themes.packName">Pack name</label><input type="text" id="bName" maxlength="40" placeholder="Midnight Diner" data-i18n-ph="themes.packNamePh"></div>
+                            <div class="field"><label data-i18n="themes.description">Description</label><input type="text" id="bDesc" maxlength="500" placeholder="What mood is this?" data-i18n-ph="themes.descPh"></div>
                             <div class="row2">
-                                <div class="field"><label>Tags (comma separated, up to 8)</label><input type="text" id="bTags" placeholder="Calm, Neon"></div>
-                                <div class="field"><label>Price in coins (0 = free)</label><input type="number" id="bPrice" min="0" max="100000" step="1" value="0"></div>
+                                <div class="field"><label data-i18n="themes.tags">Tags (comma separated, up to 8)</label><input type="text" id="bTags" placeholder="Calm, Neon" data-i18n-ph="themes.tagsPh"></div>
+                                <div class="field"><label data-i18n="themes.price">Price in coins (0 = free)</label><input type="number" id="bPrice" min="0" max="100000" step="1" value="0"></div>
                             </div>
-                            <div class="field"><label>Colors</label><div class="colors" id="bColors"></div></div>
+                            <div class="field"><label data-i18n="themes.colors">Colors</label><div class="colors" id="bColors"></div></div>
                             <div class="row2">
-                                <div class="field"><label>Corner radius (<span id="bRadiusVal">12</span>px)</label><input type="range" id="bRadius" min="0" max="24" step="1" value="12"></div>
-                                <div class="field"><label>Background opacity (<span id="bOpacityVal">55</span>%)</label><input type="range" id="bOpacity" min="10" max="100" step="5" value="55"></div>
-                            </div>
-                            <div class="row2">
-                                <div class="field"><label>Heading font</label><select id="bFontHead"></select></div>
-                                <div class="field"><label>Body font</label><select id="bFontBody"></select></div>
+                                <div class="field"><label><span data-i18n="themes.radius">Corner radius</span> (<span id="bRadiusVal">12</span>px)</label><input type="range" id="bRadius" min="0" max="24" step="1" value="12"></div>
+                                <div class="field"><label><span data-i18n="themes.opacity">Background opacity</span> (<span id="bOpacityVal">55</span>%)</label><input type="range" id="bOpacity" min="10" max="100" step="5" value="55"></div>
                             </div>
                             <div class="row2">
-                                <div class="field"><label>Rail icons</label><select id="bIcons"><option value="default">Default</option><option value="neon">Neon glow</option></select></div>
-                                <div class="field"><label>Motion</label><select id="bMotion"><option value="calm">Calm</option><option value="playful">Playful</option></select></div>
+                                <div class="field"><label data-i18n="themes.headingFont">Heading font</label><select id="bFontHead"></select></div>
+                                <div class="field"><label data-i18n="themes.bodyFont">Body font</label><select id="bFontBody"></select></div>
                             </div>
                             <div class="row2">
-                                <div class="field"><label>Background</label><select id="bBgType"><option value="none">None</option><option value="scene">Live scene</option><option value="image">Image</option></select></div>
-                                <div class="field" id="bSceneWrap" style="display:none"><label>Scene</label><select id="bScene"><option value="city-night">Anime city night</option><option value="ember-field">Ember field</option></select></div>
+                                <div class="field"><label data-i18n="themes.railIcons">Rail icons</label><select id="bIcons"><option value="default" data-i18n="themes.iconsDefault">Default</option><option value="neon" data-i18n="themes.iconsNeon">Neon glow</option></select></div>
+                                <div class="field"><label data-i18n="themes.motion">Motion</label><select id="bMotion"><option value="calm" data-i18n="themes.motionCalm">Calm</option><option value="playful" data-i18n="themes.motionPlayful">Playful</option></select></div>
                             </div>
-                            <div class="field" id="bParamsWrap" style="display:none"><label>Scene settings</label><div id="bParams" class="row2"></div></div>
-                            <div class="field" id="bImgWrap" style="display:none"><label>Background image</label><input type="text" id="bImgUrl" placeholder="https://…">
+                            <div class="row2">
+                                <div class="field"><label data-i18n="themes.background">Background</label><select id="bBgType"><option value="none" data-i18n="themes.bgNone">None</option><option value="scene" data-i18n="themes.bgScene">Live scene</option><option value="image" data-i18n="themes.bgImage">Image</option></select></div>
+                                <div class="field" id="bSceneWrap" style="display:none"><label data-i18n="themes.scene">Scene</label><select id="bScene"><option value="city-night" data-i18n="themes.sceneCity">Anime city night</option><option value="ember-field" data-i18n="themes.sceneEmber">Ember field</option></select></div>
+                            </div>
+                            <div class="field" id="bParamsWrap" style="display:none"><label data-i18n="themes.sceneSettings">Scene settings</label><div id="bParams" class="row2"></div></div>
+                            <div class="field" id="bImgWrap" style="display:none"><label data-i18n="themes.bgImageLabel">Background image</label><input type="text" id="bImgUrl" placeholder="https://…">
                                 <div style="display:flex;gap:8px;margin-top:8px;align-items:center">
-                                    <label for="bImgFile" class="btn btn-secondary" style="padding:6px 12px;font-size:0.78rem;cursor:pointer">Upload image</label>
+                                    <label for="bImgFile" class="btn btn-secondary" style="padding:6px 12px;font-size:0.78rem;cursor:pointer" data-i18n="themes.uploadImage">Upload image</label>
                                     <input type="file" id="bImgFile" accept="image/*" style="display:none">
                                 </div></div>
-                            <div class="field"><label>Rail background (optional)</label>
+                            <div class="field"><label data-i18n="themes.railBg">Rail background (optional)</label>
                                 <div style="display:flex;gap:8px;align-items:center">
-                                    <label for="bRailFile" class="btn btn-secondary" style="padding:6px 12px;font-size:0.78rem;cursor:pointer">Upload art</label>
+                                    <label for="bRailFile" class="btn btn-secondary" style="padding:6px 12px;font-size:0.78rem;cursor:pointer" data-i18n="themes.uploadArt">Upload art</label>
                                     <input type="file" id="bRailFile" accept="image/*" style="display:none">
-                                    <button type="button" class="btn btn-secondary" id="bRailClear" style="padding:6px 12px;font-size:0.78rem">Remove</button>
+                                    <button type="button" class="btn btn-secondary" id="bRailClear" style="padding:6px 12px;font-size:0.78rem" data-i18n="themes.remove">Remove</button>
                                 </div></div>
                         </div>
                         <div class="builder-side">
                             <div id="builderPreview"></div>
-                            <div style="margin-top:10px"><button type="button" class="btn btn-secondary" id="bTryLive" style="width:100%">Try it live</button></div>
+                            <div style="margin-top:10px"><button type="button" class="btn btn-secondary" id="bTryLive" style="width:100%" data-i18n="themes.tryLive">Try it live</button></div>
                         </div>
                     </div>
                     </div>
                     <div class="bpage" data-bpage="code" hidden>
-                        <div class="field"><label>.ctheme source — compiles to your pack, live both ways</label><textarea id="codeEd" class="code-ed" spellcheck="false" placeholder="name &quot;Midnight Diner&quot;"></textarea></div>
+                        <div class="field"><label data-i18n="themes.codeLabel">.ctheme source — compiles to your pack, live both ways</label><textarea id="codeEd" class="code-ed" spellcheck="false" placeholder="name &quot;Midnight Diner&quot;"></textarea></div>
                         <div class="status-msg" id="codeErr"></div>
-                        <div class="field"><label>Assets — upload images, then reference them as asset("file.jpg")</label>
+                        <div class="field"><label data-i18n="themes.assetsLabel">Assets — upload images, then reference them as asset("file.jpg")</label>
                             <div id="assetWell"></div>
                             <div style="display:flex;gap:8px;margin-top:8px;align-items:center">
-                                <label for="assetFile" class="btn btn-secondary" style="padding:6px 12px;font-size:0.78rem;cursor:pointer">Upload image</label>
+                                <label for="assetFile" class="btn btn-secondary" style="padding:6px 12px;font-size:0.78rem;cursor:pointer" data-i18n="themes.uploadImage">Upload image</label>
                                 <input type="file" id="assetFile" accept="image/*" style="display:none">
                             </div></div>
                         <div style="display:flex;gap:8px;margin-top:4px">
-                            <button type="button" class="btn btn-secondary" id="codeReset" style="padding:6px 12px;font-size:0.78rem">Reset from Design</button>
+                            <button type="button" class="btn btn-secondary" id="codeReset" style="padding:6px 12px;font-size:0.78rem" data-i18n="themes.resetFromDesign">Reset from Design</button>
                         </div>
                     </div>
                     <div class="bpage" data-bpage="advanced" hidden>
-                        <div class="field"><label>Custom CSS — applied after pack variables, live</label><textarea id="advCss" class="code-ed" spellcheck="false" placeholder="/* your CSS */"></textarea></div>
-                        <div class="field"><label>Custom HTML — background layer, scripts stripped</label><textarea id="advHtml" class="code-ed" spellcheck="false" placeholder="&lt;div&gt;…&lt;/div&gt;"></textarea></div>
+                        <div class="field"><label data-i18n="themes.customCss">Custom CSS — applied after pack variables, live</label><textarea id="advCss" class="code-ed" spellcheck="false" placeholder="/* your CSS */"></textarea></div>
+                        <div class="field"><label data-i18n="themes.customHtml">Custom HTML — background layer, scripts stripped</label><textarea id="advHtml" class="code-ed" spellcheck="false" placeholder="&lt;div&gt;…&lt;/div&gt;"></textarea></div>
                         <div class="pref-row">
-                            <div><div class="label">Live preview</div><div class="desc">Apply CSS and HTML to this page as you type.</div></div>
+                            <div><div class="label" data-i18n="themes.livePreview">Live preview</div><div class="desc" data-i18n="themes.livePreviewDesc">Apply CSS and HTML to this page as you type.</div></div>
                             <label class="switch"><input type="checkbox" id="advLive" checked><span class="track"></span></label>
                         </div>
                     </div>
                     <div class="builder-actions">
-                        <button type="button" class="btn btn-secondary" id="bSave">Save draft</button>
-                        <button type="button" class="btn btn-primary" id="bPublish">Publish</button>
-                        <button type="button" class="btn btn-secondary" id="bCancelEdit" style="display:none">Cancel edit</button>
+                        <button type="button" class="btn btn-secondary" id="bSave" data-i18n="themes.saveDraft">Save draft</button>
+                        <button type="button" class="btn btn-primary" id="bPublish" data-i18n="themes.publish">Publish</button>
+                        <button type="button" class="btn btn-secondary" id="bCancelEdit" style="display:none" data-i18n="themes.cancelEdit">Cancel edit</button>
                     </div>
                     <div class="status-msg" id="builderMsg"></div>
                     </div>
-                    <div class="sec-head" style="margin-top:20px"><h2>My packs</h2></div>
-                    <div class="pack-card"><div class="pack-info" id="myPacksBody"><div class="pack-desc">No packs yet.</div></div></div>
+                    <div class="sec-head" style="margin-top:20px"><h2 data-i18n="themes.myPacks">My packs</h2></div>
+                    <div class="pack-card"><div class="pack-info" id="myPacksBody"><div class="pack-desc" data-i18n="themes.noPacks">No packs yet.</div></div></div>
                 </div>
                 </div>
             </section>
         </div>
     </div>
     <div id="buyModal" style="display:none"><div class="box">
-        <h3 id="buyTitle">Buy pack</h3>
+        <h3 id="buyTitle" data-i18n="themes.buyTitle">Buy pack</h3>
         <p id="buyText"></p>
         <div class="status-msg" id="buyMsg"></div>
         <div style="display:flex;gap:8px;justify-content:flex-end">
-            <button type="button" class="btn btn-secondary" id="buyCancel">Cancel</button>
-            <button type="button" class="btn btn-primary" id="buyConfirm">Buy</button>
+            <button type="button" class="btn btn-secondary" id="buyCancel" data-i18n="themes.cancel">Cancel</button>
+            <button type="button" class="btn btn-primary" id="buyConfirm" data-i18n="themes.buy">Buy</button>
         </div>
     </div></div>
     <div id="reportModal" style="display:none"><div class="box">
-        <h3 id="reportTitle">Report pack</h3>
-        <p>Flagged packs go to a human for review.</p>
-        <div class="field"><label>Reason</label><select id="reportReason">
-            <option value="inappropriate">Inappropriate content</option>
-            <option value="stolen">Stolen or copied</option>
-            <option value="broken">Broken — doesn't work</option>
-            <option value="spam">Spam</option>
-            <option value="other">Something else</option>
+        <h3 id="reportTitle" data-i18n="themes.reportTitle">Report pack</h3>
+        <p data-i18n="themes.reportBlurb">Flagged packs go to a human for review.</p>
+        <div class="field"><label data-i18n="themes.reason">Reason</label><select id="reportReason">
+            <option value="inappropriate" data-i18n="themes.reasonInappropriate">Inappropriate content</option>
+            <option value="stolen" data-i18n="themes.reasonStolen">Stolen or copied</option>
+            <option value="broken" data-i18n="themes.reasonBroken">Broken — doesn't work</option>
+            <option value="spam" data-i18n="themes.reasonSpam">Spam</option>
+            <option value="other" data-i18n="themes.reasonOther">Something else</option>
         </select></div>
-        <div class="field"><label>Details (optional)</label><input type="text" id="reportDetails" maxlength="1000" placeholder="What did you see?"></div>
-        <div class="field"><label>Picture evidence (optional)</label>
+        <div class="field"><label data-i18n="themes.details">Details (optional)</label><input type="text" id="reportDetails" maxlength="1000" placeholder="What did you see?" data-i18n-ph="themes.detailsPh"></div>
+        <div class="field"><label data-i18n="themes.evidence">Picture evidence (optional)</label>
             <div style="display:flex;gap:8px;align-items:center">
-                <label for="reportFile" class="btn btn-secondary" style="padding:6px 12px;font-size:0.78rem;cursor:pointer">Attach picture</label>
+                <label for="reportFile" class="btn btn-secondary" style="padding:6px 12px;font-size:0.78rem;cursor:pointer" data-i18n="themes.attachPicture">Attach picture</label>
                 <input type="file" id="reportFile" accept="image/*" style="display:none">
                 <span class="meta" id="reportFileName"></span>
             </div></div>
         <div class="status-msg" id="reportMsg"></div>
         <div style="display:flex;gap:8px;justify-content:flex-end">
-            <button type="button" class="btn btn-secondary" id="reportCancel">Cancel</button>
-            <button type="button" class="btn btn-primary" id="reportSubmit">Send report</button>
+            <button type="button" class="btn btn-secondary" id="reportCancel" data-i18n="themes.cancel">Cancel</button>
+            <button type="button" class="btn btn-primary" id="reportSubmit" data-i18n="themes.sendReport">Send report</button>
         </div>
     </div></div>
     <div id="packToast"></div>
@@ -357,8 +357,8 @@
     <script src="/auth.js"></script>
     <script src="/ctheme.js?v=1"></script>
     <script src="/csel.js?v=2"></script>
-    <script src="/i18n.js?v=2"></script>
-<script src="/sidebar.js?v=38"></script>
+    <script src="/i18n.js?v=4"></script>
+<script src="/sidebar.js?v=39"></script>
     <script>
     (function () {
       var grid = document.getElementById('packGrid'), resetBtn = document.getElementById('resetPack'), toastEl = document.getElementById('packToast');
@@ -377,6 +377,7 @@
         toastEl.textContent = msg; toastEl.classList.add('show');
         setTimeout(function () { toastEl.classList.remove('show'); }, 2600);
       }
+      function tt(k, vars) { try { return window.CudicI18n ? CudicI18n.t(k, vars) : k; } catch (e) { return k; } }
       /* ── XSS guards: community manifests are user content ── */
       function esc(s) {
         return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -424,18 +425,18 @@
         var price = (mt && mt.price) ? mt.price : 0;
         var owned = !mt || price === 0 || !!mt.owned;
         var btn;
-        if (installed) btn = '<button class="pack-install installed" data-action="uninstall" data-slug="' + slug + '">Uninstall</button>';
-        else if (price > 0 && !owned) btn = '<button class="pack-install" data-action="buy" data-slug="' + slug + '">Buy · ' + price + ' coins</button>';
-        else btn = '<button class="pack-install" data-action="install" data-slug="' + slug + '">Install</button>';
+        if (installed) btn = '<button class="pack-install installed" data-action="uninstall" data-slug="' + slug + '">' + esc(tt('themes.uninstall')) + '</button>';
+        else if (price > 0 && !owned) btn = '<button class="pack-install" data-action="buy" data-slug="' + slug + '">' + esc(tt('themes.buyCoins', { n: price })) + '</button>';
+        else btn = '<button class="pack-install" data-action="install" data-slug="' + slug + '">' + esc(tt('themes.install')) + '</button>';
         var dots = (m && m.colors) ? dotsHtml(m) : '';
         return '<div class="pack-card"><div class="pack-preview">' + previewHtml(m) + '</div>' +
           '<div class="pack-info"><div class="pack-name">' + name +
-          (price > 0 ? '<span class="price-badge">' + price + ' coins</span>' : '') + '</div>' +
-          '<div class="pack-author">by ' + author + '</div>' +
+          (price > 0 ? '<span class="price-badge">' + esc(tt('themes.priceBadge', { n: price })) + '</span>' : '') + '</div>' +
+          '<div class="pack-author">' + esc(tt('themes.byAuthor', { author: author })) + '</div>' +
           '<div class="pack-desc">' + desc + '</div>' +
           dots + (tagsHtml ? '<div class="pack-tags">' + tagsHtml + '</div>' : '') +
           '<div class="pack-actions">' + btn + '</div>' +
-          '<button class="pack-report" data-action="report" data-slug="' + slug + '">Report</button></div></div>';
+          '<button class="pack-report" data-action="report" data-slug="' + slug + '">' + esc(tt('themes.report')) + '</button></div></div>';
       }
       function waitEngine(tries, cb) {
         if (window.CudicTheme) return cb();
@@ -449,7 +450,7 @@
           // gate (counts one download). Priced packs reroute to Buy.
           var r = await fetch(apiHost() + '/api/packs/' + encodeURIComponent(slug) + '/manifest?install=1', { headers: await authHeaders() });
           if (r.status === 403) { openBuy(slug); return; }
-          if (!r.ok) { toast('Could not load that pack.'); return; }
+          if (!r.ok) { toast(tt('themes.couldNotLoadPack')); return; }
           var d = await r.json();
           m = d.manifest || {}; m.slug = d.slug; m.name = d.name; m.description = d.description;
           manifests[slug] = m;
@@ -467,7 +468,7 @@
             if (t) await fetch(apiHost() + '/api/profile', { method: 'PUT', headers: { 'Authorization': 'Bearer ' + t, 'Content-Type': 'application/json' }, body: JSON.stringify({ pack_slug: slug }) });
           } catch (e) {}
         })();
-        toast('"' + (m.name || 'pack') + '" installed — looking sharp.');
+        toast(tt('themes.installedToast', { name: m.name || 'pack' }));
       }
       var buySlug = null;
       async function openBuy(slug) {
@@ -478,8 +479,8 @@
         document.getElementById('buyMsg').textContent = '';
         document.getElementById('buyMsg').className = 'status-msg';
         if (!t) {
-          document.getElementById('buyTitle').textContent = 'Sign in to buy';
-          document.getElementById('buyText').innerHTML = '“' + esc((m && m.name) || mt.name || 'This pack') + '” costs <b>' + (mt.price || 0) + ' coins</b>. <a href="/login">Sign in</a> to buy it.';
+          document.getElementById('buyTitle').textContent = tt('themes.signInToBuy');
+          document.getElementById('buyText').innerHTML = tt('themes.buyTextGuest', { name: esc((m && m.name) || mt.name || 'This pack'), price: mt.price || 0 });
           document.getElementById('buyConfirm').style.display = 'none';
           box.style.display = 'flex';
           return;
@@ -491,8 +492,8 @@
           var cd = await cr.json();
           bal = cd.balance || 0;
         } catch (e) {}
-        document.getElementById('buyTitle').textContent = 'Buy "' + ((m && m.name) || mt.name || 'pack') + '"';
-        document.getElementById('buyText').innerHTML = 'Price <b>' + (mt.price || 0) + ' coins</b> · your balance <b>' + bal + '</b>. The creator gets the full price.';
+        document.getElementById('buyTitle').textContent = tt('themes.buyTitleName', { name: (m && m.name) || mt.name || 'pack' });
+        document.getElementById('buyText').innerHTML = tt('themes.buyText', { price: mt.price || 0, balance: bal });
         box.style.display = 'flex';
       }
       document.getElementById('buyCancel').addEventListener('click', function () {
@@ -510,8 +511,8 @@
           if (!r.ok) {
             bm.className = 'status-msg err';
             bm.textContent = d.need != null
-              ? (d.error || 'Not enough coins.') + ' Earn more on your profile.'
-              : (d.error || 'Buy failed.');
+              ? tt('themes.notEnoughCoins') + ' ' + tt('themes.earnMore')
+              : (d.error || tt('themes.buyFailed'));
             btn.disabled = false;
             return;
           }
@@ -525,10 +526,10 @@
           try { await fetch(apiHost() + '/api/packs/' + encodeURIComponent(slug) + '/manifest?install=1', { headers: { 'Authorization': 'Bearer ' + t } }); } catch (e) {}
           CudicTheme.installPack(m, slug);
           renderPacks();
-          toast('"' + (m.name || 'pack') + '" is yours — installed.');
+          toast(tt('themes.packYours', { name: m.name || 'pack' }));
         } catch (e) {
           bm.className = 'status-msg err';
-          bm.textContent = 'Buy failed.';
+          bm.textContent = tt('themes.buyFailed');
           btn.disabled = false;
         }
       });
@@ -552,7 +553,7 @@
                 saved = !!(r && r.ok);
               }
             } catch (e) {}
-            toast(saved ? 'Pack uninstalled — back to the default look.' : 'Pack uninstalled in this browser, but the account save failed.');
+            toast(saved ? tt('themes.uninstalled') : tt('themes.uninstallAccountFailed'));
           })();
           return;
         }
@@ -562,7 +563,7 @@
       var reportSlug = null, reportFile = null;
       async function openReport(slug) {
         var t = await token();
-        if (!t) { toast('Sign in to report a pack.'); return; }
+        if (!t) { toast(tt('themes.signInToReport')); return; }
         reportSlug = slug;
         reportFile = null;
         document.getElementById('reportFileName').textContent = '';
@@ -571,7 +572,7 @@
         var rm = document.getElementById('reportMsg');
         rm.textContent = ''; rm.className = 'status-msg';
         var mt = meta[slug] || {}, m = manifests[slug];
-        document.getElementById('reportTitle').textContent = 'Report "' + (((m && m.name) || mt.name) || 'pack') + '"';
+        document.getElementById('reportTitle').textContent = tt('themes.reportTitleName', { name: ((m && m.name) || mt.name) || 'pack' });
         document.getElementById('reportModal').style.display = 'flex';
       }
       document.getElementById('reportCancel').addEventListener('click', function () {
@@ -592,13 +593,13 @@
           var evidencePath = '';
           if (reportFile) {
             var f = reportFile;
-            if (!f.type || f.type.indexOf('image/') !== 0) throw new Error('Attach an image file.');
-            if (f.size > 10 * 1024 * 1024) throw new Error('Picture must be under 10MB.');
+            if (!f.type || f.type.indexOf('image/') !== 0) throw new Error(tt('themes.attachImage'));
+            if (f.size > 10 * 1024 * 1024) throw new Error(tt('themes.pictureTooBig'));
             var db = await getSupabase();
-            if (!db) throw new Error('Auth unavailable');
+            if (!db) throw new Error(tt('themes.authUnavailable'));
             var su = await db.auth.getUser();
             var uid = su.data && su.data.user && su.data.user.id;
-            if (!uid) throw new Error('Sign in first.');
+            if (!uid) throw new Error(tt('themes.signInFirst'));
             var blob = await downscale(f, 1200);
             var path = uid + '/' + Date.now() + '.jpg';
             var up = await db.storage.from('report-evidence').upload(path, blob, { contentType: 'image/jpeg' });
@@ -616,13 +617,13 @@
           };
           var r = await fetch(apiHost() + '/api/reports', { method: 'POST', headers: { 'Authorization': 'Bearer ' + t, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
           var d = await r.json();
-          if (!r.ok) throw new Error(d.error || 'Report failed.');
+          if (!r.ok) throw new Error(d.error || tt('themes.reportFailed'));
           document.getElementById('reportModal').style.display = 'none';
           btn.disabled = false;
-          toast('Report sent — a human will review it.');
+          toast(tt('themes.reportSent'));
         } catch (e) {
           rm.className = 'status-msg err';
-          rm.textContent = (e && e.message) || 'Report failed.';
+          rm.textContent = (e && e.message) || tt('themes.reportFailed');
           btn.disabled = false;
         }
       });
@@ -630,7 +631,7 @@
         if (!window.CudicTheme) return;
         CudicTheme.clearPack();
         renderPacks();
-        toast('Back to the default look.');
+        toast(tt('themes.backToDefault'));
       });
       // The engine's boot races this page's boot: applyPack/clearPack fire
       // this event so the install/uninstall buttons never show a stale state.
@@ -647,7 +648,7 @@
         else if (packSortMode === 'installed') keys.sort(function (a, b) { return ((b === cur) ? 1 : 0) - ((a === cur) ? 1 : 0); });
         grid.innerHTML = keys.map(function (k) { return cardHtml(manifests[k] || null, meta[k], k === cur); }).join('');
         var title = document.getElementById('packTitle');
-        if (title) title.textContent = 'Theme packs (' + keys.length + ')';
+        if (title) title.textContent = tt('themes.themePacksCount', { n: keys.length });
         resetBtn.style.display = cur ? '' : 'none';
         // Start live scene previews on the cards
         if (window.CudicTheme) grid.querySelectorAll('canvas[data-scene]').forEach(function (cv) {
@@ -695,17 +696,17 @@
         } catch (e3) {}
         packOrder = staticSlugs.concat(Object.keys(meta).filter(function (k) { return staticSlugs.indexOf(k) === -1; }));
         if (!packOrder.length) {
-          grid.innerHTML = '<div style="color:var(--text-tertiary)">Could not load theme packs.</div>';
+          grid.innerHTML = '<div style="color:var(--text-tertiary)">' + esc(tt('themes.loadFailed')) + '</div>';
           return;
         }
         renderPacks();
       }
       /* ── Pack builder (signed-in only) ── */
-      var COLOR_FIELDS = [['ink', 'Ink'], ['panel', 'Panel'], ['raised', 'Raised'], ['line', 'Line'], ['signal', 'Signal'], ['tp', 'Text'], ['ts', 'Text dim'], ['tt', 'Text faint']];
+      var COLOR_FIELDS = [['ink', 'themes.colorInk'], ['panel', 'themes.colorPanel'], ['raised', 'themes.colorRaised'], ['line', 'themes.colorLine'], ['signal', 'themes.colorSignal'], ['tp', 'themes.colorText'], ['ts', 'themes.colorTextDim'], ['tt', 'themes.colorTextFaint']];
       var FONT_LIST = ['Satoshi', 'Epilogue', 'Sora', 'Manrope', 'Outfit', 'DM Sans', 'JetBrains Mono'];
       var SCENE_PARAMS = {
-        'city-night': [['rain', 'Rain', 0, 300, 1, 130], ['hueA', 'Sky hue', 0, 360, 1, 315], ['hueB', 'Glow hue', 0, 360, 1, 190], ['windows', 'Lit windows', 0, 1, 0.05, 0.45]],
-        'ember-field': [['count', 'Sparks', 0, 200, 1, 70], ['hue', 'Hue', 0, 360, 1, 28]]
+        'city-night': [['rain', 'themes.sceneRain', 0, 300, 1, 130], ['hueA', 'themes.skyHue', 0, 360, 1, 315], ['hueB', 'themes.glowHue', 0, 360, 1, 190], ['windows', 'themes.litWindows', 0, 1, 0.05, 0.45]],
+        'ember-field': [['count', 'themes.sparks', 0, 200, 1, 70], ['hue', 'themes.hue', 0, 360, 1, 28]]
       };
       var DEFAULT_COLORS = { ink: '#E8EEFA', panel: '#FFFFFF', raised: '#F2F5FD', line: '#C9D5F0', signal: '#7300FF', tp: '#2E2A4B', ts: '#5A5578', tt: '#8B86A8' };
       var editingId = null, railUrl = '', tryingLive = false, prevLive = null;
@@ -717,8 +718,9 @@
           lab.className = 'colorpick';
           var inp = document.createElement('input');
           inp.type = 'color'; inp.id = 'bC-' + f[0]; inp.value = DEFAULT_COLORS[f[0]];
+          lab.setAttribute('data-ck', f[1]);
           lab.appendChild(inp);
-          lab.appendChild(document.createTextNode(f[1]));
+          lab.appendChild(document.createTextNode(tt(f[1])));
           cc.appendChild(lab);
         });
         var fh = document.getElementById('bFontHead'), fb = document.getElementById('bFontBody');
@@ -737,7 +739,7 @@
         (SCENE_PARAMS[scene] || []).forEach(function (d) {
           var f = document.createElement('div');
           f.className = 'field';
-          var lab = document.createElement('label'); lab.textContent = d[1];
+          var lab = document.createElement('label'); lab.textContent = tt(d[1]);
           var inp = document.createElement('input');
           inp.type = 'number'; inp.min = d[2]; inp.max = d[3]; inp.step = d[4]; inp.value = d[5];
           inp.setAttribute('data-k', d[0]);
@@ -785,9 +787,9 @@
       function draftPack() {
         var m = collect();
         m.slug = 'draft';
-        m.name = document.getElementById('bName').value.trim() || 'Untitled pack';
+        m.name = document.getElementById('bName').value.trim() || tt('themes.untitled');
         m.description = document.getElementById('bDesc').value.trim();
-        m.author = 'you';
+        m.author = tt('themes.you');
         return m;
       }
       function renderPreview() {
@@ -860,24 +862,24 @@
         });
       }
       async function uploadPackFile(file) {
-        if (!file || file.type.indexOf('image/') !== 0) throw new Error('Pick an image file.');
-        if (file.size > 10 * 1024 * 1024) throw new Error('Image must be under 10MB.');
+        if (!file || file.type.indexOf('image/') !== 0) throw new Error(tt('themes.pickImage'));
+        if (file.size > 10 * 1024 * 1024) throw new Error(tt('themes.imageTooBig'));
         var db = await getSupabase();
-        if (!db) throw new Error('Auth unavailable');
+        if (!db) throw new Error(tt('themes.authUnavailable'));
         var su = await db.auth.getUser();
         var uid = su.data && su.data.user && su.data.user.id;
-        if (!uid) throw new Error('Sign in first.');
+        if (!uid) throw new Error(tt('themes.signInFirst'));
         var blob = await downscale(file, 1600);
         var path = uid + '/' + Date.now() + '.jpg';
         var up = await db.storage.from('pack-assets').upload(path, blob, { contentType: 'image/jpeg' });
         if (up.error) throw up.error;
         var pub = db.storage.from('pack-assets').getPublicUrl(path);
-        if (!pub.data || !pub.data.publicUrl) throw new Error('Upload failed');
+        if (!pub.data || !pub.data.publicUrl) throw new Error(tt('themes.uploadFailed'));
         return pub.data.publicUrl;
       }
       async function savePack(publish) {
         var t = await token();
-        if (!t) { bmsg('Sign in first.', false); return; }
+        if (!t) { bmsg(tt('themes.signInFirst'), false); return; }
         var price = parseInt(document.getElementById('bPrice').value, 10);
         if (isNaN(price)) price = 0;
         var body = {
@@ -887,19 +889,19 @@
         };
         if (publish) body.published = true;
         else if (!editingId) body.published = false;
-        bmsg(publish ? 'Publishing…' : 'Saving…', true);
+        bmsg(publish ? tt('themes.publishing') : tt('themes.saving'), true);
         try {
           var url = apiHost() + '/api/packs' + (editingId ? '/' + encodeURIComponent(editingId) : '');
           var r = await fetch(url, { method: editingId ? 'PATCH' : 'POST', headers: { 'Authorization': 'Bearer ' + t, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
           var d = await r.json();
-          if (!r.ok) { bmsg(d.error || 'Save failed.', false); return; }
-          bmsg(publish ? 'Published.' : 'Draft saved.', true);
+          if (!r.ok) { bmsg(d.error || tt('themes.saveFailed'), false); return; }
+          bmsg(publish ? tt('themes.published') : tt('themes.draftSaved'), true);
           editingId = null;
           document.getElementById('bCancelEdit').style.display = 'none';
           stopLive();
           await boot();
           await loadMyPacks();
-        } catch (e) { bmsg('Save failed.', false); }
+        } catch (e) { bmsg(tt('themes.saveFailed'), false); }
       }
       // Deep link: /themes?edit=<pack-id> opens that draft straight in
       // the builder (used by Your Projects). Same path as Edit, below.
@@ -910,16 +912,16 @@
           var meta = await (await fetch(apiHost() + '/api/packs?mine=1', { headers: { 'Authorization': 'Bearer ' + t2 } })).json();
           var found = null;
           ((meta && meta.packs) || []).forEach(function (x) { if (x.id === id) found = x; });
-          if (!found) { bmsg('Pack not found.', false); return; }
+          if (!found) { bmsg(tt('themes.packNotFound'), false); return; }
           var mr = await fetch(apiHost() + '/api/packs/' + encodeURIComponent(id) + '/manifest', { headers: { 'Authorization': 'Bearer ' + t2 } });
           var md = await mr.json();
-          if (!mr.ok) { bmsg(md.error || 'Load failed.', false); return; }
+          if (!mr.ok) { bmsg(md.error || tt('themes.loadFailedShort'), false); return; }
           editingId = id;
           setBuilderOpen(true);
           setForm({ name: found.name, description: found.description, price: found.price, manifest: md.manifest });
           document.getElementById('bCancelEdit').style.display = '';
-          bmsg('Editing "' + found.name + '".', true);
-        } catch (e) { bmsg('Load failed.', false); }
+          bmsg(tt('themes.editing', { name: found.name }), true);
+        } catch (e) { bmsg(tt('themes.loadFailedShort'), false); }
       }
       async function loadMyPacks() {
         var box = document.getElementById('myPacksBody');
@@ -928,7 +930,7 @@
         try {
           var d = await (await fetch(apiHost() + '/api/packs?mine=1', { headers: { 'Authorization': 'Bearer ' + t } })).json();
           var list = (d && d.packs) || [];
-          if (!list.length) { box.innerHTML = '<div class="pack-desc">No packs yet.</div>'; return; }
+          if (!list.length) { box.innerHTML = '<div class="pack-desc">' + esc(tt('themes.noPacks')) + '</div>'; return; }
           box.replaceChildren();
           list.forEach(function (p) {
             var row = document.createElement('div');
@@ -937,7 +939,7 @@
             grow.className = 'grow';
             var nm = document.createElement('div'); nm.textContent = p.name;
             var mt = document.createElement('div'); mt.className = 'meta';
-            mt.textContent = (p.published ? 'Published' : 'Draft') + ' · ' + (p.price ? p.price + ' coins' : 'free') + ' · ' + (p.downloads || 0) + ' downloads';
+            mt.textContent = (p.published ? tt('themes.publishedState') : tt('themes.draftState')) + ' · ' + (p.price ? tt('themes.priceBadge', { n: p.price }) : tt('themes.free')) + ' · ' + tt('themes.downloads', { n: p.downloads || 0 });
             grow.appendChild(nm); grow.appendChild(mt);
             row.appendChild(grow);
             function mkBtn(label, fn) {
@@ -946,29 +948,29 @@
               b.addEventListener('click', fn);
               row.appendChild(b);
             }
-            mkBtn('Edit', function () { openPackEditor(p.id); });
-            mkBtn(p.published ? 'Unpublish' : 'Publish', async function () {
+            mkBtn(tt('themes.edit'), function () { openPackEditor(p.id); });
+            mkBtn(p.published ? tt('themes.unpublish') : tt('themes.publish'), async function () {
               var t2 = await token();
               var r = await fetch(apiHost() + '/api/packs/' + encodeURIComponent(p.id), { method: 'PATCH', headers: { 'Authorization': 'Bearer ' + t2, 'Content-Type': 'application/json' }, body: JSON.stringify({ published: !p.published }) });
-              if (!r.ok) { bmsg('Update failed.', false); return; }
+              if (!r.ok) { bmsg(tt('themes.updateFailed'), false); return; }
               await boot(); await loadMyPacks();
             });
-            mkBtn('Delete', async function () {
-              if (!confirm('Delete "' + p.name + '"? Buyers keep their installed copy.')) return;
+            mkBtn(tt('themes.delete'), async function () {
+              if (!confirm(tt('themes.deleteConfirm', { name: p.name }))) return;
               var t2 = await token();
               var r = await fetch(apiHost() + '/api/packs/' + encodeURIComponent(p.id), { method: 'DELETE', headers: { 'Authorization': 'Bearer ' + t2 } });
-              if (!r.ok) { bmsg('Delete failed.', false); return; }
-              bmsg('Deleted.', true);
+              if (!r.ok) { bmsg(tt('themes.deleteFailed'), false); return; }
+              bmsg(tt('themes.deleted'), true);
               await boot(); await loadMyPacks();
             });
             box.appendChild(row);
           });
-        } catch (e) { box.innerHTML = '<div class="pack-desc">Could not load your packs.</div>'; }
+        } catch (e) { box.innerHTML = '<div class="pack-desc">' + esc(tt('themes.couldNotLoadYours')) + '</div>'; }
       }
       function stopLive() {
         if (!tryingLive) return;
         tryingLive = false;
-        document.getElementById('bTryLive').textContent = 'Try it live';
+        document.getElementById('bTryLive').textContent = tt('themes.tryLive');
         if (!window.CudicTheme) return;
         if (prevLive && manifests[prevLive]) CudicTheme.applyPack(manifests[prevLive], prevLive);
         else CudicTheme.clearPack();
@@ -979,7 +981,7 @@
         tryingLive = true;
         prevLive = CudicTheme.storedSlug();
         CudicTheme.applyPack(draftPack(), 'draft-preview');
-        document.getElementById('bTryLive').textContent = 'Stop preview';
+        document.getElementById('bTryLive').textContent = tt('themes.stopPreview');
       });
       document.getElementById('bRadius').addEventListener('input', function () { document.getElementById('bRadiusVal').textContent = this.value; renderPreview(); });
       document.getElementById('bOpacity').addEventListener('input', function () { document.getElementById('bOpacityVal').textContent = this.value; renderPreview(); });
@@ -989,29 +991,29 @@
       document.getElementById('builderBody').addEventListener('change', renderPreview);
       document.getElementById('bSave').addEventListener('click', function () { savePack(false); });
       document.getElementById('bPublish').addEventListener('click', function () { savePack(true); });
-      document.getElementById('bCancelEdit').addEventListener('click', function () { editingId = null; this.style.display = 'none'; bmsg('Edit cancelled.', true); });
+      document.getElementById('bCancelEdit').addEventListener('click', function () { editingId = null; this.style.display = 'none'; bmsg(tt('themes.editCancelled'), true); });
       document.getElementById('bImgFile').addEventListener('change', async function () {
         var f = this.files && this.files[0];
         this.value = '';
         if (!f) return;
-        bmsg('Uploading…', true);
+        bmsg(tt('themes.uploading'), true);
         try {
           var u = await uploadPackFile(f);
           document.getElementById('bImgUrl').value = u;
           renderPreview();
-          bmsg('Image uploaded.', true);
-        } catch (e) { bmsg((e && e.message) || 'Upload failed.', false); }
+          bmsg(tt('themes.imageUploaded'), true);
+        } catch (e) { bmsg((e && e.message) || tt('themes.uploadFailed'), false); }
       });
       document.getElementById('bRailFile').addEventListener('change', async function () {
         var f = this.files && this.files[0];
         this.value = '';
         if (!f) return;
-        bmsg('Uploading…', true);
+        bmsg(tt('themes.uploading'), true);
         try {
           railUrl = await uploadPackFile(f);
           renderPreview();
-          bmsg('Rail art uploaded.', true);
-        } catch (e) { bmsg((e && e.message) || 'Upload failed.', false); }
+          bmsg(tt('themes.railArtUploaded'), true);
+        } catch (e) { bmsg((e && e.message) || tt('themes.uploadFailed'), false); }
       });
       document.getElementById('bRailClear').addEventListener('click', function () { railUrl = ''; renderPreview(); });
       function setStoreVisible(v) {
@@ -1025,7 +1027,7 @@
         document.getElementById('builderWrap').style.display = open ? '' : 'none';
         setStoreVisible(!open);
         var heroBtn = document.getElementById('makePackBtn');
-        if (heroBtn) heroBtn.textContent = open ? 'Close builder' : 'Make a pack';
+        if (heroBtn) heroBtn.textContent = open ? tt('themes.closeBuilder') : tt('themes.makePack');
         if (!open) calmAdvanced();
         if (open && scroll !== false) {
           var sc = document.querySelector('.themes-content');
@@ -1105,7 +1107,7 @@
         if (!names.length) {
           var none = document.createElement('span');
           none.className = 'meta';
-          none.textContent = 'No images yet — upload one to use it in your pack.';
+          none.textContent = tt('themes.noImages');
           well.appendChild(none);
           return;
         }
@@ -1114,7 +1116,7 @@
           chip.className = 'asset-chip';
           var lab = document.createElement('span'); lab.textContent = n;
           var ins = document.createElement('button');
-          ins.className = 'btn btn-secondary'; ins.textContent = 'Insert';
+          ins.className = 'btn btn-secondary'; ins.textContent = tt('themes.insert');
           ins.addEventListener('click', function () {
             var ed = document.getElementById('codeEd');
             var tag = 'asset("' + n + '")';
@@ -1158,24 +1160,39 @@
         clearTimeout(advTimer);
         advTimer = setTimeout(applyAdvanced, 400);
       }
+      document.addEventListener('cudic:lang', function () {
+        try { renderPacks(); } catch (e) {}
+        try { loadMyPacks(); } catch (e) {}
+        try { renderParams(); } catch (e) {}
+        try { renderAssets(); } catch (e) {}
+        try { renderPreview(); } catch (e) {}
+        var hb = document.getElementById('makePackBtn');
+        if (hb) hb.textContent = builderIsOpen() ? tt('themes.closeBuilder') : tt('themes.makePack');
+        var tl = document.getElementById('bTryLive');
+        if (tl) tl.textContent = tryingLive ? tt('themes.stopPreview') : tt('themes.tryLive');
+        document.querySelectorAll('#bColors .colorpick').forEach(function (lab) {
+          var k = lab.getAttribute('data-ck');
+          if (k && lab.lastChild) lab.lastChild.textContent = tt(k);
+        });
+      });
       buildBuilderForm();
       document.querySelectorAll('#builderBody select, #reportReason, #packSort').forEach(enhanceSelect);
       renderAssets();
       renderPreview();
       openHashBuilder();
       document.getElementById('codeEd').addEventListener('input', function () { codeDirty = true; scheduleCodeApply(); });
-      document.getElementById('codeReset').addEventListener('click', function () { codeDirty = false; syncCodeFromForm(); bmsg('Code reset from Design.', true); });
+      document.getElementById('codeReset').addEventListener('click', function () { codeDirty = false; syncCodeFromForm(); bmsg(tt('themes.codeReset'), true); });
       document.getElementById('assetFile').addEventListener('change', async function () {
         var f = this.files && this.files[0];
         this.value = '';
         if (!f) return;
-        bmsg('Uploading…', true);
+        bmsg(tt('themes.uploading'), true);
         try {
           var u = await uploadPackFile(f);
           assetMap[f.name] = u;
           renderAssets();
-          bmsg('Image imported — reference it from code.', true);
-        } catch (e) { bmsg((e && e.message) || 'Upload failed.', false); }
+          bmsg(tt('themes.imageImported'), true);
+        } catch (e) { bmsg((e && e.message) || tt('themes.uploadFailed'), false); }
       });
       document.getElementById('advCss').addEventListener('input', scheduleAdvanced);
       document.getElementById('advHtml').addEventListener('input', scheduleAdvanced);

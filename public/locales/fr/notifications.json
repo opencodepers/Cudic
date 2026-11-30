@@ -1,0 +1,13 @@
+{
+  "notif.pageTitle": "Notifications — Cudic",
+  "notif.title": "Notifications",
+  "notif.push": "Activer les notifications",
+  "notif.markAll": "Tout marquer comme lu",
+  "notif.empty": "Aucune notification pour l'instant.",
+  "notif.loadError": "Impossible de charger.",
+  "notif.open": "Ouvrir",
+  "notif.pushUnavailable": "Notifications indisponibles",
+  "notif.pushBlocked": "Notifications bloquées",
+  "notif.pushOn": "Notifications actives",
+  "notif.pushFailed": "Échec de l'activation"
+}

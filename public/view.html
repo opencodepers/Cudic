@@ -1,6 +1,6 @@
-﻿<!DOCTYPE html><html lang="en"><head>
+﻿<!DOCTYPE html><html lang="en" data-i18n-ns="game,games"><head>
 <meta name="color-scheme" content="light dark">
-    <script src="/consent.js?v=3"></script>
+    <script src="/consent.js?v=4"></script>
     <script src="/ads.js?v=1" defer></script>
 <script>try{if(localStorage.getItem('glox_theme')!=='light')document.documentElement.dataset.theme='dark';}catch(e){}try{var _cudicScheme=document.querySelector('meta[name="color-scheme"]');if(_cudicScheme)_cudicScheme.setAttribute('content',document.documentElement.dataset.theme==='light'?'light':'dark');}catch(e){}</script>
 <script>/* The install prompt must be captured before the browser offers it,
@@ -195,29 +195,29 @@ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();win
 <body data-page="games">
   <div class="game-layout page-panel"><div class="game-content" id="content" style="display:none">
     <div class="game-head">
-      <a class="btn btn-secondary" href="/games" style="padding:9px 14px"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Gallery</a>
+      <a class="btn btn-secondary" href="/games" style="padding:9px 14px"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><path d="M19 12H5M11 18l-6-6 6-6"/></svg><span data-i18n="game.backGallery">Gallery</span></a>
       <h1 id="gameTitle">Loading…</h1>
-      <span id="playtestBadge" class="live-pill" style="display:none">Playtest build</span>
-      <div class="author"><div class="author-avatar" id="authorAvatar">?</div><span id="authorName"></span><button class="btn btn-secondary" id="followAuthorBtn" style="display:none;padding:5px 12px;font-size:0.72rem" title="Follow this creator — their new games land on your homepage shelf">Follow</button></div>
+      <span id="playtestBadge" class="live-pill" style="display:none" data-i18n="game.playtestBuild">Playtest build</span>
+      <div class="author"><div class="author-avatar" id="authorAvatar">?</div><span id="authorName"></span><button class="btn btn-secondary" id="followAuthorBtn" style="display:none;padding:5px 12px;font-size:0.72rem" title="Follow this creator — their new games land on your homepage shelf" data-i18n-title="game.followTitle" data-i18n="game.follow">Follow</button></div>
       <div class="spacer"></div>
-      <button class="btn btn-secondary" id="scrollBtn" title="Allow the game page to scroll (for website-style games)">Scroll: off</button>
-      <button class="btn btn-secondary" id="clipBtn" style="display:none" title="Record ~8 seconds of this game as a video you can post to YouTube, TikTok or Discord">Clip</button>
-      <button class="btn btn-secondary" id="fsBtn">Fullscreen</button>
-      <a class="btn btn-primary" id="studioBtn" href="#" style="display:none">Open in Studio</a>
-      <button class="btn btn-secondary" id="forkBtn" style="display:none">Fork</button>
-      <a class="btn btn-secondary" id="insideBtn" href="#" style="display:none" title="Read this game's code in Studio — nothing you change is saved until you fork it">See inside</a>
-      <button class="btn btn-secondary" id="featureBtn" style="display:none" title="Feature this game on the homepage">Feature</button>
-      <button class="btn btn-secondary" id="shareBtn">Share</button>
-      <button class="btn btn-secondary" id="collBtn" style="display:none">Save</button>
-      <button class="btn btn-secondary" id="inviteBtn" style="display:none" title="Invite a friend into your multiplayer room">Invite</button>
+      <button class="btn btn-secondary" id="scrollBtn" title="Allow the game page to scroll (for website-style games)" data-i18n-title="game.scrollTitle" data-i18n="game.scrollOff">Scroll: off</button>
+      <button class="btn btn-secondary" id="clipBtn" style="display:none" title="Record ~8 seconds of this game as a video you can post to YouTube, TikTok or Discord" data-i18n-title="game.clipTitle" data-i18n="game.clip">Clip</button>
+      <button class="btn btn-secondary" id="fsBtn" data-i18n="game.fullscreen">Fullscreen</button>
+      <a class="btn btn-primary" id="studioBtn" href="#" style="display:none" data-i18n="game.openStudio">Open in Studio</a>
+      <button class="btn btn-secondary" id="forkBtn" style="display:none" data-i18n="games.fork">Fork</button>
+      <a class="btn btn-secondary" id="insideBtn" href="#" style="display:none" title="Read this game's code in Studio — nothing you change is saved until you fork it" data-i18n-title="game.seeInsideTitle" data-i18n="game.seeInside">See inside</a>
+      <button class="btn btn-secondary" id="featureBtn" style="display:none" title="Feature this game on the homepage" data-i18n-title="game.featureTitle" data-i18n="game.feature">Feature</button>
+      <button class="btn btn-secondary" id="shareBtn" data-i18n="game.share">Share</button>
+      <button class="btn btn-secondary" id="collBtn" style="display:none" data-i18n="common.save">Save</button>
+      <button class="btn btn-secondary" id="inviteBtn" style="display:none" title="Invite a friend into your multiplayer room" data-i18n-title="game.inviteTitle" data-i18n="game.invite">Invite</button>
       <div data-island="report-button" id="islReportSlot" style="display:none"></div>
-      <button class="btn btn-secondary" id="jamBtn" style="display:none" title="Vote for this game in this week's jam" aria-label="Vote for this game in this week's jam"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:4px"><path d="M7 10v11H4V10h3Zm0 0 4-8a2 2 0 0 1 3 2v4h5a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 18 19h-5"/></svg><span id="jamCount">0</span></button>
-      <button class="btn btn-secondary" id="likeBtn" style="display:none" title="Like this game">
+      <button class="btn btn-secondary" id="jamBtn" style="display:none" title="Vote for this game in this week's jam" aria-label="Vote for this game in this week's jam" data-i18n-title="game.jamVoteTitle" data-i18n-aria="game.jamVoteTitle"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:4px"><path d="M7 10v11H4V10h3Zm0 0 4-8a2 2 0 0 1 3 2v4h5a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 18 19h-5"/></svg><span id="jamCount">0</span></button>
+      <button class="btn btn-secondary" id="likeBtn" style="display:none" title="Like this game" data-i18n-title="game.likeTitle">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="vertical-align:-2px"><path d="M12 20s-7-4.6-7-9.3A4.2 4.2 0 0 1 12 8a4.2 4.2 0 0 1 7 2.7C19 15.4 12 20 12 20Z"/></svg>
         <span id="likeCount">0</span>
       </button>
       <span id="ratingWidget" style="display:none;align-self:center;display:inline-flex;align-items:center;gap:6px">
-        <span id="ratingStars" title="Rate this game"></span>
+        <span id="ratingStars" title="Rate this game" data-i18n-title="game.rateTitle"></span>
         <span id="ratingMeta" style="font-size:0.78rem;color:var(--text-tertiary)"></span>
       </span>
       <span id="playCount" style="font-size:0.8rem;color:var(--text-tertiary);align-self:center"></span>
@@ -228,26 +228,26 @@ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();win
         <div class="player-card" id="playerCard">
           <div class="first-run" id="firstRun" hidden>
             <div class="fr-inner">
-              <p class="fr-kicker">Your first go</p>
+              <p class="fr-kicker" data-i18n="game.firstKicker">Your first go</p>
               <h2 class="fr-title" id="frTitle">Loading…</h2>
-              <p class="fr-how" id="frHow">One tap and it starts — nothing to install.</p>
-              <button class="fr-play" id="frPlay" type="button">Play</button>
-              <p class="fr-note">Sound comes from the game itself. <a href="#" id="frSkip">Skip this next time</a></p>
+              <p class="fr-how" id="frHow" data-i18n="game.firstHow">One tap and it starts — nothing to install.</p>
+              <button class="fr-play" id="frPlay" type="button" data-i18n="games.play">Play</button>
+              <p class="fr-note"><span data-i18n="game.firstNote">Sound comes from the game itself.</span> <a href="#" id="frSkip" data-i18n="game.skipNext">Skip this next time</a></p>
             </div>
           </div>
-          <div class="player-overlay" id="overlay"><span id="overlayText">Loading…</span></div>
-          <button class="stats-btn" id="statsBtn" type="button" aria-pressed="false" aria-label="Show performance stats" title="FPS, frame time, canvas size and load timings">
+          <div class="player-overlay" id="overlay"><span id="overlayText" data-i18n="common.loading">Loading…</span></div>
+          <button class="stats-btn" id="statsBtn" type="button" aria-pressed="false" aria-label="Show performance stats" title="FPS, frame time, canvas size and load timings" data-i18n-aria="game.statsAria" data-i18n-title="game.statsTitle">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-            <span>Stats</span>
+            <span data-i18n="game.stats">Stats</span>
           </button>
         </div>
         <div class="guest-badge" id="guestBadge" hidden></div>
         <div class="clip-panel" id="clipPanel" style="display:none">
           <video id="clipVideo" controls playsinline muted loop></video>
           <div class="clip-row">
-            <span class="hint" id="clipHint">Recorded in your browser — nothing was uploaded. Post it to YouTube Shorts, TikTok or Discord; <b>credit the creator</b> when you share it.</span>
-            <a class="btn btn-primary" id="clipDownload" download="clip.webm">Download</a>
-            <button class="btn btn-secondary" id="clipClose">Close</button>
+            <span class="hint" id="clipHint" data-i18n-html="game.clipHint">Recorded in your browser — nothing was uploaded. Post it to YouTube Shorts, TikTok or Discord; <b>credit the creator</b> when you share it.</span>
+            <a class="btn btn-primary" id="clipDownload" download="clip.webm" data-i18n="game.download">Download</a>
+            <button class="btn btn-secondary" id="clipClose" data-i18n="game.close">Close</button>
           </div>
         </div>
         <div id="liveStrip" style="display:none"></div>
@@ -255,174 +255,176 @@ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();win
       <div id="playerErr" style="display:none;margin-top:10px;padding:10px 14px;border:1px solid var(--line);border-radius:8px;font-size:0.8rem;color:#ff7b7b;background:var(--panel-raised)"></div>
       <div class="side-card">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
-          <h2 style="margin:0">Notes and Credits</h2>
-          <button class="btn btn-secondary" id="editGameBtn" style="display:none;padding:6px 12px;font-size:0.75rem">Edit</button>
+          <h2 style="margin:0" data-i18n="game.notesCredits">Notes and Credits</h2>
+          <button class="btn btn-secondary" id="editGameBtn" style="display:none;padding:6px 12px;font-size:0.75rem" data-i18n="game.edit">Edit</button>
         </div>
-        <h3>Notes</h3>
-        <p id="gameDesc" class="dim">No notes yet.</p>
-        <h3>Credits</h3>
-        <p id="gameCredits" class="dim">No credits yet.</p>
+        <h3 data-i18n="game.notes">Notes</h3>
+        <p id="gameDesc" class="dim" data-i18n="game.noNotes">No notes yet.</p>
+        <h3 data-i18n="game.credits">Credits</h3>
+        <p id="gameCredits" class="dim" data-i18n="game.noCredits">No credits yet.</p>
         <p id="remixLine" style="display:none;font-size:0.8rem;color:var(--text-secondary)"></p>
         <div class="meta" id="gameMeta"></div>
         <div class="save-backup" id="saveBackup" style="display:none;margin-top:14px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel-raised)">
-          <h3 style="margin:0;font-size:0.85rem">Save backup</h3>
-          <div style="font-size:0.75rem;color:var(--text-secondary);margin:6px 0 10px">Cloud saves follow your account — keep a local copy safe.</div>
+          <h3 style="margin:0;font-size:0.85rem" data-i18n="game.saveBackup">Save backup</h3>
+          <div style="font-size:0.75rem;color:var(--text-secondary);margin:6px 0 10px" data-i18n="game.saveBackupHint">Cloud saves follow your account — keep a local copy safe.</div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button class="btn btn-secondary" id="saveDl" style="padding:6px 12px;font-size:0.75rem">Download save</button>
-            <label class="btn btn-secondary" style="padding:6px 12px;font-size:0.75rem;cursor:pointer">Restore save
+            <button class="btn btn-secondary" id="saveDl" style="padding:6px 12px;font-size:0.75rem" data-i18n="game.downloadSave">Download save</button>
+            <label class="btn btn-secondary" style="padding:6px 12px;font-size:0.75rem;cursor:pointer"><span data-i18n="game.restoreSave">Restore save</span>
               <input type="file" id="saveFile" accept="application/json,.json" style="display:none">
             </label>
           </div>
         </div>
-        <div class="ad-frame ad-rectangle" data-ad-key="6b20dcace9307fc5107267bfa451330e" data-ad-format="iframe" data-ad-width="300" data-ad-height="250"><span class="ad-cap" aria-hidden="true">Advertisement</span></div>
+        <div class="ad-frame ad-rectangle" data-ad-key="6b20dcace9307fc5107267bfa451330e" data-ad-format="iframe" data-ad-width="300" data-ad-height="250"><span class="ad-cap" aria-hidden="true" data-i18n="game.advertisement">Advertisement</span></div>
       </div>
     </div>
-    <div class="ad-frame ad-leaderboard" data-ad-key="aa54ebd8c3acf5d1bbeb740803efce87" data-ad-format="iframe" data-ad-width="728" data-ad-height="90"><span class="ad-cap" aria-hidden="true">Advertisement</span></div>
+    <div class="ad-frame ad-leaderboard" data-ad-key="aa54ebd8c3acf5d1bbeb740803efce87" data-ad-format="iframe" data-ad-width="728" data-ad-height="90"><span class="ad-cap" aria-hidden="true" data-i18n="game.advertisement">Advertisement</span></div>
     <div class="side-card" id="commentsCard" style="margin-top:20px">
-      <h2>Comments <span id="commentCount" class="dim" style="font-weight:400"></span></h2>
-      <div id="commentList"><p class="dim">Loading…</p></div>
+      <h2><span data-i18n="game.comments">Comments</span> <span id="commentCount" class="dim" style="font-weight:400"></span></h2>
+      <div id="commentList"><p class="dim" data-i18n="common.loading">Loading…</p></div>
       <div id="commentForm" style="display:none">
         <div id="replyBar" hidden style="display:flex;align-items:center;gap:8px;font-size:0.78rem;color:var(--text-secondary);margin-top:10px">
-          <span>Replying to <b id="replyName"></b></span>
-          <button class="btn btn-secondary" id="replyCancel" type="button" style="padding:3px 10px;font-size:0.72rem">Cancel</button>
+          <span><span data-i18n="game.replyingTo">Replying to</span> <b id="replyName"></b></span>
+          <button class="btn btn-secondary" id="replyCancel" type="button" style="padding:3px 10px;font-size:0.72rem" data-i18n="common.cancel">Cancel</button>
         </div>
-        <textarea id="commentBox" rows="2" maxlength="2000" placeholder="Say something…"></textarea>
-        <button class="btn btn-primary" id="commentPost">Post</button>
+        <textarea id="commentBox" rows="2" maxlength="2000" placeholder="Say something…" data-i18n-ph="game.commentPh"></textarea>
+        <button class="btn btn-primary" id="commentPost" data-i18n="game.post">Post</button>
       </div>
-      <p id="commentSignin" class="dim" style="display:none;margin-top:12px">Sign in to comment.</p>
+      <p id="commentSignin" class="dim" style="display:none;margin-top:12px" data-i18n="game.signInToComment">Sign in to comment.</p>
     </div>
     <div class="side-card" id="devlogCard" style="display:none;margin-top:20px">
-      <h2>Devlog</h2>
+      <h2 data-i18n="game.devlog">Devlog</h2>
       <div id="devlogList"></div>
       <div id="devlogForm" style="display:none;margin-top:12px">
-        <textarea id="devlogBox" rows="3" maxlength="8000" placeholder="Patch notes… what changed since the last post?"></textarea>
-        <button class="btn btn-primary" id="devlogPost">Post update</button>
+        <textarea id="devlogBox" rows="3" maxlength="8000" placeholder="Patch notes… what changed since the last post?" data-i18n-ph="game.devlogPh"></textarea>
+        <button class="btn btn-primary" id="devlogPost" data-i18n="game.postUpdate">Post update</button>
         <p class="dim" id="devlogMsg" style="margin-top:6px"></p>
       </div>
     </div>
     <div class="side-card" id="playtestCard" style="display:none;margin-top:20px">
-      <h2>Playtest link</h2>
-      <p class="dim" style="font-size:0.82rem">A private, expiring link to this draft. Anyone with it can play and leave feedback — it never lists in the gallery.</p>
-      <button class="btn btn-primary" id="playtestMake" style="margin-top:10px;padding:7px 14px;font-size:0.78rem">Create 7-day link</button>
+      <h2 data-i18n="game.playtestLink">Playtest link</h2>
+      <p class="dim" style="font-size:0.82rem" data-i18n="game.playtestLinkText">A private, expiring link to this draft. Anyone with it can play and leave feedback — it never lists in the gallery.</p>
+      <button class="btn btn-primary" id="playtestMake" style="margin-top:10px;padding:7px 14px;font-size:0.78rem" data-i18n="game.create7DayLink">Create 7-day link</button>
       <p class="dim" id="playtestMsg" style="font-size:0.78rem;margin-top:8px"></p>
       <div id="playtestOut" style="display:none;margin-top:10px">
-        <div class="share-row"><input type="text" id="playtestUrl" readonly><button class="btn btn-secondary" id="playtestCopy" style="width:auto">Copy</button></div>
+        <div class="share-row"><input type="text" id="playtestUrl" readonly><button class="btn btn-secondary" id="playtestCopy" style="width:auto" data-i18n="game.copy">Copy</button></div>
         <p class="dim" id="playtestExp" style="font-size:0.75rem"></p>
       </div>
     </div>
     <div class="side-card" id="feedbackCard" style="display:none;margin-top:20px">
-      <h2>Playtest feedback</h2>
-      <p class="dim" style="font-size:0.82rem">This build isn't published. Tell the creator what broke or felt off.</p>
-      <input type="text" id="fbName" class="fb-input" maxlength="40" placeholder="Your name (optional)">
-      <textarea id="fbText" class="fb-input" rows="4" maxlength="2000" placeholder="What worked, what didn't?"></textarea>
-      <button class="btn btn-primary" id="fbSend" style="margin-top:2px">Send feedback</button>
+      <h2 data-i18n="game.playtestFeedback">Playtest feedback</h2>
+      <p class="dim" style="font-size:0.82rem" data-i18n="game.feedbackText">This build isn't published. Tell the creator what broke or felt off.</p>
+      <input type="text" id="fbName" class="fb-input" maxlength="40" placeholder="Your name (optional)" data-i18n-ph="game.yourNamePh">
+      <textarea id="fbText" class="fb-input" rows="4" maxlength="2000" placeholder="What worked, what didn't?" data-i18n-ph="game.feedbackPh"></textarea>
+      <button class="btn btn-primary" id="fbSend" style="margin-top:2px" data-i18n="game.sendFeedback">Send feedback</button>
       <p class="dim" id="fbMsg" style="font-size:0.78rem;margin-top:8px"></p>
     </div>
     <div class="side-card" id="scoresCard" style="display:none;margin-top:20px">
-      <h2>Leaderboard <span class="dim" style="font-weight:400;font-size:0.78rem;color:var(--text-tertiary)">best run per player</span></h2>
+      <h2><span data-i18n="game.leaderboard">Leaderboard</span> <span class="dim" style="font-weight:400;font-size:0.78rem;color:var(--text-tertiary)" data-i18n="game.bestRun">best run per player</span></h2>
       <div id="scoreTabs" style="display:none;gap:6px;margin-bottom:8px">
-        <button type="button" class="btn btn-secondary" id="scoreTabAll" style="padding:3px 12px;font-size:0.78rem">All time</button>
-        <button type="button" class="btn btn-secondary" id="scoreTabWeek" style="padding:3px 12px;font-size:0.78rem">This week</button>
+        <button type="button" class="btn btn-secondary" id="scoreTabAll" style="padding:3px 12px;font-size:0.78rem" data-i18n="game.allTime">All time</button>
+        <button type="button" class="btn btn-secondary" id="scoreTabWeek" style="padding:3px 12px;font-size:0.78rem" data-i18n="game.thisWeek">This week</button>
       </div>
       <div id="scoreList"></div>
     </div>
     <div class="side-card" id="moreByCard" style="display:none;margin-top:20px">
-      <h2>More from this creator</h2>
+      <h2 data-i18n="game.moreFromCreator">More from this creator</h2>
       <div id="moreByList"></div>
     </div>
     <div class="side-card" id="similarCard" style="display:none;margin-top:20px">
-      <h2>More like this</h2>
+      <h2 data-i18n="game.moreLikeThis">More like this</h2>
       <div id="similarList"></div>
     </div>
     <div class="side-card" id="remixCard" style="display:none;margin-top:20px">
-      <h2>Remixes <span class="dim" style="font-weight:400;font-size:0.78rem;color:var(--text-tertiary)">built on this one</span></h2>
+      <h2><span data-i18n="game.remixes">Remixes</span> <span class="dim" style="font-weight:400;font-size:0.78rem;color:var(--text-tertiary)" data-i18n="game.remixesSub">built on this one</span></h2>
       <div id="remixParent" style="display:none;margin-bottom:8px"></div>
       <div id="remixList"></div>
     </div>
     <div class="modal-overlay" id="collModal">
       <div class="modal" style="width:420px">
-        <h2>Save to collection</h2>
+        <h2 data-i18n="game.saveToCollection">Save to collection</h2>
         <div id="collList" style="max-height:260px;overflow-y:auto"></div>
         <div style="display:flex;gap:8px;margin-top:12px">
-          <input type="text" id="collNew" placeholder="New collection name" maxlength="80" style="flex:1">
-          <button class="btn btn-primary" id="collCreate">Create</button>
+          <input type="text" id="collNew" placeholder="New collection name" data-i18n-ph="game.newCollectionPh" maxlength="80" style="flex:1">
+          <button class="btn btn-primary" id="collCreate" data-i18n="game.create">Create</button>
         </div>
-        <div class="modal-actions"><button class="btn btn-secondary" id="collClose">Done</button></div>
+        <div class="modal-actions"><button class="btn btn-secondary" id="collClose" data-i18n="game.done">Done</button></div>
       </div>
     </div>
     <div class="modal-overlay" id="inviteModal">
       <div class="modal" style="width:420px">
-        <h2>Invite a friend</h2>
-        <p class="dim" style="font-size:0.78rem">They land on this game page and join your room. Only accepted friends can be invited.</p>
-        <label for="invRoom">Room code</label>
+        <h2 data-i18n="game.inviteFriend">Invite a friend</h2>
+        <p class="dim" style="font-size:0.78rem" data-i18n="game.inviteText">They land on this game page and join your room. Only accepted friends can be invited.</p>
+        <label for="invRoom" data-i18n="game.roomCode">Room code</label>
         <input type="text" id="invRoom" maxlength="24" placeholder="main">
         <div id="invList" style="max-height:260px;overflow-y:auto"></div>
-        <div class="modal-actions"><button class="btn btn-secondary" id="invClose">Done</button></div>
+        <div class="modal-actions"><button class="btn btn-secondary" id="invClose" data-i18n="game.done">Done</button></div>
       </div>
     </div>
     <div class="modal-overlay" id="shareModal">
       <div class="modal" style="width:480px">
-        <h2>Share this game</h2>
-        <label>Link</label>
+        <h2 data-i18n="game.shareGame">Share this game</h2>
+        <label data-i18n="game.link">Link</label>
         <div class="share-row">
           <input type="text" id="shareLink" readonly>
-          <button class="btn btn-secondary" id="copyLinkBtn" style="width:auto;flex-shrink:0">Copy</button>
+          <button class="btn btn-secondary" id="copyLinkBtn" style="width:auto;flex-shrink:0" data-i18n="game.copy">Copy</button>
         </div>
         <div id="embedWrap">
-          <label>Embed <span class="dim" style="font-weight:400">— 485 × 402, plays on any site</span></label>
+          <label><span data-i18n="game.embed">Embed</span> <span class="dim" style="font-weight:400" data-i18n="game.embedDims">— 485 × 402, plays on any site</span></label>
           <div class="share-row">
             <input type="text" id="embedFixed" readonly>
-            <button class="btn btn-secondary" id="copyEmbedBtn" style="width:auto;flex-shrink:0">Copy</button>
+            <button class="btn btn-secondary" id="copyEmbedBtn" style="width:auto;flex-shrink:0" data-i18n="game.copy">Copy</button>
           </div>
-          <label>Responsive <span class="dim" style="font-weight:400">— full width, 400 high</span></label>
+          <label><span data-i18n="game.responsive">Responsive</span> <span class="dim" style="font-weight:400" data-i18n="game.responsiveDims">— full width, 400 high</span></label>
           <div class="share-row">
             <input type="text" id="embedFluid" readonly>
-            <button class="btn btn-secondary" id="copyFluidBtn" style="width:auto;flex-shrink:0">Copy</button>
+            <button class="btn btn-secondary" id="copyFluidBtn" style="width:auto;flex-shrink:0" data-i18n="game.copy">Copy</button>
           </div>
         </div>
         <div id="exportWrap" style="margin-top:14px">
-          <label>Take it elsewhere <span class="dim" style="font-weight:400">— one self-contained .html for itch.io, CrazyGames or a USB stick</span></label>
+          <label><span data-i18n="game.takeElsewhere">Take it elsewhere</span> <span class="dim" style="font-weight:400" data-i18n="game.takeElsewhereHint">— one self-contained .html for itch.io, CrazyGames or a USB stick</span></label>
           <div class="share-row">
             <input type="text" id="exportUrl" readonly>
-            <button class="btn btn-secondary" id="copyExportBtn" type="button" style="width:auto;flex-shrink:0">Copy</button>
-            <a class="btn btn-primary" id="exportDl" download style="width:auto;flex-shrink:0">Download</a>
+            <button class="btn btn-secondary" id="copyExportBtn" type="button" style="width:auto;flex-shrink:0" data-i18n="game.copy">Copy</button>
+            <a class="btn btn-primary" id="exportDl" download style="width:auto;flex-shrink:0" data-i18n="game.download">Download</a>
           </div>
-          <p class="dim" style="font-size:0.74rem;margin:-4px 0 0">Scripts, styles, the game's code and its assets are inlined; keep the creator's name and the Cudic credit if you repost it.</p>
+          <p class="dim" style="font-size:0.74rem;margin:-4px 0 0" data-i18n="game.takeElsewhereNote">Scripts, styles, the game's code and its assets are inlined; keep the creator's name and the Cudic credit if you repost it.</p>
         </div>
-        <p id="embedNote" class="dim" style="display:none;font-size:0.8rem">Publish this game to enable embedding.</p>
-        <div class="modal-actions"><button class="btn btn-secondary" id="shareClose" style="width:auto">Done</button></div>
+        <p id="embedNote" class="dim" style="display:none;font-size:0.8rem" data-i18n="game.embedNote">Publish this game to enable embedding.</p>
+        <div class="modal-actions"><button class="btn btn-secondary" id="shareClose" style="width:auto" data-i18n="game.done">Done</button></div>
       </div>
     </div>
     <div class="modal-overlay" id="editModal">
       <div class="modal">
-        <h2>Edit game</h2>
-        <label for="editTitle">Title</label>
+        <h2 data-i18n="game.editGame">Edit game</h2>
+        <label for="editTitle" data-i18n="game.titleLabel">Title</label>
         <input type="text" id="editTitle" maxlength="60">
-        <label for="editDesc">Notes</label>
-        <textarea id="editDesc" rows="4" maxlength="2000" placeholder="What is this game? How do you play?"></textarea>
-        <label for="editCredits">Credits</label>
-        <textarea id="editCredits" rows="3" maxlength="1000" placeholder="Who made it? What did you use?"></textarea>
+        <label for="editDesc" data-i18n="game.notesLabel">Notes</label>
+        <textarea id="editDesc" rows="4" maxlength="2000" placeholder="What is this game? How do you play?" data-i18n-ph="game.notesPh"></textarea>
+        <label for="editCredits" data-i18n="game.creditsLabel">Credits</label>
+        <textarea id="editCredits" rows="3" maxlength="1000" placeholder="Who made it? What did you use?" data-i18n-ph="game.creditsPh"></textarea>
         <div class="modal-actions">
-          <button class="btn btn-secondary" id="editCancel">Cancel</button>
-          <button class="btn btn-primary" id="editSave">Save</button>
+          <button class="btn btn-secondary" id="editCancel" data-i18n="common.cancel">Cancel</button>
+          <button class="btn btn-primary" id="editSave" data-i18n="common.save">Save</button>
         </div>
       </div>
     </div>
   </div></div>
   <div class="install-bar" id="installBar" hidden>
-    <span>Keep Cudic one tap away?</span>
-    <button class="btn btn-primary" id="installYes" type="button">Install</button>
-    <button class="btn btn-secondary" id="installNo" type="button">Not now</button>
+    <span data-i18n="game.installQuestion">Keep Cudic one tap away?</span>
+    <button class="btn btn-primary" id="installYes" type="button" data-i18n="game.install">Install</button>
+    <button class="btn btn-secondary" id="installNo" type="button" data-i18n="game.notNow">Not now</button>
   </div>
   <script src="/config.js"></script>
   <script src="/auth.js"></script>
-  <script src="/i18n.js?v=2"></script>
-<script src="/sidebar.js?v=38"></script>
+  <script src="/i18n.js?v=4"></script>
+<script src="/sidebar.js?v=39"></script>
   <script src="/islands/islands.js?v=8"></script>
   <script>
   (function(){
     var id = new URLSearchParams(location.search).get('id');
     var playtest = new URLSearchParams(location.search).get('playtest') || '';
+    function tt(k, v) { try { return (window.CudicI18n && CudicI18n.t) ? CudicI18n.t('game.' + k, v || {}) : k; } catch (e) { return k; } }
+    function tg(k, v) { try { return (window.CudicI18n && CudicI18n.t) ? CudicI18n.t('games.' + k, v || {}) : k; } catch (e) { return k; } }
     var api = '';
     var game = null;
     function apiBase(){
@@ -430,7 +432,7 @@ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();win
       api = (typeof WS_URL !== 'undefined' && WS_URL) ? WS_URL.replace(/^wss?:\/\//, 'https://') : '';
       return api;
     }
-    if (!id) { document.getElementById('overlayText').textContent = 'Missing game id'; return; }
+    if (!id) { document.getElementById('overlayText').textContent = tt('missingGameId'); return; }
     document.getElementById('studioBtn').href = '/studio?id=' + encodeURIComponent(id);
     // Like + play count. A play is counted once the player actually mounts,
     // not on page load, and the server rate-limits it per IP/hour anyway.
@@ -460,7 +462,7 @@ setInterval(function () {
     .catch(function () {});
 }, 15000);
     function paintLikes(n, on) { likeCount.textContent = n; likeBtn.classList.toggle('btn-primary', !!on); likeBtn.querySelector('svg').setAttribute('fill', on ? 'currentColor' : 'none'); }
-    function paintPlays(n) { playCount.textContent = n > 0 ? n + (n === 1 ? ' play' : ' plays') : ''; }
+    function paintPlays(n) { playCount.textContent = n > 0 ? (n === 1 ? tg('playsOne', { n: n }) : tg('playsMany', { n: n })) : ''; }
     function paintRating(avg, count, mine) {
       var widget = document.getElementById('ratingWidget');
       if (!widget) return;
@@ -475,8 +477,8 @@ setInterval(function () {
           s.type = 'button';
           s.className = 'rating-star' + (v <= mine ? ' on' : '');
           s.innerHTML = starSvg;
-          s.title = v + ' star' + (v === 1 ? '' : 's');
-          s.setAttribute('aria-label', 'Rate ' + v + ' star' + (v === 1 ? '' : 's'));
+          s.title = v === 1 ? tt('starOne', { n: v }) : tt('starMany', { n: v });
+          s.setAttribute('aria-label', v === 1 ? tt('rateStarOne', { n: v }) : tt('rateStarMany', { n: v }));
           s.setAttribute('aria-pressed', v <= mine ? 'true' : 'false');
           s.addEventListener('click', function () {
             getTokenAsync().then(function (tok) {
@@ -484,17 +486,17 @@ setInterval(function () {
               fetch(apiBase() + '/api/games/' + encodeURIComponent(id) + '/rate', { method: 'POST', headers: { Authorization: 'Bearer ' + tok, 'X-Seat': seatId(), 'Content-Type': 'application/json' }, body: JSON.stringify({ rating: v }) })
                 .then(function (r) { return r.json(); })
                 .then(function (d) { if (d.error) throw new Error(d.error); paintRating(d.rating_avg, d.rating_count, d.rating); })
-                .catch(function (e) { alert(e.message || 'Could not save rating.'); });
+                .catch(function (e) { alert(e.message || tt('couldNotSaveRating')); });
             });
           });
           stars.appendChild(s);
         })(i);
       }
       if (avg > 0) {
-        meta.textContent = avg.toFixed(1) + ' (' + count + (count === 1 ? ' rating)' : ' ratings)');
-        stars.title = 'Rated ' + avg.toFixed(1) + '/5';
+        meta.textContent = avg.toFixed(1) + ' ' + (count === 1 ? tt('ratingOne', { n: count }) : tt('ratingMany', { n: count }));
+        stars.title = tt('rated', { n: avg.toFixed(1) });
       } else {
-        meta.textContent = 'No ratings yet';
+        meta.textContent = tt('noRatings');
       }
     }
     likeBtn.addEventListener('click', function(){
@@ -505,7 +507,7 @@ setInterval(function () {
         fetch(apiBase() + '/api/games/' + encodeURIComponent(id) + '/like', { method: on ? 'DELETE' : 'POST', headers: { Authorization: 'Bearer ' + tok, 'X-Seat': seatId() } })
           .then(function (r) { return r.json(); })
           .then(function (d) { if (d.error) throw new Error(d.error); paintLikes(d.likes, d.liked); })
-          .catch(function (e) { alert(e.message || 'Could not update like.'); })
+          .catch(function (e) { alert(e.message || tg('couldNotLike')); })
           .finally(function () { likeBtn.disabled = false; });
       });
     });
@@ -530,10 +532,10 @@ setInterval(function () {
           .then(function (d) {
             var list = document.getElementById('collList');
             var cs = d.collections || [];
-            if (!cs.length) { list.innerHTML = '<p class="dim">No collections yet — create one below.</p>'; }
+            if (!cs.length) { list.innerHTML = '<p class="dim">' + escapeHtml(tt('noCollections')) + '</p>'; }
             else {
               list.innerHTML = cs.map(function (c) {
-                return '<div class="row" style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)"><div style="flex:1"><b>' + escapeHtml(c.title) + '</b><div class="dim" style="font-size:0.75rem">' + c.count + ' game' + (c.count === 1 ? '' : 's') + '</div></div><button class="btn btn-secondary" data-coll="' + c.id + '" data-in="' + (c.has_game ? 1 : 0) + '">' + (c.has_game ? 'Remove' : 'Add') + '</button></div>';
+                return '<div class="row" style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)"><div style="flex:1"><b>' + escapeHtml(c.title) + '</b><div class="dim" style="font-size:0.75rem">' + (c.count === 1 ? tg('gameOne', { n: c.count }) : tg('gameMany', { n: c.count })) + '</div></div><button class="btn btn-secondary" data-coll="' + c.id + '" data-in="' + (c.has_game ? 1 : 0) + '">' + (c.has_game ? tt('remove') : tt('add')) + '</button></div>';
               }).join('');
               list.querySelectorAll('[data-coll]').forEach(function (b) {
                 b.addEventListener('click', function () {
@@ -584,10 +586,10 @@ setInterval(function () {
           .then(function (d) {
             var list = document.getElementById('invList');
             var fs = (d && d.friends) || [];
-            if (!fs.length) { list.innerHTML = '<p class="dim">No friends yet — add some from your profile.</p>'; }
+            if (!fs.length) { list.innerHTML = '<p class="dim">' + escapeHtml(tt('noFriends')) + '</p>'; }
             else {
               list.innerHTML = fs.map(function (f) {
-                return '<div class="row" style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)"><div style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><b>' + escapeHtml(f.display_name || 'Unknown') + '</b></div><button class="btn btn-secondary" data-fid="' + f.id + '">Invite</button></div>';
+                return '<div class="row" style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)"><div style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><b>' + escapeHtml(f.display_name || tg('unknown')) + '</b></div><button class="btn btn-secondary" data-fid="' + f.id + '">' + tt('invite') + '</button></div>';
               }).join('');
               list.querySelectorAll('[data-fid]').forEach(function (b) {
                 b.addEventListener('click', function () {
@@ -600,8 +602,8 @@ setInterval(function () {
                     .then(function (d2) {
                       invitings = false; b.disabled = false;
                       if (d2.error) { alert(d2.error); return; }
-                      b.textContent = 'Sent';
-                      setTimeout(function () { b.textContent = 'Invite'; }, 1600);
+                      b.textContent = tt('sent');
+                      setTimeout(function () { b.textContent = tt('invite'); }, 1600);
                     })
                     .catch(function () { invitings = false; b.disabled = false; });
                 });
@@ -667,7 +669,7 @@ setInterval(function () {
     if (exportDl) exportDl.href = exportUrl;
     function flashCopy(btn) {
       var old = btn.textContent;
-      btn.textContent = 'Copied';
+      btn.textContent = tt('copied');
       setTimeout(function(){ btn.textContent = old; }, 1500);
     }
     function copyText(text, btn) {
@@ -758,14 +760,14 @@ setInterval(function () {
         }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
           .then(function (res) {
             ptMake.disabled = false;
-            if (!res.ok) { msg.textContent = res.j.error || 'Could not create a link.'; return; }
+            if (!res.ok) { msg.textContent = res.j.error || tt('couldNotCreateLink'); return; }
             document.getElementById('playtestUrl').value = res.j.url;
             var when = '';
             try { when = new Date(res.j.expires_at).toLocaleString(); } catch (e) {}
-            document.getElementById('playtestExp').textContent = 'Expires ' + when + ' — anyone with it can play this draft.';
+            document.getElementById('playtestExp').textContent = tt('expiresAt', { when: when });
             document.getElementById('playtestOut').style.display = '';
-            msg.textContent = 'Link ready.';
-          }).catch(function () { ptMake.disabled = false; msg.textContent = 'Network error.'; });
+            msg.textContent = tt('linkReady');
+          }).catch(function () { ptMake.disabled = false; msg.textContent = tt('networkError'); });
       });
     });
     var ptCopy = document.getElementById('playtestCopy');
@@ -778,7 +780,7 @@ setInterval(function () {
     if (fbSend) fbSend.addEventListener('click', function () {
       var msg = document.getElementById('fbMsg');
       var text = (document.getElementById('fbText').value || '').trim();
-      if (!text) { msg.textContent = 'Write a little feedback first.'; return; }
+      if (!text) { msg.textContent = tt('writeFeedbackFirst'); return; }
       fbSend.disabled = true;
       fetch(apiBase() + '/api/games/' + encodeURIComponent(id) + '/playtest/feedback', {
         method: 'POST',
@@ -787,10 +789,10 @@ setInterval(function () {
       }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
         .then(function (res) {
           fbSend.disabled = false;
-          if (!res.ok) { msg.textContent = res.j.error || 'Could not send.'; return; }
+          if (!res.ok) { msg.textContent = res.j.error || tt('couldNotSend'); return; }
           document.getElementById('fbText').value = '';
-          msg.textContent = 'Sent — thanks! The creator sees this in their devlog.';
-        }).catch(function () { fbSend.disabled = false; msg.textContent = 'Network error.'; });
+          msg.textContent = tt('feedbackSent');
+        }).catch(function () { fbSend.disabled = false; msg.textContent = tt('networkError'); });
     });
 
     // Edit game modal
@@ -806,9 +808,9 @@ setInterval(function () {
     document.getElementById('editSave').addEventListener('click', function(){
       var btn = this;
       btn.disabled = true;
-      btn.textContent = 'Saving…';
+      btn.textContent = tt('saving');
       getSession().then(function(s){
-        if (!s) { btn.disabled = false; btn.textContent = 'Save'; return; }
+        if (!s) { btn.disabled = false; btn.textContent = tt('save'); return; }
         fetch(apiBase() + '/api/games/' + encodeURIComponent(id), {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + s.token },
@@ -819,11 +821,11 @@ setInterval(function () {
           })
         }).then(function(r){ return r.json(); }).then(function(d){
           btn.disabled = false;
-          btn.textContent = 'Save';
-          if (d.error && !d.game) { alert('Save failed: ' + d.error); return; }
+          btn.textContent = tt('save');
+          if (d.error && !d.game) { alert(tt('saveFailedWith', { error: d.error })); return; }
           editModal.classList.remove('open');
           location.reload();
-        }).catch(function(){ btn.disabled = false; btn.textContent = 'Save'; alert('Save failed.'); });
+        }).catch(function(){ btn.disabled = false; btn.textContent = tt('save'); alert(tt('saveFailed')); });
       });
     });
     var session = null;
@@ -853,14 +855,14 @@ setInterval(function () {
       if (nm) nm.textContent = name;
       if (bar) bar.hidden = false;
       var ta = document.getElementById('commentBox');
-      if (ta) { ta.placeholder = 'Reply to ' + name + '…'; ta.focus(); }
+      if (ta) { ta.placeholder = tt('replyPh', { name: name }); ta.focus(); }
     }
     function clearReply() {
       commentReplyTo = null;
       var bar = document.getElementById('replyBar');
       if (bar) bar.hidden = true;
       var ta = document.getElementById('commentBox');
-      if (ta) ta.placeholder = 'Say something…';
+      if (ta) ta.placeholder = tt('commentPh');
     }
     function initComments(game) {
       function loadComments() {
@@ -870,7 +872,7 @@ setInterval(function () {
             var list = d.comments || [];
             document.getElementById('commentCount').textContent = list.length ? '(' + list.length + ')' : '';
             var box = document.getElementById('commentList');
-            if (!list.length) { box.innerHTML = '<p class="dim">No comments yet.</p>'; return; }
+            if (!list.length) { box.innerHTML = '<p class="dim">' + escapeHtml(tt('noComments')) + '</p>'; return; }
             getSession().then(function(s){
               var uid = s && s.uid;
               var byId = {};
@@ -894,8 +896,8 @@ setInterval(function () {
                 var canDel = uid && (c.user_id === uid || game.owner_id === uid);
                 var canReply = !!uid;
                 return '<div class="comment' + (isReply ? ' reply' : '') + '"><div class="comment-head"><strong>' + escapeHtml(c.display_name) + '</strong><span>' + escapeHtml(commentDate(c.created_at)) + '</span>' +
-                  (canDel ? '<button class="comment-del" data-cid="' + c.id + '">Delete</button>' : '') +
-                  (canReply ? '<button class="comment-reply" data-cid="' + c.id + '" data-name="' + escapeHtml(c.display_name) + '">Reply</button>' : '') +
+                  (canDel ? '<button class="comment-del" data-cid="' + c.id + '">' + tt('deleteComment') + '</button>' : '') +
+                  (canReply ? '<button class="comment-reply" data-cid="' + c.id + '" data-name="' + escapeHtml(c.display_name) + '">' + tt('reply') + '</button>' : '') +
                   '</div><div class="comment-body">' + escapeHtml(c.text) + '</div></div>';
               }
               box.innerHTML = roots.map(function(c){
@@ -909,7 +911,7 @@ setInterval(function () {
               });
             });
           })
-          .catch(function(){ document.getElementById('commentList').innerHTML = '<p class="dim">Could not load comments.</p>'; });
+          .catch(function(){ document.getElementById('commentList').innerHTML = '<p class="dim">' + escapeHtml(tt('commentsFailed')) + '</p>'; });
       }
       function postComment() {
         var ta = document.getElementById('commentBox');
@@ -923,8 +925,8 @@ setInterval(function () {
             body: JSON.stringify({ text: text.substring(0, 2000), parentId: commentReplyTo && commentReplyTo.id })
           }).then(function(r){ return r.json(); }).then(function(d){
             if (d.comment) { ta.value = ''; clearReply(); loadComments(); }
-            else { alert('Could not post comment: ' + (d.error || 'server did not accept it')); }
-          }).catch(function(){ alert('Could not post comment: server unreachable or feature not deployed yet.'); });
+            else { alert(tt('postFailed', { error: d.error || tg('unknown') })); }
+          }).catch(function(){ alert(tt('postUnreachable')); });
         });
       }
       function deleteComment(cid) {
@@ -936,6 +938,7 @@ setInterval(function () {
           }).then(function(){ loadComments(); }).catch(function(){});
         });
       }
+      window.__loadComments = loadComments;
       loadComments();
       getSession().then(function(s){
         if (!s) {
@@ -955,7 +958,9 @@ setInterval(function () {
       var btn = document.getElementById('followAuthorBtn');
       if (!btn || !author.id) return;
       var viewerFollows = false;
-      function paint() { btn.innerHTML = viewerFollows ? 'Following <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:4px"><path d="M20 6 9 17l-5-5"/></svg>' : 'Follow'; btn.style.display = ''; }
+      function paint() { btn.innerHTML = viewerFollows ? tt('following') + ' <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:4px"><path d="M20 6 9 17l-5-5"/></svg>' : tt('follow'); btn.style.display = ''; }
+      window.__followRepaint = paint;
+      document.addEventListener('cudic:lang', paint);
       getSession().then(function (s) {
         if (s && s.uid === author.id) return; // your own game: no follow yourself
         if (!s) { paint(); return; }
@@ -988,11 +993,12 @@ setInterval(function () {
       function paint(v) {
         cnt.textContent = v.count;
         btn.innerHTML = v.voted
-          ? '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:4px"><path d="M20 6 9 17l-5-5"/></svg>Voted · ' + v.count
-          : '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:4px"><path d="M7 10v11H4V10h3Zm0 0 4-8a2 2 0 0 1 3 2v4h5a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 18 19h-5"/></svg>Vote · ' + v.count;
+          ? '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:4px"><path d="M20 6 9 17l-5-5"/></svg>' + tt('voted') + ' · ' + v.count
+          : '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:4px"><path d="M7 10v11H4V10h3Zm0 0 4-8a2 2 0 0 1 3 2v4h5a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 18 19h-5"/></svg>' + tt('vote') + ' · ' + v.count;
         voted = !!v.voted;
         btn.style.display = '';
       }
+      window.__jamRepaint = function () { paint({ count: cnt.textContent, voted: voted }); };
       getSession().then(function (s) {
         var headers = s ? { 'Authorization': 'Bearer ' + s.token } : undefined;
         fetch(apiBase() + '/api/jam/vote?game_id=' + encodeURIComponent(id), headers ? { headers: headers } : undefined)
@@ -1031,9 +1037,9 @@ setInterval(function () {
       chip.style.cssText = 'background:#b8f23a;color:#0d0e10;padding:1px 7px;border-radius:2px;font-weight:700';
       el.appendChild(chip);
       var when = '';
-      try { if (rel.at) when = ' · updated ' + new Date(rel.at).toLocaleDateString([], { month: 'short', day: 'numeric' }); } catch (e) {}
+      try { if (rel.at) when = tt('updated', { date: new Date(rel.at).toLocaleDateString([], { month: 'short', day: 'numeric' }) }); } catch (e) {}
       var meta = document.createElement('span');
-      meta.textContent = 'release' + when;
+      meta.textContent = tt('release') + when;
       el.appendChild(meta);
       if (rel.notes) {
         var notes = document.createElement('span');
@@ -1041,11 +1047,14 @@ setInterval(function () {
         notes.textContent = '— ' + String(rel.notes).slice(0, 240);
         el.appendChild(notes);
       }
+      window.__releaseRepaint = function () { meta.textContent = tt('release') + when; if (notes) notes.textContent = '— ' + String(rel.notes).slice(0, 240); };
+      document.addEventListener('cudic:lang', window.__releaseRepaint);
       title.parentNode.insertBefore(el, title.nextSibling);
     }
 
     // What the stats overlay reports about the network half of the load.
     var loadTiming = { jsonMs: 0, wireBytes: 0, payloadBytes: 0 };
+    function startGameLoad() {
     fetch(apiBase() + '/api/games/' + encodeURIComponent(id) + (playtest ? '?playtest=' + encodeURIComponent(playtest) : ''))
       .then(function(r){
         var t = (window.performance && performance.now) ? performance.now() : Date.now();
@@ -1078,7 +1087,7 @@ setInterval(function () {
       })
       .then(function(d){
         game = d.game || null;
-        if (!game) { document.getElementById('overlayText').textContent = 'Game not found'; return; }
+        if (!game) { document.getElementById('overlayText').textContent = tt('gameNotFound'); return; }
         if (playtest && game.playtest) {
           var ptBadge = document.getElementById('playtestBadge');
           if (ptBadge) ptBadge.style.display = '';
@@ -1098,8 +1107,8 @@ setInterval(function () {
         if (!files || !Object.keys(files).length) {
           if (!embedUrl) { location.href = '/studio?id=' + encodeURIComponent(id); return; }
         }
-        document.title = (game.title || 'Untitled') + ' — Cudic';
-        document.getElementById('gameTitle').textContent = game.title || 'Untitled Game';
+        document.title = (game.title || tt('untitled')) + ' — Cudic';
+        document.getElementById('gameTitle').textContent = game.title || tt('untitledGame');
         initRelease(game);
         // (tag chips removed — the gallery is search + sort only)
         likeBtn.style.display = '';
@@ -1113,7 +1122,7 @@ setInterval(function () {
         // and exact, where this number spans every room code).
         liveOnPage = game.playing || 0;
         paintLive();        var author = game.users || {};
-        var name = author.display_name || 'Unknown';
+        var name = author.display_name || tg('unknown');
         initAuthorFollow(author);
         var authorEl = document.getElementById('authorName');
         authorEl.textContent = name + (author.user_id ? ' #' + author.user_id : '');
@@ -1134,21 +1143,21 @@ setInterval(function () {
           if (Array.isArray(game.fork_chain)) {
             for (var ci = 0; ci < game.fork_chain.length; ci++) {
               var ce = game.fork_chain[ci];
-              if (ce && ce.id) chain.push({ id: ce.id, title: ce.title || 'a game' });
+              if (ce && ce.id) chain.push({ id: ce.id, title: ce.title || tt('aGame') });
             }
           }
-          if (!chain.length) chain.push({ id: game.forked_from, title: game.forked_from_title || 'the original game' });
+          if (!chain.length) chain.push({ id: game.forked_from, title: game.forked_from_title || tt('originalGame') });
           var direct = chain[chain.length - 1], original = chain[0];
-          var rhtml = 'Remixed from <a href="/view.html?id=' + encodeURIComponent(direct.id) + '" style="color:var(--signal);font-weight:700">' + escapeHtml(direct.title) + '</a>';
+          var rhtml = tt('remixedFrom') + ' <a href="/view.html?id=' + encodeURIComponent(direct.id) + '" style="color:var(--signal);font-weight:700">' + escapeHtml(direct.title) + '</a>';
           if (chain.length > 1) {
-            rhtml += ' · originally <a href="/view.html?id=' + encodeURIComponent(original.id) + '" style="color:var(--signal);font-weight:700">' + escapeHtml(original.title) + '</a>';
+            rhtml += ' · ' + tt('originally') + ' <a href="/view.html?id=' + encodeURIComponent(original.id) + '" style="color:var(--signal);font-weight:700">' + escapeHtml(original.title) + '</a>';
           }
-          if (chain.length > 2) rhtml += ' (+' + (chain.length - 2) + ' more in between)';
+          if (chain.length > 2) rhtml += ' ' + tt('moreInBetween', { n: chain.length - 2 });
           var rl = document.getElementById('remixLine');
           rl.innerHTML = '↩ ' + rhtml;
           rl.style.display = '';
         }
-        if (game.created_at) document.getElementById('gameMeta').textContent = 'Published ' + new Date(game.created_at).toLocaleDateString();
+        if (game.created_at) document.getElementById('gameMeta').textContent = tt('publishedOn', { date: new Date(game.created_at).toLocaleDateString() });
         checkOwner(game.owner_id);
         initComments(game);
         // Leaderboard: rows arrive name-only, so build DOM nodes as with the
@@ -1164,7 +1173,7 @@ setInterval(function () {
           if (!rows.length) {
             var empty = document.createElement('p');
             empty.className = 'dim';
-            empty.textContent = 'No scores yet this week — set one!';
+            empty.textContent = tt('noScores');
             listEl.appendChild(empty);
             return;
           }
@@ -1177,7 +1186,7 @@ setInterval(function () {
             place.style.cssText = 'width:26px;flex:none;text-align:center';
             var who = document.createElement('span');
             who.style.cssText = 'flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap';
-            who.textContent = row.name || 'Player';
+            who.textContent = row.name || tt('player');
             var sc = document.createElement('span');
             sc.style.cssText = 'font-weight:700;font-variant-numeric:tabular-nums';
             sc.textContent = String(row.score).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
@@ -1249,10 +1258,12 @@ setInterval(function () {
                 var tb = document.createElement('div');
                 tb.className = 'tb';
                 var a = document.createElement('b');
-                a.textContent = g.title || 'Untitled';
+                a.textContent = g.title || tt('untitled');
                 var meta = document.createElement('div');
                 meta.className = 'dim';
-                meta.textContent = (g.name || 'Unknown') + ' · ' + (g.play_count || 0) + ' plays';
+                meta.textContent = (g.name || tg('unknown')) + ' · ' + tg('playsMany', { n: g.play_count || 0 });
+                meta.dataset.shelfName = g.name || '';
+                meta.dataset.shelfPlays = g.play_count || 0;
                 tb.append(a, meta);
                 item.append(art, tb);
                 listEl.appendChild(item);
@@ -1276,11 +1287,11 @@ setInterval(function () {
               var pLab = document.createElement('span');
               pLab.className = 'dim';
               pLab.style.cssText = 'font-size:0.72rem;display:block';
-              pLab.textContent = 'A fork of:';
+              pLab.textContent = tt('aForkOf');
               var pA = document.createElement('a');
               pA.href = '/view.html?id=' + encodeURIComponent(res.parent.id);
               pA.style.cssText = 'color:inherit;text-decoration:none;font-size:0.85rem;font-weight:700';
-              pA.textContent = res.parent.title || 'Untitled';
+              pA.textContent = res.parent.title || tt('untitled');
               pEl.append(pLab, pA);
             }
             if (!rows.length || !listEl || !cardEl) return;
@@ -1291,11 +1302,13 @@ setInterval(function () {
               var a = document.createElement('a');
               a.href = '/view.html?id=' + encodeURIComponent(g.id);
               a.style.cssText = 'color:inherit;text-decoration:none;font-size:0.85rem;font-weight:700;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap';
-              a.textContent = g.title || 'Untitled';
+              a.textContent = g.title || tt('untitled');
               var meta = document.createElement('div');
               meta.className = 'dim';
               meta.style.cssText = 'font-size:0.72rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap';
-              meta.textContent = (g.name || 'Unknown') + ' · ' + (g.play_count || 0) + ' plays';
+              meta.textContent = (g.name || tg('unknown')) + ' · ' + tg('playsMany', { n: g.play_count || 0 });
+              meta.dataset.shelfName = g.name || '';
+              meta.dataset.shelfPlays = g.play_count || 0;
               item.append(a, meta);
               listEl.appendChild(item);
             });
@@ -1333,9 +1346,9 @@ setInterval(function () {
                   var del = document.createElement('button');
                   del.className = 'btn btn-secondary';
                   del.style.cssText = 'margin-top:6px;font-size:0.75rem;padding:2px 10px';
-                  del.textContent = 'Delete post';
+                  del.textContent = tt('deletePost');
                   del.addEventListener('click', function () {
-                    if (!confirm('Delete this devlog post?')) return;
+                    if (!confirm(tt('deletePostConfirm'))) return;
                     getSession().then(function (s) {
                       if (!s) return;
                       fetch(apiBase() + '/api/games/' + encodeURIComponent(id) + '/devlog/' + encodeURIComponent(p.id), { method: 'DELETE', headers: { 'Authorization': 'Bearer ' + s.token } })
@@ -1372,7 +1385,7 @@ setInterval(function () {
                 var wrap = document.createElement('div');
                 wrap.id = 'devlogFeedback';
                 var h = document.createElement('h3');
-                h.textContent = 'Playtest feedback';
+                h.textContent = tt('playtestFeedback');
                 h.style.cssText = 'font-size:0.78rem;color:var(--text-secondary);margin:14px 0 4px';
                 wrap.appendChild(h);
                 rows.forEach(function (p) {
@@ -1381,16 +1394,16 @@ setInterval(function () {
                   var head = document.createElement('div');
                   head.className = 'dim';
                   head.style.cssText = 'font-size:0.75rem;margin-bottom:4px';
-                  head.textContent = (p.author_name || 'A playtester') + (p.created_at ? ' · ' + new Date(p.created_at).toLocaleDateString() : '');
+                  head.textContent = (p.author_name || tt('aPlaytester')) + (p.created_at ? ' · ' + new Date(p.created_at).toLocaleDateString() : '');
                   var body = document.createElement('div');
                   body.style.cssText = 'font-size:0.85rem;white-space:pre-wrap;word-break:break-word';
                   body.textContent = p.body || '';
                   var del = document.createElement('button');
                   del.className = 'btn btn-secondary';
                   del.style.cssText = 'margin-top:6px;font-size:0.75rem;padding:2px 10px';
-                  del.textContent = 'Delete feedback';
+                  del.textContent = tt('deleteFeedback');
                   del.addEventListener('click', function () {
-                    if (!confirm('Delete this feedback?')) return;
+                    if (!confirm(tt('deleteFeedbackConfirm'))) return;
                     fetch(apiBase() + '/api/games/' + encodeURIComponent(id) + '/devlog/' + encodeURIComponent(p.id), { method: 'DELETE', headers: { 'Authorization': 'Bearer ' + s.token } })
                       .then(function () { paintFeedback(); })
                       .catch(function () {});
@@ -1410,7 +1423,7 @@ setInterval(function () {
           var box = document.getElementById('devlogBox');
           var msg = document.getElementById('devlogMsg');
           var text = (box && box.value || '').trim();
-          if (!text) { if (msg) msg.textContent = 'Write something first.'; return; }
+          if (!text) { if (msg) msg.textContent = tt('writeSomethingFirst'); return; }
           dPost.disabled = true;
           getSession().then(function (s) {
             if (!s) { dPost.disabled = false; window.location.href = '/login'; return; }
@@ -1420,11 +1433,11 @@ setInterval(function () {
               body: JSON.stringify({ body: text })
             }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); }).then(function (res) {
               dPost.disabled = false;
-              if (!res.ok) { if (msg) msg.textContent = res.j.error || 'Could not post.'; return; }
+              if (!res.ok) { if (msg) msg.textContent = res.j.error || tt('couldNotPost'); return; }
               if (box) box.value = '';
               if (msg) msg.textContent = '';
               paintDevlog(true);
-            }).catch(function () { dPost.disabled = false; if (msg) msg.textContent = 'Network error.'; });
+            }).catch(function () { dPost.disabled = false; if (msg) msg.textContent = tt('networkError'); });
           });
         });
         // Fork is visible to everyone (guests included) — signing in is asked
@@ -1435,14 +1448,14 @@ setInterval(function () {
           getSession().then(function(s){
             if (!s) { window.location.href = '/login'; return; }
             fb.disabled = true;
-            fb.textContent = 'Forking…';
+            fb.textContent = tt('forking');
             fetch(apiBase() + '/api/games/' + encodeURIComponent(id) + '/fork', {
               method: 'POST',
               headers: { 'Authorization': 'Bearer ' + s.token }
             }).then(function(r){ return r.json(); }).then(function(d){
               if (d.game) window.location.href = '/studio?id=' + encodeURIComponent(d.game.id);
-              else { alert('Fork failed: ' + (d.error || 'unknown')); fb.disabled = false; fb.textContent = 'Fork'; }
-            }).catch(function(){ alert('Fork failed.'); fb.disabled = false; fb.textContent = 'Fork'; });
+              else { alert(tt('forkFailedWith', { error: d.error || tg('unknown') })); fb.disabled = false; fb.textContent = tg('fork'); }
+            }).catch(function(){ alert(tt('forkFailed')); fb.disabled = false; fb.textContent = tg('fork'); });
           });
         });
         // See inside: read a published game's code in Studio without forking.
@@ -1461,7 +1474,8 @@ setInterval(function () {
         (function(){
           var fbtn = document.getElementById('featureBtn');
           var featured = !!game.featured;
-          function label(){ fbtn.textContent = featured ? 'Unfeature' : 'Feature'; }
+          function label(){ fbtn.textContent = featured ? tt('unfeature') : tt('feature'); }
+          window.__featureRepaint = label;
           getSession().then(function(s){
             if (!s) return;
             fetch(apiBase() + '/api/profile', { headers: { 'Authorization': 'Bearer ' + s.token } })
@@ -1481,10 +1495,10 @@ setInterval(function () {
               }).then(function(r){ return r.json().then(function(nd){ return { ok: r.ok, d: nd }; }); })
               .then(function(res){
                 fbtn.disabled = false;
-                if (!res.ok || res.d.error) { alert(res.d.error || 'Could not update featured.'); return; }
+                if (!res.ok || res.d.error) { alert(res.d.error || tt('couldNotUpdateFeatured')); return; }
                 featured = !!res.d.featured;
                 label();
-              }).catch(function(){ fbtn.disabled = false; alert('Could not reach the server.'); });
+              }).catch(function(){ fbtn.disabled = false; alert(tt('couldNotReachServer')); });
             });
           });
         })();
@@ -1528,7 +1542,7 @@ setInterval(function () {
           // page counts the play itself.
           if (embedUrl) countPlay();
           else setTimeout(function () {
-            if (!playerStarted) playerFail('Player did not start. Hard-refresh (Ctrl+Shift+R); if it persists, open the project in Studio and re-save.');
+            if (!playerStarted) playerFail(tt('playerDidNotStart'));
           }, 6000);
         }
         // Per game, per browser: a returning visitor goes straight in.
@@ -1537,7 +1551,7 @@ setInterval(function () {
         var firstRunEl = document.getElementById('firstRun');
         if (!embedUrl && firstVisit && firstRunEl) {
           var gameName = (document.getElementById('gameTitle').textContent || '').trim();
-          document.getElementById('frTitle').textContent = gameName || 'This game';
+          document.getElementById('frTitle').textContent = gameName || tt('thisGame');
           document.getElementById('frPlay').addEventListener('click', beginPlay);
           document.getElementById('frSkip').addEventListener('click', function (e) { e.preventDefault(); beginPlay(); });
           firstRunEl.hidden = false;
@@ -1555,7 +1569,7 @@ setInterval(function () {
         function applyScroll(on) {
           card.classList.toggle('scrollable', on);
           f.setAttribute('scrolling', on ? 'yes' : 'no');
-          document.getElementById('scrollBtn').textContent = on ? 'Scroll: on' : 'Scroll: off';
+          document.getElementById('scrollBtn').textContent = on ? tt('scrollOn') : tt('scrollOff');
         }
         var scrollOn = false;
         try { scrollOn = localStorage.getItem(scrollKey) === '1'; } catch (e) {}
@@ -1586,7 +1600,7 @@ setInterval(function () {
           clipBusy = false;
           card.classList.remove('recording');
           if (clipTick) { clearInterval(clipTick); clipTick = null; }
-          clipBtn.textContent = 'Clip';
+          clipBtn.textContent = tt('clip');
           clipBtn.disabled = false;
         }
         function clipFail(msg) {
@@ -1601,10 +1615,10 @@ setInterval(function () {
           clipBtn.disabled = true;
           card.classList.add('recording');
           var left = 8;
-          clipBtn.textContent = 'Recording ' + left + 's…';
+          clipBtn.textContent = tt('recording', { n: left });
           clipTick = setInterval(function () {
             left = Math.max(0, left - 1);
-            clipBtn.textContent = left ? 'Recording ' + left + 's…' : 'Finishing…';
+            clipBtn.textContent = left ? tt('recording', { n: left }) : tt('finishing');
           }, 1000);
           try {
             f.contentWindow.postMessage({
@@ -1614,10 +1628,10 @@ setInterval(function () {
               by: (document.getElementById('authorName').textContent || '').trim(),
               score: clipScore,
             }, '*');
-          } catch (err) { clipFail('Could not reach the game to record it.'); return; }
+          } catch (err) { clipFail(tt('clipUnreachable')); return; }
           // The frame answers within a few seconds (or refuses outright); this
           // is only the backstop for a frame that never replies.
-          setTimeout(function () { if (clipBusy) clipFail('The clip did not start — this game may not have a canvas to record.'); }, 14000);
+          setTimeout(function () { if (clipBusy) clipFail(tt('clipNoStart')); }, 14000);
         });
         document.getElementById('clipClose').addEventListener('click', function () {
           clipPanel.style.display = 'none';
@@ -1625,7 +1639,7 @@ setInterval(function () {
         });
         function clipReady(blob, ext) {
           clipReset();
-          if (!blob || !blob.size) { clipFail('The recording came back empty — try again.'); return; }
+          if (!blob || !blob.size) { clipFail(tt('clipEmpty')); return; }
           if (clipUrl) { try { URL.revokeObjectURL(clipUrl); } catch (e) {} }
           clipUrl = URL.createObjectURL(blob);
           var name = (location.pathname.split('/').pop() || 'game').replace(/[^a-z0-9-]/gi, '').toLowerCase() || 'game';
@@ -1633,7 +1647,7 @@ setInterval(function () {
           clipLink.href = clipUrl;
           clipLink.download = name + '-clip.' + (ext || 'webm');
           var mb = blob.size / (1024 * 1024);
-          clipHint.innerHTML = 'Recorded in your browser — nothing was uploaded (' + mb.toFixed(1) + ' MB). Post it to YouTube Shorts, TikTok or Discord; <b>credit the creator</b> when you share it.';
+          clipHint.innerHTML = tt('clipRecorded', { mb: mb.toFixed(1) });
           clipPanel.style.display = '';
           clipPanel.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
           try { clipVideo.play(); } catch (e) {}
@@ -1658,7 +1672,7 @@ setInterval(function () {
             // Compat rule: keep in step with run.html's ready version.
             if (e.data.v !== 2 && e.data.v !== 3 && e.data.v !== 4) {
               window.removeEventListener('message', wait);
-              playerFail('Player files are outdated — hard-refresh (Ctrl+Shift+R) to load the latest player.');
+              playerFail(tt('playerOutdated'));
               return;
             }
             playerStarted = true;
@@ -1679,7 +1693,7 @@ setInterval(function () {
           var t = Date.now();
           if (t - lastErrorAt < 2000) return;
           lastErrorAt = t;
-          playerFail('Game error: ' + String(e.data.text || '').slice(0, 300));
+          playerFail(tt('gameError', { text: String(e.data.text || '').slice(0, 300) }));
         });
         // The overlay lives in the game frame, so both ways in post the same
         // message: the phone's button over the player, and Alt+Shift+S (which
@@ -1799,14 +1813,14 @@ setInterval(function () {
           var n = document.createElement('div');
           n.style.cssText = 'position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--panel-raised);border:1px solid var(--signal);color:var(--text-primary);border-radius:12px;padding:12px 18px;font-size:0.85rem;font-weight:600;z-index:9999;box-shadow:0 8px 30px rgba(0,0,0,.3);max-width:90vw;text-align:center';
           var sp = document.createElement('span');
-          sp.textContent = 'Sign up or log in to sync your progress across every device.';
+          sp.textContent = tt('guestSync');
           var go = document.createElement('a');
-          go.href = '/login'; go.textContent = 'Sign in';
+          go.href = '/login'; go.textContent = tt('signIn');
           go.className = 'btn btn-primary';
           go.style.cssText = 'margin-left:12px;padding:6px 14px;font-size:0.8rem;text-decoration:none';
           var x = document.createElement('button');
           x.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>';
-          x.setAttribute('aria-label', 'Dismiss');
+          x.setAttribute('aria-label', tt('dismiss'));
           x.style.cssText = 'display:inline-flex;align-items:center;background:none;border:none;color:var(--text-tertiary);cursor:pointer;margin-left:8px';
           x.onclick = function () { n.remove(); };
           n.appendChild(sp); n.appendChild(go); n.appendChild(x);
@@ -1826,7 +1840,7 @@ setInterval(function () {
               fetch(apiBase() + '/api/saves/' + encodeURIComponent(id), { headers: saveHeaders() })
                 .then(function (r) { return r.ok ? r.json() : null; })
                 .then(function (d) {
-                  if (!d || !d.data) { dl.textContent = 'No save yet'; return; }
+                  if (!d || !d.data) { dl.textContent = tt('noSaveYet'); return; }
                   var blob = new Blob([JSON.stringify(d, null, 2)], { type: 'application/json' });
                   var a = document.createElement('a');
                   a.href = URL.createObjectURL(blob);
@@ -1835,7 +1849,7 @@ setInterval(function () {
                   a.click();
                   setTimeout(function () { a.remove(); URL.revokeObjectURL(a.href); }, 2000);
                 })
-                .catch(function () { dl.textContent = 'Download failed'; });
+                .catch(function () { dl.textContent = tt('downloadFailed'); });
             };
             var sf = document.getElementById('saveFile');
             if (sf) sf.addEventListener('change', function (ev) {
@@ -1846,15 +1860,15 @@ setInterval(function () {
                 try {
                   var j = JSON.parse(String(reader.result || ''));
                   var data = (j && j.data) ? j.data : j;
-                  if (!data || typeof data !== 'object' || Array.isArray(data) || JSON.stringify(data).length > 100 * 1024) { alert('Invalid save file (100KB max).'); return; }
+                  if (!data || typeof data !== 'object' || Array.isArray(data) || JSON.stringify(data).length > 100 * 1024) { alert(tt('invalidSave')); return; }
                   fetch(apiBase() + '/api/saves/' + encodeURIComponent(id), { method: 'PUT', headers: saveHeaders({ 'Content-Type': 'application/json' }), body: JSON.stringify({ data: data }) })
                     .then(function (r) { return r.json(); })
                     .then(function (res) {
-                      if (res && res.error) alert('Restore failed: ' + res.error);
+                      if (res && res.error) alert(tt('restoreFailed', { error: res.error }));
                       else { cloudSave = { data: data, updated_at: res.updated_at }; location.reload(); }
                     })
-                    .catch(function () { alert('Restore failed — network error.'); });
-                } catch (err) { alert('Not a valid save file.'); }
+                    .catch(function () { alert(tt('restoreFailedNetwork')); });
+                } catch (err) { alert(tt('notValidSave')); }
               };
               reader.readAsText(f0);
               ev.target.value = '';
@@ -1884,10 +1898,10 @@ setInterval(function () {
           }
           if (d.type === 'cudic-clip-error') {
             var why = d.error === 'no-canvas'
-              ? 'This game draws its page without a canvas, so there is nothing to record.'
+              ? tt('clipNoCanvas')
               : d.error === 'unsupported'
-                ? 'This browser cannot record a clip — try Chrome, Edge or a newer Firefox.'
-                : 'The recording failed — try again.';
+                ? tt('clipBrowserNoRecord')
+                : tt('clipFailed');
             clipFail(why);
             return;
           }
@@ -2019,14 +2033,14 @@ setInterval(function () {
           if (!pill || !strip) return;
           var n = multiPeers === null ? liveOnPage : multiPeers.length;
           pill.style.display = n > 0 ? '' : 'none';
-          pill.innerHTML = n > 0 ? '<span class="live-dot"></span>' + n + ' playing' : '';
+          pill.innerHTML = n > 0 ? '<span class="live-dot"></span>' + tg('playing', { n: n }) : '';
           var list = multiPeers || [];
           strip.textContent = '';
           if (list.length < 2) { strip.style.display = 'none'; return; }
           strip.style.display = '';
           var head = document.createElement('span');
           head.style.color = 'var(--text-tertiary)';
-          head.textContent = 'Playing now:';
+          head.textContent = tt('playingNow');
           strip.appendChild(head);
           list.forEach(function (p) {
             var mine = p.id === myPeerId;
@@ -2035,13 +2049,13 @@ setInterval(function () {
             var reportable = !!p.userId && !mine;
             var chip = document.createElement(reportable ? 'button' : 'span');
             chip.className = 'live-chip';
-            chip.textContent = p.name + (mine ? ' (you)' : '');
+            chip.textContent = p.name + (mine ? tt('youSuffix') : '');
             if (reportable) {
               chip.type = 'button';
               chip.setAttribute('data-uid', p.userId);
-              chip.setAttribute('title', 'Report ' + p.name);
+              chip.setAttribute('title', tt('reportName', { name: p.name }));
             } else {
-              chip.setAttribute('title', mine ? 'That’s you' : 'Guest — no account to report');
+              chip.setAttribute('title', mine ? tt('thatsYou') : tt('guestNoAccount'));
             }
             strip.appendChild(chip);
           });
@@ -2065,7 +2079,7 @@ setInterval(function () {
           var proto = (typeof WS_URL !== 'undefined' && WS_URL && WS_URL.indexOf('wss') === 0)
             ? 'wss' : (location.protocol === 'https:' ? 'wss' : 'ws');
           try { multiWs = new WebSocket(proto + '://' + host); } catch (err) {
-            multiReply({ type: 'cudic-multi-error', req: multiReq, text: 'Could not reach the game server.' });
+            multiReply({ type: 'cudic-multi-error', req: multiReq, text: tt('couldNotReachServer') });
             multiWanted = false;
             return;
           }
@@ -2154,7 +2168,7 @@ setInterval(function () {
               return;
             }
             // Safari has no install prompt: name the two taps that do exist.
-            alert('On iPhone or iPad: tap Share, then Add to Home Screen.');
+            alert(tt('installIos'));
           });
         })();
         // ── Guest identity ───────────────────────────────────────────
@@ -2175,11 +2189,43 @@ setInterval(function () {
           getSession().then(function (s) {
             if (s) return; // signed in: the account is the identity
             badge.hidden = false;
-            badge.innerHTML = 'Playing as <b>' + escapeHtml(name) + '</b><span>·</span><a href="/login?next=' + encodeURIComponent(location.pathname + location.search) + '">sign in to keep scores</a>';
+            function paintGuest() { badge.innerHTML = escapeHtml(tt('playingAs')) + ' <b>' + escapeHtml(name) + '</b><span>·</span><a href="/login?next=' + encodeURIComponent(location.pathname + location.search) + '">' + escapeHtml(tt('signInKeepScores')) + '</a>'; }
+            paintGuest();
+            document.addEventListener('cudic:lang', paintGuest);
           }).catch(function () {});
         })();
+        window.__reloadGameDynamic = function () {
+          try {
+            paintLikes(game.likes || 0, !!game.liked);
+            paintPlays(game.play_count || 0);
+            paintRating(game.rating_avg || 0, game.rating_count || 0, game.my_rating || 0);
+            paintLive();
+            document.querySelectorAll('.comment-del').forEach(function (b) { b.textContent = tt('deleteComment'); });
+            document.querySelectorAll('.comment-reply').forEach(function (b) { b.textContent = tt('reply'); });
+            var ta = document.getElementById('commentBox');
+            if (ta) ta.placeholder = commentReplyTo ? tt('replyPh', { name: commentReplyTo.name }) : tt('commentPh');
+            applyScroll(scrollOn);
+            if (!clipBusy) clipBtn.textContent = tt('clip');
+            if (window.__shelfRepaint) window.__shelfRepaint();
+            if (window.__jamRepaint) window.__jamRepaint();
+            if (window.__followRepaint) window.__followRepaint();
+            if (window.__featureRepaint) window.__featureRepaint();
+            if (window.__releaseRepaint) window.__releaseRepaint();
+            if (window.__loadComments) window.__loadComments();
+            loadScores();
+            paintDevlog(!!isOwner);
+          } catch (e) {}
+        };
       })
-      .catch(function(){ document.getElementById('overlayText').textContent = 'Could not load game'; });
+      .catch(function(){ document.getElementById('overlayText').textContent = tt('couldNotLoadGame'); });
+    }
+    window.__shelfRepaint = function () {
+      document.querySelectorAll('[data-shelf-name]').forEach(function (m) {
+        m.textContent = (m.dataset.shelfName || tg('unknown')) + ' · ' + tg('playsMany', { n: Number(m.dataset.shelfPlays) || 0 });
+      });
+    };
+    document.addEventListener('cudic:lang', function () { if (window.__reloadGameDynamic) window.__reloadGameDynamic(); });
+    if (window.CudicI18n && CudicI18n.ready) CudicI18n.ready().then(startGameLoad); else startGameLoad();
   })();
   </script>
 <script src="/cudic-modals.js?v=3"></script><script src="/funnel.js?v=1" defer></script></body></html>

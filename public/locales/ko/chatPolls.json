@@ -1,0 +1,22 @@
+{
+  "polls.title": "투표",
+  "polls.anonymous": "익명",
+  "polls.voteOne": "{n}표",
+  "polls.voteMany": "{n}표",
+  "polls.youVoted": "투표함",
+  "polls.closePoll": "투표 마감",
+  "polls.closed": "마감됨",
+  "polls.dialogTitle": "이 DM에서 투표",
+  "polls.close": "닫기",
+  "polls.questionPh": "질문",
+  "polls.questionAria": "투표 질문",
+  "polls.optionN": "선택지 {n}",
+  "polls.addOption": "선택지 추가",
+  "polls.maxOptions": "선택지 최대 10개",
+  "polls.anonVotes": "익명 투표",
+  "polls.cancel": "취소",
+  "polls.create": "투표 만들기",
+  "polls.needTwo": "선택지를 두 개 이상 추가하세요.",
+  "polls.posted": "투표를 게시했습니다.",
+  "polls.requestFailed": "요청에 실패했습니다."
+}

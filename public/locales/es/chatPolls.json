@@ -1,0 +1,22 @@
+{
+  "polls.title": "Encuestas",
+  "polls.anonymous": "anónima",
+  "polls.voteOne": "{n} voto",
+  "polls.voteMany": "{n} votos",
+  "polls.youVoted": "Has votado",
+  "polls.closePoll": "Cerrar encuesta",
+  "polls.closed": "Cerrada",
+  "polls.dialogTitle": "Encuesta en este MD",
+  "polls.close": "Cerrar",
+  "polls.questionPh": "Pregunta",
+  "polls.questionAria": "Pregunta de la encuesta",
+  "polls.optionN": "Opción {n}",
+  "polls.addOption": "Añadir opción",
+  "polls.maxOptions": "Máximo 10 opciones",
+  "polls.anonVotes": "Votos anónimos",
+  "polls.cancel": "Cancelar",
+  "polls.create": "Crear encuesta",
+  "polls.needTwo": "Añade al menos dos opciones.",
+  "polls.posted": "Encuesta publicada.",
+  "polls.requestFailed": "La solicitud falló."
+}

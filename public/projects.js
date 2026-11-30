@@ -9,17 +9,18 @@
 
   var $ = function (selector, root) { return (root || document).querySelector(selector); };
   var $$ = function (selector, root) { return Array.prototype.slice.call((root || document).querySelectorAll(selector)); };
+  function tt(k, vars) { try { return window.CudicI18n ? CudicI18n.t(k, vars) : k; } catch (e) { return k; } }
 
   var CATEGORIES = [
-    { id: 'all', label: 'All projects' },
-    { id: 'game', label: 'Games' },
-    { id: 'tool', label: 'Tools' },
-    { id: 'site', label: 'Sites' },
-    { id: 'app', label: 'Apps' },
-    { id: 'art', label: 'Art' },
-    { id: 'writing', label: 'Writing' },
-    { id: 'music', label: 'Music' },
-    { id: 'other', label: 'Other' }
+    { id: 'all', label: 'projects.catAll' },
+    { id: 'game', label: 'projects.catGame' },
+    { id: 'tool', label: 'projects.catTool' },
+    { id: 'site', label: 'projects.catSite' },
+    { id: 'app', label: 'projects.catApp' },
+    { id: 'art', label: 'projects.catArt' },
+    { id: 'writing', label: 'projects.catWriting' },
+    { id: 'music', label: 'projects.catMusic' },
+    { id: 'other', label: 'projects.catOther' }
   ];
   var CATEGORY_LABELS = {};
   CATEGORIES.forEach(function (category) { CATEGORY_LABELS[category.id] = category.label; });
@@ -83,7 +84,7 @@
             if (detail && typeof detail === 'object') detail = detail.message || JSON.stringify(detail);
             var error = new Error(typeof detail === 'string' && detail
               ? detail
-              : 'That request did not go through (' + response.status + ').');
+              : tt('projects.errRequest', { status: response.status }));
             error.status = response.status;
             if (typeof data.error === 'string') error.code = data.error;
             throw error;
@@ -97,8 +98,8 @@
     return '/login?next=' + encodeURIComponent(window.location.pathname + window.location.search);
   }
 
-  function requireSignIn(action) {
-    showToast('Sign in to ' + action + '.');
+  function requireSignIn(key) {
+    showToast(tt(key));
     window.setTimeout(function () { window.location.href = loginUrl(); }, 420);
   }
 
@@ -124,7 +125,7 @@
   }
 
   function categoryLabel(category) {
-    return CATEGORY_LABELS[category] || 'Other';
+    return tt(CATEGORY_LABELS[category] || 'projects.catOther');
   }
 
   function shortDate(iso) {
@@ -239,11 +240,11 @@
     var parts = weekParts();
     var pill = $('#cyclePill');
     var date = $('#resetDate');
-    if (pill) pill.textContent = 'Week of ' + parts.start.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+    if (pill) pill.textContent = tt('projects.weekOf', { date: parts.start.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) });
     if (date) {
-      date.textContent = 'Resets ' + parts.end.toLocaleDateString(undefined, {
-        weekday: 'short', month: 'short', day: 'numeric'
-      }) + ' · 00:00 UTC';
+      date.textContent = tt('projects.resets', {
+        date: parts.end.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' })
+      });
     }
     updateCountdown();
   }
@@ -257,7 +258,7 @@
     var total = Math.max(1, parts.end.getTime() - parts.start.getTime());
     var elapsed = Math.min(1, Math.max(0, (now - parts.start.getTime()) / total));
     if (countdown) {
-      if (!left) countdown.textContent = 'Resetting now';
+      if (!left) countdown.textContent = tt('projects.resettingNow');
       else {
         var days = Math.floor(left / 86400000);
         var hours = Math.floor((left % 86400000) / 3600000);
@@ -298,7 +299,7 @@
       var active = state.category === category.id;
       return '<button class="projects-cat' + (active ? ' is-on' : '') + '" type="button" data-category="' +
         esc(category.id) + '" aria-pressed="' + (active ? 'true' : 'false') + '">' +
-        '<span>' + esc(category.label) + '</span><small>' + (counts[category.id] || 0) + '</small></button>';
+        '<span>' + esc(tt(category.label)) + '</span><small>' + (counts[category.id] || 0) + '</small></button>';
     }).join('');
   }
 
@@ -331,26 +332,26 @@
     var url = safeHttp(project.url);
     return '<article class="project-card' + (rank <= 3 ? ' is-top' : '') + '" data-project-id="' + esc(project.id) + '">' +
       '<span class="project-rank' + (rank <= 3 ? ' rank-' + rank : '') + '">' + (rank < 10 ? '0' + rank : rank) + '</span>' +
-      '<a class="project-art" href="' + esc(projectUrl(project)) + '" aria-label="Open ' + esc(project.name) + '">' + artMarkup(project) + '</a>' +
+      '<a class="project-art" href="' + esc(projectUrl(project)) + '" aria-label="' + esc(tt('projects.openProject')) + ': ' + esc(project.name) + '">' + artMarkup(project) + '</a>' +
       '<div class="project-main">' +
         '<div class="project-head"><div><h3><a href="' + esc(projectUrl(project)) + '">' + esc(project.name) + '</a></h3>' +
-          '<p class="project-tagline">' + esc(project.tagline || 'A project on the board.') + '</p></div>' + domain + '</div>' +
+          '<p class="project-tagline">' + esc(project.tagline || tt('projects.defaultTagline')) + '</p></div>' + domain + '</div>' +
         (project.description ? '<p class="project-desc">' + esc(project.description) + '</p>' : '') +
         '<div class="project-meta"><span class="project-cat">' + esc(categoryLabel(project.category)) + '</span>' +
           (tags ? '<span class="project-meta-dot">·</span>' + tags : '') +
-          '<span class="project-meta-dot">·</span><span>by ' + esc(project.owner.display_name) + '</span></div>' +
-        '<div class="project-links"><a href="' + esc(projectUrl(project)) + '#comments">Comments ' + formatNumber(project.comments) + '</a>' +
-          (url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer nofollow">Visit project</a>' : '') + '</div>' +
+          '<span class="project-meta-dot">·</span><span>' + esc(tt('projects.by', { name: project.owner.display_name })) + '</span></div>' +
+        '<div class="project-links"><a href="' + esc(projectUrl(project)) + '#comments">' + esc(tt('projects.commentsCount', { n: formatNumber(project.comments) })) + '</a>' +
+          (url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer nofollow">' + esc(tt('projects.visitProject')) + '</a>' : '') + '</div>' +
       '</div>' +
       '<div class="project-side">' +
-        '<div class="project-week"><b class="' + (project.week_score > 0 ? 'is-positive' : '') + '">' + signed(project.week_score) + '</b><small>this week</small></div>' +
-        '<div class="project-votes" role="group" aria-label="Vote on ' + esc(project.name) + '">' +
-          '<button class="project-vote' + (project.my_vote === 1 ? ' is-on' : '') + '" type="button" data-vote="1" aria-label="Upvote ' + esc(project.name) + '" aria-pressed="' + (project.my_vote === 1 ? 'true' : 'false') + '"' + (votesDisabled ? ' disabled' : '') + '>' +
+        '<div class="project-week"><b class="' + (project.week_score > 0 ? 'is-positive' : '') + '">' + signed(project.week_score) + '</b><small>' + esc(tt('projects.weekSmall')) + '</small></div>' +
+        '<div class="project-votes" role="group" aria-label="' + esc(tt('projects.voteAria', { name: project.name })) + '">' +
+          '<button class="project-vote' + (project.my_vote === 1 ? ' is-on' : '') + '" type="button" data-vote="1" aria-label="' + esc(tt('projects.upvoteAria', { name: project.name })) + '" aria-pressed="' + (project.my_vote === 1 ? 'true' : 'false') + '"' + (votesDisabled ? ' disabled' : '') + '>' +
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg></button>' +
-          '<button class="project-vote' + (project.my_vote === -1 ? ' is-on' : '') + '" type="button" data-vote="-1" aria-label="Downvote ' + esc(project.name) + '" aria-pressed="' + (project.my_vote === -1 ? 'true' : 'false') + '"' + (votesDisabled ? ' disabled' : '') + '>' +
+          '<button class="project-vote' + (project.my_vote === -1 ? ' is-on' : '') + '" type="button" data-vote="-1" aria-label="' + esc(tt('projects.downvoteAria', { name: project.name })) + '" aria-pressed="' + (project.my_vote === -1 ? 'true' : 'false') + '"' + (votesDisabled ? ' disabled' : '') + '>' +
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 10 6 6 6-6"/></svg></button>' +
         '</div>' +
-        '<span class="project-alltime">' + formatNumber(project.upvotes) + ' all-time up</span>' +
+        '<span class="project-alltime">' + esc(tt('projects.allTimeUp', { n: formatNumber(project.upvotes) })) + '</span>' +
       '</div>' +
     '</article>';
   }
@@ -366,13 +367,11 @@
     var title = $('#boardTitle');
     var sub = $('#boardSub');
     var count = $('#boardCount');
-    if (title) title.textContent = state.sort === 'all' ? 'All-time board' : "This week's board";
+    if (title) title.textContent = tt(state.sort === 'all' ? 'projects.allTimeBoard' : 'projects.boardTitleWeek');
     if (sub) {
-      sub.textContent = state.sort === 'all'
-        ? 'Ranked by lifetime net votes. The weekly score stays beside it.'
-        : 'Ranked by net votes since Monday 00:00 UTC.';
+      sub.textContent = tt(state.sort === 'all' ? 'projects.allTimeSub' : 'projects.boardSubWeek');
     }
-    if (count) count.textContent = rows.length + (rows.length === 1 ? ' project' : ' projects');
+    if (count) count.textContent = tt(rows.length === 1 ? 'projects.countOne' : 'projects.countMany', { n: rows.length });
 
     if (state.loading && !state.projects.length) return;
     list.innerHTML = rows.map(projectCard).join('');
@@ -382,10 +381,8 @@
       var emptyText = $('#projectEmptyText');
       if (emptyText) {
         emptyText.textContent = state.query
-          ? 'No projects match “' + state.query + '”. Try a name, tag or domain.'
-          : state.category !== 'all'
-            ? 'Nothing in this category yet. Be the first to add one.'
-            : 'Be the first to put something on this board.';
+          ? tt('projects.noMatch', { q: state.query })
+          : tt(state.category !== 'all' ? 'projects.emptyCategory' : 'projects.emptyText');
       }
     }
     bindArtFallbacks();
@@ -399,8 +396,8 @@
     if (!list) return;
     list.hidden = false;
     list.innerHTML = '<div class="projects-empty"><div class="projects-empty-mark" aria-hidden="true">!</div>' +
-      '<h3>The board did not load</h3><p>' + esc(error.message || 'Try again in a moment.') + '</p>' +
-      '<button class="btn btn-secondary" type="button" data-retry-board>Try again</button></div>';
+      '<h3>' + esc(tt('projects.boardFailedTitle')) + '</h3><p>' + esc(error.message || tt('projects.tryAgainMoment')) + '</p>' +
+      '<button class="btn btn-secondary" type="button" data-retry-board>' + esc(tt('projects.tryAgain')) + '</button></div>';
     state.loading = false;
     renderStats();
     setBoardCount('—');
@@ -432,34 +429,34 @@
     } catch (error) {
       state.loading = false;
       renderBoardError(error);
-      if (error.code === 'projects_not_set_up') showToast('The project board migration is not applied yet.');
+      if (error.code === 'projects_not_set_up') showToast(tt('projects.migrationToast'));
     }
   }
 
   function renderDetailLoading() {
     var detail = $('#projectDetail');
     if (!detail) return;
-    detail.innerHTML = '<a class="project-back" href="/projects"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>All projects</a>' +
+    detail.innerHTML = '<a class="project-back" href="/projects"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>' + esc(tt('projects.backAll')) + '</a>' +
       '<div class="projects-empty"><div class="projects-empty-mark" aria-hidden="true">…</div>' +
-      '<h3>Opening the project</h3><p>Loading the board card and comments.</p></div>';
+      '<h3>' + esc(tt('projects.openingTitle')) + '</h3><p>' + esc(tt('projects.openingBody')) + '</p></div>';
   }
 
   function renderDetailError(error) {
     var detail = $('#projectDetail');
     if (!detail) return;
-    detail.innerHTML = '<a class="project-back" href="/projects"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>All projects</a>' +
+    detail.innerHTML = '<a class="project-back" href="/projects"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>' + esc(tt('projects.backAll')) + '</a>' +
       '<div class="projects-empty"><div class="projects-empty-mark" aria-hidden="true">!</div>' +
-      '<h3>That project did not open</h3><p>' + esc(error.message || 'Try again from the board.') + '</p>' +
-      '<a class="btn btn-secondary" href="/projects">Back to the board</a></div>';
+      '<h3>' + esc(tt('projects.detailFailedTitle')) + '</h3><p>' + esc(error.message || tt('projects.tryAgainBoard')) + '</p>' +
+      '<a class="btn btn-secondary" href="/projects">' + esc(tt('projects.backToBoard')) + '</a></div>';
   }
 
   function commentListHtml() {
-    if (state.commentLoading) return '<div class="project-comment-empty">Loading comments…</div>';
+    if (state.commentLoading) return '<div class="project-comment-empty">' + esc(tt('projects.commentsLoading')) + '</div>';
     if (state.commentError) {
       return '<div class="project-comment-error">' + esc(state.commentError) +
         ' <button class="project-links" type="button" data-comment-retry style="border:0;background:none;padding:0;color:var(--signal);cursor:pointer">Try again</button></div>';
     }
-    if (!state.comments.length) return '<p class="project-comment-empty">No comments yet. Say what you noticed, or ask how it was made.</p>';
+    if (!state.comments.length) return '<p class="project-comment-empty">' + esc(tt('projects.noComments')) + '</p>';
     return state.comments.map(function (comment) {
       var avatar = safeHttp(comment.avatar_url)
         ? '<img src="' + esc(comment.avatar_url) + '" alt="">'
@@ -473,14 +470,14 @@
 
   function commentFormHtml() {
     if (!state.session) {
-      return '<p class="project-comment-signin"><a href="' + esc(loginUrl()) + '">Sign in</a> to leave a comment. Public reading is open to everyone.</p>';
+      return '<p class="project-comment-signin">' + tt('projects.signInComment', { url: esc(loginUrl()) }) + '</p>';
     }
     return '<form class="project-comment-form" id="projectCommentForm">' +
-      '<label class="projects-mono" for="projectCommentBody">Add a comment</label>' +
-      '<textarea id="projectCommentBody" maxlength="600" placeholder="What did you notice? What should someone try?">' + esc(state.commentDraft) + '</textarea>' +
+      '<label class="projects-mono" for="projectCommentBody">' + esc(tt('projects.addComment')) + '</label>' +
+      '<textarea id="projectCommentBody" maxlength="600" placeholder="' + esc(tt('projects.commentPh')) + '">' + esc(state.commentDraft) + '</textarea>' +
       '<p class="project-form-msg" id="projectCommentError" role="alert"></p>' +
       '<div class="project-comment-form-foot"><small><span id="projectCommentCount">' + state.commentDraft.length + '</span>/600</small>' +
-      '<button class="btn btn-primary" type="submit" id="projectCommentSubmit">Post comment</button></div></form>';
+      '<button class="btn btn-primary" type="submit" id="projectCommentSubmit">' + esc(tt('projects.postComment')) + '</button></div></form>';
   }
 
   function renderDetail() {
@@ -496,43 +493,44 @@
     }).join('');
     var comments = project.comments || 0;
     var votesDisabled = project.is_owner || !!state.voting[project.id];
-    detail.innerHTML =
-      '<a class="project-back" href="/projects"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>All projects</a>' +
+        detail.innerHTML =
+
+      '<a class="project-back" href="/projects"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>' + esc(tt('projects.backAll')) + '</a>' +
       '<div class="project-detail-grid">' +
         '<div>' +
           '<div class="project-detail-art">' + artMarkup(project) + '</div>' +
           '<div class="project-detail-copy">' +
             '<div class="project-detail-kicker"><span>' + esc(categoryLabel(project.category)) + '</span><span>·</span>' +
-              'on the board since ' + esc(shortDate(project.created_at)) + '</div>' +
+              esc(tt('projects.onBoardSince', { date: shortDate(project.created_at) })) + '</div>' +
             '<h2>' + esc(project.name) + '</h2>' +
-            '<p class="project-detail-tagline">' + esc(project.tagline || 'A project on the board.') + '</p>' +
+            '<p class="project-detail-tagline">' + esc(project.tagline || tt('projects.defaultTagline')) + '</p>' +
             (project.description ? '<p class="project-detail-desc">' + esc(project.description) + '</p>' : '') +
-            '<div class="project-detail-meta"><span>by <b>' + esc(project.owner.display_name) + '</b></span>' +
+            '<div class="project-detail-meta"><span>' + esc(tt('projects.by', { name: project.owner.display_name })) + '</span>' +
               (project.domain ? '<span>' + esc(project.domain) + '</span>' : '') +
               (tags ? '<span>' + tags + '</span>' : '') + '</div>' +
             '<div class="project-detail-actions">' +
-              (external ? '<a class="btn btn-primary" href="' + esc(external) + '" target="_blank" rel="noopener noreferrer nofollow">Open project</a>' : '') +
-              '<a class="btn btn-secondary" href="#comments">Comments ' + formatNumber(comments) + '</a>' +
+              (external ? '<a class="btn btn-primary" href="' + esc(external) + '" target="_blank" rel="noopener noreferrer nofollow">' + esc(tt('projects.openProject')) + '</a>' : '') +
+              '<a class="btn btn-secondary" href="#comments">' + esc(tt('projects.commentsCount', { n: formatNumber(comments) })) + '</a>' +
             '</div>' +
           '</div>' +
         '</div>' +
         '<aside class="project-vote-card" aria-label="Vote on this project">' +
-          '<span class="projects-mono">This week</span>' +
+          '<span class="projects-mono">' + esc(tt('projects.thisWeek')) + '</span>' +
           '<b class="project-vote-score' + (project.week_score > 0 ? ' is-positive' : '') + '">' + signed(project.week_score) + '</b>' +
-          '<p class="project-vote-label">net weekly score</p>' +
-          '<div class="project-vote-actions" role="group" aria-label="Vote">' +
-            '<button class="project-vote' + (project.my_vote === 1 ? ' is-on' : '') + '" type="button" data-vote="1" aria-label="Upvote" aria-pressed="' + (project.my_vote === 1 ? 'true' : 'false') + '"' + (votesDisabled ? ' disabled' : '') + '>' +
+          '<p class="project-vote-label">' + esc(tt('projects.netWeekly')) + '</p>' +
+          '<div class="project-vote-actions" role="group" aria-label="' + esc(tt('projects.voteAriaShort')) + '">' +
+            '<button class="project-vote' + (project.my_vote === 1 ? ' is-on' : '') + '" type="button" data-vote="1" aria-label="' + esc(tt('projects.upvoteShort')) + '" aria-pressed="' + (project.my_vote === 1 ? 'true' : 'false') + '"' + (votesDisabled ? ' disabled' : '') + '>' +
               '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg></button>' +
-            '<button class="project-vote' + (project.my_vote === -1 ? ' is-on' : '') + '" type="button" data-vote="-1" aria-label="Downvote" aria-pressed="' + (project.my_vote === -1 ? 'true' : 'false') + '"' + (votesDisabled ? ' disabled' : '') + '>' +
+            '<button class="project-vote' + (project.my_vote === -1 ? ' is-on' : '') + '" type="button" data-vote="-1" aria-label="' + esc(tt('projects.downvoteShort')) + '" aria-pressed="' + (project.my_vote === -1 ? 'true' : 'false') + '"' + (votesDisabled ? ' disabled' : '') + '>' +
               '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 10 6 6 6-6"/></svg></button>' +
           '</div>' +
-          '<span class="project-alltime"><b>' + formatNumber(project.upvotes) + '</b> all-time up · <b>' + formatNumber(project.downvotes) + '</b> down</span>' +
-          '<p class="project-vote-note">' + (project.is_owner ? 'This is your project. You cannot vote on it.' : 'One vote per project each week. Change it or clear it any time.') + '</p>' +
-          '<div class="project-owner"><span class="project-owner-avatar">' + avatar + '</span><span>by ' + esc(project.owner.display_name) + '</span></div>' +
+          '<span class="project-alltime"><b>' + formatNumber(project.upvotes) + '</b> ' + esc(tt('projects.allTimeUpShort')) + ' · <b>' + formatNumber(project.downvotes) + '</b> ' + esc(tt('projects.downShort')) + '</span>' +
+          '<p class="project-vote-note">' + esc(tt(project.is_owner ? 'projects.ownProject' : 'projects.voteRule')) + '</p>' +
+          '<div class="project-owner"><span class="project-owner-avatar">' + avatar + '</span><span>' + esc(tt('projects.by', { name: project.owner.display_name })) + '</span></div>' +
         '</aside>' +
       '</div>' +
       '<section class="project-comments" id="comments">' +
-        '<div class="project-comments-head"><h3>Comments</h3><span>' + formatNumber(comments) + ' total</span></div>' +
+        '<div class="project-comments-head"><h3>' + esc(tt('projects.comments')) + '</h3><span>' + esc(tt('projects.total', { n: formatNumber(comments) })) + '</span></div>' +
         '<div class="project-comment-list">' + commentListHtml() + '</div>' +
         commentFormHtml() +
       '</section>';
@@ -555,7 +553,7 @@
       var data = await request('/api/projects/' + encodeURIComponent(slug) + '/comments');
       state.comments = data.comments || [];
     } catch (error) {
-      state.commentError = error.message || 'Comments did not load.';
+      state.commentError = error.message || tt('projects.commentsFailed');
     } finally {
       state.commentLoading = false;
       renderDetail();
@@ -578,7 +576,7 @@
       state.weekEnd = data.week_end || '';
       state.detailLoading = false;
       renderWeek();
-      document.title = data.project.name + ' — Projects — Cudic';
+      document.title = data.project.name + ' — ' + tt('projects.pageTitle');
       renderDetail();
       loadComments(data.project.slug);
     } catch (error) {
@@ -594,7 +592,7 @@
     if (hero) hero.hidden = isDetail;
     if (board) board.hidden = isDetail;
     if (detail) detail.hidden = !isDetail;
-    if (!isDetail) document.title = 'Projects — Cudic';
+    if (!isDetail) document.title = tt('projects.pageTitle');
   }
 
   function findProject(projectId) {
@@ -641,8 +639,8 @@
   async function vote(projectId, value) {
     var project = findProject(projectId);
     if (!project) return;
-    if (!state.session) { requireSignIn('vote'); return; }
-    if (project.is_owner) { showToast('You cannot vote on your own project.'); return; }
+    if (!state.session) { requireSignIn('projects.signInVote'); return; }
+    if (project.is_owner) { showToast(tt('projects.ownProjectToast')); return; }
     if (state.voting[projectId]) return;
     var next = Number(project.my_vote) === value ? 0 : value;
     var before = snapshotVote(project);
@@ -660,14 +658,14 @@
       if (state.detailProject && state.detailProject.id === projectId) renderDetail();
       else renderBoard();
       pulseVote(projectId);
-      showToast(next === 1 ? 'Upvote counted.' : next === -1 ? 'Downvote counted.' : 'Vote cleared.');
+      showToast(tt(next === 1 ? 'projects.voteUpToast' : next === -1 ? 'projects.voteDownToast' : 'projects.voteClearToast'));
     } catch (error) {
       Object.assign(project, before);
       delete state.voting[projectId];
       if (state.detailProject && state.detailProject.id === projectId) renderDetail();
       else renderBoard();
-      if (error.status === 401) requireSignIn('vote');
-      else showToast(error.message || 'The vote did not save.');
+      if (error.status === 401) requireSignIn('projects.signInVote');
+      else showToast(error.message || tt('projects.voteFailed'));
     }
   }
 
@@ -676,7 +674,7 @@
     if (!submit) return;
     submit.disabled = busy;
     submit.setAttribute('aria-busy', busy ? 'true' : 'false');
-    submit.textContent = busy ? 'Submitting…' : (state.session ? 'Submit for review' : 'Sign in to submit');
+    submit.textContent = busy ? tt('projects.submitting') : tt(state.session ? 'projects.submitReview' : 'projects.signInSubmit');
   }
 
   function openSubmitDialog() {
@@ -716,13 +714,13 @@
     var name = $('#projectName').value.trim();
     var url = $('#projectUrl').value.trim();
     var category = $('#projectCategory').value;
-    if (name.length < 2) { message.textContent = 'Give the project a name.'; $('#projectName').focus(); return; }
+    if (name.length < 2) { message.textContent = tt('projects.nameNeeded'); $('#projectName').focus(); return; }
     if (url && !/^https?:\/\//i.test(url)) {
       url = 'https://' + url;
       $('#projectUrl').value = url;
     }
     if (!/^https?:\/\/[^\s/$.?#].[^\s]*$/i.test(url)) {
-      message.textContent = 'Add a public http(s) URL.'; $('#projectUrl').focus(); return;
+      message.textContent = tt('projects.urlNeeded'); $('#projectUrl').focus(); return;
     }
     message.textContent = '';
     setSubmitBusy(true);
@@ -743,7 +741,7 @@
       window.location.href = projectUrl(data.project);
     } catch (error) {
       if (error.status === 401) { window.location.href = loginUrl(); return; }
-      message.textContent = error.message || 'The project did not submit.';
+      message.textContent = error.message || tt('projects.submitFailed');
       setSubmitBusy(false);
     }
   }
@@ -755,11 +753,11 @@
     var submit = $('#projectCommentSubmit');
     var errorBox = $('#projectCommentError');
     if (!body) {
-      if (errorBox) errorBox.textContent = 'Write a comment first.';
-      else showToast('Write a comment first.');
+      if (errorBox) errorBox.textContent = tt('projects.commentNeeded');
+      else showToast(tt('projects.commentNeeded'));
       return;
     }
-    if (submit) { submit.disabled = true; submit.textContent = 'Posting…'; }
+    if (submit) { submit.disabled = true; submit.textContent = tt('projects.posting'); }
     try {
       var data = await request('/api/projects/' + encodeURIComponent(state.detailProject.id) + '/comments', {
         method: 'POST',
@@ -769,14 +767,14 @@
       state.detailProject.comments = (state.detailProject.comments || 0) + 1;
       state.commentDraft = '';
       renderDetail();
-      showToast('Comment posted.');
+      showToast(tt('projects.commentPosted'));
     } catch (error) {
-      if (error.status === 401) requireSignIn('comment');
+      if (error.status === 401) requireSignIn('projects.signInCommentAction');
       else {
         if (errorBox) errorBox.textContent = error.message;
-        else showToast(error.message || 'The comment did not post.');
+        else showToast(error.message || tt('projects.commentFailed'));
       }
-      if (submit) { submit.disabled = false; submit.textContent = 'Post comment'; }
+      if (submit) { submit.disabled = false; submit.textContent = tt('projects.postComment'); }
     }
   }
 
@@ -887,6 +885,12 @@
       state.token = '';
     }
   }
+
+  document.addEventListener('cudic:lang', function () {
+    renderWeek();
+    if (state.slug && state.detailProject) renderDetail();
+    else renderBoard();
+  });
 
   async function init() {
     bindEvents();

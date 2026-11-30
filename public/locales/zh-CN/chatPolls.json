@@ -1,0 +1,22 @@
+{
+  "polls.title": "投票",
+  "polls.anonymous": "匿名",
+  "polls.voteOne": "{n} 票",
+  "polls.voteMany": "{n} 票",
+  "polls.youVoted": "已投票",
+  "polls.closePoll": "结束投票",
+  "polls.closed": "已结束",
+  "polls.dialogTitle": "在此私信中投票",
+  "polls.close": "关闭",
+  "polls.questionPh": "问题",
+  "polls.questionAria": "投票问题",
+  "polls.optionN": "选项 {n}",
+  "polls.addOption": "添加选项",
+  "polls.maxOptions": "最多 10 个选项",
+  "polls.anonVotes": "匿名投票",
+  "polls.cancel": "取消",
+  "polls.create": "创建投票",
+  "polls.needTwo": "至少添加两个选项。",
+  "polls.posted": "投票已发布。",
+  "polls.requestFailed": "请求失败。"
+}

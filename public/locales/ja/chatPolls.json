@@ -1,0 +1,22 @@
+{
+  "polls.title": "投票",
+  "polls.anonymous": "匿名",
+  "polls.voteOne": "{n}票",
+  "polls.voteMany": "{n}票",
+  "polls.youVoted": "投票済み",
+  "polls.closePoll": "投票を締め切る",
+  "polls.closed": "締切済み",
+  "polls.dialogTitle": "このDMで投票",
+  "polls.close": "閉じる",
+  "polls.questionPh": "質問",
+  "polls.questionAria": "投票の質問",
+  "polls.optionN": "選択肢 {n}",
+  "polls.addOption": "選択肢を追加",
+  "polls.maxOptions": "選択肢は最大10個",
+  "polls.anonVotes": "匿名投票",
+  "polls.cancel": "キャンセル",
+  "polls.create": "投票を作成",
+  "polls.needTwo": "選択肢を2つ以上追加してください。",
+  "polls.posted": "投票を作成しました。",
+  "polls.requestFailed": "リクエストに失敗しました。"
+}

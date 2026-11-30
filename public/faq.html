@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-i18n-ns="faq" data-i18n-page-title="faq.pageTitle">
 
 <head>
 <meta name="color-scheme" content="light dark">
-    <script src="/consent.js?v=3"></script>
+    <script src="/consent.js?v=4"></script>
 <script>try{if(localStorage.getItem('glox_theme')!=='light')document.documentElement.dataset.theme='dark';}catch(e){}try{var _cudicScheme=document.querySelector('meta[name="color-scheme"]');if(_cudicScheme)_cudicScheme.setAttribute('content',document.documentElement.dataset.theme==='light'?'light':'dark');}catch(e){}</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -63,68 +63,72 @@
     </script>
 <link rel="stylesheet" href="/cudic-assets/cursors/css/fluid-cream.css">
 <link rel="stylesheet" href="/mobile.css?v=1">
+<link rel="stylesheet" href="/brand-doc.css?v=1">
 </head>
 
 <body data-page="faq" data-no-rail>
     <div class="faq-layout page-panel">
         <div class="topbar">
             <div style="display:flex;align-items:center;gap:12px">
-                <button class="btn btn-secondary" id="backBtn" style="padding:8px 14px;font-size:0.82rem"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Back</button>
+                <button class="btn btn-secondary" id="backBtn" style="padding:8px 14px;font-size:0.82rem"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><path d="M19 12H5M11 18l-6-6 6-6"/></svg><span data-i18n="doc.back">Back</span></button>
                 <h1>FAQ</h1>
             </div>
-            <a href="/" style="color:var(--signal);font-size:0.85rem;text-decoration:none;flex-shrink:0">Cudic home</a>
+            <div style="display:flex;align-items:center;gap:12px;flex-shrink:0">
+                <a href="/" style="color:var(--signal);font-size:0.85rem;text-decoration:none" data-i18n="faq.home">Cudic home</a>
+                <button class="btn btn-secondary" type="button" id="faqLangBtn" aria-label="Language" data-i18n-aria="common.language" data-i18n-title="common.language" style="padding:8px 12px;font-size:0.8rem"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg><span data-i18n="common.language">Language</span></button>
+            </div>
         </div>
         <div class="faq-scroll">
             <div class="wrap">
                 <div class="def">
-                    <p><strong>Cudic</strong> is a free browser studio for making small games. You write HTML, CSS and JavaScript (or import a Scratch project), preview it live in the same tab, and publish with one click. Published games get a page, a link, a playable embed, cloud saves, and multiplayer rooms — no installs, no setup, no build step.</p>
+                    <p data-i18n-html="faq.def"><strong>Cudic</strong> is a free browser studio for making small games. You write HTML, CSS and JavaScript (or import a Scratch project), preview it live in the same tab, and publish with one click. Published games get a page, a link, a playable embed, cloud saves, and multiplayer rooms — no installs, no setup, no build step.</p>
                 </div>
                 <div class="cta-row">
-                    <a href="/studio" class="btn btn-primary" style="padding:10px 18px">Open Studio</a>
-                    <a href="/games" class="btn btn-secondary" style="padding:10px 18px">Play something</a>
-                    <a href="/parents" class="btn btn-secondary" style="padding:10px 18px">For teachers &amp; parents</a>
+                    <a href="/studio" class="btn btn-primary" style="padding:10px 18px" data-i18n="faq.ctaStudio">Open Studio</a>
+                    <a href="/games" class="btn btn-secondary" style="padding:10px 18px" data-i18n="faq.ctaPlay">Play something</a>
+                    <a href="/parents" class="btn btn-secondary" style="padding:10px 18px" data-i18n="faq.ctaTeachers">For teachers &amp; parents</a>
                 </div>
 
-                <h2>What is Cudic?</h2>
-                <p>A browser studio for small games: an editor with a file tree and live preview, a one-click publish pipeline, a gallery community, and built-in multiplayer, saves and chat. The whole loop — write, run, publish, share, talk — happens in one tab.</p>
+                <h2 data-i18n="faq.q1">What is Cudic?</h2>
+                <p data-i18n="faq.a1">A browser studio for small games: an editor with a file tree and live preview, a one-click publish pipeline, a gallery community, and built-in multiplayer, saves and chat. The whole loop — write, run, publish, share, talk — happens in one tab.</p>
 
-                <h2>How much does Cudic cost?</h2>
-                <p>Cudic is free to use. Advertising keeps it free; there are no paid tiers or limits on publishing.</p>
+                <h2 data-i18n="faq.q2">How much does Cudic cost?</h2>
+                <p data-i18n="faq.a2">Cudic is free to use. Advertising keeps it free; there are no paid tiers or limits on publishing.</p>
 
-                <h2>Do I need to install anything?</h2>
-                <p>No. The studio, the live preview and the player all run in your browser. Nothing to download, nothing to configure, no build step to learn.</p>
+                <h2 data-i18n="faq.q3">Do I need to install anything?</h2>
+                <p data-i18n="faq.a3">No. The studio, the live preview and the player all run in your browser. Nothing to download, nothing to configure, no build step to learn.</p>
 
-                <h2>Can I import my Scratch project?</h2>
-                <p>Yes. Upload an <code>.sb3</code> file or paste a Scratch project link. Cudic converts it into a real, editable HTML5 project — sprites, sounds, scripts and the running player — so you can then edit files and publish it. Scratch blocks are preserved and run as-is; they are not translated into hand-written JavaScript.</p>
+                <h2 data-i18n="faq.q4">Can I import my Scratch project?</h2>
+                <p data-i18n-html="faq.a4">Yes. Upload an <code>.sb3</code> file or paste a Scratch project link. Cudic converts it into a real, editable HTML5 project — sprites, sounds, scripts and the running player — so you can then edit files and publish it. Scratch blocks are preserved and run as-is; they are not translated into hand-written JavaScript.</p>
 
-                <h2>What can I build with?</h2>
-                <p>Plain HTML, CSS and JavaScript files, including multi-file ES modules and npm packages that run in the browser. Python files also run through a browser-based Python runtime. There is no server-side execution, so Node built-ins and native binaries are not available.</p>
+                <h2 data-i18n="faq.q5">What can I build with?</h2>
+                <p data-i18n="faq.a5">Plain HTML, CSS and JavaScript files, including multi-file ES modules and npm packages that run in the browser. Python files also run through a browser-based Python runtime. There is no server-side execution, so Node built-ins and native binaries are not available.</p>
 
-                <h2>Do players need an account to play my game?</h2>
-                <p>No. Anyone with the link or the embed can play right away, with saves kept locally. An account carries progress across devices and adds cloud saves and chat.</p>
+                <h2 data-i18n="faq.q6">Do players need an account to play my game?</h2>
+                <p data-i18n="faq.a6">No. Anyone with the link or the embed can play right away, with saves kept locally. An account carries progress across devices and adds cloud saves and chat.</p>
 
-                <h2>Can I put my game on my own site?</h2>
-                <p>Yes. Every published game comes with copy-paste iframe snippets — a fixed size and a responsive one. Embedded games keep local saves and work without a sign-in wall.</p>
+                <h2 data-i18n="faq.q7">Can I put my game on my own site?</h2>
+                <p data-i18n="faq.a7">Yes. Every published game comes with copy-paste iframe snippets — a fixed size and a responsive one. Embedded games keep local saves and work without a sign-in wall.</p>
 
-                <h2>Does Cudic support multiplayer?</h2>
-                <p>Yes. Published games can join shared realtime rooms of up to 32 players using a small built-in client API — join a room, send and receive messages. Rooms are anonymous and open to guests.</p>
+                <h2 data-i18n="faq.q8">Does Cudic support multiplayer?</h2>
+                <p data-i18n="faq.a8">Yes. Published games can join shared realtime rooms of up to 32 players using a small built-in client API — join a room, send and receive messages. Rooms are anonymous and open to guests.</p>
 
-                <h2>Can other people remix my game?</h2>
-                <p>Yes. Anyone can fork a published game into their own Studio project. The fork keeps an automatic system credit on its page naming your game and the original maker, and the chain stays intact across further remixes.</p>
+                <h2 data-i18n="faq.q9">Can other people remix my game?</h2>
+                <p data-i18n="faq.a9">Yes. Anyone can fork a published game into their own Studio project. The fork keeps an automatic system credit on its page naming your game and the original maker, and the chain stays intact across further remixes.</p>
 
-                <h2>How do I publish a game?</h2>
-                <p>One click — Publish in Studio. Your project gets a gallery page with a thumbnail and comments, a shareable link, and embed snippets you can paste anywhere.</p>
+                <h2 data-i18n="faq.q10">How do I publish a game?</h2>
+                <p data-i18n="faq.a10">One click — Publish in Studio. Your project gets a gallery page with a thumbnail and comments, a shareable link, and embed snippets you can paste anywhere.</p>
 
-                <h2>How Cudic compares</h2>
+                <h2 data-i18n="faq.compare">How Cudic compares</h2>
                 <table>
                     <tr><th></th><th>Cudic</th><th>Scratch</th><th>CodePen</th></tr>
-                    <tr><td>What you make</td><td>published playable games</td><td>block-coded games</td><td>front-end demos</td></tr>
-                    <tr><td>Language</td><td>real HTML/CSS/JS, npm, Python</td><td>visual blocks</td><td>HTML/CSS/JS</td></tr>
-                    <tr><td>Import .sb3</td><td>yes</td><td>—</td><td>—</td></tr>
-                    <tr><td>Multiplayer</td><td>built-in rooms, up to 32 players</td><td>cloud variables (limited)</td><td>no</td></tr>
-                    <tr><td>Player saves</td><td>synced to the account</td><td>on-Scratch account only</td><td>no cloud saves</td></tr>
-                    <tr><td>Publish</td><td>one click; page, embed, comments</td><td>page per project</td><td>pen page</td></tr>
-                    <tr><td>Price</td><td>free</td><td>free</td><td>free tier</td></tr>
+                    <tr data-i18n-html="faq.row1"><td>What you make</td><td>published playable games</td><td>block-coded games</td><td>front-end demos</td></tr>
+                    <tr data-i18n-html="faq.row2"><td>Language</td><td>real HTML/CSS/JS, npm, Python</td><td>visual blocks</td><td>HTML/CSS/JS</td></tr>
+                    <tr data-i18n-html="faq.row3"><td>Import .sb3</td><td>yes</td><td>—</td><td>—</td></tr>
+                    <tr data-i18n-html="faq.row4"><td>Multiplayer</td><td>built-in rooms, up to 32 players</td><td>cloud variables (limited)</td><td>no</td></tr>
+                    <tr data-i18n-html="faq.row5"><td>Player saves</td><td>synced to the account</td><td>on-Scratch account only</td><td>no cloud saves</td></tr>
+                    <tr data-i18n-html="faq.row6"><td>Publish</td><td>one click; page, embed, comments</td><td>page per project</td><td>pen page</td></tr>
+                    <tr data-i18n-html="faq.row7"><td>Price</td><td>free</td><td>free</td><td>free tier</td></tr>
                 </table>
             </div>
         </div>
@@ -137,7 +141,8 @@
         })();
     </script>
 <script src="/cudic-modals.js?v=3"></script><script src="/cudic-palette.js?v=1" defer></script>
-<script src="/i18n.js?v=2"></script>
+<script src="/i18n.js?v=4"></script>
+<script>document.getElementById('faqLangBtn').addEventListener('click',function(){if(window.CudicI18n&&CudicI18n.picker)CudicI18n.picker();});</script>
 </body>
 
 </html>

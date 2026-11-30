@@ -1,0 +1,13 @@
+{
+  "notif.pageTitle": "Powiadomienia — Cudic",
+  "notif.title": "Powiadomienia",
+  "notif.push": "Włącz powiadomienia push",
+  "notif.markAll": "Oznacz wszystko jako przeczytane",
+  "notif.empty": "Brak powiadomień.",
+  "notif.loadError": "Nie udało się wczytać.",
+  "notif.open": "Otwórz",
+  "notif.pushUnavailable": "Push niedostępny",
+  "notif.pushBlocked": "Push zablokowany",
+  "notif.pushOn": "Push włączony",
+  "notif.pushFailed": "Nie udało się włączyć push"
+}

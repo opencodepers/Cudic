@@ -50,5 +50,17 @@
   "gallery.sortTrending": "Trending",
   "gallery.sortMostPlayed": "Meest gespeeld",
   "gallery.sortOldest": "Oudste",
-  "gallery.sortAZ": "A–Z"
+  "gallery.sortAZ": "A–Z",
+  "doc.onThisPage": "Op deze pagina",
+  "doc.back": "Terug",
+  "consent.title": "Jouw cookiekeuze",
+  "consent.body": "Cookies houden je ingelogd en onthouden je instellingen. Analyse en advertenties draaien alleen als je accepteert.",
+  "consent.bodyAds": "Cookies houden je ingelogd en onthouden je instellingen. Advertenties draaien alleen als je accepteert.",
+  "consent.privacy": "Privacybeleid",
+  "consent.accept": "Alles accepteren",
+  "consent.reject": "Alles weigeren",
+  "consent.close": "Sluiten",
+  "consent.statusOn": "Advertenties staan momenteel aan.",
+  "consent.statusOff": "Advertenties staan momenteel uit.",
+  "ad.label": "Advertentie"
 }

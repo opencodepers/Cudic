@@ -1,0 +1,162 @@
+/* file: public/brand-doc.css
+ * what: the brand sheet's skin (steel-blue desk, one charcoal window, one
+ *   orange signal, Geist + Geist Mono labels) applied to the prose pages that
+ *   are not part of the docs sheet: /faq and /parents.
+ * invariants: the pages keep their own layout rules; this sheet only sets the
+ *   palette, type and the window frame. It wins over both the light theme and
+ *   the old v3 palette on parents because the selector includes data-theme.
+ * see: public/brand-app.html
+ */
+
+html:has(body[data-page="faq"]), html:has(body[data-page="parents"]) { background: #B0C4DE; }
+
+/* ---- shared tokens -------------------------------------------------- */
+body[data-page="faq"],
+body[data-page="faq"][data-theme="light"],
+body[data-page="faq"][data-theme="dark"],
+body[data-page="parents"],
+body[data-page="parents"][data-theme="light"],
+body[data-page="parents"][data-theme="dark"] {
+  color-scheme: dark;
+  --desk: #B0C4DE;
+  --panel: #222222;
+  --panel-raised: #2B2B2B;
+  --line: #343434;
+  --line-soft: #2E2E2E;
+  --text-primary: #FFFFFF;
+  --text-secondary: #A6A6A6;
+  --text-tertiary: #8C8C8C;
+  --signal: #FF8C1A;
+  --signal-hover: #E67A00;
+  --signal-tint: rgba(255, 140, 26, 0.14);
+  --on-signal: #1B1712;
+  --font-head: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* ---- /faq ----------------------------------------------------------- */
+/* sidebar.css owns the window (.page-panel) and the topbar; only the desk,
+   the palette and a few type sizes have to change. */
+body[data-page="faq"],
+body[data-page="faq"][data-theme="light"],
+body[data-page="faq"][data-theme="dark"] {
+  --ink: #B0C4DE;
+  --underground: #B0C4DE;
+}
+body[data-page="faq"] { background: #B0C4DE; }
+body[data-page="faq"] .page-panel {
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
+  border-color: #343434;
+}
+body[data-page="faq"] .topbar h1 { font-weight: 500; letter-spacing: -0.01em; }
+body[data-page="faq"] .def {
+  background: var(--panel-raised);
+  border-color: var(--line);
+}
+body[data-page="faq"] .faq-scroll h2 {
+  font-size: 1.12rem;
+  letter-spacing: -0.01em;
+  margin-top: 30px;
+}
+body[data-page="faq"] .faq-scroll h2::before {
+  counter-increment: faq;
+  content: "0" counter(faq);
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 11px;
+  color: var(--signal);
+  border: 1px solid var(--signal);
+  padding: 2px 6px;
+  margin-right: 10px;
+  vertical-align: 2px;
+}
+body[data-page="faq"] .faq-scroll .wrap { counter-reset: faq; }
+body[data-page="faq"] .faq-scroll .def + .cta-row + h2 { margin-top: 26px; }
+body[data-page="faq"] th {
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+body[data-page="faq"] .btn-primary {
+  background: var(--signal);
+  border-color: var(--signal);
+  color: var(--on-signal);
+}
+body[data-page="faq"] .btn-primary:hover { background: var(--signal-hover); border-color: var(--signal-hover); }
+body[data-page="faq"] .btn-secondary {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--text-primary);
+}
+body[data-page="faq"] .btn-secondary:hover { border-color: var(--signal); color: var(--signal); }
+
+/* ---- /parents ------------------------------------------------------- */
+/* The page's own palette is remapped first, then the window frame and the
+   few places that used the old blue/lime get the signal orange. */
+body[data-page="parents"],
+body[data-page="parents"][data-theme="light"],
+body[data-page="parents"][data-theme="dark"] {
+  --bg: #B0C4DE;
+  --panel: #222222;
+  --line: #343434;
+  --ink: #FFFFFF;
+  --mute: #A6A6A6;
+  --lime: #FF8C1A;
+  --blue: #FF8C1A;
+  --red: #E0442E;
+}
+body[data-page="parents"] {
+  background: #B0C4DE;
+  color: #FFFFFF;
+}
+body[data-page="parents"] .wrap {
+  max-width: 1180px;
+  margin: 16px auto;
+  background: #222222;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
+}
+body[data-page="parents"] .hero {
+  border-bottom: 1px solid var(--line);
+}
+body[data-page="parents"] .stage {
+  background: #2B2B2B radial-gradient(rgba(255, 140, 26, 0.22) 1.5px, transparent 2px) 0 0 / 24px 24px;
+}
+body[data-page="parents"] .stage .lg2 { filter: invert(1); }
+body[data-page="parents"] .sh {
+  border-bottom: 1px solid var(--line);
+}
+body[data-page="parents"] .sh h2 {
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+body[data-page="parents"] .btn,
+body[data-page="parents"] .pill {
+  font-family: "Geist Mono", ui-monospace, monospace;
+  letter-spacing: 0.06em;
+}
+body[data-page="parents"] .b3 { border-color: #343434; }
+body[data-page="parents"] .b3:hover { background: #FFFFFF; color: #222222; }
+body[data-page="parents"] .cell,
+body[data-page="parents"] .quote,
+body[data-page="parents"] .faqgrid details { border-color: var(--line); }
+body[data-page="parents"] .cell p,
+body[data-page="parents"] .lede,
+body[data-page="parents"] .faqgrid details p { color: var(--mute); }
+body[data-page="parents"] .faqgrid summary .plus { color: var(--signal); }
+body[data-page="parents"] .tick { border-bottom: 1px solid var(--line); }
+body[data-page="parents"] .vid-frame { background: #141414; border-color: var(--line); }
+body[data-page="parents"] footer { border-top: 1px solid var(--line); }
+body[data-page="parents"] .cur { background: var(--signal); }
+body[data-page="parents"] .mono { color: var(--mute); }
+body[data-page="parents"] .sh .mono,
+body[data-page="parents"] .tick .mono { color: var(--mute); }
+body[data-page="parents"] .hl .mono { color: var(--signal); }
+body[data-page="parents"] .quote .si { color: var(--signal); }
+
+@media (max-width: 820px) {
+  body[data-page="parents"] .wrap { margin: 8px; border-radius: 12px; }
+}

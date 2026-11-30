@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-i18n-ns="home" data-i18n-page-title="home.pageTitle">
 <head>
 <meta name="color-scheme" content="light dark">
-  <script src="/consent.js?v=3"></script>
+  <script src="/consent.js?v=4"></script>
   <script>try{if(localStorage.getItem('glox_theme')!=='light')document.documentElement.dataset.theme='dark';}catch(e){}try{var _cudicScheme=document.querySelector('meta[name="color-scheme"]');if(_cudicScheme)_cudicScheme.setAttribute('content',document.documentElement.dataset.theme==='light'?'light':'dark');}catch(e){}</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -19,12 +19,12 @@
 <div class="page-panel"><div class="hub-layout"><main class="hub-scroll">
   <div class="hub-head">
     <div>
-      <p class="hm-hello" id="hmHello">Welcome back</p>
-      <h1>Home</h1>
-      <p>Unread, upcoming and yours, in one screen.</p>
+      <p class="hm-hello" id="hmHello" data-i18n="home.greeting">Welcome back</p>
+      <h1 data-i18n="home.title">Home</h1>
+      <p data-i18n="home.sub">Unread, upcoming and yours, in one screen.</p>
     </div>
     <div class="hub-tools">
-      <button class="hub-btn quiet" id="hmReset" hidden>Show all cards</button>
+      <button class="hub-btn quiet" id="hmReset" hidden data-i18n="home.showAll">Show all cards</button>
     </div>
   </div>
   <p class="hub-err" id="hmErr" role="status" aria-live="polite"></p>
@@ -32,12 +32,15 @@
 </main></div></div>
 <script src="/config.js"></script>
 <script src="/auth.js"></script>
-<script src="/i18n.js?v=2"></script>
-<script src="/sidebar.js?v=38"></script>
+<script src="/i18n.js?v=4"></script>
+<script src="/sidebar.js?v=39"></script>
 <script src="/hub-common.js?v=1"></script>
 <script>
 (function () {
   var esc = hub.esc;
+  function tt(k, vars) { try { return (window.CudicI18n ? window.CudicI18n.t(k, vars) : k); } catch (e) { return k; } }
+  function greetKey() { var h = new Date().getHours(); return h < 12 ? 'home.greetMorning' : h < 18 ? 'home.greetAfternoon' : 'home.greetEvening'; }
+  var rendered = false;
   var grid = document.getElementById('hmGrid');
   var err = document.getElementById('hmErr');
   var reset = document.getElementById('hmReset');
@@ -50,19 +53,19 @@
       + '<div style="display:flex;gap:10px;align-items:center">'
       + (count ? '<span class="hub-count">' + esc(count) + '</span>' : '')
       + (link ? '<a class="hub-link" href="' + esc(link.href) + '">' + esc(link.label) + '</a>' : '')
-      + '<button class="hm-hide" data-hide="' + esc(id) + '" aria-label="Hide ' + esc(title) + ' card">Hide</button>'
+      + '<button class="hm-hide" data-hide="' + esc(id) + '" aria-label="' + esc(tt('home.hideCard', { name: title })) + '">' + esc(tt('home.hide')) + '</button>'
       + '</div></div>'
       + '<div class="hub-card-body">' + bodyHtml + '</div></section>';
   }
 
   function rows(items, render) {
-    return items.length ? items.map(render).join('') : '<p class="hub-empty">Nothing yet.</p>';
+    return items.length ? items.map(render).join('') : '<p class="hub-empty">' + esc(tt('home.empty')) + '</p>';
   }
 
   function render() {
     var d = state.data;
     if (!d) return;
-    document.getElementById('hmHello').textContent = hub.hour() + ', ' + d.me.display_name;
+    document.getElementById('hmHello').textContent = tt(greetKey()) + ', ' + d.me.display_name;
     var unread = (d.dm_items || []).map(function (m) {
       return '<div class="hm-row"><a href="' + esc(m.href) + '">' + esc(m.title) + ' · ' + esc(m.body) + '</a>'
         + '<span class="hm-side">' + esc(hub.when(m.when)) + '</span></div>';
@@ -71,13 +74,13 @@
         + '<span class="hm-side">' + esc(hub.when(n.when)) + '</span></div>';
     }));
     var inboxBody = (d.unread.total
-      ? '<p class="hm-note">' + d.unread.dms + ' unread message' + (d.unread.dms === 1 ? '' : 's') + ', ' + d.unread.notifications + ' unread notice' + (d.unread.notifications === 1 ? '' : 's') + '.</p>'
+      ? '<p class="hm-note">' + esc(tt('home.unreadSummary', { d: d.unread.dms, n: d.unread.notifications })) + '</p>'
         + rows(unread.slice(0, 4), function (x) { return x; })
-      : '<p class="hub-empty">Nothing unread. A quiet inbox is a good inbox.</p>');
+      : '<p class="hub-empty">' + esc(tt('home.inboxQuiet')) + '</p>');
 
     var servers = rows(d.servers, function (s) {
       return '<div class="hm-row"><a href="' + esc(s.href) + '">' + esc(s.name) + '</a>'
-        + '<span class="hm-side">' + (s.owner ? 'Owner' : 'Member') + '</span></div>';
+        + '<span class="hm-side">' + esc(s.owner ? tt('home.owner') : tt('home.member')) + '</span></div>';
     });
 
     var events = rows(d.events, function (e) {
@@ -87,7 +90,7 @@
 
     var games = rows(d.games, function (g) {
       return '<div class="hm-row"><a href="' + esc(g.href) + '">' + esc(g.title) + '</a>'
-        + '<span class="hm-side">' + (g.published ? (g.play_count || 0) + ' plays' : 'Draft') + '</span></div>';
+        + '<span class="hm-side">' + esc(g.published ? tt('home.plays', { n: g.play_count || 0 }) : tt('home.draft')) + '</span></div>';
     });
 
     var activity = rows(d.activity, function (a) {
@@ -97,13 +100,14 @@
     });
 
     grid.innerHTML = [
-      card('inbox', 'Inbox', d.unread.total ? d.unread.total + ' unread' : '', inboxBody, d.unread.total ? { href: '/inbox', label: 'Open inbox' } : null),
-      card('servers', 'Your servers', d.servers.length ? d.servers.length + '' : '', servers, { href: '/servers', label: 'All servers' }),
-      card('events', 'Coming up', d.events.length ? d.events.length + '' : '', events, { href: '/servers', label: 'Find events' }),
-      card('games', 'Your games', d.games.length ? d.games.length + '' : '', games, { href: '/games', label: 'Your library' }),
-      card('activity', 'Friends', d.activity.length ? d.activity.length + '' : '', activity, { href: '/friends', label: 'Friends' }),
+      card('inbox', tt('home.cardInbox'), d.unread.total ? tt('home.unreadBadge', { n: d.unread.total }) : '', inboxBody, d.unread.total ? { href: '/inbox', label: tt('home.openInbox') } : null),
+      card('servers', tt('home.cardServers'), d.servers.length ? d.servers.length + '' : '', servers, { href: '/servers', label: tt('home.allServers') }),
+      card('events', tt('home.cardEvents'), d.events.length ? d.events.length + '' : '', events, { href: '/servers', label: tt('home.findEvents') }),
+      card('games', tt('home.cardGames'), d.games.length ? d.games.length + '' : '', games, { href: '/games', label: tt('home.library') }),
+      card('activity', tt('home.cardFriends'), d.activity.length ? d.activity.length + '' : '', activity, { href: '/friends', label: tt('home.friendsLink') }),
     ].join('');
     reset.hidden = !state.hidden.length;
+    rendered = true;
   }
 
   function load() {
@@ -115,7 +119,7 @@
     }).catch(function (e) {
       if (e.message === 'Signed out') return;
       err.textContent = e.message;
-      grid.innerHTML = '<section class="hub-card"><div class="hub-card-body"><p class="hub-empty">Could not load your dashboard.</p></div></section>';
+      grid.innerHTML = '<section class="hub-card"><div class="hub-card-body"><p class="hub-empty">' + esc(tt('home.loadError')) + '</p></div></section>';
     });
   }
 
@@ -133,7 +137,8 @@
   });
   reset.addEventListener('click', function () { save([]); });
 
-  load();
+  document.addEventListener('cudic:lang', function () { if (rendered) load(); });
+  if (window.CudicI18n && CudicI18n.ready) { CudicI18n.ready().then(load); } else { load(); }
 })();
 </script>
 </body>

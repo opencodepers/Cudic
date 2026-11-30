@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-i18n-ns="download" data-i18n-page-title="download.pageTitle">
 <head>
-<script src="/consent.js?v=3"></script>
+<script src="/consent.js?v=4"></script>
 <meta name="color-scheme" content="light dark">
 <script>try{if(localStorage.getItem('glox_theme')!=='light')document.documentElement.dataset.theme='dark';}catch(e){}try{var _cudicScheme=document.querySelector('meta[name="color-scheme"]');if(_cudicScheme)_cudicScheme.setAttribute('content',document.documentElement.dataset.theme==='light'?'light':'dark');}catch(e){}</script>
 <meta charset="utf-8" />
@@ -338,21 +338,21 @@
 <link rel="stylesheet" href="/mobile.css?v=1">
 </head>
 <body>
-<a class="skip" href="#packs">Skip to downloads</a>
+<a class="skip" href="#packs" data-i18n="download.skip">Skip to downloads</a>
 
-<nav class="rail" aria-label="Sections">
-  <a class="rail-logo" href="#top" aria-label="Theme files, top"><img src="/cudic_sfsvg.svg" alt="" width="26" height="26" /></a>
+<nav class="rail" aria-label="Sections" data-i18n-aria="download.navSections">
+  <a class="rail-logo" href="#top" aria-label="Theme files, top" data-i18n-aria="download.navLogo"><img src="/cudic_sfsvg.svg" alt="" width="26" height="26" /></a>
   <div class="rail-nav">
-    <a class="rail-link" href="#top" aria-label="Top" data-sec="top">
+    <a class="rail-link" href="#top" aria-label="Top" data-i18n-aria="download.navTop" data-sec="top">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
     </a>
-    <a class="rail-link" href="#packs" aria-label="Downloads" data-sec="packs">
+    <a class="rail-link" href="#packs" aria-label="Downloads" data-i18n-aria="download.navDownloads" data-sec="packs">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 12.18-9.17 4.16a2 2 0 0 1-1.66 0L2 12.18"/><path d="m22 17.18-9.17 4.16a2 2 0 0 1-1.66 0L2 17.18"/></svg>
     </a>
-    <a class="rail-link" href="#format" aria-label="File format" data-sec="format">
+    <a class="rail-link" href="#format" aria-label="File format" data-i18n-aria="download.navFormat" data-sec="format">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m10 13-2 2 2 2"/><path d="m14 17 2-2-2-2"/></svg>
     </a>
-    <a class="rail-link" href="#make" aria-label="Make one" data-sec="make">
+    <a class="rail-link" href="#make" aria-label="Make one" data-i18n-aria="download.navMake" data-sec="make">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></svg>
     </a>
   </div>
@@ -363,10 +363,10 @@
   <header class="panel-h">
     <img class="h-mark" src="/cudic_sfsvg.svg" alt="" width="22" height="22" />
     <span class="brand-name">Cudic</span>
-    <span class="tag">files</span>
+    <span class="tag" data-i18n="download.tag">files</span>
     <div class="h-right">
-      <span class="stamp">plain text · no account</span>
-      <a class="btn btn--go btn--sm" href="/themes">Open the store</a>
+      <span class="stamp" data-i18n="download.stamp">plain text · no account</span>
+      <a class="btn btn--go btn--sm" href="/themes" data-i18n="download.openStore">Open the store</a>
     </div>
   </header>
 
@@ -375,22 +375,22 @@
     <section class="sec" id="top">
       <div class="hero">
         <div>
-          <h1>Take a theme with you.</h1>
-          <p>
+          <h1 data-i18n="download.heroTitle">Take a theme with you.</h1>
+          <p data-i18n-html="download.heroP">
             Every free pack in the <a href="/themes">theme store</a> is a
             <code>.ctheme</code> file: a short, readable list of colours, fonts, icons,
             motion and a background scene. Save one here, keep it, or paste it into the
             builder to make it yours.
           </p>
-          <p>No account, no install step, no binary blob — just text you can read in any editor.</p>
+          <p data-i18n="download.heroP2">No account, no install step, no binary blob — just text you can read in any editor.</p>
           <div class="hero-acts">
             <a class="btn btn--go" href="#packs">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-              Browse theme files
+              <span data-i18n="download.browseFiles">Browse theme files</span>
             </a>
             <button class="btn btn--ghost" type="button" id="starterTop">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>
-              Starter file
+              <span data-i18n="download.starterFile">Starter file</span>
             </button>
           </div>
         </div>
@@ -404,68 +404,68 @@
               <span class="mock-pill"></span>
             </div>
           </div>
-          <div class="cover-cap"><b>THEME FILES</b><span>.ctheme</span></div>
+          <div class="cover-cap"><b data-i18n="download.coverCap">THEME FILES</b><span>.ctheme</span></div>
         </div>
       </div>
       <div class="hero-meta mono">
-        <span><span class="dot"></span> <span id="packCount">loading packs…</span></span>
-        <span>format v1</span>
-        <span>imports in the builder</span>
+        <span><span class="dot"></span> <span id="packCount" data-i18n="download.loadingPacks">loading packs…</span></span>
+        <span data-i18n="download.formatV1">format v1</span>
+        <span data-i18n="download.importsBuilder">imports in the builder</span>
       </div>
     </section>
 
     <!-- 01 DOWNLOADS -------------------------------------------------->
     <section class="sec" id="packs">
-      <div class="sec-h"><span class="n">01</span><h2>Download a pack</h2></div>
-      <p class="lede">
+      <div class="sec-h"><span class="n">01</span><h2 data-i18n="download.sec1">Download a pack</h2></div>
+      <p class="lede" data-i18n-html="download.sec1Lede">
         Free packs save as <b>slug.ctheme</b>. Paid packs stay in the store — their
         manifest is what you buy, so this page only hands out files you can already use.
         Downloading does not install anything; it just saves the text.
       </p>
       <div class="pack-grid" id="packGrid" aria-live="polite" aria-busy="true">
-        <div class="pack"><div class="pack-stage"></div><div class="pack-meta"><div class="pack-by">loading…</div></div></div>
-        <div class="pack"><div class="pack-stage"></div><div class="pack-meta"><div class="pack-by">loading…</div></div></div>
-        <div class="pack"><div class="pack-stage"></div><div class="pack-meta"><div class="pack-by">loading…</div></div></div>
+        <div class="pack"><div class="pack-stage"></div><div class="pack-meta"><div class="pack-by" data-i18n="download.loading">loading…</div></div></div>
+        <div class="pack"><div class="pack-stage"></div><div class="pack-meta"><div class="pack-by" data-i18n="download.loading">loading…</div></div></div>
+        <div class="pack"><div class="pack-stage"></div><div class="pack-meta"><div class="pack-by" data-i18n="download.loading">loading…</div></div></div>
       </div>
       <p class="sr" id="dlStatus" role="status" aria-live="polite"></p>
     </section>
 
     <!-- 02 FORMAT ----------------------------------------------------->
     <section class="sec" id="format">
-      <div class="sec-h"><span class="n">02</span><h2>It opens in a text editor</h2></div>
-      <p class="lede">
+      <div class="sec-h"><span class="n">02</span><h2 data-i18n="download.sec2">It opens in a text editor</h2></div>
+      <p class="lede" data-i18n-html="download.sec2Lede">
         One directive per line, <code>#</code> for comments, last value wins. The compiler
         and the server share the same allowlists, so a file that compiles will also save.
       </p>
       <div class="split">
         <div class="code-card">
-          <div class="code-head"><span>starter.ctheme</span><span>plain text</span></div>
+          <div class="code-head"><span>starter.ctheme</span><span data-i18n="download.plainText">plain text</span></div>
           <pre id="starterCode"></pre>
         </div>
         <div class="rules">
           <div class="rule">
             <span class="n">01</span>
-            <h3>Name first</h3>
-            <p><code>name</code> is the only required line — 2 to 40 characters. Everything else is optional.</p>
+            <h3 data-i18n="download.rule1Title">Name first</h3>
+            <p data-i18n-html="download.rule1P"><code>name</code> is the only required line — 2 to 40 characters. Everything else is optional.</p>
           </div>
           <div class="rule">
             <span class="n">02</span>
-            <h3>Hex colours only</h3>
-            <p>Eight keys: <code>ink panel raised line signal tp ts tt</code>, each <code>#rrggbb</code>.</p>
+            <h3 data-i18n="download.rule2Title">Hex colours only</h3>
+            <p data-i18n-html="download.rule2P">Eight keys: <code>ink panel raised line signal tp ts tt</code>, each <code>#rrggbb</code>.</p>
           </div>
           <div class="rule">
             <span class="n">03</span>
-            <h3>Scenes or images</h3>
-            <p><code>background scene city-night</code> or an <code>https://</code> image. Scenes take up to eight numeric params.</p>
+            <h3 data-i18n="download.rule3Title">Scenes or images</h3>
+            <p data-i18n-html="download.rule3P"><code>background scene city-night</code> or an <code>https://</code> image. Scenes take up to eight numeric params.</p>
           </div>
           <div class="rule">
             <span class="n">04</span>
-            <h3>No code inside</h3>
-            <p>No scripts, no imports, no local files. The builder's Advanced tab holds CSS and HTML separately.</p>
+            <h3 data-i18n="download.rule4Title">No code inside</h3>
+            <p data-i18n="download.rule4P">No scripts, no imports, no local files. The builder's Advanced tab holds CSS and HTML separately.</p>
           </div>
         </div>
       </div>
-      <p class="format-foot">
+      <p class="format-foot" data-i18n-html="download.formatFoot">
         Full directive list: <a href="/docs#themes">Docs → Theme packs</a>. To import,
         open <a href="/themes">Themes</a>, choose <em>Make a pack</em>, and use the
         <em>.ctheme</em> tab — paste the file or upload it.
@@ -474,48 +474,51 @@
 
     <!-- 03 MAKE ------------------------------------------------------->
     <section class="sec" id="make">
-      <div class="sec-h"><span class="n">03</span><h2>Then make your own</h2></div>
-      <p class="lede">
+      <div class="sec-h"><span class="n">03</span><h2 data-i18n="download.sec3">Then make your own</h2></div>
+      <p class="lede" data-i18n="download.sec3Lede">
         The starter is a complete pack with safe defaults. Change the name, pick a signal,
         save — then publish it to the store for other people to download.
       </p>
       <div class="steps">
         <div class="step">
           <span class="n">1</span>
-          <h3>Save the starter</h3>
-          <p>Grab <code>starter.ctheme</code> from this page and open it in anything that edits text.</p>
+          <h3 data-i18n="download.step1Title">Save the starter</h3>
+          <p data-i18n-html="download.step1P">Grab <code>starter.ctheme</code> from this page and open it in anything that edits text.</p>
         </div>
         <div class="step">
           <span class="n">2</span>
-          <h3>Paste it into the builder</h3>
-          <p><a href="/themes">Themes → Make a pack → .ctheme</a> reads the file and previews it live.</p>
+          <h3 data-i18n="download.step2Title">Paste it into the builder</h3>
+          <p data-i18n-html="download.step2P"><a href="/themes">Themes → Make a pack → .ctheme</a> reads the file and previews it live.</p>
         </div>
         <div class="step">
           <span class="n">3</span>
-          <h3>Publish</h3>
-          <p>Set a price in coins (free is fine) and publish. Downloads, sales and reports are tracked per pack.</p>
+          <h3 data-i18n="download.step3Title">Publish</h3>
+          <p data-i18n="download.step3P">Set a price in coins (free is fine) and publish. Downloads, sales and reports are tracked per pack.</p>
         </div>
       </div>
       <div class="make-acts">
-        <button class="btn btn--go" type="button" id="starterBottom">Download starter.ctheme</button>
-        <a class="btn btn--ghost" href="/themes">Open the builder</a>
-        <span class="make-note" id="starterNote">A valid pack, ready to edit.</span>
+        <button class="btn btn--go" type="button" id="starterBottom" data-i18n="download.downloadStarter">Download starter.ctheme</button>
+        <a class="btn btn--ghost" href="/themes" data-i18n="download.openBuilder">Open the builder</a>
+        <span class="make-note" id="starterNote" data-i18n="download.starterNote">A valid pack, ready to edit.</span>
       </div>
     </section>
   </main>
 
   <footer class="foot">
     <span class="mono">Cudic</span>
-    <span>Theme files are text. Nothing here installs without your click.</span>
-    <span style="margin-left:auto"><a href="/docs#themes">Docs</a> · <a href="/themes">Store</a> · <a href="/credits">Credits</a></span>
+    <span data-i18n="download.footNote">Theme files are text. Nothing here installs without your click.</span>
+    <span style="margin-left:auto"><a href="/docs#themes" data-i18n="download.docs">Docs</a> · <a href="/themes" data-i18n="download.store">Store</a> · <a href="/credits" data-i18n="download.credits">Credits</a></span>
   </footer>
 </div>
 
+<script src="/i18n.js?v=4"></script>
 <script src="/config.js"></script>
 <script src="/ctheme.js?v=1"></script>
 <script>
 (function () {
   'use strict';
+
+  function tt(k, vars) { try { return window.CudicI18n ? CudicI18n.t(k, vars) : k; } catch (e) { return k; } }
 
   function apiHost() {
     return (typeof WS_URL !== 'undefined' && WS_URL) ? WS_URL.replace(/^wss?:\/\//, 'https://') : '';
@@ -631,9 +634,12 @@
     var p = paletteOf(manifest);
     var free = pack.bundled || pack.price === 0 || pack.owned || pack.mine;
     var byline = pack.bundled
-      ? 'built in · free'
-      : 'by ' + esc(pack.author || 'unknown') + ' · ' +
-        (free ? 'free' : esc(pack.price) + ' coins') + ' · ' + (pack.downloads || 0) + ' downloads';
+      ? esc(tt('download.builtInFree'))
+      : esc(tt('download.byline', {
+          author: esc(pack.author || 'unknown'),
+          price: free ? tt('download.free') : tt('download.coins', { n: pack.price }),
+          n: pack.downloads || 0
+        }));
     var art = document.createElement('article');
     art.className = 'pack';
     art.innerHTML =
@@ -641,7 +647,7 @@
       '<div class="pack-meta">' +
         '<h3>' + esc(pack.name) + '</h3>' +
         '<p class="pack-by">' + byline + '</p>' +
-        '<p class="pack-desc">' + esc(pack.description || 'No description yet.') + '</p>' +
+        '<p class="pack-desc">' + esc(pack.description || tt('download.noDesc')) + '</p>' +
         '<div class="pack-dots" aria-hidden="true">' +
           '<span style="background:' + p.signal + '"></span>' +
           '<span style="background:' + p.tp + '"></span>' +
@@ -650,11 +656,11 @@
         '</div>' +
         '<div class="pack-acts">' +
           (free
-            ? '<button class="btn btn--go btn--sm" type="button">Download</button>'
-            : '<a class="btn btn--go btn--sm" href="/themes">Buy in the store</a>') +
-          '<a class="btn btn--ghost btn--sm" href="/themes">Preview</a>' +
+            ? '<button class="btn btn--go btn--sm" type="button">' + esc(tt('download.download')) + '</button>'
+            : '<a class="btn btn--go btn--sm" href="/themes">' + esc(tt('download.buyInStore')) + '</a>') +
+          '<a class="btn btn--ghost btn--sm" href="/themes">' + esc(tt('download.preview')) + '</a>' +
         '</div>' +
-        (free ? '' : '<p class="pack-note">Paid pack — the file unlocks in the store.</p>') +
+        (free ? '' : '<p class="pack-note">' + esc(tt('download.paidNote')) + '</p>') +
       '</div>';
 
     if (free) {
@@ -667,20 +673,20 @@
   function download(pack, btn) {
     var old = btn.textContent;
     btn.disabled = true;
-    btn.textContent = 'Saving…';
+    btn.textContent = tt('download.saving');
     var cached = manifests[pack.slug];
     var ready = cached ? Promise.resolve(cached) : fetchManifest(pack);
     ready.then(function (manifest) {
       if (!manifest) throw new Error('no manifest');
       var text = CTheme.generate({ name: pack.name, description: pack.description, price: pack.price, manifest: manifest });
       saveFile(pack.slug + '.ctheme', text);
-      say('Saved ' + pack.slug + '.ctheme');
-      btn.textContent = 'Saved';
+      say(tt('download.savedSlug', { slug: pack.slug }));
+      btn.textContent = tt('download.saved');
       setTimeout(function () { btn.disabled = false; btn.textContent = old; }, 1400);
     }).catch(function () {
       btn.disabled = false;
       btn.textContent = old;
-      say('That file could not be fetched. Try the store instead.');
+      say(tt('download.fetchFail'));
     });
   }
 
@@ -694,11 +700,11 @@
     var box = document.createElement('div');
     box.className = 'empty';
     box.innerHTML = '<b>' + esc(message) + '</b>' +
-      '<span>The store still has every pack, including the paid ones.</span>' +
-      '<a class="btn btn--go btn--sm" href="/themes">Open the theme store</a>';
+      '<span>' + esc(tt('download.storeEveryPack')) + '</span>' +
+      '<a class="btn btn--go btn--sm" href="/themes">' + esc(tt('download.openStore')) + '</a>';
     grid.replaceChildren(box);
     grid.setAttribute('aria-busy', 'false');
-    if (countEl) countEl.textContent = 'store unavailable';
+    if (countEl) countEl.textContent = tt('download.storeUnavailable');
   }
 
   /* Packs that ship with the site live in public/packs/ — shown when the
@@ -727,7 +733,17 @@
       });
   }
 
+  var lastPacks = [], countMode = 'published';
+  function setCount(n, mode) {
+    countMode = mode;
+    if (!countEl) return;
+    countEl.textContent = mode === 'builtin'
+      ? tt(n === 1 ? 'download.builtInOne' : 'download.builtInMany', { n: n })
+      : tt(n === 1 ? 'download.publishedOne' : 'download.publishedMany', { n: n });
+  }
+
   function paint(packs) {
+    lastPacks = packs.slice();
     grid.replaceChildren();
     grid.setAttribute('aria-busy', 'false');
     packs.forEach(function (pack, i) {
@@ -745,11 +761,11 @@
 
   function loadBundled() {
     return bundledPacks().then(function (packs) {
-      if (!packs.length) { renderEmpty('No packs are published yet.'); return; }
-      if (countEl) countEl.textContent = packs.length + ' built-in ' + (packs.length === 1 ? 'pack' : 'packs');
+      if (!packs.length) { renderEmpty(tt('download.noPacks')); return; }
+      setCount(packs.length, 'builtin');
       paint(packs);
     }).catch(function () {
-      renderEmpty('The pack list could not be loaded.');
+      renderEmpty(tt('download.listFail'));
     });
   }
 
@@ -759,7 +775,7 @@
       .then(function (data) {
         var packs = (data && data.packs) || [];
         if (!packs.length) return loadBundled();
-        if (countEl) countEl.textContent = packs.length + (packs.length === 1 ? ' pack' : ' packs') + ' published';
+        setCount(packs.length, 'published');
         paint(packs);
       })
       .catch(loadBundled);
@@ -771,8 +787,8 @@
     b.addEventListener('click', function () {
       saveFile('starter.ctheme', STARTER);
       var note = document.getElementById('starterNote');
-      if (note) note.textContent = 'Saved starter.ctheme — open it in the builder.';
-      say('Saved starter.ctheme');
+      if (note) { note.textContent = tt('download.savedStarter'); note.setAttribute('data-starter-saved', '1'); }
+      say(tt('download.savedSlug', { slug: 'starter' }));
     });
   }
   bindStarter('starterTop');
@@ -797,10 +813,17 @@
     });
   }
 
+  document.addEventListener('cudic:lang', function () {
+    if (!lastPacks.length) return;
+    setCount(lastPacks.length, countMode);
+    paint(lastPacks);
+    var note = document.getElementById('starterNote');
+    if (note && note.getAttribute('data-starter-saved')) note.textContent = tt('download.savedStarter');
+  });
   if (reduced) document.documentElement.style.scrollBehavior = 'auto';
-  boot();
+  var ready = (window.CudicI18n && CudicI18n.ready) ? CudicI18n.ready() : Promise.resolve();
+  ready.then(boot, boot);
 })();
 </script>
-<script src="/i18n.js?v=2"></script>
 </body>
 </html>

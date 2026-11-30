@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-i18n-ns="inbox" data-i18n-page-title="inbox.pageTitle">
 <head>
 <meta name="color-scheme" content="light dark">
-  <script src="/consent.js?v=3"></script>
+  <script src="/consent.js?v=4"></script>
   <script>try{if(localStorage.getItem('glox_theme')!=='light')document.documentElement.dataset.theme='dark';}catch(e){}try{var _cudicScheme=document.querySelector('meta[name="color-scheme"]');if(_cudicScheme)_cudicScheme.setAttribute('content',document.documentElement.dataset.theme==='light'?'light':'dark');}catch(e){}</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -19,47 +19,48 @@
 <div class="page-panel"><div class="hub-layout"><main class="hub-scroll">
   <div class="hub-head">
     <div>
-      <h1>Inbox</h1>
-      <p>DMs, mentions, replies, invites and event reminders, newest first.</p>
+      <h1 data-i18n="inbox.title">Inbox</h1>
+      <p data-i18n="inbox.sub">DMs, mentions, replies, invites and event reminders, newest first.</p>
     </div>
     <div class="hub-tools">
-      <button class="hub-btn" id="ibReadAll">Mark all read</button>
+      <button class="hub-btn" id="ibReadAll" data-i18n="inbox.markAll">Mark all read</button>
     </div>
   </div>
-  <div class="hub-tools" style="margin-bottom:14px" role="tablist" aria-label="Filter inbox">
-    <button class="sr-tab" data-filter="all" aria-selected="true" role="tab">All</button>
-    <button class="sr-tab" data-filter="unread" aria-selected="false" role="tab">Unread</button>
-    <button class="sr-tab" data-filter="messages" aria-selected="false" role="tab">Messages</button>
-    <button class="sr-tab" data-filter="notices" aria-selected="false" role="tab">Notices</button>
+  <div class="hub-tools" style="margin-bottom:14px" role="tablist" aria-label="Filter inbox" data-i18n-aria="inbox.filterLabel">
+    <button class="sr-tab" data-filter="all" aria-selected="true" role="tab" data-i18n="inbox.all">All</button>
+    <button class="sr-tab" data-filter="unread" aria-selected="false" role="tab" data-i18n="inbox.unread">Unread</button>
+    <button class="sr-tab" data-filter="messages" aria-selected="false" role="tab" data-i18n="inbox.messages">Messages</button>
+    <button class="sr-tab" data-filter="notices" aria-selected="false" role="tab" data-i18n="inbox.notices">Notices</button>
   </div>
   <p class="hub-err" id="ibErr" role="status" aria-live="polite"></p>
   <div class="hub-card">
     <div class="hub-card-head">
-      <h2>Everything</h2>
+      <h2 data-i18n="inbox.everything">Everything</h2>
       <span class="hub-count" id="ibCount"></span>
     </div>
     <div class="hub-card-body" id="ibList">
-      <p class="hub-empty">Loading…</p>
+      <p class="hub-empty" data-i18n="inbox.loading">Loading…</p>
     </div>
   </div>
-  <p class="hm-note" style="margin-top:14px">A DM is unread until you open it in chat. Notices stay here after being read.</p>
+  <p class="hm-note" style="margin-top:14px" data-i18n="inbox.note">A DM is unread until you open it in chat. Notices stay here after being read.</p>
 </main></div></div>
 <script src="/config.js"></script>
 <script src="/auth.js"></script>
-<script src="/i18n.js?v=2"></script>
-<script src="/sidebar.js?v=38"></script>
+<script src="/i18n.js?v=4"></script>
+<script src="/sidebar.js?v=39"></script>
 <script src="/hub-common.js?v=1"></script>
 <script>
 (function () {
   var esc = hub.esc;
+  function tt(k, vars) { try { return (window.CudicI18n ? window.CudicI18n.t(k, vars) : k); } catch (e) { return k; } }
   var list = document.getElementById('ibList');
   var count = document.getElementById('ibCount');
   var err = document.getElementById('ibErr');
   var state = { filter: 'all', items: [], unread: 0 };
 
   var LABELS = {
-    dm: 'Message', mention: 'Mention', reply: 'Reply', friend: 'Friend',
-    event: 'Event', invite: 'Invite', award: 'Award', mod: 'Mod', notice: 'Notice',
+    dm: 'inbox.kindDm', mention: 'inbox.kindMention', reply: 'inbox.kindReply', friend: 'inbox.kindFriend',
+    event: 'inbox.kindEvent', invite: 'inbox.kindInvite', award: 'inbox.kindAward', mod: 'inbox.kindMod', notice: 'inbox.kindNotice',
   };
 
   function visible() {
@@ -73,23 +74,23 @@
 
   function render() {
     var items = visible();
-    count.textContent = state.unread ? state.unread + ' unread' : 'All read';
+    count.textContent = state.unread ? tt('inbox.unreadCount', { n: state.unread }) : tt('inbox.allRead');
     if (!items.length) {
-      list.innerHTML = '<p class="hub-empty">' + (state.items.length ? 'Nothing in this filter.' : 'Nothing here yet. Mentions, replies and DMs land in this list.') + '</p>';
+      list.innerHTML = '<p class="hub-empty">' + esc(tt(state.items.length ? 'inbox.emptyFilter' : 'inbox.empty')) + '</p>';
       return;
     }
     list.innerHTML = items.map(function (it) {
       var unread = it.unread !== false;
       return '<div class="ib-row' + (unread ? '' : ' read') + '">'
-        + '<div class="ib-type">' + esc(LABELS[it.kind] || 'Notice') + '</div>'
+        + '<div class="ib-type">' + esc(tt(LABELS[it.kind] || 'inbox.kindNotice')) + '</div>'
         + '<div class="ib-main"><b>' + esc(it.title) + '</b>'
         + (it.body ? '<span>' + esc(it.body) + '</span>' : '')
         + '<div class="ib-meta">' + esc(hub.when(it.when))
-        + (it.count ? ' <span class="ib-count" title="unread messages">' + esc(it.count) + '</span>' : '')
+        + (it.count ? ' <span class="ib-count" title="' + esc(tt('inbox.unreadTitle')) + '">' + esc(it.count) + '</span>' : '')
         + '</div></div>'
         + '<div class="ib-actions">'
-        + (it.href ? '<a class="hub-btn quiet" href="' + esc(it.href) + '">Open</a>' : '')
-        + (unread ? '<button class="hub-btn" data-read="' + esc(it.id) + '">Mark read</button>' : '')
+        + (it.href ? '<a class="hub-btn quiet" href="' + esc(it.href) + '">' + esc(tt('inbox.open')) + '</a>' : '')
+        + (unread ? '<button class="hub-btn" data-read="' + esc(it.id) + '">' + esc(tt('inbox.markRead')) + '</button>' : '')
         + '</div></div>';
     }).join('');
   }
@@ -103,7 +104,7 @@
     }).catch(function (e) {
       if (e.message === 'Signed out') return;
       err.textContent = e.message;
-      list.innerHTML = '<p class="hub-empty">Could not load the inbox.</p>';
+      list.innerHTML = '<p class="hub-empty">' + esc(tt('inbox.loadError')) + '</p>';
     });
   }
 
@@ -135,7 +136,8 @@
       .then(function () { btn.disabled = false; });
   });
 
-  load();
+  document.addEventListener('cudic:lang', function () { if (state.items.length) render(); });
+  if (window.CudicI18n && CudicI18n.ready) { CudicI18n.ready().then(load); } else { load(); }
 })();
 </script>
 </body>

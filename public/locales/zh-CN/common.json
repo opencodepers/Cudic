@@ -50,5 +50,17 @@
   "gallery.sortTrending": "热门",
   "gallery.sortMostPlayed": "最多游玩",
   "gallery.sortOldest": "最早",
-  "gallery.sortAZ": "A–Z"
+  "gallery.sortAZ": "A–Z",
+  "doc.onThisPage": "本页内容",
+  "doc.back": "返回",
+  "consent.title": "你的 Cookie 选择",
+  "consent.body": "Cookie 可让你保持登录并记住设置。只有你同意后，分析功能和广告才会运行。",
+  "consent.bodyAds": "Cookie 可让你保持登录并记住设置。只有你同意后，广告才会运行。",
+  "consent.privacy": "隐私政策",
+  "consent.accept": "全部接受",
+  "consent.reject": "全部拒绝",
+  "consent.close": "关闭",
+  "consent.statusOn": "广告当前已开启。",
+  "consent.statusOff": "广告当前已关闭。",
+  "ad.label": "广告"
 }

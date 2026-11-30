@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head>
+<html lang="en" data-i18n-ns="customize" data-i18n-page-title="customize.pageTitle"><head>
 <meta name="color-scheme" content="light dark">
 <script>try{if(localStorage.getItem('glox_theme')!=='light')document.documentElement.dataset.theme='dark';}catch(e){}try{var _cudicScheme=document.querySelector('meta[name="color-scheme"]');if(_cudicScheme)_cudicScheme.setAttribute('content',document.documentElement.dataset.theme==='light'?'light':'dark');}catch(e){}</script>
 <meta charset="UTF-8">
@@ -8,100 +8,104 @@
 <meta name="description" content="Make Cudic yours: fonts, density, layouts, themes, DM accents, profile widgets, banners and notification sounds.">
 <link rel="icon" type="image/svg+xml" href="/cudic_sfsvg.svg">
 <link rel="stylesheet" href="/sidebar.css?v=28">
-<link rel="stylesheet" href="/customize.css?v=2">
+<link rel="stylesheet" href="/customize.css?v=4">
 <script src="/config.js"></script>
 <script src="/auth.js"></script>
 <link rel="stylesheet" href="/mobile.css?v=1">
 </head><body data-page="customize">
-<h1 style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0">Customize</h1>
+<h1 style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0" data-i18n="customize.heading">Customize</h1>
 <div class="game-layout page-panel" style="flex:1;width:0;overflow-y:auto">
 <div class="cz-wrap">
-  <div id="czGate" class="cz-card" hidden><h2>Sign in first</h2><p class="sub">Your customisation is stored on your Cudic account.</p><a class="cz-btn" href="/login">Sign in</a></div>
+  <div id="czGate" class="cz-card" hidden><h2 data-i18n="customize.gateTitle">Sign in first</h2><p class="sub" data-i18n="customize.gateText">Your customisation is stored on your Cudic account.</p><a class="cz-btn" href="/login" data-i18n="customize.signIn">Sign in</a></div>
   <div id="czBody" hidden>
     <div class="czx">
       <aside class="czx-nav">
-        <div class="czx-title">User Settings</div>
-        <button type="button" class="czx-item" data-pane="look">Appearance</button>
-        <button type="button" class="czx-item" data-pane="layout">Chat Layout</button>
-        <button type="button" class="czx-item" data-pane="sounds">Sounds</button>
-        <button type="button" class="czx-item" data-pane="conversation">Conversation Theme</button>
-        <button type="button" class="czx-item" data-pane="themes">Theme Packs</button>
-        <button type="button" class="czx-item" data-pane="profile">Profile</button>
-        <div class="czx-navfoot"><a href="/profile">Back to profile</a></div>
+        <div class="czx-title" data-i18n="customize.navTitle">User Settings</div>
+        <button type="button" class="czx-item" data-pane="look" data-i18n="customize.nav.appearance">Appearance</button>
+        <button type="button" class="czx-item" data-pane="layout" data-i18n="customize.nav.layout">Chat Layout</button>
+        <button type="button" class="czx-item" data-pane="sounds" data-i18n="customize.nav.sounds">Sounds</button>
+        <button type="button" class="czx-item" data-pane="conversation" data-i18n="customize.nav.conversation">Conversation Theme</button>
+        <button type="button" class="czx-item" data-pane="themes" data-i18n="customize.nav.themes">Theme Packs</button>
+        <button type="button" class="czx-item" data-pane="profile" data-i18n="customize.nav.profile">Profile</button>
+        <div class="czx-navfoot"><a href="/profile" data-i18n="customize.nav.back">Back to profile</a></div>
       </aside>
       <div class="czx-main">
         <div class="czx-panes">
 
           <section class="cz-card czx-pane" data-pane="look">
-            <h2>Appearance</h2><p class="sub">Applied on every classic page.</p>
-            <div class="cz-row"><label for="fontFamily">Interface font</label><select id="fontFamily"><option value="">Geist (default)</option><option>system-ui</option><option>Georgia</option><option>Trebuchet MS</option><option>Verdana</option><option>ui-monospace</option></select></div>
-            <div class="cz-row"><label for="fontSize">Text size <b id="fontSizeOut">15</b>px</label><input id="fontSize" type="range" min="12" max="22" value="15"></div>
-            <div class="cz-row"><label for="lineHeight">Line height <b id="lineHeightOut">1.5</b></label><input id="lineHeight" type="range" min="1.1" max="2.2" step="0.05" value="1.5"></div>
-            <div class="cz-row"><label for="density">Density</label><select id="density"><option value="comfortable">Comfortable</option><option value="compact">Compact</option></select></div>
-            <div class="cz-row"><label for="railMode">Rail</label><select id="railMode"><option value="icon">Icon only</option><option value="labels">Expanded labels</option><option value="floating">Floating panel</option></select></div>
-            <div class="cz-row"><label for="chanLayout">Channel list</label><select id="chanLayout"><option value="list">List</option><option value="compact">Compact list</option><option value="grid">Grid</option><option value="grouped">Grouped by folder</option></select></div>
-            <div class="cz-row"><label for="glass">Glass panels</label><input id="glass" type="checkbox"></div>
-            <div class="cz-row"><label for="motion">Reduce motion</label><input id="motion" type="checkbox"></div>
-            <div class="cz-line"><button class="primary" type="button" id="saveLook">Save appearance</button><span id="lookMsg" class="cz-msg"></span></div>
+            <h2 data-i18n="customize.look.title">Appearance</h2><p class="sub" data-i18n="customize.look.sub">Applied on every classic page.</p>
+            <div class="cz-row"><label for="fontFamily" data-i18n="customize.look.font">Interface font</label><select id="fontFamily"><option value="" data-i18n="customize.look.fontDefault">Geist (default)</option><option>system-ui</option><option>Georgia</option><option>Trebuchet MS</option><option>Verdana</option><option>ui-monospace</option></select></div>
+            <div class="cz-row"><label for="fontSize"><span data-i18n="customize.look.size">Text size</span> <b id="fontSizeOut">15</b>px</label><input id="fontSize" type="range" min="12" max="22" value="15"></div>
+            <div class="cz-row"><label for="lineHeight"><span data-i18n="customize.look.lineHeight">Line height</span> <b id="lineHeightOut">1.5</b></label><input id="lineHeight" type="range" min="1.1" max="2.2" step="0.05" value="1.5"></div>
+            <div class="cz-row"><label for="density" data-i18n="customize.look.density">Density</label><select id="density"><option value="comfortable" data-i18n="customize.look.densityComfortable">Comfortable</option><option value="compact" data-i18n="customize.look.densityCompact">Compact</option></select></div>
+            <div class="cz-row"><label for="railMode" data-i18n="customize.look.rail">Rail</label><select id="railMode"><option value="icon" data-i18n="customize.look.railIcon">Icon only</option><option value="labels" data-i18n="customize.look.railLabels">Expanded labels</option><option value="floating" data-i18n="customize.look.railFloating">Floating panel</option></select></div>
+            <div class="cz-row"><label for="chanLayout" data-i18n="customize.look.channels">Channel list</label><select id="chanLayout"><option value="list" data-i18n="customize.look.chanList">List</option><option value="compact" data-i18n="customize.look.chanCompact">Compact list</option><option value="grid" data-i18n="customize.look.chanGrid">Grid</option><option value="grouped" data-i18n="customize.look.chanFolder">Grouped by folder</option></select></div>
+            <div class="cz-row"><label for="glass" data-i18n="customize.look.glass">Glass panels</label><input id="glass" type="checkbox"></div>
+            <div class="cz-row"><label for="motion" data-i18n="customize.look.motion">Reduce motion</label><input id="motion" type="checkbox"></div>
+            <div class="cz-line"><button class="primary" type="button" id="saveLook" data-i18n="customize.look.save">Save appearance</button><span id="lookMsg" class="cz-msg"></span></div>
           </section>
 
           <section class="cz-card czx-pane" data-pane="layout">
-            <h2>Chat layout</h2><p class="sub">Choose which pane comes first; save named layouts.</p>
+            <h2 data-i18n="customize.layout.title">Chat layout</h2><p class="sub" data-i18n="customize.layout.sub">Choose which pane comes first; save named layouts.</p>
             <div class="cz-layout" id="layoutOrder"></div>
-            <div class="cz-line"><input id="layoutName" type="text" maxlength="30" placeholder="Layout name"><button class="primary" type="button" id="saveLayout">Save named</button></div>
+            <div class="cz-line"><input id="layoutName" type="text" maxlength="30" placeholder="Layout name" data-i18n-ph="customize.layout.namePh"><button class="primary" type="button" id="saveLayout" data-i18n="customize.layout.saveNamed">Save named</button></div>
             <div class="cz-list" id="savedLayouts"></div>
           </section>
 
           <section class="cz-card czx-pane" data-pane="sounds">
-            <h2>Notification sounds</h2><p class="sub">Different tones for different events.</p>
-            <div class="cz-row"><label for="sndDm">Direct messages</label><input id="sndDm" type="checkbox" checked></div>
-            <div class="cz-row"><label for="sndMention">Mentions</label><input id="sndMention" type="checkbox" checked></div>
-            <div class="cz-row"><label for="sndEvent">Events</label><input id="sndEvent" type="checkbox" checked></div>
-            <div class="cz-row"><label for="sndCall">Calls and invites</label><input id="sndCall" type="checkbox" checked></div>
-            <div class="cz-line"><button type="button" data-preview="dm">DM tone</button><button type="button" data-preview="mention">Mention</button><button type="button" data-preview="event">Event</button><button class="primary" type="button" id="saveSounds">Save sounds</button></div>
+            <h2 data-i18n="customize.sounds.title">Notification sounds</h2><p class="sub" data-i18n="customize.sounds.sub">Different tones for different events.</p>
+            <div class="cz-row"><label for="sndDm" data-i18n="customize.sounds.dm">Direct messages</label><input id="sndDm" type="checkbox" checked></div>
+            <div class="cz-row"><label for="sndMention" data-i18n="customize.sounds.mention">Mentions</label><input id="sndMention" type="checkbox" checked></div>
+            <div class="cz-row"><label for="sndEvent" data-i18n="customize.sounds.event">Events</label><input id="sndEvent" type="checkbox" checked></div>
+            <div class="cz-row"><label for="sndCall" data-i18n="customize.sounds.call">Calls and invites</label><input id="sndCall" type="checkbox" checked></div>
+            <div class="cz-line"><button type="button" data-preview="dm" data-i18n="customize.sounds.dmTone">DM tone</button><button type="button" data-preview="mention" data-i18n="customize.sounds.mentionTone">Mention</button><button type="button" data-preview="event" data-i18n="customize.sounds.eventTone">Event</button><button class="primary" type="button" id="saveSounds" data-i18n="customize.sounds.save">Save sounds</button></div>
             <div id="soundMsg" class="cz-msg"></div>
           </section>
 
           <section class="cz-card czx-pane" data-pane="conversation">
-            <h2>Conversation theme</h2><p class="sub">A private accent for one DM or channel.</p>
-            <div class="cz-line"><select id="convPick"><option value="">Loading conversations…</option></select></div>
-            <div class="cz-line"><label style="font-size:.8rem">Accent <input id="convAccent" type="color" value="#FF8C1A"></label><input id="convBg" type="text" placeholder="Background image https://…"></div>
-            <div class="cz-line"><button type="button" id="loadConvTheme">Load current</button><button class="primary" type="button" id="saveConvTheme">Save to conversation</button><button type="button" id="clearConvTheme">Clear</button></div>
+            <h2 data-i18n="customize.conv.title">Conversation theme</h2><p class="sub" data-i18n="customize.conv.sub">A private accent for one DM or channel.</p>
+            <div class="cz-line"><select id="convPick"><option value="" data-i18n="customize.conv.loading">Loading conversations…</option></select></div>
+            <div class="cz-line"><label style="font-size:.8rem"><span data-i18n="customize.conv.accent">Accent</span> <input id="convAccent" type="color" value="#FF8C1A"></label><input id="convBg" type="text" placeholder="Background image https://…" data-i18n-ph="customize.conv.bgPh"></div>
+            <div class="cz-line"><button type="button" id="loadConvTheme" data-i18n="customize.conv.loadCurrent">Load current</button><button class="primary" type="button" id="saveConvTheme" data-i18n="customize.conv.save">Save to conversation</button><button type="button" id="clearConvTheme" data-i18n="customize.conv.clear">Clear</button></div>
             <div id="convPreview" class="cz-preview"></div><div id="convMsg" class="cz-msg"></div>
           </section>
 
           <section class="cz-card czx-pane" data-pane="themes">
-            <h2>Custom theme packs</h2><p class="sub">Build a pack, then publish it to the store.</p>
-            <div class="cz-line"><input id="themeName" type="text" maxlength="40" placeholder="Theme name"></div>
-            <div class="cz-line"><label style="font-size:.8rem">Accent <input id="themeAccent" type="color" value="#7300FF"></label><input id="themeBg" type="text" placeholder="Wallpaper https://…"><select id="themeFont"><option value="">Default font</option><option>system-ui</option><option>Georgia</option><option>Trebuchet MS</option><option>Verdana</option><option>ui-monospace</option></select></div>
-            <div class="cz-line"><button class="primary" type="button" id="createTheme">Create theme</button></div>
+            <h2 data-i18n="customize.theme.title">Custom theme packs</h2><p class="sub" data-i18n="customize.theme.sub">Build a pack, then publish it to the store.</p>
+            <div class="cz-line"><input id="themeName" type="text" maxlength="40" placeholder="Theme name" data-i18n-ph="customize.theme.namePh"></div>
+            <div class="cz-line"><label style="font-size:.8rem"><span data-i18n="customize.theme.accent">Accent</span> <input id="themeAccent" type="color" value="#7300FF"></label><input id="themeBg" type="text" placeholder="Wallpaper https://…" data-i18n-ph="customize.theme.wallpaperPh"><select id="themeFont"><option value="" data-i18n="customize.theme.fontDefault">Default font</option><option>system-ui</option><option>Georgia</option><option>Trebuchet MS</option><option>Verdana</option><option>ui-monospace</option></select></div>
+            <div class="cz-line"><button class="primary" type="button" id="createTheme" data-i18n="customize.theme.create">Create theme</button></div>
             <div class="cz-list" id="themeList"></div><div id="themeMsg" class="cz-msg"></div>
           </section>
 
           <section class="cz-card czx-pane" data-pane="profile">
-            <h2>Profile extras</h2><p class="sub">Widgets, banner crop and your profile-only theme.</p>
-            <div class="cz-row"><label for="bannerPos">Banner focal point</label><input id="bannerPos" type="range" min="0" max="100" value="50"></div>
-            <div class="cz-row"><label for="bannerAnim">Allow animated banner</label><input id="bannerAnim" type="checkbox"></div>
-            <div class="cz-row"><label for="profilePack">Profile theme pack</label><input id="profilePack" type="text" maxlength="64" placeholder="pack slug"></div>
-            <div class="cz-line"><button class="primary" type="button" id="saveProfile">Save profile extras</button></div>
-            <div class="cz-line" style="margin-top:12px"><select id="widgetKind"><option value="text">Text note</option><option value="link">Link</option><option value="achievement">Achievement code</option><option value="games">Latest games</option></select></div>
-            <div class="cz-line"><input id="widgetA" type="text" maxlength="300" placeholder="Text, label, code, or leave blank for games"><input id="widgetB" type="text" maxlength="500" placeholder="https link (link widgets only)"><button type="button" id="addWidget">Add widget</button></div>
+            <h2 data-i18n="customize.prof.title">Profile extras</h2><p class="sub" data-i18n="customize.prof.sub">Widgets, banner crop and your profile-only theme.</p>
+            <div class="cz-row"><label for="bannerPos" data-i18n="customize.prof.bannerPos">Banner focal point</label><input id="bannerPos" type="range" min="0" max="100" value="50"></div>
+            <div class="cz-row"><label for="bannerAnim" data-i18n="customize.prof.bannerAnim">Allow animated banner</label><input id="bannerAnim" type="checkbox"></div>
+            <div class="cz-row"><label for="profilePack" data-i18n="customize.prof.pack">Profile theme pack</label><input id="profilePack" type="text" maxlength="64" placeholder="pack slug" data-i18n-ph="customize.prof.packPh"></div>
+            <div class="cz-line"><button class="primary" type="button" id="saveProfile" data-i18n="customize.prof.save">Save profile extras</button></div>
+            <div class="cz-line" style="margin-top:12px"><select id="widgetKind"><option value="text" data-i18n="customize.widget.kindText">Text note</option><option value="link" data-i18n="customize.widget.kindLink">Link</option><option value="achievement" data-i18n="customize.widget.kindAchievement">Achievement code</option><option value="games" data-i18n="customize.widget.kindGames">Latest games</option></select></div>
+            <div class="cz-line"><input id="widgetA" type="text" maxlength="300" placeholder="Text, label, code, or leave blank for games" data-i18n-ph="customize.widget.phA"><input id="widgetB" type="text" maxlength="500" placeholder="https link (link widgets only)" data-i18n-ph="customize.widget.phB"><button type="button" id="addWidget" data-i18n="customize.widget.add">Add widget</button></div>
             <div class="cz-list" id="widgetList"></div><div id="profileMsg" class="cz-msg"></div>
-            <p class="sub" style="margin-top:16px">Own a server? Its accent, banner, folders, badges, welcome flow and commands live on <a href="/servers">the server's Customise page</a>.</p>
+            <p class="sub" style="margin-top:16px" data-i18n-html="customize.prof.serverNote">Own a server? Its accent, banner, folders, badges, welcome flow and commands live on <a href="/servers">the server's Customise page</a>.</p>
           </section>
 
         </div>
         <div class="czx-footer">
-          <span>Careful — you have unsaved changes!</span>
-          <button type="button" data-czx-reset>Reset</button>
-          <button type="button" class="primary" data-czx-save>Save Changes</button>
+          <span data-i18n="customize.common.unsaved">Careful — you have unsaved changes!</span>
+          <button type="button" data-czx-reset data-i18n="customize.common.reset">Reset</button>
+          <button type="button" class="primary" data-czx-save data-i18n="customize.common.saveChanges">Save Changes</button>
         </div>
       </div>
     </div>
   </div>
 </div></div>
-<script src="/i18n.js?v=2"></script>
-<script src="/sidebar.js?v=38"></script>
+<script src="/i18n.js?v=4"></script>
+<script>
+/* Strings this page raises carry the customize namespace. */
+window.tc = function (k, v) { try { return (window.CudicI18n && CudicI18n.t) ? CudicI18n.t('customize.' + k, v || {}) : k; } catch (e) { return k; } };
+</script>
+<script src="/sidebar.js?v=39"></script>
 <script src="/settings-shell.js?v=1"></script>
-<script src="/customize.js?v=1"></script>
+<script src="/customize.js?v=2"></script>
 </body></html>

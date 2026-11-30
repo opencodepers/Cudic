@@ -1,6 +1,6 @@
-﻿<!DOCTYPE html><html lang="en"><head>
+﻿<!DOCTYPE html><html lang="en" data-i18n-ns="settings" data-i18n-page-title="settings.pageTitle"><head>
 <meta name="color-scheme" content="light dark">
-    <script src="/consent.js?v=3"></script>
+    <script src="/consent.js?v=4"></script>
     <script src="/ads.js?v=1" defer></script>
 <script>try{if(localStorage.getItem('glox_theme')!=='light')document.documentElement.dataset.theme='dark';}catch(e){}try{var _cudicScheme=document.querySelector('meta[name="color-scheme"]');if(_cudicScheme)_cudicScheme.setAttribute('content',document.documentElement.dataset.theme==='light'?'light':'dark');}catch(e){}</script>
   <meta charset="UTF-8">
@@ -137,227 +137,227 @@
 </head>
 <body data-page="profile">
   <div class="profile-layout page-panel"><div class="profile-content" id="profileContent">
-    <h1>Profile</h1>
-    <p class="profile-lead">How you appear, how you sign in, and how the app looks for you.</p>
-    <div class="ad-frame ad-leaderboard" data-ad-key="aa54ebd8c3acf5d1bbeb740803efce87" data-ad-format="iframe" data-ad-width="728" data-ad-height="90"><span class="ad-cap" aria-hidden="true">Advertisement</span></div>
+    <h1 data-i18n="settings.heading">Profile</h1>
+    <p class="profile-lead" data-i18n="settings.lead">How you appear, how you sign in, and how the app looks for you.</p>
+    <div class="ad-frame ad-leaderboard" data-ad-key="aa54ebd8c3acf5d1bbeb740803efce87" data-ad-format="iframe" data-ad-width="728" data-ad-height="90"><span class="ad-cap" aria-hidden="true" data-i18n="settings.advertisement">Advertisement</span></div>
     <div id="guestNotice" class="profile-card" style="display:none;max-width:560px">
-      <h2>You're browsing as a guest</h2>
-      <p class="sub">Sign in to edit your profile.</p>
-        <a class="btn btn-primary" href="/" style="text-decoration:none">Sign in</a>
+      <h2 data-i18n="settings.guestTitle">You're browsing as a guest</h2>
+      <p class="sub" data-i18n="settings.guestText">Sign in to edit your profile.</p>
+        <a class="btn btn-primary" href="/" style="text-decoration:none" data-i18n="settings.signIn">Sign in</a>
     </div>
     <div id="profileBody" style="display:none">
-      <nav class="pnav" aria-label="Profile sections"><div class="toc-label">Settings</div>
-        <a href="#sec-profile">Public profile</a>
-        <a href="#sec-security">Security</a>
-        <a href="#sec-connections">Connections</a>
-        <a href="#sec-awards">Awards</a>
-        <a href="#sec-streak">Login streak</a>
-        <a href="#sec-invite">Invites</a>
-        <a href="#sec-ach">Achievements</a>
-        <a href="#sec-stats">Analytics</a>
-        <a href="#sec-liked">Liked games</a>
-        <a href="#sec-collections">Collections</a>
-        <a href="#sec-cosmetics">Cosmetics</a>
-        <a href="#sec-appearance">Appearance</a>
-        <a href="#sec-creatorpage">Profile page</a>
-        <div class="toc-label" style="margin-top:12px">Site</div>
-        <a href="/privacy">Privacy</a>
-        <a href="/docs">Guide</a>
-        <a href="/terms">Terms</a>
+      <nav class="pnav" aria-label="Profile sections" data-i18n-aria="settings.navAria"><div class="toc-label" data-i18n="settings.nav.settings">Settings</div>
+        <a href="#sec-profile" data-i18n="settings.nav.public">Public profile</a>
+        <a href="#sec-security" data-i18n="settings.nav.security">Security</a>
+        <a href="#sec-connections" data-i18n="settings.nav.connections">Connections</a>
+        <a href="#sec-awards" data-i18n="settings.nav.awards">Awards</a>
+        <a href="#sec-streak" data-i18n="settings.nav.streak">Login streak</a>
+        <a href="#sec-invite" data-i18n="settings.nav.invites">Invites</a>
+        <a href="#sec-ach" data-i18n="settings.nav.achievements">Achievements</a>
+        <a href="#sec-stats" data-i18n="settings.nav.analytics">Analytics</a>
+        <a href="#sec-liked" data-i18n="settings.nav.liked">Liked games</a>
+        <a href="#sec-collections" data-i18n="settings.nav.collections">Collections</a>
+        <a href="#sec-cosmetics" data-i18n="settings.nav.cosmetics">Cosmetics</a>
+        <a href="#sec-appearance" data-i18n="settings.nav.appearance">Appearance</a>
+        <a href="#sec-creatorpage" data-i18n="settings.nav.creatorPage">Profile page</a>
+        <div class="toc-label" style="margin-top:12px" data-i18n="settings.nav.site">Site</div>
+        <a href="/privacy" data-i18n="settings.nav.privacy">Privacy</a>
+        <a href="/docs" data-i18n="settings.nav.guide">Guide</a>
+        <a href="/terms" data-i18n="settings.nav.terms">Terms</a>
       </nav>
       <div class="pcol">
       <div class="profile-card" id="sec-profile">
-        <h2>Public profile</h2>
-        <p class="sub">What other people see in chat and lobbies — previewed live on the right.</p>
-        <div class="field"><label>Display name</label><input type="text" id="displayName" maxlength="24"></div>
-        <div class="field"><label>Bio <span class="sub" style="display:inline">— what you make, what you're into</span></label><textarea id="bioField" maxlength="200" rows="3" placeholder="I mostly build small arcade games."></textarea></div>
-        <div class="field"><label>Interests <span class="sub" style="display:inline">— comma separated</span></label><input type="text" id="interestField" maxlength="200" placeholder="arcade, pixel art, chiptune"></div>
-        <div class="field"><label>Status emoji <span class="sub" style="display:inline">— optional, 8 characters</span></label><input type="text" id="statusEmojiField" maxlength="8" placeholder="🚀"></div>
-        <div class="field"><label>Status <span class="sub" style="display:inline">— 60 characters, shown in chat</span></label><input type="text" id="statusTextField" maxlength="60" placeholder="building a tank game"></div>
-        <div class="field"><label>Introduction <span class="sub" style="display:inline">— 200 characters, shown on your peer card</span></label><textarea id="introField" maxlength="200" rows="2" placeholder="What you make and what you want to build next."></textarea></div>
-        <div class="field"><label>Quiet hours <span class="sub" style="display:inline">— UTC hours; push is held, the inbox still fills</span></label><div style="display:flex;gap:8px;align-items:center"><input type="number" id="quietStartField" min="0" max="23" placeholder="from" style="width:80px"><span class="sub">to</span><input type="number" id="quietEndField" min="0" max="23" placeholder="to" style="width:80px"></div></div>
-        <div class="field"><label style="display:flex;align-items:center;gap:8px;font-weight:400"><input type="checkbox" id="shareActivityField"> Share my public activity with friends</label><span class="sub">Off by default. Only accepted friends can see it.</span></div>
-        <div class="field"><label style="display:flex;align-items:center;gap:8px;font-weight:400"><input type="checkbox" id="typingPreviewsField" checked> Show my first few words while I type in channels</label><span class="sub">Never sent in DMs. Turn off to keep "is typing…" only.</span></div>
-        <button class="btn btn-primary" id="saveName">Save changes</button>
+        <h2 data-i18n="settings.public.title">Public profile</h2>
+        <p class="sub" data-i18n="settings.public.sub">What other people see in chat and lobbies — previewed live on the right.</p>
+        <div class="field"><label data-i18n="settings.public.displayName">Display name</label><input type="text" id="displayName" maxlength="24"></div>
+        <div class="field"><label><span data-i18n="settings.public.bio">Bio</span> <span class="sub" style="display:inline" data-i18n="settings.public.bioHint">— what you make, what you're into</span></label><textarea id="bioField" maxlength="200" rows="3" placeholder="I mostly build small arcade games." data-i18n-ph="settings.public.bioPh"></textarea></div>
+        <div class="field"><label><span data-i18n="settings.public.interests">Interests</span> <span class="sub" style="display:inline" data-i18n="settings.public.interestsHint">— comma separated</span></label><input type="text" id="interestField" maxlength="200" placeholder="arcade, pixel art, chiptune" data-i18n-ph="settings.public.interestsPh"></div>
+        <div class="field"><label><span data-i18n="settings.public.statusEmoji">Status emoji</span> <span class="sub" style="display:inline" data-i18n="settings.public.statusEmojiHint">— optional, 8 characters</span></label><input type="text" id="statusEmojiField" maxlength="8" placeholder="🚀"></div>
+        <div class="field"><label><span data-i18n="settings.public.status">Status</span> <span class="sub" style="display:inline" data-i18n="settings.public.statusHint">— 60 characters, shown in chat</span></label><input type="text" id="statusTextField" maxlength="60" placeholder="building a tank game" data-i18n-ph="settings.public.statusPh"></div>
+        <div class="field"><label><span data-i18n="settings.public.intro">Introduction</span> <span class="sub" style="display:inline" data-i18n="settings.public.introHint">— 200 characters, shown on your peer card</span></label><textarea id="introField" maxlength="200" rows="2" placeholder="What you make and what you want to build next." data-i18n-ph="settings.public.introPh"></textarea></div>
+        <div class="field"><label><span data-i18n="settings.public.quiet">Quiet hours</span> <span class="sub" style="display:inline" data-i18n="settings.public.quietHint">— UTC hours; push is held, the inbox still fills</span></label><div style="display:flex;gap:8px;align-items:center"><input type="number" id="quietStartField" min="0" max="23" placeholder="from" data-i18n-ph="settings.public.from" style="width:80px"><span class="sub" data-i18n="settings.public.to">to</span><input type="number" id="quietEndField" min="0" max="23" placeholder="to" data-i18n-ph="settings.public.to" style="width:80px"></div></div>
+        <div class="field"><label style="display:flex;align-items:center;gap:8px;font-weight:400"><input type="checkbox" id="shareActivityField"> <span data-i18n="settings.public.share">Share my public activity with friends</span></label><span class="sub" data-i18n="settings.public.shareHint">Off by default. Only accepted friends can see it.</span></div>
+        <div class="field"><label style="display:flex;align-items:center;gap:8px;font-weight:400"><input type="checkbox" id="typingPreviewsField" checked> <span data-i18n="settings.public.typing">Show my first few words while I type in channels</span></label><span class="sub" data-i18n="settings.public.typingHint">Never sent in DMs. Turn off to keep "is typing…" only.</span></div>
+        <button class="btn btn-primary" id="saveName" data-i18n="settings.public.save">Save changes</button>
         <div class="status-msg" id="nameMsg"></div>
       </div>
       <div class="profile-card" id="sec-security">
-        <h2>Security</h2>
-        <p class="sub">Only you can see these.</p>
+        <h2 data-i18n="settings.security.title">Security</h2>
+        <p class="sub" data-i18n="settings.security.sub">Only you can see these.</p>
         <div id="verifyCard" style="display:none;margin-bottom:18px">
-          <h2 style="font-size:0.9rem">Confirm your email</h2>
-          <p class="sub">Publishing and chat unlock once you prove this address is yours.</p>
-          <div class="field"><label>Confirmation code</label><input type="text" id="verifyCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" style="letter-spacing:8px"></div>
+          <h2 style="font-size:0.9rem" data-i18n="settings.security.verifyTitle">Confirm your email</h2>
+          <p class="sub" data-i18n="settings.security.verifySub">Publishing and chat unlock once you prove this address is yours.</p>
+          <div class="field"><label data-i18n="settings.security.code">Confirmation code</label><input type="text" id="verifyCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" style="letter-spacing:8px"></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button class="btn btn-primary" id="verifyGo">Confirm email</button>
-            <button class="btn btn-secondary" id="verifySend">Send a new code</button>
+            <button class="btn btn-primary" id="verifyGo" data-i18n="settings.security.confirm">Confirm email</button>
+            <button class="btn btn-secondary" id="verifySend" data-i18n="settings.security.resend">Send a new code</button>
           </div>
           <div class="status-msg" id="verifyMsg"></div>
         </div>
-        <div class="field"><label>Email</label><input type="text" id="emailField" readonly></div>
-        <div class="field"><label>New password</label><input type="password" id="newPass" autocomplete="new-password"></div>
-        <div class="field"><label>Confirm new password</label><input type="password" id="newPass2" autocomplete="new-password"></div>
-        <button class="btn btn-secondary" id="savePass">Change password</button>
+        <div class="field"><label data-i18n="settings.security.email">Email</label><input type="text" id="emailField" readonly></div>
+        <div class="field"><label data-i18n="settings.security.newPass">New password</label><input type="password" id="newPass" autocomplete="new-password"></div>
+        <div class="field"><label data-i18n="settings.security.confirmPass">Confirm new password</label><input type="password" id="newPass2" autocomplete="new-password"></div>
+        <button class="btn btn-secondary" id="savePass" data-i18n="settings.security.changePass">Change password</button>
         <div class="status-msg" id="passMsg"></div>
         <div style="margin-top:18px;border-top:1px solid var(--line);padding-top:16px">
-          <button class="btn btn-danger" id="delAccountBtn">Delete my account</button>
+          <button class="btn btn-danger" id="delAccountBtn" data-i18n="settings.security.delete">Delete my account</button>
         </div>
       </div>
       <div class="profile-card" id="sec-connections">
-        <h2>Connections</h2>
-        <p class="sub">Link GitHub so Cudic can read your repos, private ones included. Signing in with GitHub proves who you are; connecting is what grants repo access.</p>
-        <div id="ghBox"><p class="sub">Checking…</p></div>
+        <h2 data-i18n="settings.connections.title">Connections</h2>
+        <p class="sub" data-i18n="settings.connections.sub">Link GitHub so Cudic can read your repos, private ones included. Signing in with GitHub proves who you are; connecting is what grants repo access.</p>
+        <div id="ghBox"><p class="sub" data-i18n="settings.connections.checking">Checking…</p></div>
         <div class="status-msg" id="ghMsg"></div>
       </div>
       <div class="profile-card" id="sec-awards">
-        <h2>Awards</h2>
-        <p class="sub">Equip up to 5 badges, 10 flairs, and 2 titles. Flairs are free — use the site and they arrive. Badges are earned doing something long-time or really hard, titles are the rare ones.</p>
-        <div class="aw-group"><div class="toc-label">Titles</div><div class="aw-grid" id="awTitles"></div></div>
-        <div class="aw-group"><div class="toc-label">Flairs <span class="aw-cap" id="capF"></span></div><div class="aw-grid" id="awFlairs"></div></div>
-        <div class="aw-group"><div class="toc-label">Badges <span class="aw-cap" id="capB"></span></div><div class="aw-grid" id="awBadges"></div></div>
-        <button class="btn btn-primary" id="saveEquips">Save awards</button>
+        <h2 data-i18n="settings.awards.title">Awards</h2>
+        <p class="sub" data-i18n="settings.awards.sub">Equip up to 5 badges, 10 flairs, and 2 titles. Flairs are free — use the site and they arrive. Badges are earned doing something long-time or really hard, titles are the rare ones.</p>
+        <div class="aw-group"><div class="toc-label" data-i18n="settings.awards.titles">Titles</div><div class="aw-grid" id="awTitles"></div></div>
+        <div class="aw-group"><div class="toc-label"><span data-i18n="settings.awards.flairs">Flairs</span> <span class="aw-cap" id="capF"></span></div><div class="aw-grid" id="awFlairs"></div></div>
+        <div class="aw-group"><div class="toc-label"><span data-i18n="settings.awards.badges">Badges</span> <span class="aw-cap" id="capB"></span></div><div class="aw-grid" id="awBadges"></div></div>
+        <button class="btn btn-primary" id="saveEquips" data-i18n="settings.awards.save">Save awards</button>
         <div class="status-msg" id="awardsMsg"></div>
       </div>
       <div class="profile-card" id="sec-cosmetics">
-        <h2>Cosmetics</h2>
-        <p class="sub">Frames, banners, effects, name styles, titles and emoji packs — bought with coins in the <a href="/shop">shop</a>. What you pick here shows on your public profile page, and emoji packs add new ones to the chat picker.</p>
-        <div id="cosRows"><p class="sub">Loading…</p></div>
+        <h2 data-i18n="settings.cosmetics.title">Cosmetics</h2>
+        <p class="sub" data-i18n-html="settings.cosmetics.sub">Frames, banners, effects, name styles, titles and emoji packs — bought with coins in the <a href="/shop">shop</a>. What you pick here shows on your public profile page, and emoji packs add new ones to the chat picker.</p>
+        <div id="cosRows"><p class="sub" data-i18n="settings.cosmetics.loading">Loading…</p></div>
         <div class="status-msg" id="cosMsg"></div>
       </div>
       <div class="profile-card" id="sec-streak">
-        <h2>Login streak</h2>
-        <p class="sub">One check-in a day keeps the chain alive — a missed day resets it to 1. Longer chains pay bigger daily coin bonuses (capped at 25 a day). You don't have to claim anything: being signed in counts.</p>
+        <h2 data-i18n="settings.streak.title">Login streak</h2>
+        <p class="sub" data-i18n="settings.streak.sub">One check-in a day keeps the chain alive — a missed day resets it to 1. Longer chains pay bigger daily coin bonuses (capped at 25 a day). You don't have to claim anything: being signed in counts.</p>
         <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap">
           <span id="streakDays" style="font-family:'Geist Mono',monospace;font-size:2.2rem;font-weight:600;color:var(--signal)">–</span>
           <span class="sub" style="margin:0" id="streakLabel">day streak</span>
         </div>
       </div>
       <div class="profile-card" id="sec-invite" style="display:none">
-        <h2>Invite makers</h2>
-        <p class="sub">Send this link to someone who hasn't tried Cudic. Every new account that joins through it and confirms their email adds <strong>10 MB</strong> to your storage budget and <strong>100 coins</strong> to your balance — up to 10 invites, so +100 MB and 1,000 coins at most. Accounts that already existed don't count.</p>
+        <h2 data-i18n="settings.invites.title">Invite makers</h2>
+        <p class="sub" data-i18n-html="settings.invites.sub">Send this link to someone who hasn't tried Cudic. Every new account that joins through it and confirms their email adds <strong>10 MB</strong> to your storage budget and <strong>100 coins</strong> to your balance — up to 10 invites, so +100 MB and 1,000 coins at most. Accounts that already existed don't count.</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-          <input id="inviteLink" type="text" readonly spellcheck="false" aria-label="Your invite link" style="flex:1;min-width:220px;background:var(--panel);color:var(--text-primary);border:1px solid var(--line);border-radius:var(--radius-sm);padding:10px 12px;font-family:'Geist Mono',monospace;font-size:0.82rem">
-          <button class="btn btn-secondary" id="inviteCopy" type="button">Copy link</button>
+          <input id="inviteLink" type="text" readonly spellcheck="false" aria-label="Your invite link" data-i18n-aria="settings.invites.linkAria" style="flex:1;min-width:220px;background:var(--panel);color:var(--text-primary);border:1px solid var(--line);border-radius:var(--radius-sm);padding:10px 12px;font-family:'Geist Mono',monospace;font-size:0.82rem">
+          <button class="btn btn-secondary" id="inviteCopy" type="button" data-i18n="settings.invites.copy">Copy link</button>
         </div>
         <div class="sub" id="inviteStats" style="margin-top:12px"></div>
       </div>
       <div class="profile-card" id="sec-ach">
-        <h2>Game achievements</h2>
-        <p class="sub">Earned inside games that use the CudicAch shim. Each row links the game you earned it in.</p>
+        <h2 data-i18n="settings.ach.title">Game achievements</h2>
+        <p class="sub" data-i18n="settings.ach.sub">Earned inside games that use the CudicAch shim. Each row links the game you earned it in.</p>
         <div id="achList" style="display:flex;flex-direction:column;gap:10px"></div>
       </div>
       <div id="delOverlay" hidden>
         <div class="del-card">
-          <h2>Delete your account?</h2>
-          <p class="sub">Sorry to see you go. This permanently deletes your profile, projects, tracks, packs, coins, and messages — everything tied to your account. Published games vanish from the gallery. This cannot be undone.</p>
-          <p class="sub">To prove it's really you (and not a bot), type this code:</p>
+          <h2 data-i18n="settings.del.title">Delete your account?</h2>
+          <p class="sub" data-i18n="settings.del.sub">Sorry to see you go. This permanently deletes your profile, projects, tracks, packs, coins, and messages — everything tied to your account. Published games vanish from the gallery. This cannot be undone.</p>
+          <p class="sub" data-i18n="settings.del.proof">To prove it's really you (and not a bot), type this code:</p>
           <div class="del-code" id="delCode"></div>
-          <div class="field"><label>Type the code above</label><input type="text" id="delCodeInput" autocomplete="off" maxlength="8" style="letter-spacing:4px"></div>
+          <div class="field"><label data-i18n="settings.del.typeCode">Type the code above</label><input type="text" id="delCodeInput" autocomplete="off" maxlength="8" style="letter-spacing:4px"></div>
           <div id="tsDel" style="margin:8px 0"></div>
           <div class="status-msg" id="delMsg"></div>
           <div style="display:flex;gap:8px;justify-content:flex-end">
-            <button class="btn btn-secondary" id="delCancel">Keep my account</button>
-            <button class="btn btn-danger holdbtn" id="delConfirm" disabled><span class="holdfill"></span><span>Hold to delete</span></button>
+            <button class="btn btn-secondary" id="delCancel" data-i18n="settings.del.keep">Keep my account</button>
+            <button class="btn btn-danger holdbtn" id="delConfirm" disabled><span class="holdfill"></span><span data-i18n="settings.del.hold">Hold to delete</span></button>
           </div>
         </div>
       </div>
       <div class="profile-card" id="sec-stats">
-        <h2>Analytics</h2>
-        <p class="sub">How your games and packs are doing. Full breakdown on the Your Projects tab.</p>
-        <div id="statsBody"><p class="sub">Loading…</p></div>
+        <h2 data-i18n="settings.stats.title">Analytics</h2>
+        <p class="sub" data-i18n="settings.stats.sub">How your games and packs are doing. Full breakdown on the Your Projects tab.</p>
+        <div id="statsBody"><p class="sub" data-i18n="settings.stats.loading">Loading…</p></div>
       </div>
       <div class="profile-card" id="sec-liked">
-        <h2>Games you liked</h2>
-        <p class="sub">Saved to your account.</p>
+        <h2 data-i18n="settings.liked.title">Games you liked</h2>
+        <p class="sub" data-i18n="settings.liked.sub">Saved to your account.</p>
         <div id="likedList" style="display:flex;flex-direction:column;gap:10px"></div>
       </div>
       <div class="profile-card" id="sec-collections">
-        <h2>Collections</h2>
-        <p class="sub">Lists you've made on game pages. Public ones show on your profile page and send players to other people's games.</p>
+        <h2 data-i18n="settings.coll.title">Collections</h2>
+        <p class="sub" data-i18n="settings.coll.sub">Lists you've made on game pages. Public ones show on your profile page and send players to other people's games.</p>
         <div style="display:flex;gap:8px;margin-bottom:10px">
-          <input type="text" id="collNewTitle" maxlength="80" placeholder="New collection name" style="flex:1">
-          <button class="btn btn-secondary" id="collNewBtn" style="padding:6px 12px;font-size:0.78rem">Create</button>
+          <input type="text" id="collNewTitle" maxlength="80" placeholder="New collection name" data-i18n-ph="settings.coll.newPh" style="flex:1">
+          <button class="btn btn-secondary" id="collNewBtn" style="padding:6px 12px;font-size:0.78rem" data-i18n="settings.coll.create">Create</button>
         </div>
         <div class="status-msg" id="collMsg" style="margin-bottom:6px"></div>
-        <div id="collList" style="display:flex;flex-direction:column;gap:10px"><p class="sub">Loading…</p></div>
+        <div id="collList" style="display:flex;flex-direction:column;gap:10px"><p class="sub" data-i18n="settings.coll.loading">Loading…</p></div>
       </div>
       <div class="profile-card" id="sec-appearance">
-        <h2>Appearance</h2>
-        <p class="sub">Your accent color, app theme, and motion preference. Fonts, density, layouts, themes and sounds live in the <a href="/customize">Customization Studio</a>.</p>
-        <div class="field"><label>Accent color</label><div class="swatches" id="swatches"></div></div>
-        <div class="field"><label>Theme</label><div class="seg" id="themeSeg">
-          <button type="button" data-theme-val="light">Light</button>
-          <button type="button" data-theme-val="dark">Dark</button>
+        <h2 data-i18n="settings.app.title">Appearance</h2>
+        <p class="sub" data-i18n-html="settings.app.sub">Your accent color, app theme, and motion preference. Fonts, density, layouts, themes and sounds live in the <a href="/customize">Customization Studio</a>.</p>
+        <div class="field"><label data-i18n="settings.app.accent">Accent color</label><div class="swatches" id="swatches"></div></div>
+        <div class="field"><label data-i18n="settings.app.theme">Theme</label><div class="seg" id="themeSeg">
+          <button type="button" data-theme-val="light" data-i18n="settings.app.light">Light</button>
+          <button type="button" data-theme-val="dark" data-i18n="settings.app.dark">Dark</button>
         </div></div>
         <div class="status-msg" id="themeMsg"></div>
         <div class="pref-row">
-          <div><div class="label">Reduce motion</div><div class="desc">Disables animations and transitions everywhere.</div></div>
+          <div><div class="label" data-i18n="settings.app.reduceMotion">Reduce motion</div><div class="desc" data-i18n="settings.app.reduceMotionSub">Disables animations and transitions everywhere.</div></div>
           <label class="switch"><input type="checkbox" id="reduceMotion"><span class="track"></span></label>
         </div>
         <div class="pref-row" style="margin-top:14px">
-          <div><div class="label">Your data</div><div class="desc">Download everything Cudic stores about this account as JSON — profile, games, posts, messages, coins.</div></div>
-          <button type="button" class="btn btn-secondary" id="exportData" style="padding:6px 12px;font-size:0.78rem">Download</button>
+          <div><div class="label" data-i18n="settings.app.data">Your data</div><div class="desc" data-i18n="settings.app.dataSub">Download everything Cudic stores about this account as JSON — profile, games, posts, messages, coins.</div></div>
+          <button type="button" class="btn btn-secondary" id="exportData" style="padding:6px 12px;font-size:0.78rem" data-i18n="settings.app.download">Download</button>
         </div>
         <div class="status-msg" id="exportMsg"></div>
-        <div style="margin-top:18px"><button class="btn btn-danger" id="signOutBtn">Sign out</button></div>
+        <div style="margin-top:18px"><button class="btn btn-danger" id="signOutBtn" data-i18n="settings.app.signOut">Sign out</button></div>
       </div>
       <div class="profile-card" id="sec-pack">
-        <h2>Theme pack</h2>
-        <p class="sub">Your installed theme pack — applies to Studio, themes, and profile preview.</p>
-        <div class="pref-row" id="packRow"><div><b id="packName">—</b><span class="sub" id="packSlug" style="font-family:'Geist Mono',monospace;font-size:0.78rem"></span></div><div style="display:flex;gap:8px;align-items:center"><button type="button" class="btn btn-danger" id="packClear" style="padding:6px 12px;font-size:0.78rem;display:none">Remove</button><a href="/themes" class="btn btn-secondary" style="padding:6px 12px;font-size:0.78rem">Edit <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:4px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+        <h2 data-i18n="settings.pack.title">Theme pack</h2>
+        <p class="sub" data-i18n="settings.pack.sub">Your installed theme pack — applies to Studio, themes, and profile preview.</p>
+        <div class="pref-row" id="packRow"><div><b id="packName">—</b><span class="sub" id="packSlug" style="font-family:'Geist Mono',monospace;font-size:0.78rem"></span></div><div style="display:flex;gap:8px;align-items:center"><button type="button" class="btn btn-danger" id="packClear" style="padding:6px 12px;font-size:0.78rem;display:none" data-i18n="settings.pack.remove">Remove</button><a href="/themes" class="btn btn-secondary" style="padding:6px 12px;font-size:0.78rem"><span data-i18n="settings.pack.edit">Edit</span> <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:4px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
       </div>
       <div class="profile-card" id="sec-creatorpage">
-        <h2>Profile page</h2>
-        <p class="sub">The page others see at /u/you — accent, banner, links, pinned game, sections, and CSS.</p>
-        <div class="field"><label>Accent color</label>
+        <h2 data-i18n="settings.cp.title">Profile page</h2>
+        <p class="sub" data-i18n="settings.cp.sub">The page others see at /u/you — accent, banner, links, pinned game, sections, and CSS.</p>
+        <div class="field"><label data-i18n="settings.cp.accent">Accent color</label>
           <div style="display:flex;gap:8px;margin:6px 0" id="cpPresets">
-            <a href="#" class="cp-sw on" data-c="#b8f23a" style="background:#b8f23a" title="Lime"></a>
-            <a href="#" class="cp-sw" data-c="#3f7cff" style="background:#3f7cff" title="Blue"></a>
-            <a href="#" class="cp-sw" data-c="#9fd0ff" style="background:#9fd0ff" title="Sky"></a>
-            <a href="#" class="cp-sw" data-c="#ff8c1a" style="background:#ff8c1a" title="Ember"></a>
-            <a href="#" class="cp-sw" data-c="#14a468" style="background:#14a468" title="Mint"></a>
+            <a href="#" class="cp-sw on" data-c="#b8f23a" style="background:#b8f23a" title="Lime" data-i18n-title="settings.cp.lime"></a>
+            <a href="#" class="cp-sw" data-c="#3f7cff" style="background:#3f7cff" title="Blue" data-i18n-title="settings.cp.blue"></a>
+            <a href="#" class="cp-sw" data-c="#9fd0ff" style="background:#9fd0ff" title="Sky" data-i18n-title="settings.cp.sky"></a>
+            <a href="#" class="cp-sw" data-c="#ff8c1a" style="background:#ff8c1a" title="Ember" data-i18n-title="settings.cp.ember"></a>
+            <a href="#" class="cp-sw" data-c="#14a468" style="background:#14a468" title="Mint" data-i18n-title="settings.cp.mint"></a>
           </div>
           <div style="display:flex;gap:10px;align-items:center">
             <input type="color" id="cpAccent" value="#b8f23a" style="width:56px;height:36px;border:1px solid var(--line);border-radius:6px;background:none;cursor:pointer">
             <input type="text" id="cpAccentText" value="#b8f23a" maxlength="7" style="width:90px;font-family:'Geist Mono',monospace">
           </div>
         </div>
-        <div class="field"><label>Banner <span class="sub">(behind your header)</span></label>
+        <div class="field"><label><span data-i18n="settings.cp.banner">Banner</span> <span class="sub" data-i18n="settings.cp.bannerHint">(behind your header)</span></label>
           <div id="cpBannerPrev" style="display:none;margin-bottom:8px;max-width:320px;border:1px solid var(--line);border-radius:var(--radius-sm);overflow:hidden"><img id="cpBannerImg" alt="" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" style="display:block;width:100%;max-height:120px;object-fit:cover"></div>
           <div style="display:flex;gap:8px;align-items:center">
-            <button type="button" class="btn btn-secondary" id="cpBannerPick" style="padding:6px 12px;font-size:0.78rem">Choose image</button>
-            <button type="button" class="btn btn-danger" id="cpBannerClear" style="padding:6px 12px;font-size:0.78rem;display:none">Remove</button>
+            <button type="button" class="btn btn-secondary" id="cpBannerPick" style="padding:6px 12px;font-size:0.78rem" data-i18n="settings.cp.chooseImage">Choose image</button>
+            <button type="button" class="btn btn-danger" id="cpBannerClear" style="padding:6px 12px;font-size:0.78rem;display:none" data-i18n="settings.cp.remove">Remove</button>
             <input type="file" id="cpBannerFile" accept="image/*" style="display:none">
           </div>
         </div>
-        <div class="field"><label>Pinned game <span class="sub">(shows first)</span></label>
+        <div class="field"><label><span data-i18n="settings.cp.pinned">Pinned game</span> <span class="sub" data-i18n="settings.cp.pinnedHint">(shows first)</span></label>
           <div id="cpPinnedChips" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px"></div>
         </div>
-        <div class="field"><label>Links <span class="sub">(label + https:// URL, up to 6)</span></label>
+        <div class="field"><label><span data-i18n="settings.cp.links">Links</span> <span class="sub" data-i18n="settings.cp.linksHint">(label + https:// URL, up to 6)</span></label>
           <div id="cpLinks" style="display:flex;flex-direction:column;gap:8px;max-width:480px"></div>
-          <button type="button" class="btn btn-secondary" id="cpAddLink" style="margin-top:8px;padding:6px 12px;font-size:0.78rem">+ Add link</button>
+          <button type="button" class="btn btn-secondary" id="cpAddLink" style="margin-top:8px;padding:6px 12px;font-size:0.78rem" data-i18n="settings.cp.addLink">+ Add link</button>
         </div>
-        <div class="field"><label>Show sections</label>
+        <div class="field"><label data-i18n="settings.cp.showSections">Show sections</label>
           <div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap">
-            <button type="button" class="cp-seg on" id="cpShowGames">Games</button>
-            <button type="button" class="cp-seg on" id="cpShowPacks">Packs</button>
-            <button type="button" class="cp-seg on" id="cpShowComments">Comments</button>
+            <button type="button" class="cp-seg on" id="cpShowGames" data-i18n="settings.cp.games">Games</button>
+            <button type="button" class="cp-seg on" id="cpShowPacks" data-i18n="settings.cp.packs">Packs</button>
+            <button type="button" class="cp-seg on" id="cpShowComments" data-i18n="settings.cp.comments">Comments</button>
           </div>
         </div>
-        <div class="field"><label>Custom CSS <span class="sub">(no scripts — max 20KB)</span></label>
+        <div class="field"><label><span data-i18n="settings.cp.css">Custom CSS</span> <span class="sub" data-i18n="settings.cp.cssHint">(no scripts — max 20KB)</span></label>
           <textarea id="cpCss" rows="6" placeholder="/* e.g. */&#10;.card { border-radius: 24px; }&#10;h1 { letter-spacing: .2em; }" style="width:100%;box-sizing:border-box;background:var(--panel-raised);border:1px solid var(--line);border-radius:var(--radius-sm);color:var(--text-primary);font-family:'Geist Mono',monospace;font-size:0.85rem;padding:10px 12px;resize:vertical"></textarea>
         </div>
         <div style="margin-top:14px;display:flex;gap:14px;align-items:center">
-          <button class="btn btn-primary" id="cpSave" style="padding:8px 18px">Save</button>
-          <a href="/creator?id=" id="cpView" target="_blank" style="font-size:0.85rem;display:none">View my profile <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:4px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <button class="btn btn-primary" id="cpSave" style="padding:8px 18px" data-i18n="settings.cp.save">Save</button>
+          <a href="/creator?id=" id="cpView" target="_blank" style="font-size:0.85rem;display:none"><span data-i18n="settings.cp.view">View my profile</span> <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:4px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <span class="status-msg" id="cpMsg" style="padding:0"></span>
         </div>
       </div>
       <div class="profile-card" id="sec-liked-count">
-        <h2>Liked games</h2>
-        <p class="sub">Your saved favorites.</p>
-        <div class="meta"><b id="likedCount">—</b> liked</div>
-        <a href="#sec-liked" class="btn btn-secondary" style="margin-top:10px;padding:6px 12px;font-size:0.78rem">View saved <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:4px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <h2 data-i18n="settings.liked.savedTitle">Liked games</h2>
+        <p class="sub" data-i18n="settings.liked.savedSub">Your saved favorites.</p>
+        <div class="meta"><b id="likedCount">—</b> <span data-i18n="settings.liked.word">liked</span></div>
+        <a href="#sec-liked" class="btn btn-secondary" style="margin-top:10px;padding:6px 12px;font-size:0.78rem"><span data-i18n="settings.liked.viewSaved">View saved</span> <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:4px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
       <div class="profile-card" id="sec-theme-preview" style="display:none">
         <h2>Theme preview</h2>
@@ -365,24 +365,24 @@
         <a href="/" class="btn btn-secondary" style="padding:6px 12px;font-size:0.78rem">Open landing <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:4px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
       </div>
-      <aside class="profside"><div class="preview-card" id="previewCard" aria-label="Public profile preview">
+      <aside class="profside"><div class="preview-card" id="previewCard" aria-label="Public profile preview" data-i18n-aria="settings.preview.aria">
         <div class="pv-banner" id="publicBanner" style="height:52px;margin:-20px -20px 16px;border-radius:var(--radius-lg) var(--radius-lg) 0 0" aria-hidden="true"></div>
-        <div class="toc-label">Public profile</div>
+        <div class="toc-label" data-i18n="settings.preview.title">Public profile</div>
         <div class="pv-head">
           <div class="avatar-lg" id="avatarLg">?</div>
           <div>
             <div id="publicName">—</div>
             <div id="publicCosTitle" class="aw-preview" style="margin-top:4px"></div>
-            <div class="meta">cudic id <b id="publicId">—</b> · joined <b id="publicSince">—</b></div>
+            <div class="meta"><span data-i18n="settings.preview.id">cudic id</span> <b id="publicId">—</b> · <span data-i18n="settings.preview.joined">joined</span> <b id="publicSince">—</b></div>
           </div>
         </div>
         <div id="publicAwards" class="aw-preview" style="display:none"></div>
         <div id="publicBio"></div>
         <div id="publicInterests" style="display:none;margin-top:8px"></div>
-        <div style="margin-top:12px"><a id="creatorLink" href="#" style="font-size:0.8rem;display:none">View public profile <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:4px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        <div style="margin-top:12px"><a id="creatorLink" href="#" style="font-size:0.8rem;display:none"><span data-i18n="settings.preview.view">View public profile</span> <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:4px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
         <div class="pv-picrow" style="margin-top:10px">
-          <label for="avatarFile" class="btn btn-secondary" style="padding:5px 10px;font-size:0.75rem;cursor:pointer">Change picture</label>
-          <button type="button" class="btn btn-danger" id="avatarRemove" style="padding:5px 10px;font-size:0.75rem;display:none">Remove</button>
+          <label for="avatarFile" class="btn btn-secondary" style="padding:5px 10px;font-size:0.75rem;cursor:pointer" data-i18n="settings.preview.changePicture">Change picture</label>
+          <button type="button" class="btn btn-danger" id="avatarRemove" style="padding:5px 10px;font-size:0.75rem;display:none" data-i18n="settings.preview.remove">Remove</button>
           <input type="file" id="avatarFile" accept="image/*" style="display:none">
         </div>
       </div></aside>
@@ -391,12 +391,17 @@
   <script src="/config.js"></script>
   <script src="/auth.js"></script>
   <script src="/turnstile.js"></script>
-  <script src="/i18n.js?v=2"></script>
-<script src="/sidebar.js?v=38"></script>
+  <script src="/i18n.js?v=4"></script>
+<script src="/sidebar.js?v=39"></script>
   <script src="/cudic-cosmetics.js?v=1"></script>
   <script src="/theme-toggle.js?v=3"></script>
   <script>
+  /* Every string this page raises goes through the settings namespace. */
+  window.ts = function (k, v) { try { return (window.CudicI18n && CudicI18n.t) ? CudicI18n.t('settings.' + k, v || {}) : k; } catch (e) { return k; } };
+  </script>
+  <script>
   (async function(){
+    if (window.CudicI18n && CudicI18n.ready) await CudicI18n.ready();
     var TOKEN_KEY = 'sb-qgcydphkaujomxyzwcht-auth-token';
     async function token(){ try { if(window.getAuthToken){ var a=await window.getAuthToken(); if(a) return a; } var s = JSON.parse(localStorage.getItem(TOKEN_KEY)); return s && s.access_token; } catch(e){ return null; } }
     function apiHost(){ return (typeof WS_URL !== 'undefined' && WS_URL) ? WS_URL.replace(/^wss?:\/\//, 'https://') : ''; }
@@ -405,6 +410,14 @@
     var isPublic = false;
     var accountTheme = null;
     function msg(el, text, ok){ el.textContent = text; el.className = 'status-msg ' + (ok ? 'ok' : 'err'); }
+    window.__guestPaint = function () {
+      var gn = document.getElementById('guestNotice');
+      if (!gn) return;
+      gn.style.display = 'block';
+      var h = gn.querySelector('h2'), p = gn.querySelector('p');
+      if (h) h.textContent = ts('guest.loadFailedTitle');
+      if (p) p.textContent = (window.__guestError && window.__guestError.expired) ? ts('guest.sessionExpired') : ts('guest.genericError');
+    };
     function initials(name){ return name.split(' ').map(function(w){ return w[0]; }).join('').substring(0,2).toUpperCase(); }
 
     /* Prefs (shared with sidebar.js) */
@@ -476,8 +489,12 @@
           card.style.display = has ? '' : 'none';
           if (has) {
             el.textContent = p.streak_days;
-            document.getElementById('streakLabel').textContent =
-              'day streak' + (p.streak_days === 1 ? ' — come back tomorrow to grow it' : '');
+            window.__streakDays = p.streak_days;
+            window.__streakPaint = function () {
+              document.getElementById('streakLabel').textContent =
+                (window.__streakDays === 1) ? ts('streak.grow') : ts('streak.days');
+            };
+            window.__streakPaint();
           }
         })(d.profile);
         /* Invite links: own profile only. The route needs a session, so a
@@ -506,17 +523,18 @@
               var input = document.getElementById('inviteLink');
               var mb = Math.round((d.bonus_bytes || 0) / 1048576);
               input.value = d.link;
-              document.getElementById('inviteStats').textContent =
-                d.invites + ' of ' + d.max_invites + ' invites counted — +' + mb + ' MB, +' +
-                (d.coins || 0) + ' coins' +
-                (d.invites >= d.max_invites ? ' (full)' : '') +
-                ' · using ' + Math.round((d.used_bytes || 0) / 1048576) +
-                ' of ' + Math.round((d.cap_bytes || 0) / 1048576) + ' MB';
+              window.__invitePaint = function () {
+                document.getElementById('inviteStats').textContent =
+                  ts('invites.stats', { invites: d.invites, max: d.max_invites, mb: mb, coins: d.coins || 0,
+                    used: Math.round((d.used_bytes || 0) / 1048576), cap: Math.round((d.cap_bytes || 0) / 1048576) }) +
+                  (d.invites >= d.max_invites ? ts('invites.full') : '');
+              };
+              window.__invitePaint();
               var btn = document.getElementById('inviteCopy');
               btn.addEventListener('click', function () {
                 var done = function () {
-                  btn.textContent = 'Copied';
-                  setTimeout(function () { btn.textContent = 'Copy link'; }, 1600);
+                  btn.textContent = ts('invites.copied');
+                  setTimeout(function () { btn.textContent = ts('invites.copy'); }, 1600);
                 };
                 if (navigator.clipboard && navigator.clipboard.writeText) {
                   navigator.clipboard.writeText(input.value).then(done, function () { input.select(); document.execCommand('copy'); done(); });
@@ -556,8 +574,11 @@
           var ps = document.getElementById('packSlug');
           var pc = document.getElementById('packClear');
           if(pn&&ps){
-            if(p && p.pack_slug){ pn.textContent = p.pack_slug; ps.textContent = p.pack_slug; ps.style.display='inline'; }
-            else { pn.textContent = 'Default'; ps.textContent = 'No pack installed'; ps.style.display='inline'; }
+            window.__packPaint = function () {
+              if(p && p.pack_slug){ pn.textContent = p.pack_slug; ps.textContent = p.pack_slug; ps.style.display='inline'; }
+              else { pn.textContent = ts('pack.default'); ps.textContent = ts(window.__packSaveFailed ? 'pack.noneFailed' : 'pack.none'); ps.style.display='inline'; }
+            };
+            window.__packPaint();
           }
           // Removing a pack is reachable here, not only from /themes: the card
           // already names the pack, and a pack overrides the light/dark toggle
@@ -565,23 +586,24 @@
           if(pc){
             if(p && p.pack_slug) pc.style.display='inline-block';
             pc.addEventListener('click', async function(){
-              pc.disabled = true; pc.textContent = 'Removing…';
+              pc.disabled = true; pc.textContent = ts('pack.removing');
               var saved = true;
               try {
                 var r = await fetch(apiHost() + '/api/profile', { method: 'PUT', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t }, body: JSON.stringify({ pack_slug: null }) });
                 saved = !!(r && r.ok);
               } catch(e){ saved = false; }
               try { if(window.CudicTheme) await CudicTheme.clearPack(); } catch(e){}
-              if(pn) pn.textContent = 'Default';
-              if(ps) ps.textContent = saved ? 'No pack installed' : 'No pack installed (account save failed)';
-              pc.style.display='none'; pc.disabled = false; pc.textContent = 'Remove';
-              msg(document.getElementById('themeMsg'), saved ? 'Theme pack removed — back to the default look.' : 'Pack removed in this browser, but the account save failed — it may return on another device.', saved);
+              p.pack_slug = saved ? null : p.pack_slug;
+              window.__packSaveFailed = !saved;
+              if (window.__packPaint) window.__packPaint();
+              pc.style.display='none'; pc.disabled = false; pc.textContent = ts('pack.remove');
+              msg(document.getElementById('themeMsg'), ts(saved ? 'pack.removed' : 'pack.removedLocal'), saved);
             });
           }
           var lc = document.getElementById('likedCount');
           if(lc && d.games){ lc.textContent = (d.games || []).length; }
         })(d.profile);
-      }).catch(function(e){ console.warn('profile load failed:', e && e.message); var gn = document.getElementById('guestNotice'); if (gn) { gn.style.display = 'block'; var h = gn.querySelector('h2'); var p = gn.querySelector('p'); if (h) h.textContent = 'Could not load your profile'; if (p) p.textContent = /\b401\b/.test(e && e.message) ? 'Your session may have expired — sign in again.' : 'Something went wrong — try refreshing the page.'; } });
+      }).catch(function(e){ console.warn('profile load failed:', e && e.message); window.__guestError = { expired: /\b401\b/.test(e && e.message) }; if (window.__guestPaint) window.__guestPaint(); });
 
     /* Email confirmation (soft gate): card shows only when unconfirmed */
     (function(){
@@ -593,7 +615,7 @@
       function myEmail(){ var e = document.getElementById('emailField'); return e ? e.value.trim() : ''; }
       document.getElementById('verifySend').addEventListener('click', async function(){
         var btn = this, m = document.getElementById('verifyMsg'), em = myEmail();
-        if (!em) { msg(m, 'No email on this account.', false); return; }
+        if (!em) { msg(m, ts('msg.noEmail'), false); return; }
         btn.disabled = true;
         // Bot check on the resend. The container is created here rather than
         // in markup because this card only appears for unconfirmed accounts;
@@ -606,23 +628,23 @@
         var ts = await CudicTurnstile.token(vts);
         fetch(apiHost() + '/auth/send-code', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(ts ? { email: em, turnstileToken: ts } : { email: em }) })
           .then(function(r){ return r.json().then(function(dd){ return { ok: r.ok, d: dd }; }); })
-          .then(function(res){ CudicTurnstile.reset(vts); btn.disabled = false; msg(m, res.ok ? 'Code sent! Check your inbox.' : (res.d.error || 'Could not send.'), res.ok); })
-          .catch(function(){ CudicTurnstile.reset(vts); btn.disabled = false; msg(m, 'Could not send.', false); });
+          .then(function(res){ CudicTurnstile.reset(vts); btn.disabled = false; msg(m, res.ok ? ts('msg.codeSent') : (res.d.error || ts('msg.couldNotSend')), res.ok); })
+          .catch(function(){ CudicTurnstile.reset(vts); btn.disabled = false; msg(m, ts('msg.couldNotSend'), false); });
       });
       document.getElementById('verifyGo').addEventListener('click', function(){
         var btn = this, m = document.getElementById('verifyMsg'), em = myEmail();
         var v = document.getElementById('verifyCode').value.replace(/\D/g, '');
-        if (v.length !== 6) { msg(m, 'Type the 6-digit code first.', false); return; }
+        if (v.length !== 6) { msg(m, ts('msg.enterCode'), false); return; }
         btn.disabled = true;
         fetch(apiHost() + '/auth/verify-code', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t }, body: JSON.stringify({ email: em, code: v }) })
           .then(function(r){ return r.json().then(function(dd){ return { ok: r.ok, d: dd }; }); })
           .then(function(res){
             btn.disabled = false;
-            if (!res.ok) { msg(m, res.d.error || 'Could not confirm.', false); return; }
-            msg(m, 'Email confirmed! Publishing and chat are unlocked.', true);
+            if (!res.ok) { msg(m, res.d.error || ts('msg.couldNotConfirm'), false); return; }
+            msg(m, ts('msg.emailConfirmed'), true);
             setTimeout(function(){ card.style.display = 'none'; }, 1500);
           })
-          .catch(function(){ btn.disabled = false; msg(m, 'Could not confirm.', false); });
+          .catch(function(){ btn.disabled = false; msg(m, ts('msg.couldNotConfirm'), false); });
       });
     })();
 
@@ -631,7 +653,7 @@
       var btn = this, val = document.getElementById('displayName').value.trim(), m = document.getElementById('nameMsg');
       var bio = document.getElementById('bioField').value;
       var interests = document.getElementById('interestField').value.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
-      if (!val) { msg(m, 'Display name required.', false); return; }
+      if (!val) { msg(m, ts('msg.displayRequired'), false); return; }
       btn.disabled = true;
       m.textContent = ''; m.className = 'msg';
       var ctrl = ('AbortController' in window) ? new AbortController() : null;
@@ -641,13 +663,13 @@
         .then(function(res){
           if (timer) clearTimeout(timer);
           btn.disabled = false;
-          if (!res.ok) { msg(m, res.d.error || 'Save failed.', false); return; }
+          if (!res.ok) { msg(m, res.d.error || ts('msg.saveFailed'), false); return; }
           document.getElementById('publicName').textContent = res.d.display_name;
           document.getElementById('avatarLg').textContent = initials(res.d.display_name);
           if (window._reloadSidebarUser) window._reloadSidebarUser();
           paintBioCard({ display_name: res.d.display_name, bio: bio, interests: interests });
-          msg(m, 'Profile updated.', true);
-        }).catch(function(e){ if (timer) clearTimeout(timer); btn.disabled = false; msg(m, (e && e.name === 'AbortError') ? 'Server is waking up — try again in a minute.' : 'Save failed.', false); });
+          msg(m, ts('msg.profileUpdated'), true);
+        }).catch(function(e){ if (timer) clearTimeout(timer); btn.disabled = false; msg(m, (e && e.name === 'AbortError') ? ts('msg.waking') : ts('msg.saveFailed'), false); });
     });
 
     // Bio + interests, rendered as plain text where other people see them.
@@ -697,8 +719,8 @@
         Object.keys(AWD.cat).forEach(function (code) { if (AWD.cat[code].kind === want) out.push(awCellHtml(code, AWD.cat[code])); });
         findEl.innerHTML = out.join('');
       });
-      document.getElementById('capF').textContent = AWD.eq.f.length + '/' + AWD.caps.f + ' equipped';
-      document.getElementById('capB').textContent = AWD.eq.b.length + '/' + AWD.caps.b + ' equipped';
+      document.getElementById('capF').textContent = ts('awards.equipped', { n: AWD.eq.f.length, max: AWD.caps.f });
+      document.getElementById('capB').textContent = ts('awards.equipped', { n: AWD.eq.b.length, max: AWD.caps.b });
       document.querySelectorAll('#sec-awards .aw-cell').forEach(function (c) {
         c.addEventListener('click', function () { toggleAward(c.dataset.code); });
       });
@@ -708,12 +730,12 @@
       var a = AWD.cat && AWD.cat[code];
       var m = document.getElementById('awardsMsg');
       if (!a) return;
-      if (!AWD.owned[code]) { msg(m, 'Locked — ' + (a.how || 'keep going') + '.', false); return; }
+      if (!AWD.owned[code]) { msg(m, ts('awards.locked', { how: a.how || ts('awards.keepGoing') }), false); return; }
       var slot = awSlot(a.kind);
       var i = AWD.eq[slot].indexOf(code);
       if (i !== -1) AWD.eq[slot].splice(i, 1);
       else {
-        if (AWD.eq[slot].length >= AWD.caps[slot]) { msg(m, 'You can equip ' + AWD.caps[slot] + ' of those — unequip one first.', false); return; }
+        if (AWD.eq[slot].length >= AWD.caps[slot]) { msg(m, ts('awards.capFull', { max: AWD.caps[slot] }), false); return; }
         AWD.eq[slot].push(code);
       }
       paintAwards();
@@ -739,19 +761,19 @@
         .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
         .then(function (res) {
           btn.disabled = false;
-          if (!res.ok) { msg(m, res.d.error || 'Could not save.', false); return; }
+          if (!res.ok) { msg(m, res.d.error || ts('awards.couldNotSave'), false); return; }
           if (res.d.equips) { AWD.eq = { b: res.d.equips.b || [], f: res.d.equips.f || [], t: res.d.equips.t || [] }; paintAwards(); }
-          msg(m, 'Awards saved.', true);
+          msg(m, ts('awards.saved'), true);
         })
-        .catch(function () { btn.disabled = false; msg(m, 'Could not save.', false); });
+        .catch(function () { btn.disabled = false; msg(m, ts('awards.couldNotSave'), false); });
     });
 
     /* Cosmetics: bought in /shop, worn from here. Every look lives in
      * cudic-cosmetics.js so this preview matches the public profile exactly. */
     var COS = {
       cat: [], owned: {}, worn: {},
-      kinds: [['fr', 'Frame', 'frame'], ['bn', 'Banner', 'banner'], ['ef', 'Profile effect', 'effect'],
-              ['ne', 'Name style', 'name'], ['ti', 'Title', 'title'], ['em', 'Emoji pack', 'emoji']]
+      kinds: [['fr', 'cosmetics.frame', 'frame'], ['bn', 'cosmetics.banner', 'banner'], ['ef', 'cosmetics.effect', 'effect'],
+              ['ne', 'cosmetics.nameStyle', 'name'], ['ti', 'cosmetics.titleKind', 'title'], ['em', 'cosmetics.emoji', 'emoji']]
     };
     function cosWorn(slot) {
       if (slot === 'ti') {
@@ -773,7 +795,7 @@
       var tc = cosWorn('ti');
       if (tc) {
         var item = COS.cat.filter(function (x) { return x.code === tc; })[0];
-        c.title = { code: tc, label: item ? item.label : 'Title' };
+        c.title = { code: tc, label: item ? item.label : ts('cosmetics.titleKind') };
       }
       CudicCosmetics.paint({
         avatar: document.getElementById('avatarLg'),
@@ -787,21 +809,21 @@
       var box = document.getElementById('cosRows');
       if (!box) return;
       var html = COS.kinds.map(function (k) {
-        var slot = k[0], label = k[1], kind = k[2];
+        var slot = k[0], label = ts(k[1]), kind = k[2];
         var mine = COS.cat.filter(function (c) { return c.slot === slot && COS.owned[c.code]; });
         var worn = cosWorn(slot);
         if (!mine.length) {
           return '<div class="pref-row"><div><div class="label">' + label + '</div>' +
-            '<div class="desc">Nothing owned yet — <a href="/shop">browse the shop</a>.</div></div></div>';
+            '<div class="desc">' + ts('cosmetics.browse') + '</div></div></div>';
         }
-        var opts = ['<option value="">None</option>'].concat(mine.map(function (c) {
+        var opts = ['<option value="">' + ts('cosmetics.none') + '</option>'].concat(mine.map(function (c) {
           return '<option value="' + c.code + '"' + (c.code === worn ? ' selected' : '') + '>' + esc(c.label) + '</option>';
         })).join('');
         return '<div class="pref-row"><div><div class="label">' + label + '</div>' +
-          '<div class="desc">' + mine.length + ' owned</div></div>' +
+          '<div class="desc">' + ts('cosmetics.ownedCount', { n: mine.length }) + '</div></div>' +
           '<select data-cos-slot="' + slot + '" style="padding:6px 10px;font-size:0.82rem">' + opts + '</select></div>';
       }).join('');
-      box.innerHTML = html || '<p class="sub">Nothing owned yet.</p>';
+      box.innerHTML = html || '<p class="sub">' + ts('cosmetics.nothingOwned') + '</p>';
       box.querySelectorAll('[data-cos-slot]').forEach(function (sel) {
         sel.addEventListener('change', function () {
           var m = document.getElementById('cosMsg');
@@ -813,12 +835,12 @@
           }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
             .then(function (res) {
               sel.disabled = false;
-              if (!res.ok) { msg(m, res.d.error || 'Could not save.', false); return; }
+              if (!res.ok) { msg(m, res.d.error || ts('awards.couldNotSave'), false); return; }
               COS.worn = res.d.worn || COS.worn;
               cosPaint(); cosRows();
-              msg(m, sel.value ? 'Worn.' : 'Taken off.', true);
+              msg(m, sel.value ? ts('cosmetics.worn') : ts('cosmetics.takenOff'), true);
             })
-            .catch(function () { sel.disabled = false; msg(m, 'Could not save.', false); });
+            .catch(function () { sel.disabled = false; msg(m, ts('awards.couldNotSave'), false); });
         });
       });
     }
@@ -860,13 +882,13 @@
         .then(function (r) { return r.ok ? r.json() : { collections: [] }; })
         .then(function (d) {
           var cs = d.collections || [];
-          if (!cs.length) { box.innerHTML = '<p class="sub">No collections yet — tap Save on any game page.</p>'; return; }
+          if (!cs.length) { box.innerHTML = '<p class="sub">' + esc(ts('coll.empty')) + '</p>'; return; }
           box.innerHTML = cs.map(function (c) {
-            var vis = (String(c.visibility || 'public') === 'public') ? 'public' : 'unlisted';
+            var vis = (String(c.visibility || 'public') === 'public') ? ts('coll.public') : ts('coll.unlisted');
             return '<a class="liked-card" href="/collections.html?id=' + encodeURIComponent(c.id) + '">' +
-              '<div><div class="liked-title">' + esc(String(c.title || 'Untitled')) + '</div>' +
+              '<div><div class="liked-title">' + esc(String(c.title || ts('coll.untitled'))) + '</div>' +
               '<div class="sub">' + esc(String(c.description || '').slice(0, 120)) + '</div></div>' +
-              '<div style="text-align:right"><div class="sub">' + (c.count || 0) + ' game' + ((c.count || 0) === 1 ? '' : 's') + '</div>' +
+              '<div style="text-align:right"><div class="sub">' + ts('coll.games', { n: c.count || 0 }) + '</div>' +
               '<div class="sub" style="color:var(--text-tertiary)">' + vis + '</div></div></a>';
           }).join('');
         })
@@ -875,18 +897,18 @@
     document.getElementById('collNewBtn').addEventListener('click', function () {
       var inp = document.getElementById('collNewTitle');
       var title = (inp.value || '').trim();
-      if (!title) { collMsg('Give the collection a name.', false); return; }
+      if (!title) { collMsg(ts('coll.nameRequired'), false); return; }
       var btn = this; btn.disabled = true;
       fetch(apiHost() + '/api/collections', { method: 'POST', headers: { 'Authorization': 'Bearer ' + t, 'Content-Type': 'application/json' }, body: JSON.stringify({ title: title, visibility: 'public' }) })
         .then(function (r) { return r.json().then(function (d2) { return { ok: r.ok, d: d2 }; }); })
         .then(function (res) {
           btn.disabled = false;
-          if (!res.ok) { collMsg(res.d.error || 'Could not create.', false); return; }
+          if (!res.ok) { collMsg(res.d.error || ts('coll.couldNotCreate'), false); return; }
           inp.value = '';
-          collMsg('Created.', true);
+          collMsg(ts('coll.created'), true);
           loadCollections();
         })
-        .catch(function () { btn.disabled = false; collMsg('Could not create.', false); });
+        .catch(function () { btn.disabled = false; collMsg(ts('coll.couldNotCreate'), false); });
     });
 
     function loadLiked() {
@@ -897,14 +919,14 @@
         .then(function (r) { return r.json(); })
         .then(function (d) {
           var rows = d.games || [];
-          if (!rows.length) { box.innerHTML = '<p class="sub">Nothing liked yet. Tap the heart on a game in the gallery.</p>'; if(lc) lc.textContent = '0'; return; }
+          if (!rows.length) { box.innerHTML = '<p class="sub">' + esc(ts('liked.empty')) + '</p>'; if(lc) lc.textContent = '0'; return; }
           if (lc) lc.textContent = String(rows.length);
           box.innerHTML = rows.map(function (g) {
             // Title/tags are user-authored: element content only, never raw
             // interpolated (XSS). Thumbnail comes from our API by id.
             return '<a class="liked-card" href="/view.html?id=' + encodeURIComponent(g.id) + '">' +
               '<div class="liked-thumb">' + (g.has_thumb ? '<img src="' + apiHost() + '/api/games/' + encodeURIComponent(g.id) + '/thumbnail" alt="" loading="lazy">' : '') + '</div>' +
-              '<div><div class="liked-title">' + esc(String(g.title || 'Untitled')) + '</div>' +
+              '<div><div class="liked-title">' + esc(String(g.title || ts('liked.untitled'))) + '</div>' +
               '<div class="sub">' + esc((g.tags || []).join(' · ')) + '</div></div></a>';
           }).join('');
         })
@@ -914,18 +936,18 @@
     /* Private: change password */
     document.getElementById('savePass').addEventListener('click', function(){
       var btn = this, p1 = document.getElementById('newPass').value, p2 = document.getElementById('newPass2').value, m = document.getElementById('passMsg');
-      if (p1.length < 6) { msg(m, 'Password must be at least 6 characters.', false); return; }
-      if (p1 !== p2) { msg(m, 'Passwords do not match.', false); return; }
+      if (p1.length < 6) { msg(m, ts('msg.passShort'), false); return; }
+      if (p1 !== p2) { msg(m, ts('msg.passMismatch'), false); return; }
       btn.disabled = true;
       getSupabase().then(function(db){
-        if (!db) throw new Error('Auth unavailable');
+        if (!db) throw new Error(ts('msg.authUnavailable'));
         return db.auth.updateUser({ password: p1 });
       }).then(function(res){
         btn.disabled = false;
         if (res.error) { msg(m, res.error.message, false); return; }
         document.getElementById('newPass').value = ''; document.getElementById('newPass2').value = '';
-        msg(m, 'Password changed.', true);
-      }).catch(function(e){ btn.disabled = false; msg(m, e.message || 'Change failed.', false); });
+        msg(m, ts('msg.passChanged'), true);
+      }).catch(function(e){ btn.disabled = false; msg(m, e.message || ts('msg.changeFailed'), false); });
     });
 
     /* Avatar: paint, upload (client-downscaled), remove */
@@ -962,13 +984,13 @@
       this.value = '';
       if (!file) return;
       var m = document.getElementById('nameMsg');
-      if (!file.type || file.type.indexOf('image/') !== 0) { msg(m, 'Pick an image file.', false); return; }
-      if (file.size > 10 * 1024 * 1024) { msg(m, 'Image must be under 10MB.', false); return; }
-      if (!myNumericId) { msg(m, 'Reload and try again.', false); return; }
-      msg(m, 'Uploading…', true);
+      if (!file.type || file.type.indexOf('image/') !== 0) { msg(m, ts('msg.pickImage'), false); return; }
+      if (file.size > 10 * 1024 * 1024) { msg(m, ts('msg.imageTooBig'), false); return; }
+      if (!myNumericId) { msg(m, ts('msg.reload'), false); return; }
+      msg(m, ts('msg.uploading'), true);
       downscaleImage(file, 1000).then(function(blob){
         return getSupabase().then(function(db){
-          if (!db) throw new Error('Auth unavailable');
+          if (!db) throw new Error(ts('msg.authUnavailable'));
           return db.storage.from('avatars').upload(myNumericId + '/avatar.jpg', blob, { upsert: true, contentType: 'image/jpeg' })
             .then(function(up){
               if (up.error) throw up.error;
@@ -977,14 +999,14 @@
         });
       }).then(function(pub){
         var url = pub.data && pub.data.publicUrl;
-        if (!url) throw new Error('Upload failed');
+        if (!url) throw new Error(ts('msg.uploadFailed'));
         return saveAvatarUrl(url).then(function(res){
-          if (!res.ok) throw new Error((res.d && res.d.error) || 'Save failed');
+          if (!res.ok) throw new Error((res.d && res.d.error) || ts('msg.saveFailed'));
           paintAvatar(url, document.getElementById('displayName').value);
           if (window._reloadSidebarUser) window._reloadSidebarUser();
-          msg(m, 'Profile picture updated.', true);
+          msg(m, ts('msg.avatarUpdated'), true);
         });
-      }).catch(function(e){ msg(m, (e && e.message) || 'Upload failed.', false); });
+      }).catch(function(e){ msg(m, (e && e.message) || ts('msg.uploadFailed'), false); });
     });
     document.getElementById('avatarRemove').addEventListener('click', function(e){
       e.preventDefault();
@@ -997,12 +1019,12 @@
         }
         return saveAvatarUrl('');
       }).then(function(res){
-        if (!res.ok) throw new Error((res.d && res.d.error) || 'Save failed');
+        if (!res.ok) throw new Error((res.d && res.d.error) || ts('msg.saveFailed'));
         paintAvatar(null, document.getElementById('displayName').value);
         if (window._reloadSidebarUser) window._reloadSidebarUser();
         btn.disabled = false;
-        msg(m, 'Profile picture removed.', true);
-      }).catch(function(e){ btn.disabled = false; msg(m, (e && e.message) || 'Remove failed.', false); });
+        msg(m, ts('msg.avatarRemoved'), true);
+      }).catch(function(e){ btn.disabled = false; msg(m, (e && e.message) || ts('msg.removeFailed'), false); });
     });
 
     /* Creator page builder */
@@ -1016,13 +1038,13 @@
         var row = document.createElement('div');
         row.style.display = 'flex'; row.style.gap = '8px'; row.style.alignItems = 'center';
         var lab = document.createElement('input');
-        lab.placeholder = 'Label'; lab.maxLength = 24; lab.value = l.label;
+        lab.placeholder = ts('cp.label'); lab.maxLength = 24; lab.value = l.label;
         lab.style.cssText = 'flex:1 1 120px;background:var(--panel-raised);border:1px solid var(--line);border-radius:var(--radius-sm);color:var(--text-primary);font-size:0.85rem;padding:8px 10px';
         var url = document.createElement('input');
         url.placeholder = 'https://…'; url.maxLength = 500; url.value = l.url;
         url.style.cssText = 'flex:2 1 220px;background:var(--panel-raised);border:1px solid var(--line);border-radius:var(--radius-sm);color:var(--text-primary);font-size:0.85rem;padding:8px 10px';
         var rm = document.createElement('button');
-        rm.textContent = 'Remove'; rm.type = 'button';
+        rm.textContent = ts('cp.remove'); rm.type = 'button';
         rm.style.cssText = 'flex-shrink:0;padding:6px 10px;font-size:0.75rem;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--panel-raised);color:var(--danger);cursor:pointer';
         rm.onclick = function(){ cpState.links.splice(i, 1); cpResetLinks(); };
         row.appendChild(lab); row.appendChild(url); row.appendChild(rm);
@@ -1033,7 +1055,7 @@
     }
     document.getElementById('cpAddLink').addEventListener('click', function(ev){
       ev.preventDefault();
-      if (cpState.links.length >= 6) { msg(cpMsg, 'Max 6 links.', false); return; }
+      if (cpState.links.length >= 6) { msg(cpMsg, ts('cp.maxLinks'), false); return; }
       cpState.links.push({ label: '', url: '' });
       cpResetLinks();
     });
@@ -1084,7 +1106,7 @@
             });
             chips.appendChild(c);
           }
-          addChip('', 'None', !pg.pinned_game_id);
+          addChip('', ts('cp.none'), !pg.pinned_game_id);
           (p.games || []).forEach(function(g){ addChip(g.id, g.title, pg.pinned_game_id === g.id); });
         })
         .catch(function(){});
@@ -1116,26 +1138,26 @@
       document.getElementById('cpBannerFile').click();
     });
     function cpSaveBanner(file, next){
-      if (!myNumericId) { msg(cpMsg, 'Reload and try again.', false); return; }
-      msg(cpMsg, 'Uploading banner…', true);
+      if (!myNumericId) { msg(cpMsg, ts('msg.reload'), false); return; }
+      msg(cpMsg, ts('cp.uploadingBanner'), true);
       downscaleImage(file, 1600).then(function(blob){
         return getSupabase().then(function(db){
-          if (!db) throw new Error('Auth unavailable');
+          if (!db) throw new Error(ts('msg.authUnavailable'));
           return db.storage.from('avatars').upload(myNumericId + '/banner.jpg', blob, { upsert: true, contentType: 'image/jpeg' })
             .then(function(up){ if (up.error) throw up.error; return db.storage.from('avatars').getPublicUrl(myNumericId + '/banner.jpg'); });
         });
       }).then(function(pub){
         var url = pub.data && pub.data.publicUrl;
-        if (!url) throw new Error('Upload failed');
+        if (!url) throw new Error(ts('msg.uploadFailed'));
         next(url);
-      }).catch(function(e){ msg(cpMsg, (e && e.message) || 'Banner upload failed.', false); });
+      }).catch(function(e){ msg(cpMsg, (e && e.message) || ts('cp.bannerFailed'), false); });
     }
     document.getElementById('cpBannerFile').addEventListener('change', function(){
       var file = this.files && this.files[0];
       this.value = '';
       if (!file) return;
-      if (!file.type || file.type.indexOf('image/') !== 0) { msg(cpMsg, 'Pick an image file.', false); return; }
-      if (file.size > 10 * 1024 * 1024) { msg(cpMsg, 'Image must be under 10MB.', false); return; }
+      if (!file.type || file.type.indexOf('image/') !== 0) { msg(cpMsg, ts('msg.pickImage'), false); return; }
+      if (file.size > 10 * 1024 * 1024) { msg(cpMsg, ts('msg.imageTooBig'), false); return; }
       cpSaveBanner(file, function(url){
         fetch(apiHost() + '/api/creator/custom', { method: 'PUT', headers: { 'Authorization': 'Bearer ' + t, 'Content-Type': 'application/json' }, body: JSON.stringify({ banner_url: url }) })
           .then(function(r){ return r.json(); })
@@ -1143,8 +1165,8 @@
             document.getElementById('cpBannerImg').src = url;
             document.getElementById('cpBannerPrev').style.display = '';
             document.getElementById('cpBannerClear').style.display = '';
-            msg(cpMsg, 'Banner saved.', true); })
-          .catch(function(){ msg(cpMsg, 'Save failed.', false); });
+            msg(cpMsg, ts('cp.bannerSaved'), true); })
+          .catch(function(){ msg(cpMsg, ts('msg.saveFailed'), false); });
       });
     });
     document.getElementById('cpBannerClear').addEventListener('click', function(ev){
@@ -1154,8 +1176,8 @@
         .then(function(d){ if (d.error) { msg(cpMsg, d.error, false); return; }
           document.getElementById('cpBannerPrev').style.display = 'none';
           document.getElementById('cpBannerClear').style.display = 'none';
-          msg(cpMsg, 'Banner removed.', true); })
-        .catch(function(){ msg(cpMsg, 'Save failed.', false); });
+          msg(cpMsg, ts('cp.bannerRemoved'), true); })
+        .catch(function(){ msg(cpMsg, ts('msg.saveFailed'), false); });
     });
     document.getElementById('cpSave').addEventListener('click', function(){
       var body = {
@@ -1167,14 +1189,14 @@
         show_comments: document.getElementById('cpShowComments').classList.contains('on'),
         custom_css: document.getElementById('cpCss').value
       };
-      msg(cpMsg, 'Saving…', true);
+      msg(cpMsg, ts('cp.saving'), true);
       fetch(apiHost() + '/api/creator/custom', { method: 'PUT', headers: { 'Authorization': 'Bearer ' + t, 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
         .then(function(r){ return r.json(); })
         .then(function(d){
           if (d.error) { msg(cpMsg, d.error, false); return; }
-          msg(cpMsg, 'Creator page saved.', true);
+          msg(cpMsg, ts('cp.saved'), true);
         })
-        .catch(function(){ msg(cpMsg, 'Save failed.', false); });
+        .catch(function(){ msg(cpMsg, ts('msg.saveFailed'), false); });
     });
 
     /* Personalization: accent swatches + custom color */
@@ -1184,7 +1206,7 @@
     var ci = document.createElement('input');
     ci.type = 'color';
     ci.className = 'swatch swatch-custom' + (isPreset ? '' : ' selected');
-    ci.title = 'Custom color';
+    ci.title = ts('app.customColor');
     ci.value = /^#[0-9a-fA-F]{6}$/.test(current) ? current : ACCENTS[0].main;
     ci.addEventListener('input', function(){
       var v = ci.value;
@@ -1196,7 +1218,7 @@
     ACCENTS.forEach(function(a){
       var b = document.createElement('button');
       b.className = 'swatch' + (a.main === current ? ' selected' : '');
-      b.style.background = a.main; b.title = a.name;
+      b.style.background = a.main; b.title = ts('app.accent' + a.name);
       b.addEventListener('click', function(){
         localStorage.setItem('glox_accent', a.main);
         applyAccent(a);
@@ -1282,7 +1304,7 @@
       else delete document.documentElement.dataset.theme;
       if (t) { try { fetch(apiHost() + '/api/profile', { method: 'PUT', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t }, body: JSON.stringify({ theme: v }) }); } catch (e) {} }
       paintThemeSeg();
-      msg(document.getElementById('themeMsg'), v === 'light' ? 'Light mode on.' : 'Dark mode on.', true);
+      msg(document.getElementById('themeMsg'), v === 'light' ? ts('app.lightOn') : ts('app.darkOn'), true);
     }
     seg.querySelectorAll('button').forEach(function(b){
       b.addEventListener('click', function(){ applyThemeVal(b.getAttribute('data-theme-val')); });
@@ -1358,11 +1380,23 @@
         if (ts) headers['cf-turnstile-response'] = ts;
         var r = await fetch(apiHost() + '/api/account', { method: 'DELETE', headers: headers });
         var d = await r.json().catch(function(){ return {}; });
-        if (!r.ok) throw new Error((d && d.error) || 'Delete failed.');
+        if (!r.ok) throw new Error((d && d.error) || ts('del.failed'));
         document.getElementById('delOverlay').hidden = true;
         signOut();
-      } catch (e) { btn.disabled = false; msg(m, (e && e.message) || 'Delete failed.', false); }
+      } catch (e) { btn.disabled = false; msg(m, (e && e.message) || ts('del.failed'), false); }
     }
+    /* A language switch repaints every list this page keeps in memory. */
+    document.addEventListener('cudic:lang', function () {
+      if (window.__guestError && window.__guestPaint) window.__guestPaint();
+      if (window.__streakPaint) window.__streakPaint();
+      if (window.__invitePaint) window.__invitePaint();
+      if (window.__packPaint) window.__packPaint();
+      if (AWD.cat) paintAwards();
+      if (COS.cat.length) { cosRows(); cosPaint(); }
+      if (window.__statsPaint) window.__statsPaint();
+      if (window.__ghReload) window.__ghReload();
+      loadLiked(); loadCollections();
+    });
   })();
   </script>
   <script>
@@ -1406,27 +1440,35 @@
       try { if (window.getAuthToken) { var a = await window.getAuthToken(); if (a) return a; } } catch (e) {}
       try { var s = JSON.parse(localStorage.getItem(KEY)); return s && s.access_token; } catch (e) { return null; }
     }
-    token().then(function(t){
-      if (!t) { box.innerHTML = '<p class="sub">Sign in to see analytics.</p>'; return; }
-      fetch(apiHost() + '/api/creator/stats', { headers: { 'Authorization': 'Bearer ' + t } })
-        .then(function(r){ return r.json(); })
-        .then(function(d){
-          var t = (d && d.totals) || {};
-          function tile(n, l){ return '<div class="stat-tile"><div class="stat-num">' + n + '</div><div class="stat-lab">' + l + '</div></div>'; }
-          var html = '<div class="stat-tiles">'
-            + tile(t.plays || 0, 'plays') + tile(t.likes || 0, 'likes') + tile(t.comments || 0, 'comments')
-            + tile(t.forks || 0, 'forks') + tile(t.packDownloads || 0, 'pack downloads') + tile(t.packSales || 0, 'pack sales')
-            + tile(t.packRevenue || 0, 'coins earned') + tile(t.openReports || 0, 'open reports') + '</div>';
-          var top = ((d.games || []).toSorted(function(a, b){ return b.plays - a.plays; })).slice(0, 3);
-          if (top.length) {
-            html += '<div class="stat-top">' + top.map(function(g){
-              return '<div><b>' + esc(g.title) + '</b> — ' + g.plays + ' plays · ' + g.likes + ' likes · ' + g.comments + ' comments</div>';
-            }).join('') + '</div>';
-          }
-          box.innerHTML = html;
-        })
-        .catch(function(){ box.innerHTML = '<p class="sub">Could not load analytics.</p>'; });
-    });
+    var lastStats = null, statsNoAuth = false;
+    function paintStats(){
+      if (statsNoAuth) { box.innerHTML = '<p class="sub">' + esc(ts('stats.signIn')) + '</p>'; return; }
+      if (!lastStats) return;
+      var d = lastStats, t = (d && d.totals) || {};
+      function tile(n, l){ return '<div class="stat-tile"><div class="stat-num">' + n + '</div><div class="stat-lab">' + l + '</div></div>'; }
+      var html = '<div class="stat-tiles">'
+        + tile(t.plays || 0, ts('stats.plays')) + tile(t.likes || 0, ts('stats.likes')) + tile(t.comments || 0, ts('stats.comments'))
+        + tile(t.forks || 0, ts('stats.forks')) + tile(t.packDownloads || 0, ts('stats.packDownloads')) + tile(t.packSales || 0, ts('stats.packSales'))
+        + tile(t.packRevenue || 0, ts('stats.coinsEarned')) + tile(t.openReports || 0, ts('stats.openReports')) + '</div>';
+      var top = ((d.games || []).toSorted(function(a, b){ return b.plays - a.plays; })).slice(0, 3);
+      if (top.length) {
+        html += '<div class="stat-top">' + top.map(function(g){
+          return '<div><b>' + esc(g.title) + '</b> — ' + ts('stats.row', { plays: g.plays, likes: g.likes, comments: g.comments }) + '</div>';
+        }).join('') + '</div>';
+      }
+      box.innerHTML = html;
+    }
+    window.__statsPaint = paintStats;
+    function loadStats(){
+      token().then(function(t){
+        if (!t) { statsNoAuth = true; paintStats(); return; }
+        fetch(apiHost() + '/api/creator/stats', { headers: { 'Authorization': 'Bearer ' + t } })
+          .then(function(r){ return r.json(); })
+          .then(function(d){ lastStats = d; paintStats(); })
+          .catch(function(){ box.innerHTML = '<p class="sub">' + esc(ts('stats.couldNotLoad')) + '</p>'; });
+      });
+    }
+    loadStats();
   })();
   </script>
 <script>
@@ -1446,19 +1488,19 @@
     }
     function paint(d){
       if (!d || d.enabled === false) {
-        box.innerHTML = '<p class="sub">Not set up on this server yet — public repos still open fine in Studio.</p>';
+        box.innerHTML = '<p class="sub">' + esc(ts('connections.notSetup')) + '</p>';
         return;
       }
       if (d.connected) {
-        box.innerHTML = '<p class="sub">Connected as <b>' + esc(d.login || 'your GitHub account') + '</b>'
-          + (d.scopes && d.scopes.length ? ' <span class="sub" style="display:inline">— ' + esc(d.scopes.join(', ')) + '</span>' : '') + '</p>'
-          + '<button class="btn btn-secondary" id="ghDisconnect">Disconnect GitHub</button>';
+        box.innerHTML = '<p class="sub">' + esc(ts('connections.connectedAs', { name: d.login || 'GitHub' }))
+          + (d.scopes && d.scopes.length ? ' — ' + esc(d.scopes.join(', ')) : '') + '</p>'
+          + '<button class="btn btn-secondary" id="ghDisconnect">' + esc(ts('connections.disconnect')) + '</button>';
         var off = document.getElementById('ghDisconnect');
         if (off) off.addEventListener('click', forget);
         return;
       }
-      box.innerHTML = '<p class="sub">Not connected. GitHub will ask which repositories Cudic may read.</p>'
-        + '<button class="btn btn-primary" id="ghConnect">Connect GitHub</button>';
+      box.innerHTML = '<p class="sub">' + esc(ts('connections.notConnected')) + '</p>'
+        + '<button class="btn btn-primary" id="ghConnect">' + esc(ts('connections.connect')) + '</button>';
       var on = document.getElementById('ghConnect');
       if (on) on.addEventListener('click', connect);
     }
@@ -1467,24 +1509,24 @@
     // only fail — that is what made "I connected it" and "not connected" both
     // true on the same screen.
     function signInPrompt(text){
-      box.innerHTML = '<p class="sub">' + esc(text || 'Sign in to connect GitHub — a guest session cannot hold a connection.') + '</p>'
+      box.innerHTML = '<p class="sub">' + esc(text || ts('connections.signInPrompt')) + '</p>'
         + '<a class="btn btn-primary" style="display:inline-block;text-decoration:none" href="/login?next='
-        + encodeURIComponent('/profile#sec-connections') + '">Sign in</a>';
+        + encodeURIComponent('/profile#sec-connections') + '">' + esc(ts('signIn')) + '</a>';
     }
     async function load(){
       var t = await token();
       if (!t) { signInPrompt(); return; }
       var r;
       try { r = await fetch(apiHost() + '/api/github/connection', { headers: { 'Authorization': 'Bearer ' + t } }); }
-      catch (e) { box.innerHTML = '<p class="sub">Could not check the connection.</p>'; return; }
-      if (r.status === 401) { signInPrompt('Your session expired — sign in again to connect GitHub.'); return; }
-      if (!r.ok) { box.innerHTML = '<p class="sub">Could not check the connection.</p>'; return; }
+      catch (e) { box.innerHTML = '<p class="sub">' + esc(ts('connections.checkFailed')) + '</p>'; return; }
+      if (r.status === 401) { signInPrompt(ts('connections.sessionExpired')); return; }
+      if (!r.ok) { box.innerHTML = '<p class="sub">' + esc(ts('connections.checkFailed')) + '</p>'; return; }
       paint(await r.json().catch(function(){ return {}; }));
     }
     async function connect(){
       note('');
       var db = await getSupabase();
-      if (!db) { note('Supabase not configured'); return; }
+      if (!db) { note(ts('connections.supabaseMissing')); return; }
       var t = await token();
       if (!t) { location.href = '/login?next=' + encodeURIComponent('/profile#sec-connections'); return; }
       var opts = {
@@ -1509,16 +1551,16 @@
           m = (again && again.error && again.error.message) || '';
           if (!m) return;
         }
-        if (/manual link/i.test(m)) note('Linking is turned off in Supabase (Manual linking) — an admin has to enable it.');
-        else if (/provider is not enabled|unsupported provider|validation_failed/i.test(m)) note('GitHub is not enabled as a provider in Supabase yet, so there is nothing to link to.');
-        else note(m || 'GitHub could not be linked.');
+        if (/manual link/i.test(m)) note(ts('connections.manualLink'));
+        else if (/provider is not enabled|unsupported provider|validation_failed/i.test(m)) note(ts('connections.notEnabled'));
+        else note(m || ts('connections.linkFailed'));
       }
     }
     async function forget(){
       var t = await token();
       if (!t) return;
       try { await fetch(apiHost() + '/api/github/connection', { method: 'DELETE', headers: { 'Authorization': 'Bearer ' + t } }); } catch (e) {}
-      note('GitHub disconnected.', true);
+      note(ts('connections.disconnected'), true);
       load();
     }
     // Fresh back from GitHub: Supabase parks the provider token on the session.
@@ -1538,7 +1580,7 @@
       if (!s || !s.provider_token) {
         // Back from GitHub with nothing to send: say it, rather than leaving the
         // card on "Not connected" as if the click had done nothing at all.
-        if (back) note('GitHub came back without a token for Cudic — press Connect GitHub and approve repository access again.');
+        if (back) note(ts('connections.noToken'));
         return;
       }
       var fingerprint = String(s.provider_token).slice(-12);
@@ -1554,12 +1596,13 @@
         var d = await r.json().catch(function(){ return {}; });
         if (r.ok) {
           try { sessionStorage.setItem('cudic_gh_sent', fingerprint); } catch (e) {}
-          note('GitHub connected.', true);
+          note(ts('connections.connected'), true);
           await load();
         }
-        else note(d.text || d.error || 'GitHub could not be linked.');
-      } catch (e) { note('Could not finish connecting GitHub.'); }
+        else note(d.text || d.error || ts('connections.linkFailed'));
+      } catch (e) { note(ts('connections.finishFailed')); }
     }
+    window.__ghReload = load;
     await capture();
     await load();
   })();
@@ -1576,7 +1619,7 @@
   }
   b.addEventListener('click', async function(){
     b.disabled = true;
-    if (m) { m.textContent = 'Preparing your export…'; m.className = 'status-msg'; }
+    if (m) { m.textContent = ts('export.preparing'); m.className = 'status-msg'; }
     try {
       var tok = (typeof window.getAuthToken === 'function') ? await window.getAuthToken() : null;
       if (!tok) throw new Error('no session');
@@ -1590,9 +1633,9 @@
       a.click();
       a.remove();
       setTimeout(function(){ URL.revokeObjectURL(a.href); }, 5000);
-      if (m) { m.textContent = 'Saved to your downloads.'; m.className = 'status-msg ok'; }
+      if (m) { m.textContent = ts('export.saved'); m.className = 'status-msg ok'; }
     } catch (e) {
-      if (m) { m.textContent = 'Could not export right now — try again.'; m.className = 'status-msg err'; }
+      if (m) { m.textContent = ts('export.failed'); m.className = 'status-msg err'; }
     }
     b.disabled = false;
   });

@@ -15,6 +15,7 @@
 
   var peer = null;
   var openedAt = 0;
+  function tt(k, vars) { try { return window.CudicI18n ? CudicI18n.t(k, vars) : k; } catch (e) { return k; } }
   var soundOn = false;
   try { soundOn = localStorage.getItem('cudic_sound') === '1'; } catch (e) {}
 
@@ -42,36 +43,36 @@
     if (opts.body) headers['Content-Type'] = 'application/json';
     var r = await fetch(apiH() + path, Object.assign({}, opts, { headers: headers }));
     var d = await r.json().catch(function () { return {}; });
-    if (!r.ok) throw new Error(d.text || d.error || 'Request failed.');
+    if (!r.ok) throw new Error(d.text || d.error || tt('extras.requestFailed'));
     return d;
   }
 
   function build() {
     panel.innerHTML =
       '<div style="display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line)">' +
-        '<b style="flex:1;font-size:0.9rem">Chat extras</b>' +
-        '<button type="button" id="xClose" class="btn btn-secondary" style="padding:4px 10px" aria-label="Close extras"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>' +
+        '<b style="flex:1;font-size:0.9rem">' + esc(tt('extras.panelTitle')) + '</b>' +
+        '<button type="button" id="xClose" class="btn btn-secondary" style="padding:4px 10px" aria-label="' + esc(tt('extras.closeAria')) + '"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>' +
       '</div>' +
       '<div style="padding:12px 14px;overflow-y:auto;max-height:min(60vh,520px);display:grid;gap:14px;font-size:0.82rem">' +
-        '<section><h3 style="margin:0 0 6px;font-size:0.78rem;text-transform:uppercase;letter-spacing:.08em">Your status</h3>' +
+        '<section><h3 style="margin:0 0 6px;font-size:0.78rem;text-transform:uppercase;letter-spacing:.08em">' + esc(tt('extras.status')) + '</h3>' +
           '<div style="display:flex;gap:6px;margin-bottom:6px">' +
-            '<input id="xEmoji" maxlength="8" placeholder="🚀" aria-label="Status emoji" style="width:64px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:inherit">' +
-            '<input id="xText" maxlength="60" placeholder="building a tank game" aria-label="Status text" style="flex:1;min-width:0;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:inherit">' +
+            '<input id="xEmoji" maxlength="8" placeholder="🚀" aria-label="' + esc(tt('extras.statusEmojiAria')) + '" style="width:64px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:inherit">' +
+            '<input id="xText" maxlength="60" placeholder="' + esc(tt('extras.statusTextPh')) + '" aria-label="' + esc(tt('extras.statusTextAria')) + '" style="flex:1;min-width:0;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:inherit">' +
           '</div>' +
-          '<label style="display:flex;align-items:center;gap:6px;margin:6px 0"><input type="checkbox" id="xReceipts"> Share read receipts</label>' +
-          '<button type="button" id="xSaveStatus" class="btn btn-primary" style="padding:5px 10px">Save</button>' +
+          '<label style="display:flex;align-items:center;gap:6px;margin:6px 0"><input type="checkbox" id="xReceipts"> ' + esc(tt('extras.shareReceipts')) + '</label>' +
+          '<button type="button" id="xSaveStatus" class="btn btn-primary" style="padding:5px 10px">' + esc(tt('extras.save')) + '</button>' +
           '<div id="xStatusMsg" class="status-msg" style="min-height:1em"></div>' +
         '</section>' +
-        '<section><h3 style="margin:0 0 6px;font-size:0.78rem;text-transform:uppercase;letter-spacing:.08em">This conversation</h3>' +
+        '<section><h3 style="margin:0 0 6px;font-size:0.78rem;text-transform:uppercase;letter-spacing:.08em">' + esc(tt('extras.conversation')) + '</h3>' +
           '<div id="xPeer" style="color:var(--text-secondary);margin-bottom:4px"></div>' +
           '<div id="xMutual" style="color:var(--text-secondary);margin-bottom:6px"></div>' +
-          '<div id="xNoteWrap"><textarea id="xNote" maxlength="1000" rows="3" placeholder="Private note about this person — only you can read it" style="width:100%;box-sizing:border-box;padding:7px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:inherit;font:inherit"></textarea>' +
-          '<button type="button" id="xSaveNote" class="btn btn-secondary" style="padding:5px 10px;margin-top:4px">Save note</button></div>' +
+          '<div id="xNoteWrap"><textarea id="xNote" maxlength="1000" rows="3" placeholder="' + esc(tt('extras.notePh')) + '" style="width:100%;box-sizing:border-box;padding:7px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:inherit;font:inherit"></textarea>' +
+          '<button type="button" id="xSaveNote" class="btn btn-secondary" style="padding:5px 10px;margin-top:4px">' + esc(tt('extras.saveNote')) + '</button></div>' +
         '</section>' +
-        '<section><h3 style="margin:0 0 6px;font-size:0.78rem;text-transform:uppercase;letter-spacing:.08em">Reminders</h3><div id="xReminders"></div></section>' +
-        '<section><h3 style="margin:0 0 6px;font-size:0.78rem;text-transform:uppercase;letter-spacing:.08em">Personal pins</h3><div id="xPins"></div></section>' +
-        '<section><h3 style="margin:0 0 6px;font-size:0.78rem;text-transform:uppercase;letter-spacing:.08em">Sound</h3>' +
-          '<label style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="xSound"> Play a soft sound for incoming messages</label>' +
+        '<section><h3 style="margin:0 0 6px;font-size:0.78rem;text-transform:uppercase;letter-spacing:.08em">' + esc(tt('extras.reminders')) + '</h3><div id="xReminders"></div></section>' +
+        '<section><h3 style="margin:0 0 6px;font-size:0.78rem;text-transform:uppercase;letter-spacing:.08em">' + esc(tt('extras.personalPins')) + '</h3><div id="xPins"></div></section>' +
+        '<section><h3 style="margin:0 0 6px;font-size:0.78rem;text-transform:uppercase;letter-spacing:.08em">' + esc(tt('extras.sound')) + '</h3>' +
+          '<label style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="xSound"> ' + esc(tt('extras.soundLabel')) + '</label>' +
         '</section>' +
       '</div>';
     panel.style.cssText = 'position:fixed;right:16px;top:70px;bottom:16px;width:min(380px,calc(100vw - 32px));z-index:2147483000;background:var(--panel,#fff);color:var(--text-primary,#1b1b1f);border:1px solid var(--line,#d8d8e0);border-radius:12px;box-shadow:0 18px 50px rgba(0,0,0,.35);display:none;flex-direction:column;overflow:hidden';
@@ -102,7 +103,7 @@
   async function saveStatus() {
     var btn = document.getElementById('xSaveStatus');
     btn.disabled = true;
-    msg('Saving…', true);
+    msg(tt('extras.saving'), true);
     try {
       await req('/api/profile', {
         method: 'PUT',
@@ -112,9 +113,9 @@
           read_receipts: document.getElementById('xReceipts').checked,
         }),
       });
-      msg('Saved.', true);
+      msg(tt('extras.saved'), true);
       if (current && current.kind === 'dm') applyPeerStatus();
-    } catch (e) { msg(e.message || 'Could not save.', false); }
+    } catch (e) { msg(e.message || tt('extras.saveFailed'), false); }
     btn.disabled = false;
   }
 
@@ -129,7 +130,7 @@
     mutualEl.textContent = '';
     noteWrap.style.display = peer ? 'block' : 'none';
     if (!peer) {
-      peerEl.textContent = current ? 'Private notes and personal pins are for DMs; reminders work anywhere.' : 'Open a conversation first.';
+      peerEl.textContent = current ? tt('extras.dmOnly') : tt('extras.openFirst');
     }
     if (peer) {
       try {
@@ -140,8 +141,8 @@
         var m = await req('/api/extras/mutual/' + encodeURIComponent(peer.id));
         if (m.status_emoji || m.status_text) peerEl.textContent = (m.status_emoji || '') + ' ' + (m.status_text || '');
         mutualEl.textContent = (m.shared && m.shared.length)
-          ? 'You both like ' + m.shared.join(', ') + '.'
-          : 'No shared interests listed yet.';
+          ? tt('extras.bothLike', { list: m.shared.join(', ') })
+          : tt('extras.noShared');
       } catch (e) {}
     }
     loadReminders();
@@ -167,8 +168,8 @@
         method: 'PUT',
         body: JSON.stringify({ note: document.getElementById('xNote').value }),
       });
-      msg('Note saved.', true);
-    } catch (e) { msg(e.message || 'Could not save the note.', false); }
+      msg(tt('extras.noteSaved'), true);
+    } catch (e) { msg(e.message || tt('extras.noteFailed'), false); }
     b.disabled = false;
   }
 
@@ -177,12 +178,12 @@
     try {
       var d = await req('/api/extras/reminders');
       var rows = d.reminders || [];
-      if (!rows.length) { box.innerHTML = '<div style="color:var(--text-tertiary)">No reminders. Use <b>Remind</b> on any message.</div>'; return; }
+      if (!rows.length) { box.innerHTML = '<div style="color:var(--text-tertiary)">' + esc(tt('extras.noReminders')) + '</div>'; return; }
       box.innerHTML = rows.map(function (r) {
         return '<div style="display:flex;gap:6px;align-items:flex-start;padding:4px 0;border-bottom:1px solid var(--line)">' +
-          '<div style="flex:1;min-width:0"><div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(r.text || 'Reminder') + '</div>' +
-          '<div style="font-size:0.72rem;color:var(--text-tertiary)">' + esc(new Date(r.remind_at).toLocaleString()) + (r.sent_at ? ' · sent' : '') + '</div></div>' +
-          '<button type="button" class="x-del-rem" data-id="' + esc(r.id) + '" aria-label="Delete reminder" style="border:0;background:transparent;color:var(--text-tertiary);cursor:pointer"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>';
+          '<div style="flex:1;min-width:0"><div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(r.text || tt('extras.reminderFallback')) + '</div>' +
+          '<div style="font-size:0.72rem;color:var(--text-tertiary)">' + esc(new Date(r.remind_at).toLocaleString()) + (r.sent_at ? esc(tt('extras.sentSuffix')) : '') + '</div></div>' +
+          '<button type="button" class="x-del-rem" data-id="' + esc(r.id) + '" aria-label="' + esc(tt('extras.deleteReminder')) + '" style="border:0;background:transparent;color:var(--text-tertiary);cursor:pointer"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>';
       }).join('');
       box.querySelectorAll('.x-del-rem').forEach(function (b) {
         b.onclick = function () {
@@ -191,22 +192,22 @@
         };
       });
     } catch (e) {
-      box.innerHTML = '<div style="color:var(--text-tertiary)">Reminders need the chat-extras migration.</div>';
+      box.innerHTML = '<div style="color:var(--text-tertiary)">' + esc(tt('extras.remindersMigration')) + '</div>';
     }
   }
 
   async function loadPins() {
     var box = document.getElementById('xPins');
-    if (!current || current.kind !== 'dm') { box.innerHTML = '<div style="color:var(--text-tertiary)">Personal pins are for DMs.</div>'; return; }
+    if (!current || current.kind !== 'dm') { box.innerHTML = '<div style="color:var(--text-tertiary)">' + esc(tt('extras.pinsDm')) + '</div>'; return; }
     try {
       var d = await req('/api/extras/pins?lobby=' + encodeURIComponent(current.name));
       var rows = d.pins || [];
-      if (!rows.length) { box.innerHTML = '<div style="color:var(--text-tertiary)">No pins yet. Use <b>Keep</b> on a message.</div>'; return; }
+      if (!rows.length) { box.innerHTML = '<div style="color:var(--text-tertiary)">' + esc(tt('extras.noPins')) + '</div>'; return; }
       box.innerHTML = rows.map(function (p) {
         return '<div style="display:flex;gap:6px;align-items:flex-start;padding:4px 0;border-bottom:1px solid var(--line)">' +
           '<div style="flex:1;min-width:0"><div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(p.text || '') + '</div>' +
           '<div style="font-size:0.72rem;color:var(--text-tertiary)">' + esc(p.display_name || '') + ' · ' + esc(new Date(p.created_at).toLocaleString()) + '</div></div>' +
-          '<button type="button" class="x-del-pin" data-id="' + esc(p.message_id) + '" aria-label="Unpin" style="border:0;background:transparent;color:var(--text-tertiary);cursor:pointer"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>';
+          '<button type="button" class="x-del-pin" data-id="' + esc(p.message_id) + '" aria-label="' + esc(tt('chat.unpin')) + '" style="border:0;background:transparent;color:var(--text-tertiary);cursor:pointer"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>';
       }).join('');
       box.querySelectorAll('.x-del-pin').forEach(function (b) {
         b.onclick = function () {
@@ -215,7 +216,7 @@
         };
       });
     } catch (e) {
-      box.innerHTML = '<div style="color:var(--text-tertiary)">Pins need the chat-extras migration.</div>';
+      box.innerHTML = '<div style="color:var(--text-tertiary)">' + esc(tt('extras.pinsMigration')) + '</div>';
     }
   }
 
@@ -237,20 +238,20 @@
     msgHost.addEventListener('click', function (e) {
       var rem = e.target.closest && e.target.closest('.msg-remind');
       if (rem) {
-        var mins = prompt('Remind me in how many minutes?', '60');
+        var mins = prompt(tt('extras.remindPrompt'), '60');
         if (mins == null) return;
         var n = parseInt(mins, 10);
-        if (!(n >= 1 && n <= 525600)) { alert('Pick between 1 minute and a year.'); return; }
+        if (!(n >= 1 && n <= 525600)) { alert(tt('extras.remindRange')); return; }
         req('/api/extras/reminders', { method: 'POST', body: JSON.stringify({ messageId: rem.getAttribute('data-mid'), remindAt: new Date(Date.now() + n * 60000).toISOString() }) })
-          .then(function () { if (typeof addSystemMessage === 'function') addSystemMessage('Reminder set for ' + n + ' minute' + (n === 1 ? '' : 's') + ' from now.'); loadReminders(); })
-          .catch(function (err) { if (typeof addSystemMessage === 'function') addSystemMessage(err.message || 'Could not set the reminder.'); });
+          .then(function () { if (typeof addSystemMessage === 'function') addSystemMessage(tt(n === 1 ? 'extras.reminderSetOne' : 'extras.reminderSetMany', { n: n })); loadReminders(); })
+          .catch(function (err) { if (typeof addSystemMessage === 'function') addSystemMessage(err.message || tt('extras.reminderFailed')); });
         return;
       }
       var keep = e.target.closest && e.target.closest('.msg-keep');
       if (keep) {
         req('/api/extras/pins', { method: 'POST', body: JSON.stringify({ messageId: keep.getAttribute('data-mid') }) })
-          .then(function () { if (typeof addSystemMessage === 'function') addSystemMessage('Pinned for you.'); loadPins(); })
-          .catch(function (err) { if (typeof addSystemMessage === 'function') addSystemMessage(err.message || 'Could not pin.'); });
+          .then(function () { if (typeof addSystemMessage === 'function') addSystemMessage(tt('extras.pinnedForYou')); loadPins(); })
+          .catch(function (err) { if (typeof addSystemMessage === 'function') addSystemMessage(err.message || tt('extras.pinFailed')); });
       }
     });
 
@@ -306,6 +307,12 @@
   }
 
   build();
+  document.addEventListener('cudic:lang', function () {
+    if (panel.style.display !== 'flex') return;
+    build();
+    loadOwn();
+    loadConversation();
+  });
   window.cudicExtras = { onConv: onConv };
   try {
     if (new URLSearchParams(location.search).get('extras') === '1') open();

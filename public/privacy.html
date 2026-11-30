@@ -1,10 +1,10 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-i18n-ns="privacy" data-i18n-page-title="privacy.title">
 
 <head>
 <meta name="color-scheme" content="light dark">
-    <script src="/consent.js?v=3"></script>
-    <script src="/ads.js?v=1" defer></script>
+    <script src="/consent.js?v=4"></script>
+    <script src="/ads.js?v=2" defer></script>
 <script>try{if(localStorage.getItem('glox_theme')!=='light')document.documentElement.dataset.theme='dark';}catch(e){}try{var _cudicScheme=document.querySelector('meta[name="color-scheme"]');if(_cudicScheme)_cudicScheme.setAttribute('content',document.documentElement.dataset.theme==='light'?'light':'dark');}catch(e){}</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -28,7 +28,7 @@
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
     <link rel="stylesheet" href="/cudic-assets/cursors/css/fluid-cream.css">
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/docpage.css?v=7">
+    <link rel="stylesheet" href="/docpage.css?v=8">
     <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"WebPage","name":"Cudic Privacy Policy","description":"How Cudic handles your data: accounts, projects, cookies, and advertising.","url":"https://cudic.vercel.app/privacy","publisher":{"@type":"Organization","name":"Cudic"}}
     </script>
@@ -41,92 +41,92 @@
         <div class="docgrid">
             <aside class="docside">
                 <a class="brandrow" href="/"><img class="mark" src="/cudic-assets/brand/logo/cudic-mark-cream.svg" width="20" height="24" alt="Cudic home"><span class="brand-name">Cudic</span><span class="h-tag">privacy</span></a>
-                <nav id="docNav" aria-label="Privacy sections"></nav>
-                <button id="backBtn" aria-label="Go back"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Back</button>
+                <nav id="docNav" aria-label="Privacy sections" data-i18n-aria="privacy.navAria"></nav>
+                <button id="backBtn" aria-label="Go back"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><path d="M19 12H5M11 18l-6-6 6-6"/></svg><span data-i18n="doc.back">Back</span></button>
             </aside>
 
             <main class="docmain">
                 <header class="docHead">
-                    <p class="kick"><svg width="14" height="14" viewBox="0 0 8 8" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><use href="/cudic-assets/icons/svg/status/lock.svg"/></svg><span>›</span><span class="cur2" id="crumbSec">Privacy</span></p>
-                    <h1>Privacy policy</h1>
-                    <p class="lead">How Cudic handles your data: accounts, projects, cookies, and advertising. Plain version: we store what you make and what you need to sign in, advertisers store ad cookies, and we never sell your personal information.</p>
+                    <p class="kick"><svg width="14" height="14" viewBox="0 0 8 8" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><use href="/cudic-assets/icons/svg/status/lock.svg"/></svg><span>›</span><span class="cur2" id="crumbSec" data-i18n="privacy.crumb">Privacy</span></p>
+                    <h1 data-i18n="privacy.h1">Privacy policy</h1>
+                    <p class="lead" data-i18n-html="privacy.lead">How Cudic handles your data: accounts, projects, cookies, and advertising. Plain version: we store what you make and what you need to sign in, advertisers store ad cookies, and we never sell your personal information.</p>
                 </header>
                 <div class="docbody">
                     <article>
-                        <p class="updated">Last updated 11 October 2026.</p>
+                        <p class="updated" data-i18n="privacy.updated">Last updated 11 October 2026.</p>
 
                         <section id="account-data">
-                            <h2>Account data</h2>
-                            <p>When you create an account (email + password, GitHub, or guest session), we store your email address, display name, profile details you add (bio, interests, avatar), and a user id. Authentication and the database are run by our backend provider (Supabase). We use this data to sign you in, show your profile to other users, and keep your projects, game saves, coins, and liked games attached to your account.</p>
+                            <h2 data-i18n="privacy.s1.h2">Account data</h2>
+                            <p data-i18n="privacy.s1.p">When you create an account (email + password, GitHub, or guest session), we store your email address, display name, profile details you add (bio, interests, avatar), and a user id. Authentication and the database are run by our backend provider (Supabase). We use this data to sign you in, show your profile to other users, and keep your projects, game saves, coins, and liked games attached to your account.</p>
                         </section>
 
                         <section id="published">
-                            <h2>Things you publish</h2>
-                            <p>Games, theme packs, servers, chat messages, comments, and project files you save or publish are stored so the site works — other people can play your games, read your messages, and remix your work. Anything you publish is visible to other users by design. Don't publish anything you want to keep private.</p>
+                            <h2 data-i18n="privacy.s2.h2">Things you publish</h2>
+                            <p data-i18n="privacy.s2.p">Games, theme packs, servers, chat messages, comments, and project files you save or publish are stored so the site works — other people can play your games, read your messages, and remix your work. Anything you publish is visible to other users by design. Don't publish anything you want to keep private.</p>
                         </section>
 
                         <section id="local">
-                            <h2>Local storage and site cookies</h2>
-                            <p>Cudic keeps small pieces of data in your browser (local storage and cookies): your sign-in session, theme and accent preferences, editor settings, and a session seat id that keeps one login active per account. This data stays on your device except where the site needs it to function, and clearing your browser data signs you out.</p>
+                            <h2 data-i18n="privacy.s3.h2">Local storage and site cookies</h2>
+                            <p data-i18n="privacy.s3.p">Cudic keeps small pieces of data in your browser (local storage and cookies): your sign-in session, theme and accent preferences, editor settings, and a session seat id that keeps one login active per account. This data stays on your device except where the site needs it to function, and clearing your browser data signs you out.</p>
                         </section>
 
                         <section id="advertising">
-                            <h2>Advertising</h2>
-                            <p>Cudic shows ads to keep the site free. Our ad partner Google uses cookies to serve ads based on your visits to this and other sites — including the DoubleClick cookie, web beacons, and IP addresses collected as part of ad serving. Google may use this data for personalized advertising.</p>
-                            <p>Your answer in the cookie banner stays until you change it. <button type="button" data-consent-settings style="font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:2px">Change your cookie choice</button> — turning ads off reloads the page so the ad scripts stop.</p>
-                            <p>You can opt out of personalized advertising at <a href="https://www.google.com/settings/ads">Google Ads Settings</a> and <a href="https://www.aboutads.info/choices/">aboutads.info</a>. You can also block or delete cookies in your browser settings, though signing in and some features may stop working. Read how Google uses data on <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites that use its services</a>.</p>
+                            <h2 data-i18n="privacy.s4.h2">Advertising</h2>
+                            <p data-i18n="privacy.s4.p">Cudic shows ads to keep the site free. Our ad partner Google uses cookies to serve ads based on your visits to this and other sites — including the DoubleClick cookie, web beacons, and IP addresses collected as part of ad serving. Google may use this data for personalized advertising.</p>
+                            <p><span data-i18n="privacy.s4.p2a">Your answer in the cookie banner stays until you change it.</span> <button type="button" data-consent-settings style="font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:2px"><span data-i18n="privacy.s4.change">Change your cookie choice</span></button> <span data-i18n="privacy.s4.p2b">— turning ads off reloads the page so the ad scripts stop.</span></p>
+                            <p data-i18n-html="privacy.s4.p3">You can opt out of personalized advertising at <a href="https://www.google.com/settings/ads">Google Ads Settings</a> and <a href="https://www.aboutads.info/choices/">aboutads.info</a>. You can also block or delete cookies in your browser settings, though signing in and some features may stop working. Read how Google uses data on <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites that use its services</a>.</p>
                         </section>
 
                         <section id="third-party">
-                            <h2>Third-party services</h2>
+                            <h2 data-i18n="privacy.s5.h2">Third-party services</h2>
                             <ul>
-                                <li><strong>Supabase</strong> — authentication, database, and file storage for accounts and projects.</li>
-                                <li><strong>Google AdSense</strong> — advertising, as described above.</li>
-                                <li><strong>Content delivery networks</strong> (e.g. jsDelivr, Google Fonts) — libraries and fonts the pages load. These providers may log requests as part of normal operation.</li>
-                            <li><strong>Vercel</strong> — serves the website.</li>
-<li><strong>Render</strong> — runs the API, chat sockets and game hosting.</li>
-<li><strong>Cloudflare Turnstile</strong> — bot check on signup, password reset and account deletion.</li>
-<li><strong>Google Tag Manager</strong> — analytics, loaded only after you consent.</li>
-<li><strong>Adsterra</strong> — fills some ad slots, under its own privacy policy.</li>
+                                <li data-i18n-html="privacy.s5.supabase"><strong>Supabase</strong> — authentication, database, and file storage for accounts and projects.</li>
+                                <li data-i18n-html="privacy.s5.adsense"><strong>Google AdSense</strong> — advertising, as described above.</li>
+                                <li data-i18n-html="privacy.s5.cdn"><strong>Content delivery networks</strong> (e.g. jsDelivr, Google Fonts) — libraries and fonts the pages load. These providers may log requests as part of normal operation.</li>
+                            <li data-i18n-html="privacy.s5.vercel"><strong>Vercel</strong> — serves the website.</li>
+<li data-i18n-html="privacy.s5.render"><strong>Render</strong> — runs the API, chat sockets and game hosting.</li>
+<li data-i18n-html="privacy.s5.turnstile"><strong>Cloudflare Turnstile</strong> — bot check on signup, password reset and account deletion.</li>
+<li data-i18n-html="privacy.s5.gtm"><strong>Google Tag Manager</strong> — analytics, loaded only after you consent.</li>
+<li data-i18n-html="privacy.s5.sterra"><strong>Adsterra</strong> — fills some ad slots, under its own privacy policy.</li>
 </ul>
                         </section>
 
                         <section id="children">
-                            <h2>Children</h2>
-                            <p>Cudic is a general-audience site also used by students, so under-13s are welcome with a parent or guardian's agreement. Signup asks whether you are 13 or over, or under 13 with that agreement, and the answer is stored with the account; it is declared, not verified, and we do not ask for a date of birth. An under-13 account needs only a display name, email address and password — no address, phone number or location — and a parent or guardian can ask us to delete the account and its data at any time by writing to nathen.t2023@gmail.com. If you believe a child has given us personal information without consent, tell us and we will delete it.</p>
+                            <h2 data-i18n="privacy.s6.h2">Children</h2>
+                            <p data-i18n="privacy.s6.p">Cudic is a general-audience site also used by students, so under-13s are welcome with a parent or guardian's agreement. Signup asks whether you are 13 or over, or under 13 with that agreement, and the answer is stored with the account; it is declared, not verified, and we do not ask for a date of birth. An under-13 account needs only a display name, email address and password — no address, phone number or location — and a parent or guardian can ask us to delete the account and its data at any time by writing to nathen.t2023@gmail.com. If you believe a child has given us personal information without consent, tell us and we will delete it.</p>
                         </section>
 
                         <section id="choices">
-                            <h2>Your choices</h2>
-                            <p>You can edit your display name, bio, and avatar on your profile page at any time, unpublish or delete your games from Studio, and leave servers you joined. To delete your account and personal data entirely, use the <strong>Download</strong> button on your profile for a copy of your data, or email nathen.t2023@gmail.com to have your account and data deleted (done within 30 days).</p>
+                            <h2 data-i18n="privacy.s7.h2">Your choices</h2>
+                            <p data-i18n-html="privacy.s7.p">You can edit your display name, bio, and avatar on your profile page at any time, unpublish or delete your games from Studio, and leave servers you joined. To delete your account and personal data entirely, use the <strong>Download</strong> button on your profile for a copy of your data, or email nathen.t2023@gmail.com to have your account and data deleted (done within 30 days).</p>
                         </section>
 
                         <section id="lawful-bases">
-<h2>Lawful bases</h2>
-<p>We rely on <strong>contract</strong> to run your account and deliver what you publish; <strong>consent</strong> for analytics and advertising cookies, given through the cookie banner and withdrawable at any time; <strong>legitimate interests</strong> in keeping the service secure, moderated and free of spam; and <strong>legal obligation</strong> where something must be kept or disclosed. You can object to legitimate-interests processing by emailing the address below.</p>
+<h2 data-i18n="privacy.s8.h2">Lawful bases</h2>
+<p data-i18n-html="privacy.s8.p">We rely on <strong>contract</strong> to run your account and deliver what you publish; <strong>consent</strong> for analytics and advertising cookies, given through the cookie banner and withdrawable at any time; <strong>legitimate interests</strong> in keeping the service secure, moderated and free of spam; and <strong>legal obligation</strong> where something must be kept or disclosed. You can object to legitimate-interests processing by emailing the address below.</p>
 </section>
 
 <section id="retention">
-<h2>How long we keep it</h2>
-<p>Account rows, projects and published content stay until you delete them or close the account. Sign-in sessions are short-lived and refresh while you use the site. Chat messages and comments stay while the conversation or thread exists. Email verification codes expire after 10 minutes and are deleted once used. Moderation and abuse records are kept for up to 12 months. Server logs and ad-platform data are held by the providers listed above. Deleting your account removes your profile and owned content, and backups roll over within 30 days.</p>
+<h2 data-i18n="privacy.s9.h2">How long we keep it</h2>
+<p data-i18n="privacy.s9.p">Account rows, projects and published content stay until you delete them or close the account. Sign-in sessions are short-lived and refresh while you use the site. Chat messages and comments stay while the conversation or thread exists. Email verification codes expire after 10 minutes and are deleted once used. Moderation and abuse records are kept for up to 12 months. Server logs and ad-platform data are held by the providers listed above. Deleting your account removes your profile and owned content, and backups roll over within 30 days.</p>
 </section>
 
 <section id="changes">
-                            <h2>Changes to this policy</h2>
-                            <p>If this policy changes in a meaningful way, the updated date above will change and continued use of the site counts as acceptance. For questions about this policy, or to exercise any of these rights, email nathen.t2023@gmail.com.</p>
+                            <h2 data-i18n="privacy.s10.h2">Changes to this policy</h2>
+                            <p data-i18n="privacy.s10.p">If this policy changes in a meaningful way, the updated date above will change and continued use of the site counts as acceptance. For questions about this policy, or to exercise any of these rights, email nathen.t2023@gmail.com.</p>
                         </section>
                     </article>
                 </div>
-            <div class="ad-frame ad-leaderboard" data-ad-key="2d6361200fb64b993d8fa2188432d1cc" data-ad-format="iframe" data-ad-width="320" data-ad-height="50"><span class="ad-cap" aria-hidden="true">Advertisement</span></div>
-                <footer class="mono">Cudic privacy · <a href="/">cudic.vercel.app</a> · <a href="/terms">terms</a> · <a href="/accessibility">accessibility</a></footer>
+            <div class="ad-frame ad-leaderboard" data-ad-key="aa54ebd8c3acf5d1bbeb740803efce87" data-ad-format="iframe" data-ad-width="728" data-ad-height="90"><span class="ad-cap" aria-hidden="true">Advertisement</span></div>
+                <footer class="mono" data-i18n-html="privacy.foot">Cudic privacy · <a href="/">cudic.vercel.app</a> · <a href="/terms">terms</a> · <a href="/accessibility">accessibility</a></footer>
             </main>
 
-            <aside class="subtoc" id="subToc"><div class="toc-label">On this page</div><div id="subTocLinks"></div></aside>
+            <aside class="subtoc" id="subToc"><div class="toc-label" data-i18n="doc.onThisPage">On this page</div><div id="subTocLinks"></div></aside>
         </div>
     </div>
-    <script src="/docpage.js?v=6"></script>
+    <script src="/docpage.js?v=8"></script>
     <script src="/theme-toggle.js?v=3"></script>
-    <script src="/i18n.js?v=2"></script>
-<script src="/sidebar.js?v=38"></script>
+    <script src="/i18n.js?v=4"></script>
+<script src="/sidebar.js?v=39"></script>
 <script src="/cudic-modals.js?v=3"></script></body>
 </html>

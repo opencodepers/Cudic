@@ -1,0 +1,22 @@
+{
+  "polls.title": "Sondages",
+  "polls.anonymous": "anonyme",
+  "polls.voteOne": "{n} vote",
+  "polls.voteMany": "{n} votes",
+  "polls.youVoted": "Vous avez voté",
+  "polls.closePoll": "Clore le sondage",
+  "polls.closed": "Clos",
+  "polls.dialogTitle": "Sondage dans ce MD",
+  "polls.close": "Fermer",
+  "polls.questionPh": "Question",
+  "polls.questionAria": "Question du sondage",
+  "polls.optionN": "Option {n}",
+  "polls.addOption": "Ajouter une option",
+  "polls.maxOptions": "10 options maximum",
+  "polls.anonVotes": "Votes anonymes",
+  "polls.cancel": "Annuler",
+  "polls.create": "Créer le sondage",
+  "polls.needTwo": "Ajoutez au moins deux options.",
+  "polls.posted": "Sondage publié.",
+  "polls.requestFailed": "La requête a échoué."
+}

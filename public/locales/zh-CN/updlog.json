@@ -1,0 +1,22 @@
+{
+  "updlog.bodyPh": "用简单的话说明改了什么。",
+  "updlog.empty": "还没有发布任何内容。",
+  "updlog.failed": "失败了。",
+  "updlog.formH": "发布更新（仅版主）",
+  "updlog.h1": "更新日志",
+  "updlog.kindChange": "变更",
+  "updlog.kindFeature": "功能",
+  "updlog.kindFix": "修复",
+  "updlog.kindImprovement": "改进",
+  "updlog.loadError": "无法加载日志。",
+  "updlog.note": "自动更新：添加 GitHub webhook（Payload URL <code>https://glox-o7rr.onrender.com/api/webhooks/github</code>，content type 为 JSON，secret = 环境变量 <code>GITHUB_WEBHOOK_SECRET</code>，事件：push），之后每次 push 都会自动发布。也可以用<em>从 GitHub 同步</em>按需拉取最近 100 个提交。在公开仓库上无需 token；连接 GitHub（或设置 <code>GITHUB_PAT</code>）会提高速率上限。",
+  "updlog.pageTitle": "Cudic — 更新日志",
+  "updlog.post": "发布",
+  "updlog.posted": "已发布。",
+  "updlog.sub": "Cudic 的新内容——功能、修复和改进。它会自己发布；版主随发布添加条目。<a href='/updlog.xml' style='color:var(--signal);font-weight:600'>订阅（RSS）</a>",
+  "updlog.sync": "从 GitHub 同步",
+  "updlog.synced": "已同步——{n} 条新条目（抓取 {m} 条）。",
+  "updlog.syncing": "同步中…",
+  "updlog.team": "团队",
+  "updlog.titlePh": "标题（简短）"
+}

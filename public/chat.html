@@ -1,6 +1,6 @@
-﻿<!DOCTYPE html><html lang="en"><head>
+﻿<!DOCTYPE html><html lang="en" data-i18n-ns="chat,chatPolls,chatExtras,chatCommunity,chatPlanner" data-i18n-page-title="chat.pageTitle"><head>
 <meta name="color-scheme" content="light dark">
-    <script src="/consent.js?v=3"></script>
+    <script src="/consent.js?v=4"></script>
     <script src="/ads.js?v=1" defer></script>
 <script>try{if(localStorage.getItem('glox_theme')!=='light')document.documentElement.dataset.theme='dark';}catch(e){}try{var _cudicScheme=document.querySelector('meta[name="color-scheme"]');if(_cudicScheme)_cudicScheme.setAttribute('content',document.documentElement.dataset.theme==='light'?'light':'dark');}catch(e){}</script>
   <meta charset="UTF-8">
@@ -514,10 +514,10 @@
   <div class="chat-layout page-panel">
     <aside class="chat-sidebar" id="chatSidebar">
       <div class="conv-head">
-        <span>Messages</span>
-        <button class="conv-new" id="newMsgBtn" title="New message" aria-label="New message"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+        <span data-i18n="chat.messages">Messages</span>
+        <button class="conv-new" id="newMsgBtn" title="New message" aria-label="New message" data-i18n-title="chat.newMessage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
       </div>
-      <div class="conv-search"><input type="text" id="convSearch" placeholder="Find a conversation" aria-label="Find a conversation" maxlength="40" autocomplete="off"></div>
+      <div class="conv-search"><input type="text" id="convSearch" placeholder="Find a conversation" aria-label="Find a conversation" maxlength="40" autocomplete="off" data-i18n-ph="chat.convSearchPh" data-i18n-aria="chat.convSearchPh"></div>
       <div class="conv-list" id="convList">
         <div class="conv-row" aria-hidden="true"><div class="conv-ava sk"></div><div class="conv-main"><div class="sk" style="height:14px;width:45%;border-radius:4px;margin-bottom:6px"></div><div class="sk" style="height:11px;width:80%;border-radius:4px"></div></div></div>
         <div class="conv-row" aria-hidden="true"><div class="conv-ava sk"></div><div class="conv-main"><div class="sk" style="height:14px;width:60%;border-radius:4px;margin-bottom:6px"></div><div class="sk" style="height:11px;width:70%;border-radius:4px"></div></div></div>
@@ -527,15 +527,15 @@
     </aside>
     <main class="chat-main" id="chatMain">
       <div id="searchView" hidden>
-        <div class="search-head"><span>New message</span><button id="searchClose" aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
-        <input type="text" id="peopleSearch" placeholder="Search name or #id" aria-label="Search people" maxlength="40" autocomplete="off">
+        <div class="search-head"><span data-i18n="chat.newMessage">New message</span><button id="searchClose" aria-label="Close search" data-i18n-aria="chat.closeSearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+        <input type="text" id="peopleSearch" placeholder="Search name or #id" aria-label="Search people" maxlength="40" autocomplete="off" data-i18n-ph="chat.peopleSearchPh" data-i18n-aria="chat.searchPeople">
         <div id="panelStatus" style="font-size:0.8rem;color:var(--danger)"></div>
         <div id="peopleResults"></div>
-        <div class="newmsg-label">Requests <span class="req-badge" id="reqBadge" hidden></span></div>
+        <div class="newmsg-label"><span data-i18n="chat.requests">Requests</span> <span class="req-badge" id="reqBadge" hidden></span></div>
         <div id="reqIncoming"></div>
         <div id="reqOutgoing"></div>
-        <div class="newmsg-label">Friends</div>
-        <div id="friendsList"><div class="dim" style="font-size:0.8rem;color:var(--text-tertiary)">Loading…</div></div>
+        <div class="newmsg-label" data-i18n="chat.friends">Friends</div>
+        <div id="friendsList"><div class="dim" style="font-size:0.8rem;color:var(--text-tertiary)" data-i18n="chat.loading">Loading…</div></div>
       </div>
       <div class="topbar" id="chatTopbar" hidden>
         <div class="topbar-id">
@@ -544,18 +544,18 @@
           <span class="topic" id="chatTopic"></span>
         </div>
         <div class="topbar-tools">
-          <a class="btn btn-secondary" id="nextLink" href="/next" title="Working models of the next 30 moves">Next</a>
-          <button class="btn btn-secondary" id="modOpener" hidden title="Members and moderation">Mod</button>
-          <button class="btn btn-secondary" id="pollBtn" hidden title="Create a poll in this DM">Poll</button>
-          <button class="btn btn-secondary" id="msgSearchBtn" title="Search this conversation">Search</button>
-          <button class="btn btn-secondary" id="extrasBtn" title="Status, private notes, reminders and pins">Extras</button>
+          <a class="btn btn-secondary" id="nextLink" href="/next" title="Working models of the next 30 moves" data-i18n-title="chat.nextTitle" data-i18n="chat.next">Next</a>
+          <button class="btn btn-secondary" id="modOpener" hidden title="Members and moderation" data-i18n-title="chat.modTitle" data-i18n="chat.mod">Mod</button>
+          <button class="btn btn-secondary" id="pollBtn" hidden title="Create a poll in this DM" data-i18n-title="chat.pollTitle" data-i18n="chat.poll">Poll</button>
+          <button class="btn btn-secondary" id="msgSearchBtn" title="Search this conversation" data-i18n-title="chat.searchTitle" data-i18n="chat.search">Search</button>
+          <button class="btn btn-secondary" id="extrasBtn" title="Status, private notes, reminders and pins" data-i18n-title="chat.extrasTitle" data-i18n="chat.extras">Extras</button>
         </div>
       </div>
       <div id="msgSearchPanel" hidden style="padding:12px 20px;border-bottom:1px solid var(--line)">
         <div style="display:flex;gap:8px;align-items:center">
-          <input type="text" id="msgSearchInput" placeholder="Search messages in this conversation" maxlength="60" autocomplete="off"
+          <input type="text" id="msgSearchInput" placeholder="Search messages in this conversation" maxlength="60" autocomplete="off" data-i18n-ph="chat.msgSearchPh"
             style="flex:1;padding:8px 12px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--panel);color:var(--text-primary);font-family:inherit;font-size:0.88rem">
-          <button class="btn btn-secondary" id="msgSearchClose" style="padding:6px 12px;font-size:0.78rem">Close</button>
+          <button class="btn btn-secondary" id="msgSearchClose" style="padding:6px 12px;font-size:0.78rem" data-i18n="chat.close">Close</button>
         </div>
         <div id="msgSearchResults" style="margin-top:10px;max-height:180px;overflow-y:auto"></div>
       </div>
@@ -567,52 +567,53 @@
       <div id="chatEmpty" class="empty-wrap">
         <div class="empty-card">
           <div class="empty-icon-circle"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-2.9-.4-4.1-1L3 20l1.1-5.4A8.5 8.5 0 1 1 21 11.5Z"/></svg></div>
-          <h2 id="emptyTitle">No conversations yet</h2>
-          <p id="emptyText">Message a friend or join a server to start a conversation.</p>
-          <button class="btn btn-primary" id="emptyFind">Find friends</button>
-          <p style="margin-top:12px"><a href="/servers" style="color:var(--signal);font-size:0.85rem">Browse servers <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:4px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+          <h2 id="emptyTitle" data-i18n="chat.emptyTitle">No conversations yet</h2>
+          <p id="emptyText" data-i18n="chat.emptyText">Message a friend or join a server to start a conversation.</p>
+          <button class="btn btn-primary" id="emptyFind" data-i18n="chat.findFriends">Find friends</button>
+          <p style="margin-top:12px"><a href="/servers" style="color:var(--signal);font-size:0.85rem" data-i18n="chat.browseServers">Browse servers <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:4px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
         </div>
       </div>
       <div id="typingIndicator" class="typing-indicator" style="display:none"></div>
       <p id="slowNote" hidden></p>
-      <button type="button" id="loadOlderBtn" class="load-older" hidden>Load older messages</button>
+      <button type="button" id="loadOlderBtn" class="load-older" hidden data-i18n="chat.loadOlder">Load older messages</button>
       <div class="ad-frame ad-leaderboard" data-ad-key="aa54ebd8c3acf5d1bbeb740803efce87" data-ad-format="iframe" data-ad-width="728" data-ad-height="90" style="flex-shrink:0;margin:6px auto 4px"><span class="ad-cap" aria-hidden="true">Advertisement</span></div>
       <form id="chatForm" class="chat-input-area" hidden>
-        <button type="button" id="emojiBtn" class="btn-emoji" title="Insert emoji" aria-label="Insert emoji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/></svg></button>
-        <input type="text" id="msgInput" placeholder="Type a message…" aria-label="Type a message" maxlength="2000" autocomplete="off">
-        <button type="submit" class="btn-send">Send</button>
+        <button type="button" id="emojiBtn" class="btn-emoji" title="Insert emoji" aria-label="Insert emoji" data-i18n-title="chat.emojiTitle" data-i18n-aria="chat.emojiTitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/></svg></button>
+        <input type="text" id="msgInput" placeholder="Type a message…" aria-label="Type a message" maxlength="2000" autocomplete="off" data-i18n-ph="chat.msgInputPh" data-i18n-aria="chat.msgInputAria">
+        <button type="submit" class="btn-send" data-i18n="chat.send">Send</button>
       </form>
       <div id="emojiPicker" class="emoji-picker" hidden></div>
       <div id="rulesOverlay" hidden>
         <div class="rules-card">
-          <h2>Server rules</h2>
+          <h2 data-i18n="chat.rulesTitle">Server rules</h2>
           <p id="rulesOverlayText"></p>
           <div class="rules-actions">
-            <button class="btn btn-secondary" id="rulesOverlayLater">Later</button>
-            <button class="btn btn-primary" id="rulesOverlayAccept">I agree — continue</button>
+            <button class="btn btn-secondary" id="rulesOverlayLater" data-i18n="chat.later">Later</button>
+            <button class="btn btn-primary" id="rulesOverlayAccept" data-i18n="chat.agree">I agree — continue</button>
           </div>
         </div>
       </div>
       <div id="reportOverlay" hidden>
         <div class="rules-card">
-          <h2 id="reportTitle">Report message</h2>
-          <p id="reportSub" style="font-size:0.82rem;color:var(--text-secondary)">Flagged content goes to a human for review.</p>
-          <div class="rep-target" role="radiogroup" aria-label="Report target">
-            <label><input type="radio" name="repTarget" value="message" checked> This message</label>
-            <label><input type="radio" name="repTarget" value="user"> <span id="reportUserLabel">Its sender</span></label>
+          <h2 id="reportTitle" data-i18n="chat.reportTitle">Report message</h2>
+          <p id="reportSub" style="font-size:0.82rem;color:var(--text-secondary)" data-i18n="chat.reportSub">Flagged content goes to a human for review.</p>
+          <div class="rep-target" role="radiogroup" aria-label="Report target" data-i18n-aria="chat.reportTargetAria">
+            <label><input type="radio" name="repTarget" value="message" checked>
+              <span data-i18n="chat.thisMessage">This message</span></label>
+            <label><input type="radio" name="repTarget" value="user"> <span id="reportUserLabel" data-i18n="chat.itsSender">Its sender</span></label>
           </div>
-          <div class="rep-field"><label>Reason</label><select id="reportReason">
-            <option value="inappropriate">Hateful or inappropriate</option>
-            <option value="spam">Spam or scam</option>
-            <option value="stolen">Impersonation or stolen content</option>
-            <option value="broken">Threats or personal info</option>
-            <option value="other">Something else</option>
+          <div class="rep-field"><label data-i18n="chat.reason">Reason</label><select id="reportReason">
+            <option value="inappropriate" data-i18n="chat.reasonInappropriate">Hateful or inappropriate</option>
+            <option value="spam" data-i18n="chat.reasonSpam">Spam or scam</option>
+            <option value="stolen" data-i18n="chat.reasonStolen">Impersonation or stolen content</option>
+            <option value="broken" data-i18n="chat.reasonBroken">Threats or personal info</option>
+            <option value="other" data-i18n="chat.reasonOther">Something else</option>
           </select></div>
-          <div class="rep-field"><label>Details (optional)</label><input type="text" id="reportDetails" maxlength="1000" placeholder="What did you see?" autocomplete="off"></div>
+          <div class="rep-field"><label data-i18n="chat.detailsLabel">Details (optional)</label><input type="text" id="reportDetails" maxlength="1000" placeholder="What did you see?" autocomplete="off" data-i18n-ph="chat.detailsPh"></div>
           <div class="status-msg" id="reportMsg"></div>
           <div class="rules-actions">
-            <button class="btn btn-secondary" id="reportCancel">Cancel</button>
-            <button class="btn btn-primary" id="reportSend">Send report</button>
+            <button class="btn btn-secondary" id="reportCancel" data-i18n="chat.cancel">Cancel</button>
+            <button class="btn btn-primary" id="reportSend" data-i18n="chat.sendReport">Send report</button>
           </div>
         </div>
       </div>
@@ -620,13 +621,13 @@
   </div>
   <script src="/config.js"></script>
   <script src="/auth.js"></script>
-  <script src="/i18n.js?v=2"></script>
-<script src="/sidebar.js?v=38"></script>
+  <script src="/i18n.js?v=4"></script>
+<script src="/sidebar.js?v=39"></script>
   <script src="/cudic-cosmetics.js?v=1"></script>
   <script src="/chat-motion.js?v=1" defer></script>
-  <script src="/client.js?v=19"></script>
-<script src="/chat-polls.js?v=1"></script>
-<script src="/chat-extras.js?v=1"></script>
-<script src="/chat-community.js?v=1"></script>
-<script src="/chat-planner.js?v=1"></script>
+  <script src="/client.js?v=20"></script>
+<script src="/chat-polls.js?v=2"></script>
+<script src="/chat-extras.js?v=2"></script>
+<script src="/chat-community.js?v=2"></script>
+<script src="/chat-planner.js?v=2"></script>
 <script src="/cudic-modals.js?v=3"></script></body></html>

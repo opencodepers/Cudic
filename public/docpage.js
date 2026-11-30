@@ -63,7 +63,15 @@
             if (group && group !== lastGroup) {
                 var gl = document.createElement('div');
                 gl.className = 'toc-group';
-                gl.textContent = group;
+                // A group heading is English in the markup; the page can point
+                // it at a dictionary key so the nav reads in the page language.
+                var gkey = s.getAttribute('data-group-i18n');
+                if (gkey) {
+                    gl.setAttribute('data-i18n', gkey);
+                    gl.textContent = (window.CudicI18n && CudicI18n.t) ? CudicI18n.t(gkey) : group;
+                } else {
+                    gl.textContent = group;
+                }
                 nav.appendChild(gl);
                 lastGroup = group;
             }
@@ -88,12 +96,7 @@
                 if (!h.id) h.id = s.id + '-' + (i + 1);
             });
         });
-        function show(id) {
-            var sec = document.getElementById(id);
-            if (!sec || sec.tagName !== 'SECTION') return false;
-            secs.forEach(function (s) { s.classList.toggle('on', s === sec); });
-            Array.prototype.forEach.call(nav.querySelectorAll('a'), function (a) { var on = a.dataset.sec === id; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
-            if (crumb) crumb.textContent = titles[id];
+        function paintSub(sec) {
             if (sub) {
                 sub.replaceChildren();
                 var count = 0;
@@ -113,6 +116,35 @@
                 var grid = document.querySelector('.docgrid');
                 if (grid) grid.classList.toggle('no-subtoc', !count);
             }
+        }
+        // A language switch rewrites the headings after this script ran, so the
+        // section nav, the breadcrumb and the sub-list have to read them again.
+        document.addEventListener('cudic:lang', function () {
+            secs.forEach(function (s, i) {
+                var h = s.querySelector('h2');
+                if (!h) return;
+                // The dictionary rewrites the whole section, h2 included, so
+                // the 01/02 badge has to be stamped back on the new heading.
+                titles[s.id] = h.textContent;
+                h.dataset.n = String(i + 1).padStart(2, '0');
+            });
+            Array.prototype.forEach.call(nav.querySelectorAll('a'), function (a) {
+                var label = a.lastElementChild;
+                if (label && titles[a.dataset.sec]) label.textContent = titles[a.dataset.sec];
+            });
+            var on = nav.querySelector('a.on');
+            if (!on) return;
+            if (crumb) crumb.textContent = titles[on.dataset.sec] || crumb.textContent;
+            var cur = document.getElementById(on.dataset.sec);
+            if (cur) paintSub(cur);
+        });
+        function show(id) {
+            var sec = document.getElementById(id);
+            if (!sec || sec.tagName !== 'SECTION') return false;
+            secs.forEach(function (s) { s.classList.toggle('on', s === sec); });
+            Array.prototype.forEach.call(nav.querySelectorAll('a'), function (a) { var on = a.dataset.sec === id; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+            if (crumb) crumb.textContent = titles[id];
+            paintSub(sec);
             // html has smooth scrolling; an instant reset keeps a section
             // switch from animating the whole page back to the top. The docs
             // sheet scrolls inside .docmain instead of the page.
@@ -153,6 +185,18 @@
         if (window.history.length > 1) window.history.back();
         else window.location.href = '/';
     });
+    // These pages carry no rail, so the rail's Language row is not here to
+    // open the picker. One row of their own keeps the language reachable.
+    if (back) {
+        var langBtn = document.createElement('button');
+        langBtn.type = 'button';
+        langBtn.id = 'docLangBtn';
+        langBtn.innerHTML = '<span data-i18n="common.language">Language</span>';
+        langBtn.addEventListener('click', function () {
+            if (window.CudicI18n && CudicI18n.picker) CudicI18n.picker();
+        });
+        back.parentNode.insertBefore(langBtn, back);
+    }
 
     // custom scrollbar
     if (window.matchMedia('(pointer:fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {

@@ -1,0 +1,22 @@
+{
+  "updlog.bodyPh": "何が変わったか、わかりやすい言葉で。",
+  "updlog.empty": "まだ何も投稿されていません。",
+  "updlog.failed": "失敗しました。",
+  "updlog.formH": "更新を投稿（モデレーターのみ）",
+  "updlog.h1": "更新履歴",
+  "updlog.kindChange": "変更",
+  "updlog.kindFeature": "機能",
+  "updlog.kindFix": "修正",
+  "updlog.kindImprovement": "改善",
+  "updlog.loadError": "ログを読み込めませんでした。",
+  "updlog.note": "自動更新: GitHub の webhook を追加します（Payload URL <code>https://glox-o7rr.onrender.com/api/webhooks/github</code>、content type は JSON、secret は環境変数 <code>GITHUB_WEBHOOK_SECRET</code>、イベントは push）。以後の push は自動で投稿されます。<em>GitHub から同期</em>を使えば、最新 100 コミットを必要なときに取り込めます。公開リポジトリではトークンなしで動きます。GitHub を連携する（または <code>GITHUB_PAT</code> を設定する）とレート制限が上がります。",
+  "updlog.pageTitle": "Cudic — 更新履歴",
+  "updlog.post": "投稿",
+  "updlog.posted": "投稿しました。",
+  "updlog.sub": "Cudic の新着情報 — 機能、修正、改善。自動で投稿され、モデレーターが公開のたびに項目を追加します。<a href='/updlog.xml' style='color:var(--signal);font-weight:600'>購読 (RSS)</a>",
+  "updlog.sync": "GitHub から同期",
+  "updlog.synced": "同期しました — 新着 {n} 件（{m} 件取得）。",
+  "updlog.syncing": "同期中…",
+  "updlog.team": "チーム",
+  "updlog.titlePh": "タイトル（短く）"
+}

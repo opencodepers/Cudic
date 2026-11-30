@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" data-i18n-ns="auth" data-i18n-page-title="auth.pageTitleSignup">
 <head>
 <meta name="color-scheme" content="light dark">
-    <script src="/consent.js?v=3"></script>
+    <script src="/consent.js?v=4"></script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -17,6 +17,8 @@
 nav{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:10;padding:12px 24px;display:flex;align-items:center;gap:12px}
 nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:14px}
 nav .sp{flex:1}
+nav .langbtn{background:none;border:0;color:var(--mute);font:500 13px var(--font);cursor:pointer;padding:4px 2px}
+nav .langbtn:hover{color:var(--ink)}
 .hero{padding:28px 0 10px;text-align:center}
 .hero h1{font-weight:500;font-size:clamp(36px,7vw,72px);line-height:.95;letter-spacing:-.035em;margin:0 0 8px}
 .hero p{margin:0;color:var(--mute);font-size:14px}
@@ -37,34 +39,35 @@ input:focus{border-color:var(--blue)}
 <link rel="stylesheet" href="/mobile.css?v=1">
 </head>
 <body>
-<nav aria-label="Top"><a href="/">Cudic</a><span class="sp"></span><a href="/login">Sign in</a></nav>
+<nav aria-label="Top" data-i18n-aria="auth.top"><a href="/">Cudic</a><span class="sp"></span><button type="button" class="langbtn" onclick="CudicI18n.picker()" aria-label="Language" data-i18n="account.language" data-i18n-aria="account.language">Language</button><a href="/login" id="navSignIn" data-i18n="auth.signIn">Sign in</a></nav>
 <div class="wrap" role="main">
-  <div class="hero"><h1>Create account</h1><p>One account — saves, studio, gallery, chat.</p></div>
+  <div class="hero"><h1 data-i18n="auth.createAccount">Create account</h1><p data-i18n="auth.signupSub">One account — saves, studio, gallery, chat.</p></div>
   <div class="card">
     <form onsubmit="doSignUp(event)">
-      <label for="sname">Display name</label>
-      <input id="sname" type="text" placeholder="What people call you" autocomplete="name" required>
-      <label for="semail">Email</label>
-      <input id="semail" type="email" placeholder="you@example.com" autocomplete="email" required>
-      <label for="spw">Password</label>
-      <input id="spw" type="password" placeholder="At least 8 characters" autocomplete="new-password" required>
+      <label for="sname" data-i18n="auth.displayName">Display name</label>
+      <input id="sname" type="text" placeholder="What people call you" autocomplete="name" data-i18n-ph="auth.namePh" required>
+      <label for="semail" data-i18n="auth.email">Email</label>
+      <input id="semail" type="email" placeholder="you@example.com" autocomplete="email" data-i18n-ph="auth.emailPh" required>
+      <label for="spw" data-i18n="auth.password">Password</label>
+      <input id="spw" type="password" placeholder="At least 8 characters" autocomplete="new-password" data-i18n-ph="auth.passwordPh" required>
       <fieldset style="border:0;padding:0;margin:4px 0 12px">
-        <legend style="font-size:13px;color:#a6a6a6;padding:0;margin-bottom:6px">How old are you?</legend>
-        <label style="display:flex;gap:8px;align-items:center;font-size:13px;margin-bottom:6px;cursor:pointer;color:#a6a6a6"><input type="radio" name="sage" value="13plus" required style="width:16px;height:16px;margin:0"> I am 13 or older.</label>
-        <label style="display:flex;gap:8px;align-items:center;font-size:13px;cursor:pointer;color:#a6a6a6"><input type="radio" name="sage" value="minor" required style="width:16px;height:16px;margin:0"> I am under 13, and a parent or guardian says I can use Cudic.</label>
-        <p style="font-size:12px;line-height:1.5;color:#8a8a8a;margin:8px 0 0">Under-13 accounts are welcome: a grown-up agrees to the terms on your behalf, and can ask us to delete the account at any time.</p>
+        <legend style="font-size:13px;color:#a6a6a6;padding:0;margin-bottom:6px" data-i18n="auth.ageQuestion">How old are you?</legend>
+        <label style="display:flex;gap:8px;align-items:center;font-size:13px;margin-bottom:6px;cursor:pointer;color:#a6a6a6"><input type="radio" name="sage" value="13plus" required style="width:16px;height:16px;margin:0"><span data-i18n="auth.age13">I am 13 or older.</span></label>
+        <label style="display:flex;gap:8px;align-items:center;font-size:13px;cursor:pointer;color:#a6a6a6"><input type="radio" name="sage" value="minor" required style="width:16px;height:16px;margin:0"><span data-i18n="auth.ageMinor">I am under 13, and a parent or guardian says I can use Cudic.</span></label>
+        <p style="font-size:12px;line-height:1.5;color:#8a8a8a;margin:8px 0 0" data-i18n="auth.ageNote">Under-13 accounts are welcome: a grown-up agrees to the terms on your behalf, and can ask us to delete the account at any time.</p>
       </fieldset>
-      <button type="submit" class="btn">Create account <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <button type="submit" class="btn"><span data-i18n="auth.createAccount">Create account</span> <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       <div id="smsg" class="info"></div>
     </form>
   </div>
 </div>
-<div class="toast" id="t">Account created.</div>
+<div class="toast" id="t" data-i18n="auth.accountCreated">Account created.</div>
 <script src="/auth.js"></script>
 <script>
-async function doSignUp(e){e.preventDefault();var msg=document.getElementById('smsg');msg.textContent='';var picked=document.querySelector('input[name="sage"]:checked');if(!picked){msg.textContent='Pick the age line that applies so the account is set up right.';return;}try{await signUpWithEmail(document.getElementById('semail').value.trim(),document.getElementById('spw').value,document.getElementById('sname').value.trim(),{age_group:picked.value});var t=document.getElementById('t');t.classList.add('on');t.textContent='Account created — check email.';setTimeout(function(){t.classList.remove('on');window.location.href='/chat';},1800);}catch(err){document.getElementById('smsg').textContent=(err&&err.message)?err.message:'Could not create account.';}}
+function tt(k,vars){try{return window.CudicI18n?CudicI18n.t(k,vars):k;}catch(e){return k;}}
+async function doSignUp(e){e.preventDefault();var msg=document.getElementById('smsg');msg.textContent='';var picked=document.querySelector('input[name="sage"]:checked');if(!picked){msg.textContent=tt('auth.pickAge');return;}try{await signUpWithEmail(document.getElementById('semail').value.trim(),document.getElementById('spw').value,document.getElementById('sname').value.trim(),{age_group:picked.value});var t=document.getElementById('t');t.classList.add('on');t.textContent=tt('auth.accountCreatedToast');setTimeout(function(){t.classList.remove('on');window.location.href='/chat';},1800);}catch(err){document.getElementById('smsg').textContent=(err&&err.message)?err.message:tt('auth.createFailed');}}
 </script>
 <script src="/auth-nav.js?v=2"></script>
-<script src="/i18n.js?v=2"></script>
+<script src="/i18n.js?v=4"></script>
 </body>
 </html>

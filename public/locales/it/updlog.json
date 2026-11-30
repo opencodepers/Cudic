@@ -1,0 +1,22 @@
+{
+  "updlog.bodyPh": "Cosa è cambiato, in parole semplici.",
+  "updlog.empty": "Non c’è ancora nulla.",
+  "updlog.failed": "Non riuscito.",
+  "updlog.formH": "Pubblica un aggiornamento (solo moderatori)",
+  "updlog.h1": "Registro aggiornamenti",
+  "updlog.kindChange": "Modifica",
+  "updlog.kindFeature": "Funzione",
+  "updlog.kindFix": "Correzione",
+  "updlog.kindImprovement": "Miglioramento",
+  "updlog.loadError": "Impossibile caricare il registro.",
+  "updlog.note": "Aggiornamento automatico: aggiungi un webhook di GitHub (Payload URL <code>https://glox-o7rr.onrender.com/api/webhooks/github</code>, content type JSON, secret = variabile d’ambiente <code>GITHUB_WEBHOOK_SECRET</code>, evento: push) e ogni push successivo si pubblica da solo. Oppure usa <em>Sincronizza da GitHub</em> per prendere gli ultimi 100 commit quando vuoi. Funziona senza token sul repo pubblico; collegare GitHub (o impostare <code>GITHUB_PAT</code>) alza il limite di richieste.",
+  "updlog.pageTitle": "Cudic — Registro aggiornamenti",
+  "updlog.post": "Pubblica",
+  "updlog.posted": "Pubblicato.",
+  "updlog.sub": "Le novità di Cudic: funzioni, correzioni e miglioramenti. Si pubblica da solo; i moderatori aggiungono voci man mano che escono. <a href='/updlog.xml' style='color:var(--signal);font-weight:600'>Iscriviti (RSS)</a>",
+  "updlog.sync": "Sincronizza da GitHub",
+  "updlog.synced": "Sincronizzato — {n} nuove voci ({m} recuperate).",
+  "updlog.syncing": "Sincronizzazione…",
+  "updlog.team": "team",
+  "updlog.titlePh": "Titolo (breve)"
+}

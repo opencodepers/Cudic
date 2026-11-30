@@ -50,5 +50,17 @@
   "gallery.sortTrending": "Trending",
   "gallery.sortMostPlayed": "Most played",
   "gallery.sortOldest": "Oldest",
-  "gallery.sortAZ": "A–Z"
+  "gallery.sortAZ": "A–Z",
+  "doc.onThisPage": "On this page",
+  "doc.back": "Back",
+  "consent.title": "Your cookie choice",
+  "consent.body": "Cookies keep you signed in and remember your settings. Analytics and ads run only if you accept.",
+  "consent.bodyAds": "Cookies keep you signed in and remember your settings. Ads run only if you accept.",
+  "consent.privacy": "Privacy policy",
+  "consent.accept": "Accept all",
+  "consent.reject": "Reject all",
+  "consent.close": "Close",
+  "consent.statusOn": "Advertising is currently on.",
+  "consent.statusOff": "Advertising is currently off.",
+  "ad.label": "Advertisement"
 }

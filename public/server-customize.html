@@ -1,108 +1,112 @@
 <!DOCTYPE html>
-<html lang="en"><head>
+<html lang="en" data-i18n-ns="customize,servercustomize,serverkit" data-i18n-page-title="servercustomize.pageTitle"><head>
 <meta name="color-scheme" content="light dark">
 <script>try{if(localStorage.getItem('glox_theme')!=='light')document.documentElement.dataset.theme='dark';}catch(e){}try{var _cudicScheme=document.querySelector('meta[name="color-scheme"]');if(_cudicScheme)_cudicScheme.setAttribute('content',document.documentElement.dataset.theme==='light'?'light':'dark');}catch(e){}</script>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Server customisation — Cudic</title>
 <link rel="icon" type="image/svg+xml" href="/cudic_sfsvg.svg">
 <link rel="stylesheet" href="/sidebar.css?v=28">
-<link rel="stylesheet" href="/customize.css?v=2">
+<link rel="stylesheet" href="/customize.css?v=4">
 <script src="/config.js"></script><script src="/auth.js"></script>
 <link rel="stylesheet" href="/mobile.css?v=1">
 </head><body data-page="servers">
-<h1 style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0">Server settings</h1>
+<h1 style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0" data-i18n="servercustomize.heading">Server settings</h1>
 <div class="game-layout page-panel" style="flex:1;width:0;overflow-y:auto"><div class="cz-wrap">
-  <div id="scGate" class="cz-card" hidden><h2>Owner or mod only</h2><p class="sub" id="scGateText">Sign in and open this page from your server.</p><a class="cz-btn" href="/servers">Your servers</a></div>
+  <div id="scGate" class="cz-card" hidden><h2 data-i18n="servercustomize.gateTitle">Owner or mod only</h2><p class="sub" id="scGateText" data-i18n="servercustomize.gateText">Sign in and open this page from your server.</p><a class="cz-btn" href="/servers" data-i18n="servercustomize.gateBtn">Your servers</a></div>
   <div id="scBody" hidden>
     <div class="czx">
       <aside class="czx-nav">
-        <div class="czx-title">Server Settings</div>
-        <button type="button" class="czx-item" data-pane="profile">Server Profile</button>
-        <button type="button" class="czx-item" data-pane="channels">Channels</button>
-        <button type="button" class="czx-item" data-pane="kit">Server Kit</button>
-        <button type="button" class="czx-item" data-pane="members">Members</button>
-        <button type="button" class="czx-item" data-pane="welcome">Welcome</button>
-        <button type="button" class="czx-item" data-pane="commands">Commands</button>
-        <div class="czx-navfoot"><a id="backServer" href="/servers">Back to server</a></div>
+        <div class="czx-title" data-i18n="servercustomize.navTitle">Server Settings</div>
+        <button type="button" class="czx-item" data-pane="profile" data-i18n="servercustomize.nav.profile">Server Profile</button>
+        <button type="button" class="czx-item" data-pane="channels" data-i18n="servercustomize.nav.channels">Channels</button>
+        <button type="button" class="czx-item" data-pane="kit" data-i18n="servercustomize.nav.kit">Server Kit</button>
+        <button type="button" class="czx-item" data-pane="members" data-i18n="servercustomize.nav.members">Members</button>
+        <button type="button" class="czx-item" data-pane="welcome" data-i18n="servercustomize.nav.welcome">Welcome</button>
+        <button type="button" class="czx-item" data-pane="commands" data-i18n="servercustomize.nav.commands">Commands</button>
+        <div class="czx-navfoot"><a id="backServer" href="/servers" data-i18n="servercustomize.nav.back">Back to server</a></div>
       </aside>
       <div class="czx-main">
         <div class="czx-panes">
 
           <section class="cz-card czx-pane" data-pane="profile">
-            <h2>Server Profile</h2>
-            <p class="sub">Accent, chat background and header banner for this server. Owner only.</p>
+            <h2 data-i18n="servercustomize.profile.title">Server Profile</h2>
+            <p class="sub" data-i18n="servercustomize.profile.sub">Accent, chat background and header banner for this server. Owner only.</p>
             <div class="czx-cols">
               <div>
-                <div class="cz-row"><label for="srvAccent">Accent colour</label><input id="srvAccent" type="color" value="#FF8C1A"></div>
-                <div class="cz-row"><label for="srvBanner">Chat background</label><input id="srvBanner" type="text" placeholder="https://…"></div>
-                <div class="cz-row"><label for="srvHeaderBanner">Header banner</label><input id="srvHeaderBanner" type="text" placeholder="https://… (optional)"></div>
-                <div class="cz-row" style="display:flex;align-items:center;gap:8px"><label for="srvBannerPos" style="flex:none;width:120px">Banner focus</label><input id="srvBannerPos" type="range" min="0" max="100" step="5" value="50" style="flex:1;padding:0"><span id="srvBannerPosVal" style="width:38px;text-align:right;font:500 .75rem/1 var(--font-mono,monospace);color:var(--text-tertiary)">50%</span></div>
-                <div class="cz-line"><button type="button" id="srvClearBanner">Remove header banner</button><button type="button" id="srvClearBackground">Remove chat background</button></div>
-                <div class="cz-line"><button class="primary" type="button" id="saveAppearance">Save appearance</button></div>
+                <div class="cz-row"><label for="srvAccent" data-i18n="servercustomize.profile.accent">Accent colour</label><input id="srvAccent" type="color" value="#FF8C1A"></div>
+                <div class="cz-row"><label for="srvBanner" data-i18n="servercustomize.profile.chatBg">Chat background</label><input id="srvBanner" type="text" placeholder="https://…" data-i18n-ph="servercustomize.profile.bgPh"></div>
+                <div class="cz-row"><label for="srvHeaderBanner" data-i18n="servercustomize.profile.headerBanner">Header banner</label><input id="srvHeaderBanner" type="text" placeholder="https://… (optional)" data-i18n-ph="servercustomize.profile.bannerPh"></div>
+                <div class="cz-row" style="display:flex;align-items:center;gap:8px"><label for="srvBannerPos" style="flex:none;width:120px" data-i18n="servercustomize.profile.bannerFocus">Banner focus</label><input id="srvBannerPos" type="range" min="0" max="100" step="5" value="50" style="flex:1;padding:0"><span id="srvBannerPosVal" style="width:38px;text-align:right;font:500 .75rem/1 var(--font-mono,monospace);color:var(--text-tertiary)">50%</span></div>
+                <div class="cz-line"><button type="button" id="srvClearBanner" data-i18n="servercustomize.profile.removeHeader">Remove header banner</button><button type="button" id="srvClearBackground" data-i18n="servercustomize.profile.removeBg">Remove chat background</button></div>
+                <div class="cz-line"><button class="primary" type="button" id="saveAppearance" data-i18n="servercustomize.profile.save">Save appearance</button></div>
                 <div id="appearanceMsg" class="cz-msg"></div>
               </div>
               <aside class="czx-preview-card">
-                <div id="srvHeaderPreview" style="height:42px;border:1px solid var(--line);border-bottom:0;border-radius:var(--radius-sm) var(--radius-sm) 0 0;display:flex;align-items:center;gap:5px;padding:0 10px;font:600 0.78rem/1 var(--font-head);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55);overflow:hidden;background-size:cover;background-position:center"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span>Server name</span></div>
+                <div id="srvHeaderPreview" style="height:42px;border:1px solid var(--line);border-bottom:0;border-radius:var(--radius-sm) var(--radius-sm) 0 0;display:flex;align-items:center;gap:5px;padding:0 10px;font:600 0.78rem/1 var(--font-head);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55);overflow:hidden;background-size:cover;background-position:center"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span data-i18n="servercustomize.profile.serverName">Server name</span></div>
                 <div id="srvPreview" class="cz-preview"></div>
-                <p class="sub" style="margin:0">Live preview</p>
+                <p class="sub" style="margin:0" data-i18n="servercustomize.profile.preview">Live preview</p>
               </aside>
             </div>
           </section>
 
           <section class="cz-card czx-pane" data-pane="channels">
-            <h2>Channels</h2>
-            <p class="sub">Two folder levels. Channels stay usable when unfiled.</p>
-            <div class="cz-line"><input id="folderName" type="text" maxlength="40" placeholder="Folder name"><select id="folderParent"><option value="">Top level</option></select><button type="button" id="addFolder">Add</button></div>
+            <h2 data-i18n="servercustomize.channels.title">Channels</h2>
+            <p class="sub" data-i18n="servercustomize.channels.sub">Two folder levels. Channels stay usable when unfiled.</p>
+            <div class="cz-line"><input id="folderName" type="text" maxlength="40" placeholder="Folder name" data-i18n-ph="servercustomize.channels.folderPh"><select id="folderParent"><option value="" data-i18n="servercustomize.channels.topLevel">Top level</option></select><button type="button" id="addFolder" data-i18n="servercustomize.channels.add">Add</button></div>
             <div class="cz-list" id="folderList"></div>
-            <div class="cz-line" style="margin-top:10px"><select id="assignChannel"><option value="">Choose a channel…</option></select><select id="assignFolder"><option value="">No folder</option></select><button type="button" id="assign">File</button></div>
+            <div class="cz-line" style="margin-top:10px"><select id="assignChannel"><option value="" data-i18n="servercustomize.channels.choose">Choose a channel…</option></select><select id="assignFolder"><option value="" data-i18n="servercustomize.channels.noFolder">No folder</option></select><button type="button" id="assign" data-i18n="servercustomize.channels.file">File</button></div>
             <div id="folderMsg" class="cz-msg"></div>
           </section>
 
           <section class="cz-card czx-pane" data-pane="members">
-            <h2>Members</h2>
-            <p class="sub">Custom badges you can grant to this server's members.</p>
-            <div class="cz-line"><input id="badgeName" type="text" maxlength="32" placeholder="Badge name"><input id="badgeIcon" type="text" maxlength="8" placeholder="★" style="max-width:60px"><input id="badgeColour" type="color" value="#FF8C1A"><button type="button" id="addBadge">Add</button></div>
+            <h2 data-i18n="servercustomize.members.title">Members</h2>
+            <p class="sub" data-i18n="servercustomize.members.sub">Custom badges you can grant to this server's members.</p>
+            <div class="cz-line"><input id="badgeName" type="text" maxlength="32" placeholder="Badge name" data-i18n-ph="servercustomize.members.badgeNamePh"><input id="badgeIcon" type="text" maxlength="8" placeholder="★" style="max-width:60px"><input id="badgeColour" type="color" value="#FF8C1A"><button type="button" id="addBadge" data-i18n="servercustomize.members.add">Add</button></div>
             <div class="cz-list" id="badgeList"></div>
-            <div class="cz-line" style="margin-top:10px"><select id="grantBadge"><option value="">Badge…</option></select><select id="grantMember"><option value="">Member…</option></select><button type="button" id="grant">Grant</button></div>
+            <div class="cz-line" style="margin-top:10px"><select id="grantBadge"><option value="" data-i18n="servercustomize.members.badgePicker">Badge…</option></select><select id="grantMember"><option value="" data-i18n="servercustomize.members.memberPicker">Member…</option></select><button type="button" id="grant" data-i18n="servercustomize.members.grant">Grant</button></div>
             <div id="badgeMsg" class="cz-msg"></div>
           </section>
 
           <section class="cz-card czx-pane" data-pane="welcome">
-            <h2>Welcome</h2>
-            <p class="sub">Up to three steps after the rules gate. One per line: Title | Body.</p>
-            <textarea id="welcomeSteps" rows="6" style="width:100%" placeholder="Say hello | Tell us what you build.&#10;Pick a role | Builder, player or tester."></textarea>
-            <div class="cz-row"><label for="welcomeOn">Enabled</label><input id="welcomeOn" type="checkbox"></div>
-            <div class="cz-line"><button class="primary" type="button" id="saveWelcome">Save welcome flow</button></div>
+            <h2 data-i18n="servercustomize.welcome.title">Welcome</h2>
+            <p class="sub" data-i18n="servercustomize.welcome.sub">Up to three steps after the rules gate. One per line: Title | Body.</p>
+            <textarea id="welcomeSteps" rows="6" style="width:100%" placeholder="Say hello | Tell us what you build.&#10;Pick a role | Builder, player or tester." data-i18n-ph="servercustomize.welcome.stepsPh"></textarea>
+            <div class="cz-row"><label for="welcomeOn" data-i18n="servercustomize.welcome.enabled">Enabled</label><input id="welcomeOn" type="checkbox"></div>
+            <div class="cz-line"><button class="primary" type="button" id="saveWelcome" data-i18n="servercustomize.welcome.save">Save welcome flow</button></div>
             <div id="welcomeMsg" class="cz-msg"></div>
           </section>
 
           <section class="cz-card czx-pane" data-pane="kit">
-            <h2>Server Kit</h2>
-            <p class="sub">Channel icons, order, tags and welcome lines, category icons, server tags, a game card, named theme presets and the invite page. Owner only.</p>
-            <div id="kitPane"><p class="sub">Loading…</p></div>
+            <h2 data-i18n="servercustomize.kit.title">Server Kit</h2>
+            <p class="sub" data-i18n="servercustomize.kit.sub">Channel icons, order, tags and welcome lines, category icons, server tags, a game card, named theme presets and the invite page. Owner only.</p>
+            <div id="kitPane"><p class="sub" data-i18n="servercustomize.kit.loading">Loading…</p></div>
           </section>
 
           <section class="cz-card czx-pane" data-pane="commands">
-            <h2>Commands</h2>
-            <p class="sub">Declarative responses, never arbitrary JavaScript.</p>
-            <div class="cz-line"><input id="cmdTrigger" type="text" maxlength="25" placeholder="/rules"><input id="cmdResponse" type="text" maxlength="500" placeholder="Response"><input id="cmdCooldown" type="number" min="0" max="3600" value="30" style="max-width:80px" title="Cooldown seconds"><button type="button" id="addCmd">Add</button></div>
+            <h2 data-i18n="servercustomize.cmd.title">Commands</h2>
+            <p class="sub" data-i18n="servercustomize.cmd.sub">Declarative responses, never arbitrary JavaScript.</p>
+            <div class="cz-line"><input id="cmdTrigger" type="text" maxlength="25" placeholder="/rules" data-i18n-ph="servercustomize.cmd.triggerPh"><input id="cmdResponse" type="text" maxlength="500" placeholder="Response" data-i18n-ph="servercustomize.cmd.responsePh"><input id="cmdCooldown" type="number" min="0" max="3600" value="30" style="max-width:80px" title="Cooldown seconds" data-i18n-title="servercustomize.cmd.cooldownTitle"><button type="button" id="addCmd" data-i18n="servercustomize.cmd.add">Add</button></div>
             <div class="cz-list" id="cmdList"></div>
             <div id="cmdMsg" class="cz-msg"></div>
           </section>
 
         </div>
         <div class="czx-footer">
-          <span>Careful — you have unsaved changes!</span>
-          <button type="button" data-czx-reset>Reset</button>
-          <button type="button" class="primary" data-czx-save>Save Changes</button>
+          <span data-i18n="servercustomize.common.unsaved">Careful — you have unsaved changes!</span>
+          <button type="button" data-czx-reset data-i18n="servercustomize.common.reset">Reset</button>
+          <button type="button" class="primary" data-czx-save data-i18n="servercustomize.common.saveChanges">Save Changes</button>
         </div>
       </div>
     </div>
   </div>
 </div></div>
-<script src="/i18n.js?v=2"></script>
-<script src="/sidebar.js?v=38"></script>
+<script src="/i18n.js?v=4"></script>
+<script>
+/* Server settings strings use the servercustomize namespace. */
+window.tsc = function (k, v) { try { return (window.CudicI18n && CudicI18n.t) ? CudicI18n.t('servercustomize.' + k, v || {}) : k; } catch (e) { return k; } };
+</script>
+<script src="/sidebar.js?v=39"></script>
 <script src="/settings-shell.js?v=1"></script>
-<script src="/server-customize.js?v=2"></script>
-<script src="/server-kit.js?v=1"></script>
+<script src="/server-customize.js?v=3"></script>
+<script src="/server-kit.js?v=2"></script>
 </body></html>

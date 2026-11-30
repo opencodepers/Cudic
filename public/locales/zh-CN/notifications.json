@@ -1,0 +1,13 @@
+{
+  "notif.pageTitle": "通知 — Cudic",
+  "notif.title": "通知",
+  "notif.push": "启用推送",
+  "notif.markAll": "全部标为已读",
+  "notif.empty": "还没有通知。",
+  "notif.loadError": "无法加载。",
+  "notif.open": "打开",
+  "notif.pushUnavailable": "推送不可用",
+  "notif.pushBlocked": "推送已被阻止",
+  "notif.pushOn": "推送已开启",
+  "notif.pushFailed": "推送失败"
+}

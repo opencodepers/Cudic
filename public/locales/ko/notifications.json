@@ -1,0 +1,13 @@
+{
+  "notif.pageTitle": "알림 — Cudic",
+  "notif.title": "알림",
+  "notif.push": "푸시 켜기",
+  "notif.markAll": "모두 읽음으로 표시",
+  "notif.empty": "아직 알림이 없습니다.",
+  "notif.loadError": "불러오지 못했습니다.",
+  "notif.open": "열기",
+  "notif.pushUnavailable": "푸시를 사용할 수 없음",
+  "notif.pushBlocked": "푸시가 차단됨",
+  "notif.pushOn": "푸시 켜짐",
+  "notif.pushFailed": "푸시 설정 실패"
+}

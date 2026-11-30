@@ -1,0 +1,22 @@
+{
+  "polls.title": "Umfragen",
+  "polls.anonymous": "anonym",
+  "polls.voteOne": "{n} Stimme",
+  "polls.voteMany": "{n} Stimmen",
+  "polls.youVoted": "Du hast gewählt",
+  "polls.closePoll": "Umfrage schließen",
+  "polls.closed": "Geschlossen",
+  "polls.dialogTitle": "Umfrage in diesem DM",
+  "polls.close": "Schließen",
+  "polls.questionPh": "Frage",
+  "polls.questionAria": "Umfragefrage",
+  "polls.optionN": "Option {n}",
+  "polls.addOption": "Option hinzufügen",
+  "polls.maxOptions": "Maximal 10 Optionen",
+  "polls.anonVotes": "Anonyme Stimmen",
+  "polls.cancel": "Abbrechen",
+  "polls.create": "Umfrage erstellen",
+  "polls.needTwo": "Füge mindestens zwei Optionen hinzu.",
+  "polls.posted": "Umfrage gepostet.",
+  "polls.requestFailed": "Anfrage fehlgeschlagen."
+}

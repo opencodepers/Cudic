@@ -4970,6 +4970,33 @@ function slugify(s) {
   if (url.pathname !== '/' && url.pathname.endsWith('/')) filePath = path.join(filePath, 'index.html');
   const ext = path.extname(filePath);
 
+  // Byte ranges for anything that asks. Chrome reads the tail of an MP4 first
+  // to find its moov index; answering that with a 200 and the whole file made
+  // the parents-page video fail as unsupported. Vercel already does this.
+  if (req.headers.range) {
+    fs.stat(filePath, (serr, st) => {
+      if (serr || !st.isFile()) { res.writeHead(404, { 'Content-Type': 'text/plain' }); res.end('Not found'); return; }
+      const m = /^bytes=(\d*)-(\d*)$/.exec(String(req.headers.range).trim());
+      if (!m) { res.writeHead(416, { 'Content-Range': 'bytes */' + st.size }); res.end(); return; }
+      let start = m[1] === '' ? null : Number(m[1]);
+      let end = m[2] === '' ? null : Number(m[2]);
+      if (start === null) { start = Math.max(0, st.size - (end || 0)); end = st.size - 1; }
+      else { end = end === null ? st.size - 1 : Math.min(end, st.size - 1); }
+      if (start > end || start >= st.size) { res.writeHead(416, { 'Content-Range': 'bytes */' + st.size }); res.end(); return; }
+      const rh = {
+        'Content-Type': MIME[ext] || 'application/octet-stream',
+        'Content-Length': end - start + 1,
+        'Content-Range': 'bytes ' + start + '-' + end + '/' + st.size,
+        'Accept-Ranges': 'bytes',
+        'Cache-Control': ext === '.html' ? 'no-store' : 'public, max-age=86400',
+      };
+      res.writeHead(206, rh);
+      if (req.method === 'HEAD') { res.end(); return; }
+      fs.createReadStream(filePath, { start, end }).pipe(res);
+    });
+    return;
+  }
+
   fs.readFile(filePath, (err, data) => {
     if (err) {
       // Missing pages get the 404 screen; missing assets/APIs keep their plain/JSON reply.
@@ -4987,7 +5014,7 @@ function slugify(s) {
       res.end(isApi ? JSON.stringify({ error: 'Not found.' }) : 'Not found');
       return;
     }
-    const headers = { 'Content-Type': MIME[ext] || 'application/octet-stream' };
+    const headers = { 'Content-Type': MIME[ext] || 'application/octet-stream', 'Accept-Ranges': 'bytes', 'Content-Length': data.length };
     if (ext === '.html') headers['Cache-Control'] = 'no-store';
     // ── Share cards on the normal play link ──────────────────────
     // /g/:id serves scraper-friendly HTML, but the URL people copy from

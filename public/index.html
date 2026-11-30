@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <script src="/config.js"></script>
-    <script src="/consent.js?v=3"></script>
+    <script src="/consent.js?v=4"></script>
 
 <script>try{if(localStorage.getItem('glox_theme')!=='light')document.documentElement.dataset.theme='dark';}catch(e){}</script>
     <meta charset="UTF-8">
@@ -27,7 +27,7 @@
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
     <link rel="stylesheet" href="/cudic-assets/cursors/css/fluid-cream.css">
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Geist+Pixel&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/docpage.css?v=7">
+    <link rel="stylesheet" href="/docpage.css?v=8">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -603,13 +603,13 @@
             <div class="cc-head">
                 <svg class="cc-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"/><path d="M8.5 8.5v.01M16 15.5v.01M12 12v.01M11 17v.01M7 14v.01"/></svg>
                 <div>
-                    <h2 id="cookieConsentTitle">Your cookie choice</h2>
-                    <p id="cookieConsentBody">Cookies keep you signed in and remember your settings. Ads run only if you accept. <a href="/privacy">Privacy policy</a></p>
+                    <h2 id="cookieConsentTitle" data-i18n="consent.title">Your cookie choice</h2>
+                    <p id="cookieConsentBody"><span data-i18n="consent.bodyAds">Cookies keep you signed in and remember your settings. Ads run only if you accept.</span> <a href="/privacy" data-i18n="consent.privacy">Privacy policy</a></p>
                 </div>
             </div>
             <div class="cc-actions">
-                <button type="button" id="cookieReject" aria-pressed="false">Reject all</button>
-                <button type="button" id="cookieAccept" class="cc-primary" aria-pressed="false">Accept all</button>
+                <button type="button" id="cookieReject" aria-pressed="false" data-i18n="consent.reject">Reject all</button>
+                <button type="button" id="cookieAccept" class="cc-primary" aria-pressed="false" data-i18n="consent.accept">Accept all</button>
             </div>
         </div>
     </div>
@@ -671,8 +671,8 @@
         })();
     </script>
     <script src="/cudic-cursor.js"></script>
-    <script src="/i18n.js?v=2"></script>
-<script src="/sidebar.js?v=38"></script>
+    <script src="/i18n.js?v=4"></script>
+<script src="/sidebar.js?v=39"></script>
     <script src="/theme-toggle.js?v=3"></script>
     <script>
     (function(){

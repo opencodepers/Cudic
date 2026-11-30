@@ -1,0 +1,22 @@
+{
+  "polls.title": "Sondaggi",
+  "polls.anonymous": "anonimo",
+  "polls.voteOne": "{n} voto",
+  "polls.voteMany": "{n} voti",
+  "polls.youVoted": "Hai votato",
+  "polls.closePoll": "Chiudi sondaggio",
+  "polls.closed": "Chiuso",
+  "polls.dialogTitle": "Sondaggio in questo DM",
+  "polls.close": "Chiudi",
+  "polls.questionPh": "Domanda",
+  "polls.questionAria": "Domanda del sondaggio",
+  "polls.optionN": "Opzione {n}",
+  "polls.addOption": "Aggiungi opzione",
+  "polls.maxOptions": "Massimo 10 opzioni",
+  "polls.anonVotes": "Voti anonimi",
+  "polls.cancel": "Annulla",
+  "polls.create": "Crea sondaggio",
+  "polls.needTwo": "Aggiungi almeno due opzioni.",
+  "polls.posted": "Sondaggio pubblicato.",
+  "polls.requestFailed": "Richiesta non riuscita."
+}

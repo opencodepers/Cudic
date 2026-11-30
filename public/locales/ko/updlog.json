@@ -1,0 +1,22 @@
+{
+  "updlog.bodyPh": "무엇이 바뀌었는지, 쉬운 말로.",
+  "updlog.empty": "아직 게시된 것이 없습니다.",
+  "updlog.failed": "실패했습니다.",
+  "updlog.formH": "업데이트 게시(모더레이터 전용)",
+  "updlog.h1": "업데이트 로그",
+  "updlog.kindChange": "변경",
+  "updlog.kindFeature": "기능",
+  "updlog.kindFix": "수정",
+  "updlog.kindImprovement": "개선",
+  "updlog.loadError": "로그를 불러오지 못했습니다.",
+  "updlog.note": "자동 업데이트: GitHub 웹훅을 추가하면(Payload URL <code>https://glox-o7rr.onrender.com/api/webhooks/github</code>, content type JSON, secret = 환경 변수 <code>GITHUB_WEBHOOK_SECRET</code>, 이벤트: push) 이후의 모든 push가 스스로 게시됩니다. 또는 <em>GitHub에서 동기화</em>로 최근 100개 커밋을 필요할 때 가져올 수 있습니다. 공개 저장소에서는 토큰 없이 동작합니다. GitHub를 연결하거나 <code>GITHUB_PAT</code>를 설정하면 속도 제한이 올라갑니다.",
+  "updlog.pageTitle": "Cudic — 업데이트 로그",
+  "updlog.post": "게시",
+  "updlog.posted": "게시했습니다.",
+  "updlog.sub": "Cudic의 새로운 것들 — 기능, 수정, 개선. 스스로 게시되며, 모더레이터가 출시되는 대로 항목을 추가합니다. <a href='/updlog.xml' style='color:var(--signal);font-weight:600'>구독 (RSS)</a>",
+  "updlog.sync": "GitHub에서 동기화",
+  "updlog.synced": "동기화했습니다 — 새 항목 {n}개({m}개 가져옴).",
+  "updlog.syncing": "동기화 중…",
+  "updlog.team": "팀",
+  "updlog.titlePh": "제목(짧게)"
+}

@@ -41,8 +41,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Geist",sy
 #docNav a.on{color:var(--ink);font-weight:600;background:var(--panel);box-shadow:inset 2px 0 var(--lime)}
 #docNav a.on .n{color:var(--lime)}
 #docNav a.on .si{opacity:1;color:var(--lime)}
-.backBtn,#backBtn{width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);color:var(--mute);font:500 12px "Geist Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;padding:15px 16px;cursor:pointer}
-#backBtn:hover{color:var(--ink);background:var(--panel)}
+.backBtn,#backBtn,#docLangBtn{width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);color:var(--mute);font:500 12px "Geist Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;padding:15px 16px;cursor:pointer}
+#backBtn:hover,#docLangBtn:hover{color:var(--ink);background:var(--panel)}
 
 .docmain{border-left:1px solid var(--line);border-right:1px solid var(--line);min-height:100vh;display:flex;flex-direction:column;position:relative}
 /* corner pips */
@@ -147,7 +147,7 @@ section[id],h2[id],h3[id]{scroll-margin-top:28px}
     #docNav{max-height:none;overflow:visible;columns:1}
     #docNav a{break-inside:avoid}
     #docNav a:last-child{border-bottom:1px solid var(--line)}
-    #backBtn{border-top:0}
+    #backBtn,#docLangBtn{border-top:0}
     .docmain{border-left:0;min-height:0;padding-top:56px}
     .docHead,.docbody{padding-left:22px;padding-right:22px}
     .docHead{padding-top:22px}

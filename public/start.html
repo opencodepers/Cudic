@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-i18n-ns="start" data-i18n-page-title="start.pageTitle">
 
 <head>
 <meta name="color-scheme" content="light dark">
@@ -125,100 +125,102 @@
       <img src="/cudic_sfsvg.svg" alt="">
       <a class="brand" href="/">cudic</a>
       <nav>
-        <a href="/games">Gallery</a>
-        <a href="/docs">Docs</a>
-        <a href="/studio">Studio</a>
+        <a href="/games" data-i18n="start.navGallery">Gallery</a>
+        <a href="/docs" data-i18n="start.navDocs">Docs</a>
+        <a href="/studio" data-i18n="start.navStudio">Studio</a>
+        <button type="button" id="startLangBtn" data-i18n="common.language" aria-label="Language" data-i18n-aria="common.language" title="Language" data-i18n-title="common.language" style="background:none;border:0;color:var(--ts);font:inherit;font-size:14px;cursor:pointer;padding:0">Language</button>
       </nav>
     </header>
 
     <main>
-      <p class="kick">Start here</p>
-      <h1>Five steps from an empty tab to a game someone can play.</h1>
-      <p class="lede">You do not need to read the docs first. Do these in order, one sitting, and you will have a link you can send to someone. Every step links the single page that covers it.</p>
-      <p class="meta">Roughly an afternoon. Nothing to install — everything runs in the browser.</p>
+      <p class="kick" data-i18n="start.kick">Start here</p>
+      <h1 data-i18n="start.h1">Five steps from an empty tab to a game someone can play.</h1>
+      <p class="lede" data-i18n="start.lede">You do not need to read the docs first. Do these in order, one sitting, and you will have a link you can send to someone. Every step links the single page that covers it.</p>
+      <p class="meta" data-i18n="start.meta">Roughly an afternoon. Nothing to install — everything runs in the browser.</p>
 
       <ol class="steps">
         <li>
-          <h2>Pick a starting point</h2>
-          <p>A template already runs. Start from one instead of an empty folder, then change what it says — text first, physics second. The platformer and clicker templates are the two that teach the most per edit.</p>
+          <h2 data-i18n="start.s1t">Pick a starting point</h2>
+          <p data-i18n="start.s1p">A template already runs. Start from one instead of an empty folder, then change what it says — text first, physics second. The platformer and clicker templates are the two that teach the most per edit.</p>
           <div class="do">
-            <a href="/studio">Open Studio</a>
-            <span>Ctrl+Shift+P → “Cudic: Start from template”</span>
-            <a href="/cookbook/platformer.html">Platformer cookbook</a>
+            <a href="/studio" data-i18n="start.s1a">Open Studio</a>
+            <span data-i18n="start.s1b">Ctrl+Shift+P → “Cudic: Start from template”</span>
+            <a href="/cookbook/platformer.html" data-i18n="start.s1c">Platformer cookbook</a>
           </div>
         </li>
         <li>
-          <h2>Make it run</h2>
-          <p>Save the file, watch the preview. When something throws, the console under the preview names the file and line — that is the fastest loop you have, so learn to keep it open.</p>
+          <h2 data-i18n="start.s2t">Make it run</h2>
+          <p data-i18n="start.s2p">Save the file, watch the preview. When something throws, the console under the preview names the file and line — that is the fastest loop you have, so learn to keep it open.</p>
           <div class="do">
-            <a href="/cookbook/canvas-art.html">Draw with canvas</a>
-            <a href="/docs#studio">Studio reference</a>
+            <a href="/cookbook/canvas-art.html" data-i18n="start.s2a">Draw with canvas</a>
+            <a href="/docs#studio" data-i18n="start.s2b">Studio reference</a>
           </div>
         </li>
         <li>
-          <h2>Let it remember</h2>
-          <p>A game with progress is a game people come back to. One script gives you saving, best scores and a “continue” that follows the account instead of the browser.</p>
+          <h2 data-i18n="start.s3t">Let it remember</h2>
+          <p data-i18n="start.s3p">A game with progress is a game people come back to. One script gives you saving, best scores and a “continue” that follows the account instead of the browser.</p>
           <div class="do">
-            <a href="/cookbook/cloud-saves.html">Cloud saves</a>
-            <a href="/docs#saves">How saving works</a>
+            <a href="/cookbook/cloud-saves.html" data-i18n="start.s3a">Cloud saves</a>
+            <a href="/docs#saves" data-i18n="start.s3b">How saving works</a>
           </div>
         </li>
         <li>
-          <h2>Grab art in about ten seconds</h2>
-          <p>Press <code>Ctrl+Shift+P</code> and run <strong>Cudic: Insert asset</strong>. The whole Kenney library is searchable — CC0, so no credit is legally required, though the credit line is already on the card. Images go into your page as links, so they cost you nothing to store; 3D models are the one thing copied in, because a model needs its texture folder.</p>
+          <h2 data-i18n="start.s4t">Grab art in about ten seconds</h2>
+          <p data-i18n-html="start.s4p">Press <code>Ctrl+Shift+P</code> and run <strong>Cudic: Insert asset</strong>. The whole Kenney library is searchable — CC0, so no credit is legally required, though the credit line is already on the card. Images go into your page as links, so they cost you nothing to store; 3D models are the one thing copied in, because a model needs its texture folder.</p>
           <div class="do">
-            <a href="/docs#files">Files and assets</a>
-            <span>CC0 1.0 · Kenney</span>
+            <a href="/docs#files" data-i18n="start.s4a">Files and assets</a>
+            <span data-i18n="start.s4b">CC0 1.0 · Kenney</span>
           </div>
         </li>
         <li>
-          <h2>Ship it</h2>
-          <p><strong>Save</strong> keeps the project. <strong>Ship</strong> saves, publishes, and hands you the URL — that is the whole release. Each ship becomes a numbered version, so you can go back to the one that worked.</p>
+          <h2 data-i18n="start.s5t">Ship it</h2>
+          <p data-i18n-html="start.s5p"><strong>Save</strong> keeps the project. <strong>Ship</strong> saves, publishes, and hands you the URL — that is the whole release. Each ship becomes a numbered version, so you can go back to the one that worked.</p>
           <div class="do">
-            <a href="/docs#publish">Publishing</a>
-            <a href="/games">See what others shipped</a>
+            <a href="/docs#publish" data-i18n="start.s5a">Publishing</a>
+            <a href="/games" data-i18n="start.s5b">See what others shipped</a>
           </div>
         </li>
       </ol>
 
-      <h2 class="section">Where to go after the five steps</h2>
-      <p class="sub">Short, complete, copy-paste shaped — not a manual.</p>
+      <h2 class="section" data-i18n="start.nextT">Where to go after the five steps</h2>
+      <p class="sub" data-i18n="start.nextS">Short, complete, copy-paste shaped — not a manual.</p>
       <div class="cards">
         <div class="card">
-          <span class="mono">Cookbook</span>
-          <h3>Working examples</h3>
-          <p>Platformer, clicker, canvas art, multiplayer rooms and cloud saves, each in one page. <a href="/cookbook/index.html">Open the cookbook</a>.</p>
+          <span class="mono" data-i18n="start.c1m">Cookbook</span>
+          <h3 data-i18n="start.c1t">Working examples</h3>
+          <p data-i18n-html="start.c1p">Platformer, clicker, canvas art, multiplayer rooms and cloud saves, each in one page. <a href="/cookbook/index.html">Open the cookbook</a>.</p>
         </div>
         <div class="card">
-          <span class="mono">Docs</span>
-          <h3>The reference</h3>
-          <p>Runtimes, importing, GitHub, releases, chat, themes, coins. <a href="/docs">Read the docs</a>.</p>
+          <span class="mono" data-i18n="start.c2m">Docs</span>
+          <h3 data-i18n="start.c2t">The reference</h3>
+          <p data-i18n-html="start.c2p">Runtimes, importing, GitHub, releases, chat, themes, coins. <a href="/docs">Read the docs</a>.</p>
         </div>
         <div class="card">
-          <span class="mono">Structure</span>
-          <h3>Game outline</h3>
-          <p>Before the code sprawls: <strong>Cudic: Game outline</strong> writes <code>outline.json</code> and <code>DESIGN.md</code> — loop, scenes, win and lose — which the AI panel reads. <a href="/docs#files">How it works</a>.</p>
+          <span class="mono" data-i18n="start.c3m">Structure</span>
+          <h3 data-i18n="start.c3t">Game outline</h3>
+          <p data-i18n-html="start.c3p">Before the code sprawls: <strong>Cudic: Game outline</strong> writes <code>outline.json</code> and <code>DESIGN.md</code> — loop, scenes, win and lose — which the AI panel reads. <a href="/docs#files">How it works</a>.</p>
         </div>
         <div class="card">
-          <span class="mono">Remix</span>
-          <h3>Someone else's start</h3>
-          <p>Fork a published game and its code and assets are yours to change. <a href="/docs#remix">Remixing</a>.</p>
+          <span class="mono" data-i18n="start.c4m">Remix</span>
+          <h3 data-i18n="start.c4t">Someone else's start</h3>
+          <p data-i18n-html="start.c4p">Fork a published game and its code and assets are yours to change. <a href="/docs#remix">Remixing</a>.</p>
         </div>
       </div>
 
-      <p class="note">Stuck on step two for an hour? That is normal and it is the fastest part of the learning. The <a href="/chat">chat</a> is full of people doing the same thing, and the AI panel in Studio can read your files.</p>
+      <p class="note" data-i18n-html="start.note">Stuck on step two for an hour? That is normal and it is the fastest part of the learning. The <a href="/chat">chat</a> is full of people doing the same thing, and the AI panel in Studio can read your files.</p>
     </main>
 
     <footer>
       <span>© 2026 Cudic</span>
-      <a href="/docs">Docs</a>
-      <a href="/cookbook/index.html">Cookbook</a>
-      <a href="/themes">Themes</a>
-      <a href="/privacy">Privacy</a>
+      <a href="/docs" data-i18n="start.footDocs">Docs</a>
+      <a href="/cookbook/index.html" data-i18n="start.footCookbook">Cookbook</a>
+      <a href="/themes" data-i18n="start.footThemes">Themes</a>
+      <a href="/privacy" data-i18n="start.footPrivacy">Privacy</a>
     </footer>
   </div>
+<script>document.getElementById('startLangBtn').addEventListener('click',function(){if(window.CudicI18n&&CudicI18n.picker)CudicI18n.picker();});</script>
 <script src="/funnel.js?v=1" defer></script>
-<script src="/i18n.js?v=2"></script>
+<script src="/i18n.js?v=4"></script>
 </body>
 
 </html>

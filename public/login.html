@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" data-i18n-ns="auth" data-i18n-page-title="auth.pageTitleLogin">
 <head>
 <meta name="color-scheme" content="light dark">
-    <script src="/consent.js?v=3"></script>
+    <script src="/consent.js?v=4"></script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -22,6 +22,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--font
 nav{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:10;padding:12px 24px;display:flex;align-items:center;gap:12px}
 nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:14px}
 nav .sp{flex:1}
+nav .langbtn{background:none;border:0;color:var(--mute);font:500 13px var(--font);cursor:pointer;padding:4px 2px}
+nav .langbtn:hover{color:var(--ink)}
 .hero{padding:52px 0 36px;text-align:center;position:relative;overflow:hidden}
 .hero h1{font-weight:500;font-size:clamp(36px,7vw,72px);line-height:.95;letter-spacing:-.035em;margin:0 0 12px}
 .hero h1 span{display:inline-block;animation:hop 1.2s steps(2) infinite}
@@ -59,78 +61,81 @@ input:focus{border-color:var(--blue)}
 </head>
 <body>
 
-<nav aria-label="Top"><a href="/">Cudic</a><span class="sp"></span><a href="/login">Sign in</a></nav>
+<nav aria-label="Top" data-i18n-aria="auth.top"><a href="/">Cudic</a><span class="sp"></span><button type="button" class="langbtn" onclick="CudicI18n.picker()" aria-label="Language" data-i18n="account.language" data-i18n-aria="account.language">Language</button><a href="/login" data-i18n="auth.signIn">Sign in</a></nav>
 <div class="wrap" role="main">
-  <div class="hero"><h1>Welcome back<span class="cur"></span></h1><p>Pick up where you left off.</p></div>
+  <div class="hero"><h1 data-i18n-html="auth.welcomeBack">Welcome back<span class="cur"></span></h1><p data-i18n="auth.pickUp">Pick up where you left off.</p></div>
 
   <div class="card" id="loginCard">
-    <div class="tabs" role="tablist" aria-label="Auth mode">
-      <button class="tab active" onclick="setTab('in')" id="t-in" aria-selected="true" role="tab">Sign in</button>
-      <button class="tab" onclick="setTab('up')" id="t-up" aria-selected="false" role="tab">Create account</button>
+    <div class="tabs" role="tablist" aria-label="Auth mode" data-i18n-aria="auth.authMode">
+      <button class="tab active" onclick="setTab('in')" id="t-in" aria-selected="true" role="tab" data-i18n="auth.signIn">Sign in</button>
+      <button class="tab" onclick="setTab('up')" id="t-up" aria-selected="false" role="tab" data-i18n="auth.createAccount">Create account</button>
     </div>
 
     <form id="formIn" onsubmit="doSignIn(event)">
-      <label for="em">Email</label>
-      <input id="em" type="email" placeholder="you@example.com" autocomplete="email" required>
-      <label for="pw">Password</label>
-      <input id="pw" type="password" placeholder="At least 8 characters" autocomplete="current-password" required>
+      <label for="em" data-i18n="auth.email">Email</label>
+      <input id="em" type="email" placeholder="you@example.com" autocomplete="email" data-i18n-ph="auth.emailPh" required>
+      <label for="pw" data-i18n="auth.password">Password</label>
+      <input id="pw" type="password" placeholder="At least 8 characters" autocomplete="current-password" data-i18n-ph="auth.passwordPh" required>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">
-        <button type="submit" class="btn">Sign in <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-        <button type="button" class="btn b3" onclick="showForgot()">Forgot password?</button>
+        <button type="submit" class="btn"><span data-i18n="auth.signIn">Sign in</span> <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <button type="button" class="btn b3" onclick="showForgot()" data-i18n="auth.forgot">Forgot password?</button>
       </div>
       <div id="msgIn" class="info"></div>
     </form>
 
     <form id="formUp" onsubmit="doSignUp(event)" style="display:none">
-      <label for="emUp">Email</label>
-      <input id="emUp" type="email" placeholder="you@example.com" autocomplete="email" required>
-      <label for="pwUp">Password</label>
-      <input id="pwUp" type="password" placeholder="At least 8 characters" autocomplete="new-password" required>
-      <label for="dnUp">Display name</label>
-      <input id="dnUp" type="text" placeholder="What should people call you?" autocomplete="name" required>
+      <label for="emUp" data-i18n="auth.email">Email</label>
+      <input id="emUp" type="email" placeholder="you@example.com" autocomplete="email" data-i18n-ph="auth.emailPh" required>
+      <label for="pwUp" data-i18n="auth.password">Password</label>
+      <input id="pwUp" type="password" placeholder="At least 8 characters" autocomplete="new-password" data-i18n-ph="auth.passwordPh" required>
+      <label for="dnUp" data-i18n="auth.displayName">Display name</label>
+      <input id="dnUp" type="text" placeholder="What should people call you?" autocomplete="name" data-i18n-ph="auth.displayNamePh" required>
       <div id="tsUp" style="margin-top:12px"></div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">
-        <button type="submit" class="btn b2">Create account <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <button type="submit" class="btn b2"><span data-i18n="auth.createAccount">Create account</span> <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </div>
       <div id="msgUp" class="info"></div>
     </form>
 
     <div style="margin-top:14px;border-top:1px solid var(--line);padding-top:14px">
-      <button type="button" onclick="signInWithGitHub()" class="btn b3" style="width:100%;justify-content:center">Continue with GitHub</button>
-      <button type="button" onclick="guestLogin()" class="btn" style="width:100%;justify-content:center;margin-top:6px;background:var(--ink);color:var(--bg);border-color:var(--ink)">Continue as guest</button>
+      <button type="button" onclick="signInWithGitHub()" class="btn b3" style="width:100%;justify-content:center" data-i18n="auth.continueGithub">Continue with GitHub</button>
+      <button type="button" onclick="guestLogin()" class="btn" style="width:100%;justify-content:center;margin-top:6px;background:var(--ink);color:var(--bg);border-color:var(--ink)" data-i18n="auth.continueGuest">Continue as guest</button>
     </div>
 
     <div id="codeWrap" style="display:none;margin-top:16px;padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--bg)">
-      <p style="margin:0 0 8px;font-size:13px;color:var(--mute)">We sent a 6-digit code. Type it below to confirm it's really you.</p>
-      <label for="code">Confirmation code</label>
+      <p style="margin:0 0 8px;font-size:13px;color:var(--mute)" data-i18n="auth.codeBlurb">We sent a 6-digit code. Type it below to confirm it's really you.</p>
+      <label for="code" data-i18n="auth.confirmCode">Confirmation code</label>
       <input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" style="font-family:'Geist Mono',monospace;letter-spacing:.15em;font-size:18px">
       <div style="margin-top:8px;display:flex;gap:10px">
-        <button type="button" onclick="verifyCode()" class="btn">Confirm <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-        <button type="button" onclick="resendCode()" class="btn b3">Resend</button>
+        <button type="button" onclick="verifyCode()" class="btn"><span data-i18n="auth.confirm">Confirm</span> <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <button type="button" onclick="resendCode()" class="btn b3" data-i18n="auth.resend">Resend</button>
       </div>
-      <p id="codeSub" style="font-size:12px;color:var(--mute);margin:6px 0 0">Didn't get it? Check spam.</p>
+      <p id="codeSub" style="font-size:12px;color:var(--mute);margin:6px 0 0" data-i18n="auth.spam">Didn't get it? Check spam.</p>
     </div>
 
     <div id="forgotWrap" style="display:none;margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--bg)">
-      <label for="emFog">Email to reset</label>
-      <input id="emFog" type="email" placeholder="you@example.com" required>
-      <button type="button" onclick="sendReset()" class="btn">Send reset link <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-      <p id="fogMsg" style="font-size:12px;color:var(--mute);margin:6px 0 0">Check your inbox for a link.</p>
+      <label for="emFog" data-i18n="auth.emailToReset">Email to reset</label>
+      <input id="emFog" type="email" placeholder="you@example.com" data-i18n-ph="auth.emailPh" required>
+      <button type="button" onclick="sendReset()" class="btn"><span data-i18n="auth.sendReset">Send reset link</span> <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <p id="fogMsg" style="font-size:12px;color:var(--mute);margin:6px 0 0" data-i18n="auth.checkInboxLink">Check your inbox for a link.</p>
     </div>
   </div>
 
-  <section class="panel" aria-label="About account">
-    <h3>Why sign in?</h3>
-    <p>Saving, chatting, publishing games, and the studio all need an account. Guests can play — everything else waits.</p>
-    <p style="margin-top:6px"><a href="/chat" style="color:var(--ink);text-decoration:underline">Go to chat <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:4px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+  <section class="panel" aria-label="About account" data-i18n-aria="auth.aboutAccount">
+    <h3 data-i18n="auth.whySignIn">Why sign in?</h3>
+    <p data-i18n="auth.whySignInBody">Saving, chatting, publishing games, and the studio all need an account. Guests can play — everything else waits.</p>
+    <p style="margin-top:6px"><a href="/chat" style="color:var(--ink);text-decoration:underline"><span data-i18n="auth.goToChat">Go to chat</span> <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:4px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
   </section>
 </div>
 
-<div class="toast" id="t">Done.</div>
+<div class="toast" id="t" data-i18n="auth.done">Done.</div>
 <script src="/config.js"></script>
 <script src="/auth.js"></script>
 <script src="/turnstile.js"></script>
 <script>
+// Everything this card says at runtime goes through the dictionary too; the
+// page states a namespace and paints the same strings the markup uses.
+function tt(k,vars){try{return window.CudicI18n?CudicI18n.t(k,vars):k;}catch(e){return k;}}
 function setTab(k){
   document.querySelectorAll('.tab').forEach(el=>{el.classList.remove('active');el.setAttribute('aria-selected','false');});
   document.getElementById('t-'+k).classList.add('active'); document.getElementById('t-'+k).setAttribute('aria-selected','true');
@@ -182,7 +187,7 @@ async function doSignIn(e){
       await claimInvite();
     }
     window.location.href=afterLogin();
-  }catch(err){document.getElementById('msgIn').textContent = err&&err.message ? err.message : 'Invalid login credentials.';}
+  }catch(err){document.getElementById('msgIn').textContent = err&&err.message ? err.message : tt('auth.invalidLogin');}
 }
 async function doSignUp(e){
   e.preventDefault();
@@ -197,14 +202,11 @@ async function doSignUp(e){
     document.getElementById('t-up').style.display='none';
     document.getElementById('formUp').style.display='none';
     document.getElementById('codeWrap').style.display='';
-    document.getElementById('codeSub').textContent='We sent a 6-digit code to '+em+'.';
+    // One send only: this block used to run twice, and tokens are single-use,
+    // so the second code invalidated the one in the reader's inbox.
+    document.getElementById('codeSub').textContent=tt('auth.codeSentTo',{email:em});
     resendCode();
-    document.getElementById('t-up').style.display='none';
-    document.getElementById('formUp').style.display='none';
-    document.getElementById('codeWrap').style.display='';
-    document.getElementById('codeSub').textContent='We sent a 6-digit code to '+em+'.';
-    resendCode();
-  }catch(err){document.getElementById('msgUp').textContent = err&&err.message ? err.message : 'Could not create account.';}
+  }catch(err){document.getElementById('msgUp').textContent = err&&err.message ? err.message : tt('auth.createFailed');}
 }
 // signInWithGitHub() lives in auth.js — do NOT redeclare it here. A local
 // `function signInWithGitHub(){ signInWithGitHub(); }` shadowed the real one
@@ -223,28 +225,28 @@ async function resendCode(){
     var res=await fetch((typeof WS_URL!=='undefined'&&WS_URL?WS_URL.replace(/^wss?:\/\//,'https://'):'')+'/auth/send-code',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
     CudicTurnstile.reset(el); // tokens are single-use
     var d=null; try{d=await res.json();}catch(e){}
-    if(!res.ok){sub.textContent=(d&&d.error)||'Could not send the code.';return;}
-    sub.textContent='Code sent. Wait a moment before confirming.';
-    showToast('Code sent — check inbox.');
-  }catch(e){showToast('Resend failed.');}
+    if(!res.ok){sub.textContent=(d&&d.error)||tt('auth.sendCodeFailed');return;}
+    sub.textContent=tt('auth.codeSentWait');
+    showToast(tt('auth.codeSentToast'));
+  }catch(e){showToast(tt('auth.resendFailed'));}
 }
 async function verifyCode(){
   var c=document.getElementById('code').value.trim();
-  if(!c||c.length!==6){document.getElementById('codeSub').textContent='Enter the 6-digit code.';return;}
+  if(!c||c.length!==6){document.getElementById('codeSub').textContent=tt('auth.enterCode');return;}
   for(var attempt=0;attempt<3;attempt++){
     try{
       var res=await fetch((typeof WS_URL!=='undefined'&&WS_URL?WS_URL.replace(/^wss?:\/\//,'https://'):'')+'/auth/verify-code',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:lastEmail,code:c,userId:lastUid})});
       var d=null; try{d=await res.json();}catch(e){}
       if(res.ok){try{await signInWithEmail(lastEmail,lastPw);}catch(e){};await claimInvite();window.location.href=afterLogin();return;}
       if(attempt<2){await new Promise(r=>setTimeout(r,800));continue;}
-      document.getElementById('codeSub').textContent = (d&&d.error)?d.error:'Invalid code — try again.';
-    }catch(e){if(attempt>=2){document.getElementById('codeSub').textContent='Error verifying.';}}
+      document.getElementById('codeSub').textContent = (d&&d.error)?d.error:tt('auth.invalidCode');
+    }catch(e){if(attempt>=2){document.getElementById('codeSub').textContent=tt('auth.verifyError');}}
   }
 }
 function showForgot(){document.getElementById('forgotWrap').style.display='';}
 async function sendReset(){
   var em=document.getElementById('emFog').value.trim();
-  try{await fetch((typeof WS_URL!=='undefined'&&WS_URL?WS_URL.replace(/^wss?:\/\//,'https://'):'')+'/auth/send-reset',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em})});showToast('Check your inbox for reset link.');document.getElementById('fogMsg').textContent='Link sent.';}catch(e){document.getElementById('fogMsg').textContent='Failed to send.';}
+  try{await fetch((typeof WS_URL!=='undefined'&&WS_URL?WS_URL.replace(/^wss?:\/\//,'https://'):'')+'/auth/send-reset',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em})});showToast(tt('auth.resetToast'));document.getElementById('fogMsg').textContent=tt('auth.linkSent');}catch(e){document.getElementById('fogMsg').textContent=tt('auth.sendFailed');}
 }
 window.addEventListener('load',function(){
   handleAuthCallback();
@@ -253,6 +255,6 @@ window.addEventListener('load',function(){
 });
 </script>
 <script src="/funnel.js?v=1" defer></script>
-<script src="/i18n.js?v=2"></script>
+<script src="/i18n.js?v=4"></script>
 </body>
 </html>

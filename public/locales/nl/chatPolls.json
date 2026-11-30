@@ -1,0 +1,22 @@
+{
+  "polls.title": "Peilingen",
+  "polls.anonymous": "anoniem",
+  "polls.voteOne": "{n} stem",
+  "polls.voteMany": "{n} stemmen",
+  "polls.youVoted": "Je hebt gestemd",
+  "polls.closePoll": "Peiling sluiten",
+  "polls.closed": "Gesloten",
+  "polls.dialogTitle": "Peiling in deze DM",
+  "polls.close": "Sluiten",
+  "polls.questionPh": "Vraag",
+  "polls.questionAria": "Peilingvraag",
+  "polls.optionN": "Optie {n}",
+  "polls.addOption": "Optie toevoegen",
+  "polls.maxOptions": "Maximaal 10 opties",
+  "polls.anonVotes": "Anonieme stemmen",
+  "polls.cancel": "Annuleren",
+  "polls.create": "Peiling maken",
+  "polls.needTwo": "Voeg minstens twee opties toe.",
+  "polls.posted": "Peiling geplaatst.",
+  "polls.requestFailed": "Verzoek mislukt."
+}

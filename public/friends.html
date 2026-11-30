@@ -1,8 +1,8 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-i18n-ns="friends" data-i18n-page-title="friends.pageTitle">
 <head>
 <meta name="color-scheme" content="light dark">
-    <script src="/consent.js?v=3"></script>
+    <script src="/consent.js?v=4"></script>
 
 <script>try{if(localStorage.getItem('glox_theme')!=='light')document.documentElement.dataset.theme='dark';}catch(e){}try{var _cudicScheme=document.querySelector('meta[name="color-scheme"]');if(_cudicScheme)_cudicScheme.setAttribute('content',document.documentElement.dataset.theme==='light'?'light':'dark');}catch(e){}</script>
 <meta charset="UTF-8">
@@ -48,58 +48,60 @@ input[type=text]:focus{border-color:var(--signal)}
 </head>
 <body data-page="friends">
 <div class="page-panel"><div class="f-layout"><main class="f-content">
-  <h1>Friends</h1>
-  <p class="sub">Requests you send and accept on your public profile.</p>
+  <h1 data-i18n="friends.title">Friends</h1>
+  <p class="sub" data-i18n="friends.sub">Requests you send and accept on your public profile.</p>
 
   <div class="card">
-    <h2>Add a friend</h2>
+    <h2 data-i18n="friends.add">Add a friend</h2>
     <div class="addrow">
-      <input type="text" id="addInput" placeholder="Paste their profile id (cudic id # or uuid)">
-      <button class="btn primary" id="addBtn">Send request</button>
+      <input type="text" id="addInput" placeholder="Paste their profile id (cudic id # or uuid)" data-i18n-ph="friends.idPh">
+      <button class="btn primary" id="addBtn" data-i18n="friends.sendRequest">Send request</button>
     </div>
     <div id="msg"></div>
   </div>
 
   <div class="card" id="incomingCard">
-    <h2>Incoming requests</h2>
+    <h2 data-i18n="friends.incoming">Incoming requests</h2>
     <div id="incomingList"></div>
   </div>
   <div class="card" id="outgoingCard">
-    <h2>Sent</h2>
+    <h2 data-i18n="friends.sent">Sent</h2>
     <div id="outgoingList"></div>
   </div>
   <div class="card">
-    <h2>Friends</h2>
+    <h2 data-i18n="friends.friends">Friends</h2>
     <div id="friendsList"></div>
   </div>
   <div class="card">
-    <h2>Following</h2>
+    <h2 data-i18n="friends.following">Following</h2>
     <div class="addrow" style="margin-bottom:6px">
-      <input type="text" id="addFollow" placeholder="Paste their profile id (cudic id # or uuid)">
-      <button class="btn primary" id="followBtn">Follow</button>
+      <input type="text" id="addFollow" placeholder="Paste their profile id (cudic id # or uuid)" data-i18n-ph="friends.idPh">
+      <button class="btn primary" id="followBtn" data-i18n="friends.follow">Follow</button>
     </div>
     <div id="followList"></div>
   </div>
   <div class="card">
-    <h2>Followers</h2>
+    <h2 data-i18n="friends.followers">Followers</h2>
     <div id="followersList"></div>
   </div>
   <div class="card">
-    <h2>Friend activity</h2>
-    <div id="friendActivityList"><div class="empty">Loading…</div></div>
+    <h2 data-i18n="friends.activity">Friend activity</h2>
+    <div id="friendActivityList"><div class="empty" data-i18n="friends.loading">Loading…</div></div>
   </div>
   <div class="card">
-    <h2>Activity</h2>
+    <h2 data-i18n="friends.feed">Activity</h2>
     <div id="feedList"></div>
   </div>
 </main></div></div>
 <script src="/config.js"></script>
 <script src="/auth.js"></script>
-<script src="/i18n.js?v=2"></script>
-<script src="/sidebar.js?v=38"></script>
+<script src="/i18n.js?v=4"></script>
+<script src="/sidebar.js?v=39"></script>
 <script src="/theme-toggle.js?v=3"></script>
 <script>
 (function(){
+  function tt(k,vars){ try { return (window.CudicI18n ? window.CudicI18n.t(k,vars) : k); } catch(e){ return k; } }
+  function lan(){ try { return (window.CudicI18n && window.CudicI18n.lang) || undefined; } catch(e){ return undefined; } }
   function esc(s){ var d=document.createElement('div'); d.textContent=s==null?'':s; return d.innerHTML; }
   function initials(name){ return String(name||'?').split(' ').map(function(w){return w[0];}).join('').substring(0,2).toUpperCase(); }
   function apiHost(){ return (typeof WS_URL!=='undefined'&&WS_URL)?WS_URL.replace(/^wss?:\/\//,'https://'):''; }
@@ -115,15 +117,15 @@ input[type=text]:focus{border-color:var(--signal)}
       fetch(apiHost()+'/api/friends',{headers:{'Authorization':'Bearer '+t}})
         .then(function(r){ return r.json(); })
         .then(function(d){
-          document.getElementById('friendsList').innerHTML = d.friends.length ? d.friends.map(function(u){ return rowHtml(u,'friends since '+esc(new Date(u.since).toLocaleDateString()),
-            '<button class="btn danger" data-act="remove" data-id="'+u.id+'">Remove</button>'); }).join('') : '<div class="empty">No friends yet — send someone a request.</div>';
-          document.getElementById('incomingList').innerHTML = d.incoming.length ? d.incoming.map(function(u){ return rowHtml(u,'wants to be friends',
-            '<button class="btn primary" data-act="accept" data-id="'+u.id+'">Accept</button><button class="btn danger" data-act="decline" data-id="'+u.id+'">Decline</button>'); }).join('') : '<div class="empty">No incoming requests.</div>';
-          document.getElementById('outgoingList').innerHTML = d.outgoing.length ? d.outgoing.map(function(u){ return rowHtml(u,'request sent',
-            '<button class="btn danger" data-act="cancel" data-id="'+u.id+'">Cancel</button>'); }).join('') : '<div class="empty">No sent requests.</div>';
-          document.getElementById('followList').innerHTML = d.following.length ? d.following.map(function(u){ return rowHtml(u,'following since '+esc(new Date(u.since).toLocaleDateString()),
-            '<button class="btn danger" data-act="unfollow" data-id="'+u.id+'">Unfollow</button>'); }).join('') : '<div class="empty">Not following anyone yet.</div>';
-          document.getElementById('followersList').innerHTML = d.followers.length ? d.followers.map(function(u){ return rowHtml(u,'follows you','<a class="btn" href="/creator?id='+encodeURIComponent(u.id)+'">View <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-1px;margin-left:3px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>'); }).join('') : '<div class="empty">No followers yet.</div>';
+          document.getElementById('friendsList').innerHTML = d.friends.length ? d.friends.map(function(u){ return rowHtml(u,tt('friends.since',{date:new Date(u.since).toLocaleDateString(lan())}),
+            '<button class="btn danger" data-act="remove" data-id="'+u.id+'">'+esc(tt('friends.remove'))+'</button>'); }).join('') : '<div class="empty">'+esc(tt('friends.emptyFriends'))+'</div>';
+          document.getElementById('incomingList').innerHTML = d.incoming.length ? d.incoming.map(function(u){ return rowHtml(u,tt('friends.wants'),
+            '<button class="btn primary" data-act="accept" data-id="'+u.id+'">'+esc(tt('friends.accept'))+'</button><button class="btn danger" data-act="decline" data-id="'+u.id+'">'+esc(tt('friends.decline'))+'</button>'); }).join('') : '<div class="empty">'+esc(tt('friends.emptyIncoming'))+'</div>';
+          document.getElementById('outgoingList').innerHTML = d.outgoing.length ? d.outgoing.map(function(u){ return rowHtml(u,tt('friends.requestSent'),
+            '<button class="btn danger" data-act="cancel" data-id="'+u.id+'">'+esc(tt('friends.cancel'))+'</button>'); }).join('') : '<div class="empty">'+esc(tt('friends.emptySent'))+'</div>';
+          document.getElementById('followList').innerHTML = d.following.length ? d.following.map(function(u){ return rowHtml(u,tt('friends.followingSince',{date:new Date(u.since).toLocaleDateString(lan())}),
+            '<button class="btn danger" data-act="unfollow" data-id="'+u.id+'">'+esc(tt('friends.unfollow'))+'</button>'); }).join('') : '<div class="empty">'+esc(tt('friends.emptyFollowing'))+'</div>';
+          document.getElementById('followersList').innerHTML = d.followers.length ? d.followers.map(function(u){ return rowHtml(u,tt('friends.followsYou'),'<a class="btn" href="/creator?id='+encodeURIComponent(u.id)+'">'+esc(tt('friends.view'))+' <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-1px;margin-left:3px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>'); }).join('') : '<div class="empty">'+esc(tt('friends.emptyFollowers'))+'</div>';
           document.querySelectorAll('[data-act]').forEach(function(b){
             b.addEventListener('click', function(){
               var act=b.dataset.act, uid=b.dataset.id;
@@ -135,16 +137,16 @@ input[type=text]:focus{border-color:var(--signal)}
             });
           });
         })
-        .catch(function(){ msg('Could not load friends.',false); });
+        .catch(function(){ msg(tt('friends.loadError'),false); });
       fetch(apiHost()+'/api/feed',{headers:{'Authorization':'Bearer '+t}})
         .then(function(r){ return r.json(); })
         .then(function(d){
           var rows=(d.feed||[]);
           document.getElementById('feedList').innerHTML = rows.length ? rows.map(function(r){
             var u=(r.users||{});
-            return rowHtml(u, esc(r.text)+' · '+esc(new Date(r.created_at).toLocaleDateString()),
-              '<a class="btn" href="/creator?id='+encodeURIComponent(u.id||r.user_id)+'">View <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-1px;margin-left:3px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>');
-          }).join('') : '<div class="empty">Nothing yet — publish a game, earn a badge, or follow someone.</div>';
+            return rowHtml(u, esc(r.text)+' · '+esc(new Date(r.created_at).toLocaleDateString(lan())),
+              '<a class="btn" href="/creator?id='+encodeURIComponent(u.id||r.user_id)+'">'+esc(tt('friends.view'))+' <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-1px;margin-left:3px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>');
+          }).join('') : '<div class="empty">'+esc(tt('friends.emptyFeed'))+'</div>';
         })
         .catch(function(){});
     });
@@ -154,36 +156,39 @@ input[type=text]:focus{border-color:var(--signal)}
       fetch(apiHost()+path,{method:method,headers:{'Authorization':'Bearer '+t}})
         .then(function(r){ return r.json(); })
         .then(function(d){ if(d.error){ msg(d.error,false); } else load(); })
-        .catch(function(){ msg('Request failed.',false); });
+        .catch(function(){ msg(tt('friends.requestFailed'),false); });
     });
   }
   document.getElementById('addBtn').addEventListener('click', function(){
     var raw=document.getElementById('addInput').value.trim();
-    if(!raw){ msg('Paste their id first.',false); return; }
+    if(!raw){ msg(tt('friends.needId'),false); return; }
     var m=/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i.exec(raw);
     var uid=m?m[0].toLowerCase():raw;
     token().then(function(t){
       if(!t){ window.location.href='/login'; return; }
       fetch(apiHost()+'/api/friends',{method:'POST',headers:{'Authorization':'Bearer '+t,'Content-Type':'application/json'},body:JSON.stringify({userId:uid})})
         .then(function(r){ return r.json(); })
-        .then(function(d){ if(d.error){ msg(d.error,false); return; } msg('Request sent.',true); document.getElementById('addInput').value=''; load(); })
-        .catch(function(){ msg('Request failed.',false); });
+        .then(function(d){ if(d.error){ msg(d.error,false); return; } msg(tt('friends.sentOk'),true); document.getElementById('addInput').value=''; load(); })
+        .catch(function(){ msg(tt('friends.requestFailed'),false); });
     });
   });
   document.getElementById('followBtn').addEventListener('click', function(){
     var raw=document.getElementById('addFollow').value.trim();
-    if(!raw){ msg('Paste their id first.',false); return; }
+    if(!raw){ msg(tt('friends.needId'),false); return; }
     var m=/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i.exec(raw);
     var uid=m?m[0].toLowerCase():raw;
     token().then(function(t){
       if(!t){ window.location.href='/login'; return; }
       fetch(apiHost()+'/api/follow/'+encodeURIComponent(uid),{method:'POST',headers:{'Authorization':'Bearer '+t}})
         .then(function(r){ return r.json(); })
-        .then(function(d){ if(d.error){ msg(d.error,false); return; } msg('Now following.',true); document.getElementById('addFollow').value=''; load(); })
-        .catch(function(){ msg('Request failed.',false); });
+        .then(function(d){ if(d.error){ msg(d.error,false); return; } msg(tt('friends.followOk'),true); document.getElementById('addFollow').value=''; load(); })
+        .catch(function(){ msg(tt('friends.requestFailed'),false); });
     });
   });
-  load();
+  var started=false;
+  document.addEventListener('cudic:lang', function(){ if(started) load(); });
+  function boot(){ if(started) return; started=true; load(); }
+  if (window.CudicI18n && CudicI18n.ready) { CudicI18n.ready().then(boot); } else { boot(); }
 })();
 </script>
 <script src="/friend-activity.js?v=1"></script>

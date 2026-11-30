@@ -1,8 +1,8 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-i18n-ns="notifications" data-i18n-page-title="notif.pageTitle">
 <head>
 <meta name="color-scheme" content="light dark">
-    <script src="/consent.js?v=3"></script>
+    <script src="/consent.js?v=4"></script>
 
 <script>try{if(localStorage.getItem('glox_theme')!=='light')document.documentElement.dataset.theme='dark';}catch(e){}try{var _cudicScheme=document.querySelector('meta[name="color-scheme"]');if(_cudicScheme)_cudicScheme.setAttribute('content',document.documentElement.dataset.theme==='light'?'light':'dark');}catch(e){}</script>
 <meta charset="UTF-8">
@@ -42,18 +42,18 @@ a.ref:hover{text-decoration:underline}
 <body data-page="notifs">
 <div class="page-panel"><div class="n-layout"><main class="n-content">
   <div class="top">
-    <h1>Notifications</h1>
+    <h1 data-i18n="notif.title">Notifications</h1>
     <div style="display:flex;gap:8px">
-      <button class="btn" id="pushBtn">Enable push</button>
-      <button class="btn" id="readAllBtn">Mark all read</button>
+      <button class="btn" id="pushBtn" data-i18n="notif.push">Enable push</button>
+      <button class="btn" id="readAllBtn" data-i18n="notif.markAll">Mark all read</button>
     </div>
   </div>
   <div class="card" id="list"></div>
 </main></div></div>
 <script src="/config.js"></script>
 <script src="/auth.js"></script>
-<script src="/i18n.js?v=2"></script>
-<script src="/sidebar.js?v=38"></script>
+<script src="/i18n.js?v=4"></script>
+<script src="/sidebar.js?v=39"></script>
 <script src="/theme-toggle.js?v=3"></script>
 <script>
 (function(){
@@ -61,6 +61,16 @@ a.ref:hover{text-decoration:underline}
   function apiHost(){ return (typeof WS_URL!=='undefined'&&WS_URL)?WS_URL.replace(/^wss?:\/\//,'https://'):''; }
   function token(){ try { if(window.getAuthToken) return window.getAuthToken().then(function(a){return a||null;}); var s=JSON.parse(localStorage.getItem('sb-qgcydphkaujomxyzwcht-auth-token')); return Promise.resolve(s&&s.access_token||null); } catch(e){ return Promise.resolve(null); } }
   var list=document.getElementById('list');
+  var last=null;
+  function tt(k,vars){ try { return (window.CudicI18n ? window.CudicI18n.t(k,vars) : k); } catch(e){ return k; } }
+  function lan(){ try { return (window.CudicI18n && window.CudicI18n.lang) || undefined; } catch(e){ return undefined; } }
+  function render(ns){
+    if(!ns.length){ list.innerHTML='<div class="empty">'+esc(tt('notif.empty'))+'</div>'; return; }
+    list.innerHTML = ns.map(function(n){
+      var u=refUrl(n);
+      return '<div class="row'+(n.read_at?' read':'')+'"><div class="dot"></div><div class="body"><b>'+esc(n.title)+'</b><span>'+esc(n.body)+'</span></div><div class="when">'+esc(new Date(n.created_at).toLocaleDateString(lan()))+'</div>'+(u?'<a class="ref" href="'+esc(u)+'">'+esc(tt('notif.open'))+'</a>':'')+'</div>';
+    }).join('');
+  }
   function refUrl(n){
     if(n.ref_type==='game'&&n.ref_id) return '/view.html?id='+encodeURIComponent(n.ref_id);
     if(n.ref_type==='user'&&n.ref_id) return '/creator?id='+encodeURIComponent(n.ref_id);
@@ -73,14 +83,10 @@ a.ref:hover{text-decoration:underline}
         .then(function(r){ return r.json(); })
         .then(function(d){
           var ns=d.notifications||[];
-          document.title='Notifications — Cudic';
-          if(!ns.length){ list.innerHTML='<div class="empty">No notifications yet.</div>'; return; }
-          list.innerHTML = ns.map(function(n){
-            var u=refUrl(n);
-            return '<div class="row'+(n.read_at?' read':'')+'"><div class="dot"></div><div class="body"><b>'+esc(n.title)+'</b><span>'+esc(n.body)+'</span></div><div class="when">'+esc(new Date(n.created_at).toLocaleDateString())+'</div>'+(u?'<a class="ref" href="'+esc(u)+'">Open</a>':'')+'</div>';
-          }).join('');
+          last=ns;
+          render(ns);
         })
-        .catch(function(){ list.innerHTML='<div class="empty">Could not load.</div>'; });
+        .catch(function(){ list.innerHTML='<div class="empty">'+esc(tt('notif.loadError'))+'</div>'; });
     });
   }
   document.getElementById('readAllBtn').addEventListener('click', function(){
@@ -105,11 +111,11 @@ a.ref:hover{text-decoration:underline}
       token().then(function(t){
         if(!t){ window.location.href='/login'; return; }
         fetch(apiHost()+'/api/push/config').then(function(r){ return r.json(); }).then(function(c){
-          if(!c.enabled){ pushBtn.textContent='Push unavailable'; return; }
+          if(!c.enabled){ pushBtn.textContent=tt('notif.pushUnavailable'); return; }
           return navigator.serviceWorker.register('/sw.js')
             .then(function(){ return Notification.requestPermission(); })
             .then(function(perm){
-              if(perm!=='granted'){ pushBtn.textContent='Push blocked'; return; }
+              if(perm!=='granted'){ pushBtn.textContent=tt('notif.pushBlocked'); return; }
               return navigator.serviceWorker.ready;
             })
             .then(function(reg){
@@ -120,13 +126,14 @@ a.ref:hover{text-decoration:underline}
                     headers:{ 'Authorization':'Bearer '+t, 'Content-Type':'application/json' },
                     body:JSON.stringify({ subscription:sub }) });
                 })
-                .then(function(){ pushBtn.textContent='Push on'; pushBtn.disabled=true; });
+                .then(function(){ pushBtn.textContent=tt('notif.pushOn'); pushBtn.disabled=true; });
             });
-        }).catch(function(){ pushBtn.textContent='Push failed'; });
+        }).catch(function(){ pushBtn.textContent=tt('notif.pushFailed'); });
       });
     });
   }
-  load();
+  document.addEventListener('cudic:lang', function(){ if(last) render(last); });
+  if (window.CudicI18n && CudicI18n.ready) { CudicI18n.ready().then(load); } else { load(); }
 })();
 </script>
 <script src="/cudic-modals.js?v=3"></script></body>

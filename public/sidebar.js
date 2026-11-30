@@ -122,7 +122,16 @@
     bag:'<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shopping-bag" aria-hidden="true" focusable="false"><path d="M16 10a4 4 0 0 1-8 0" /> <path d="M3.103 6.034h17.794" /> <path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z" /></svg>',
   };
 
-  var qs=window.location.search;
+  // The rail carries the page's query (server=…, channel=…) so a tab survives a
+  // hop, but never ?lang=: the choice lives in localStorage, and a carried code
+  // went stale after a switch — clicking Home re-applied the old language.
+  var qs=(function(){
+    try{
+      var u=new URL(window.location.href);
+      u.searchParams.delete('lang');
+      return u.search==='?'?'':u.search;
+    }catch(e){ return window.location.search; }
+  })();
   // Rail labels come from /locales/<lang>/common.json. The fallback in the HTML
   // is the English text, so a page without i18n.js still reads correctly.
   function tr(k,fallback){ try{ return (window.CudicI18n&&CudicI18n.t)?CudicI18n.t(k):fallback; }catch(e){ return fallback; } }
@@ -162,7 +171,7 @@
   // Account customisation: one CSS file and one runtime on every rail page.
   // The runtime reads prefs from cache immediately, then refreshes from API.
   (function(){
-    var l=document.createElement('link');l.rel='stylesheet';l.href='/customize.css?v=3';document.head.appendChild(l);
+    var l=document.createElement('link');l.rel='stylesheet';l.href='/customize.css?v=4';document.head.appendChild(l);
     var s=document.createElement('script');s.src='/customize-runtime.js?v=2';s.defer=true;document.head.appendChild(s);
   })();
 
@@ -241,7 +250,7 @@
       +'</div>'
       +'<div style="flex:1"></div>'
       +'<div class="nav-section-label"></div>'
-      +'<button type="button" class="sidebar-item" id="langBtn" aria-label="Language" title="Language">'
+      +'<button type="button" class="sidebar-item" id="langBtn" aria-label="Language" title="Language" data-i18n-aria="account.language" data-i18n-title="account.language">'
         +'<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-languages" aria-hidden="true" focusable="false"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>'
         +'<span data-i18n="account.language">Language</span></button>'
       +'<button type="button" class="sidebar-item" data-consent-settings aria-label="Cookie settings" title="Cookie settings" data-i18n-aria="rail.cookieSettings" data-i18n-title="rail.cookieSettings">'+icons.cookie+'<span data-i18n="rail.cookieSettings">Cookie settings</span></button>'
@@ -290,9 +299,22 @@
       +'<div class="account-status" id="sbStatus" data-i18n="account.notSignedIn">Not signed in</div>'
     +'</div>'
     +'<button class="iconbtn" id="themeBtn" title="Switch to light mode" data-i18n-title="action.toggleTheme"><svg id="themeSun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></svg><svg id="themeMoon" viewBox="0 0 24 24" style="display:none"><path d="M20 13.2A8 8 0 1 1 10.8 4 6.6 6.6 0 0 0 20 13.2Z" fill="currentColor" stroke="none"/></svg></button>'
-    +'<div id="logoutBtn" style="display:none;position:absolute;right:0;bottom:100%;background:var(--panel-raised);border:1px solid var(--line);border-radius:var(--radius-sm);padding:8px 14px;font-size:0.75rem;color:var(--danger);cursor:pointer;white-space:nowrap;z-index:10;box-shadow:0 4px 12px rgba(0,0,0,0.15)" onmouseover="this.style.borderColor=\'var(--danger)\'" onmouseout="this.style.borderColor=\'var(--line)\'">Logout</div>'
+    +'<div id="logoutBtn" style="display:none;position:absolute;right:0;bottom:100%;background:var(--panel-raised);border:1px solid var(--line);border-radius:var(--radius-sm);padding:8px 14px;font-size:0.75rem;color:var(--danger);cursor:pointer;white-space:nowrap;z-index:10;box-shadow:0 4px 12px rgba(0,0,0,0.15)" data-i18n="account.logout" onmouseover="this.style.borderColor=\'var(--danger)\'" onmouseout="this.style.borderColor=\'var(--line)\'">Logout</div>'
   +'</div>';
   if(!noRail)document.body.insertAdjacentHTML('beforeend',accountHtml);
+
+  // i18n.js paints the document as soon as its dictionaries resolve. On a warm
+  // cache that is a microtask, so the rail and account row — built afterwards,
+  // here — used to stay English until the next language switch (English hover
+  // tooltips, "Guest", "Not signed in"). Paint the injected chrome once it
+  // exists; on a cold cache i18n's own ready() pass covers it.
+  try{
+    if(window.CudicI18n&&CudicI18n.apply){
+      CudicI18n.apply(nav);
+      var acctEl=document.getElementById('accountRow');
+      if(acctEl)CudicI18n.apply(acctEl);
+    }
+  }catch(e){}
 
   // Rail tooltip: one floating pill, positioned fixed so rail scrolling
   // never clips it. Shows on hover AND focus (keyboard users get it too).

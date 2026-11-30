@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-i18n-ns="license" data-i18n-page-title="license.pageTitle">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<script src="/consent.js?v=3"></script>
+<script src="/consent.js?v=4"></script>
 <style>
   :root {
     --desk: #B0C4DE;
@@ -181,7 +181,7 @@
 <link rel="stylesheet" href="/mobile.css?v=1">
 </head>
 <body>
-<a class="skip" href="#main">Skip to the licence</a>
+<a class="skip" href="#main" data-i18n="license.skip">Skip to the licence</a>
 
 <nav class="rail" aria-label="Places">
   <div class="rail-nav">
@@ -201,7 +201,11 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
     </a>
   </div>
-  <div class="rail-foot"><span class="rail-me" aria-hidden="true">§</span></div>
+  <div class="rail-foot">
+    <button class="rail-link" type="button" id="licenseLangBtn" aria-label="Language" title="Language" data-i18n-aria="common.language" data-i18n-title="common.language">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+    </button>
+    <span class="rail-me" aria-hidden="true">§</span></div>
 </nav>
 
 <div class="panel" id="main">
@@ -215,64 +219,48 @@
   </header>
 
   <div class="doc">
-    <h1>License</h1>
-    <p class="lead">Cudic is source-available under the PolyForm Noncommercial License 1.0.0. You can read, change and share this code for noncommercial purposes. You cannot sell it, or build a paid or ad-supported product from it.</p>
-    <p class="notice">Required Notice: Copyright (c) 2026 nathent2023-glitch (Cudic)</p>
+    <h1 data-i18n="license.h1">License</h1>
+    <p class="lead" data-i18n-html="license.lead">Cudic is source-available under the PolyForm Noncommercial License 1.0.0. You can read, change and share this code for noncommercial purposes. You cannot sell it, or build a paid or ad-supported product from it.</p>
+    <p class="notice" data-i18n-html="license.notice">Required Notice: Copyright (c) 2026 nathent2023-glitch (Cudic)</p>
 
-    <h2>Acceptance</h2>
-    <p>In order to get any license under these terms, you must agree to them as both strict obligations and conditions to all your licenses.</p>
-
-    <h2>Copyright License</h2>
-    <p>The licensor grants you a copyright license for the software to do everything you might do with the software that would otherwise infringe the licensor's copyright in it for any permitted purpose. However, you may only distribute the software according to Distribution License and make changes or new works based on the software according to Changes and New Works License.</p>
-
-    <h2>Distribution License</h2>
-    <p>The licensor grants you an additional copyright license to distribute copies of the software. Your license to distribute covers distributing the software with changes and new works permitted by Changes and New Works License.</p>
-
-    <h2>Notices</h2>
-    <p>You must ensure that anyone who gets a copy of any part of the software from you also gets a copy of these terms or the URL for them above, as well as copies of any plain-text lines beginning with <code>Required Notice:</code> that the licensor provided with the software.</p>
-
-    <h2>Changes and New Works License</h2>
-    <p>The licensor grants you an additional copyright license to make changes and new works based on the software for any permitted purpose.</p>
-
-    <h2>Patent License</h2>
-    <p>The licensor grants you a patent license for the software that covers patent claims the licensor can license, or becomes able to license, that you would infringe by using the software.</p>
-
-    <h2>Noncommercial Purposes</h2>
-    <p>Any noncommercial purpose is a permitted purpose.</p>
-
-    <h2>Personal Uses</h2>
-    <p>Personal use for research, experiment, and testing for the benefit of public knowledge, personal study, private entertainment, hobby projects, amateur pursuits, or religious observance, without any anticipated commercial application, is use for a permitted purpose.</p>
-
-    <h2>Noncommercial Organizations</h2>
-    <p>Use by any charitable organization, educational institution, public research organization, public safety or health organization, environmental protection organization, or government institution is use for a permitted purpose regardless of the source of funding or obligations resulting from the funding.</p>
-
-    <h2>Fair Use</h2>
-    <p>You may have "fair use" rights for the software under the law. These terms do not limit them.</p>
-
-    <h2>No Other Rights</h2>
-    <p>These terms do not allow you to sublicense or transfer any of your licenses to anyone else, or prevent the licensor from granting licenses to anyone else. These terms do not imply any other licenses.</p>
-
-    <h2>Patent Defense</h2>
-    <p>If you make any written claim that the software infringes or contributes to infringement of any patent, your patent license for the software granted under these terms ends immediately. If your company makes such a claim, your patent license ends immediately for work on behalf of your company.</p>
-
-    <h2>Violations</h2>
-    <p>The first time you are notified in writing that you have violated any of these terms, or done anything with the software not covered by your licenses, your licenses can nonetheless continue if you come into full compliance with these terms, and take practical steps to correct past violations, within 32 days of receiving notice. Otherwise, all your licenses end immediately.</p>
-
-    <h2>No Liability</h2>
-    <p>As far as the law allows, the software comes as is, without any warranty or condition, and the licensor will not be liable to you for any damages arising out of these terms or the use or nature of the software, under any kind of legal claim.</p>
-
-    <h2>Definitions</h2>
+    <section data-i18n-html="license.s1"><h2>Acceptance</h2>
+    <p>In order to get any license under these terms, you must agree to them as both strict obligations and conditions to all your licenses.</p></section>
+<section data-i18n-html="license.s2"><h2>Copyright License</h2>
+    <p>The licensor grants you a copyright license for the software to do everything you might do with the software that would otherwise infringe the licensor's copyright in it for any permitted purpose. However, you may only distribute the software according to Distribution License and make changes or new works based on the software according to Changes and New Works License.</p></section>
+<section data-i18n-html="license.s3"><h2>Distribution License</h2>
+    <p>The licensor grants you an additional copyright license to distribute copies of the software. Your license to distribute covers distributing the software with changes and new works permitted by Changes and New Works License.</p></section>
+<section data-i18n-html="license.s4"><h2>Notices</h2>
+    <p>You must ensure that anyone who gets a copy of any part of the software from you also gets a copy of these terms or the URL for them above, as well as copies of any plain-text lines beginning with <code>Required Notice:</code> that the licensor provided with the software.</p></section>
+<section data-i18n-html="license.s5"><h2>Changes and New Works License</h2>
+    <p>The licensor grants you an additional copyright license to make changes and new works based on the software for any permitted purpose.</p></section>
+<section data-i18n-html="license.s6"><h2>Patent License</h2>
+    <p>The licensor grants you a patent license for the software that covers patent claims the licensor can license, or becomes able to license, that you would infringe by using the software.</p></section>
+<section data-i18n-html="license.s7"><h2>Noncommercial Purposes</h2>
+    <p>Any noncommercial purpose is a permitted purpose.</p></section>
+<section data-i18n-html="license.s8"><h2>Personal Uses</h2>
+    <p>Personal use for research, experiment, and testing for the benefit of public knowledge, personal study, private entertainment, hobby projects, amateur pursuits, or religious observance, without any anticipated commercial application, is use for a permitted purpose.</p></section>
+<section data-i18n-html="license.s9"><h2>Noncommercial Organizations</h2>
+    <p>Use by any charitable organization, educational institution, public research organization, public safety or health organization, environmental protection organization, or government institution is use for a permitted purpose regardless of the source of funding or obligations resulting from the funding.</p></section>
+<section data-i18n-html="license.s10"><h2>Fair Use</h2>
+    <p>You may have "fair use" rights for the software under the law. These terms do not limit them.</p></section>
+<section data-i18n-html="license.s11"><h2>No Other Rights</h2>
+    <p>These terms do not allow you to sublicense or transfer any of your licenses to anyone else, or prevent the licensor from granting licenses to anyone else. These terms do not imply any other licenses.</p></section>
+<section data-i18n-html="license.s12"><h2>Patent Defense</h2>
+    <p>If you make any written claim that the software infringes or contributes to infringement of any patent, your patent license for the software granted under these terms ends immediately. If your company makes such a claim, your patent license ends immediately for work on behalf of your company.</p></section>
+<section data-i18n-html="license.s13"><h2>Violations</h2>
+    <p>The first time you are notified in writing that you have violated any of these terms, or done anything with the software not covered by your licenses, your licenses can nonetheless continue if you come into full compliance with these terms, and take practical steps to correct past violations, within 32 days of receiving notice. Otherwise, all your licenses end immediately.</p></section>
+<section data-i18n-html="license.s14"><h2>No Liability</h2>
+    <p>As far as the law allows, the software comes as is, without any warranty or condition, and the licensor will not be liable to you for any damages arising out of these terms or the use or nature of the software, under any kind of legal claim.</p></section>
+<section data-i18n-html="license.s15"><h2>Definitions</h2>
     <p>The licensor is the individual or entity offering these terms, and the software is the software the licensor makes available under these terms.</p>
     <p>You refers to the individual or entity agreeing to these terms.</p>
     <p>Your company is any legal entity, sole proprietorship, or other kind of organization that you work for, plus all organizations that have control over, are under the control of, or are under common control with that organization. Control means ownership of substantially all the assets of an entity, or the power to direct its management and policies by vote, contract, or otherwise. Control can be direct or indirect.</p>
     <p>Your licenses are all the licenses granted to you for the software under these terms.</p>
-    <p>Use means anything you do with the software requiring one of your licenses.</p>
-
-    <h2>Source</h2>
+    <p>Use means anything you do with the software requiring one of your licenses.</p></section>
+<section data-i18n-html="license.s16"><h2>Source</h2>
     <p>This page mirrors the <code>LICENSE</code> file in the repository. The canonical text is published by the <a href="https://polyformproject.org/licenses/noncommercial/1.0.0/" target="_blank" rel="noopener">Polyform Project</a>.</p>
-  </div>
-
-  <footer class="panel-f mono">
+  </div></section>
+<footer class="panel-f mono">
     <span>© 2026 Cudic</span>
     <span class="sp"></span>
     <a href="/credits">Credits</a>
@@ -282,6 +270,7 @@
 </div>
 
 <script src="/auth-nav.js?v=2"></script>
-<script src="/i18n.js?v=2"></script>
+<script src="/i18n.js?v=4"></script>
+<script>document.getElementById('licenseLangBtn').addEventListener('click',function(){if(window.CudicI18n&&CudicI18n.picker)CudicI18n.picker();});</script>
 </body>
 </html>

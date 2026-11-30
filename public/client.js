@@ -76,6 +76,7 @@ var peerReadAt = null;
 var oldestTs = null;
 var origTitle = document.title;
 var flashCount = 0;
+function tt(k, vars) { try { return window.CudicI18n ? CudicI18n.t(k, vars) : k; } catch (e) { return k; } }
 function flashTitle() {
   if (flashCount > 0) document.title = '(' + flashCount + ') ' + origTitle;
   else document.title = origTitle;
@@ -107,10 +108,10 @@ if (msgSearchBtn && msgSearchPanel) {
 }
 async function runMsgSearch() {
   if (!msgSearchPanel || msgSearchPanel.hidden) return;
-  if (!current) { msgSearchResults.innerHTML = '<div class="dim" style="font-size:0.82rem">Open a conversation first.</div>'; return; }
+  if (!current) { msgSearchResults.innerHTML = '<div class="dim" style="font-size:0.82rem">' + escapeHtml(tt('chat.openConvFirst')) + '</div>'; return; }
   const q = msgSearchInput.value.trim();
-  if (q.length < 3) { msgSearchResults.innerHTML = '<div class="dim" style="font-size:0.82rem">Type at least 3 characters.</div>'; return; }
-  msgSearchResults.innerHTML = '<div class="dim" style="font-size:0.82rem">Searching…</div>';
+  if (q.length < 3) { msgSearchResults.innerHTML = '<div class="dim" style="font-size:0.82rem">' + escapeHtml(tt('chat.typeThree')) + '</div>'; return; }
+  msgSearchResults.innerHTML = '<div class="dim" style="font-size:0.82rem">' + escapeHtml(tt('chat.searching')) + '</div>';
   try {
     const params = new URLSearchParams({ lobby: current.name, q: q });
     var sf = document.getElementById('msgSearchFrom');
@@ -123,7 +124,7 @@ async function runMsgSearch() {
     if (sl && sl.checked) params.set('has', 'link');
     const d = await api('/api/messages/search?' + params.toString());
     const hits = d.results || [];
-    if (!hits.length) { msgSearchResults.innerHTML = '<div class="dim" style="font-size:0.82rem">No messages match.</div>'; return; }
+    if (!hits.length) { msgSearchResults.innerHTML = '<div class="dim" style="font-size:0.82rem">' + escapeHtml(tt('chat.noMatch')) + '</div>'; return; }
     msgSearchResults.innerHTML = hits.map(function (m) {
       const when = new Date(m.created_at);
       const txt = escapeHtml(String(m.text || ''));
@@ -140,7 +141,7 @@ async function runMsgSearch() {
         '<div style="font-size:0.88rem;color:var(--text-secondary);margin-top:2px">' + body + '</div></div>';
     }).join('');
   } catch (e) {
-    msgSearchResults.innerHTML = '<div style="font-size:0.82rem;color:var(--danger)">Search failed. Check your connection.</div>';
+    msgSearchResults.innerHTML = '<div style="font-size:0.82rem;color:var(--danger)">' + escapeHtml(tt('chat.searchFailed')) + '</div>';
   }
 }
 
@@ -171,7 +172,7 @@ boot().catch(function (e) {
     try {
       var f = document.createElement('div');
       f.style.cssText = 'margin:auto;max-width:420px;text-align:center;padding:32px;color:var(--text-primary);font-size:0.9rem;';
-      f.textContent = 'Chat failed to load. Reload the page — if it persists, open the console (F12) and send the red text.';
+      f.textContent = tt('chat.chatFailed');
       document.getElementById('chatMain').appendChild(f);
     } catch (e3) {}
   }
@@ -237,7 +238,7 @@ function connectWs() {
   ws.onclose = () => {
     wsReady = false;
     msgInput.disabled = true;
-    if (current) addSystemMessage('Disconnected from server. Reconnecting…');
+    if (current) addSystemMessage(tt('chat.disconnected'));
     // Back off, capped at 5 tries; after that the manual-refresh banner returns.
     if (wsReconnectTries < 5) {
       var wait = Math.min(30000, 1000 * Math.pow(2, wsReconnectTries));
@@ -245,7 +246,7 @@ function connectWs() {
       if (wsReconnectTimer) clearTimeout(wsReconnectTimer);
       wsReconnectTimer = setTimeout(connectWs, wait);
     } else {
-      if (current) addSystemMessage('Still offline. Refresh the page to reconnect.');
+      if (current) addSystemMessage(tt('chat.stillOffline'));
     }
   };
 }
@@ -299,7 +300,7 @@ function onWs(e) {
       // The author changed the body; repaint in place, keep the row id.
       if (current && msg.lobby === current.name) {
         var edEl = messagesEl.querySelector('.msg[data-mid="' + msg.id + '"] .msg-text');
-        if (edEl) { edEl.innerHTML = renderMsgText(msg.text); edEl.title = 'Edited'; }
+        if (edEl) { edEl.innerHTML = renderMsgText(msg.text); edEl.title = tt('chat.edited'); }
       }
       break;
     case 'react':
@@ -323,7 +324,7 @@ function onWs(e) {
       if (current && current.kind === 'dm') fetchPeer();
       break;
     case 'user_join':
-      addSystemMessage(msg.username + ' joined', 'join');
+      addSystemMessage(tt('chat.joined', { name: msg.username }), 'join');
       break;
     case 'user_list':
       onlineUsers = msg.users || [];
@@ -372,20 +373,20 @@ function renderConvs() {
   }
   var chans = convs.filter(c => c.kind !== 'dm').filter(match);
   if (q && !dms.length && !chans.length) {
-    convListEl.innerHTML = '<div style="font-size:0.82rem;color:var(--text-tertiary);padding:14px 8px">No conversations match.</div>';
+    convListEl.innerHTML = '<div style="font-size:0.82rem;color:var(--text-tertiary);padding:14px 8px">' + escapeHtml(tt('chat.noConvMatch')) + '</div>';
     return;
   }
   if (dms.length) {
-    html += '<div class="conv-section"><span>Direct messages</span><span>' + dms.length + '</span></div>';
+    html += '<div class="conv-section"><span>' + escapeHtml(tt('chat.directMessages')) + '</span><span>' + dms.length + '</span></div>';
     dms.forEach(c => { html += convRow(c); });
   }
   if (chans.length) {
-    html += '<div class="conv-section"><span>Servers</span><span>' + chans.length + '</span></div>';
+    html += '<div class="conv-section"><span>' + escapeHtml(tt('chat.servers')) + '</span><span>' + chans.length + '</span></div>';
     var lastServer = null;
     chans.forEach(c => {
       if (c.server_name !== lastServer) {
         lastServer = c.server_name;
-        html += '<div class="conv-server">' + escapeHtml(lastServer || 'Server') + '</div>';
+        html += '<div class="conv-server">' + escapeHtml(lastServer || tt('chat.serverFallback')) + '</div>';
       }
       html += convRow(c);
     });
@@ -405,8 +406,8 @@ function convRow(c) {
     ? '<div class="conv-ava">' + (c.peer && c.peer.avatar_url ? '<img src="' + escapeHtml(c.peer.avatar_url) + '" alt="">' : escapeHtml((c.display || '?').substring(0, 1).toUpperCase())) + '</div>'
     : '<div class="conv-hash">#</div>';
   const prev = c.last
-    ? escapeHtml((c.last.user_id === ME ? 'you: ' : c.last.display_name + ': ') + c.last.text).substring(0, 60)
-    : '<span style="color:var(--text-tertiary)">No messages yet</span>';
+    ? escapeHtml((c.last.user_id === ME ? tt('chat.you') + ' ' : c.last.display_name + ': ') + c.last.text).substring(0, 60)
+    : '<span style="color:var(--text-tertiary)">' + escapeHtml(tt('chat.noMessagesYet')) + '</span>';
   const unread = c.unread ? '<span class="conv-unread">' + (c.unread > 99 ? '99+' : c.unread) + '</span>' : '';
   return '<button class="conv-row' + active + '" data-id="' + c.id + '">' + avatar
     + '<div class="conv-main"><div class="conv-top"><span class="conv-name">' + escapeHtml(c.display) + '</span>'
@@ -427,7 +428,7 @@ async function openConv(conv) {
   slowUntil = 0;
   if (pinnedShelf) { pinnedShelf.hidden = true; pinnedShelf.replaceChildren(); }
   if (modPanel) { modPanel.hidden = true; modPanel.replaceChildren(); }
-  if (modOpener) { modOpener.hidden = true; modOpener.textContent = 'Mod'; }
+  if (modOpener) { modOpener.hidden = true; modOpener.textContent = tt('chat.mod'); }
   if (slowNote) { slowNote.hidden = true; slowNote.textContent = ''; }
   if (!conv) { showEmpty(); return; }
   chatTopbar.hidden = false;
@@ -440,11 +441,11 @@ async function openConv(conv) {
   // Slow mode hint: the conversations list carries the channel's seconds.
   if (slowNote && conv.kind !== 'dm' && conv.slow_seconds > 0) {
     slowNote.hidden = false;
-    slowNote.textContent = 'Slow mode on — one message every ' + conv.slow_seconds + 's.';
+    slowNote.textContent = tt('chat.slowMode', { n: conv.slow_seconds });
   }
   renderOnline();
   renderConvs();
-  try { history.replaceState(null, '', '/chat?c=' + conv.id); } catch (e) {}
+  try { history.replaceState(null, '', chatUrl('/chat?c=' + conv.id)); } catch (e) {}
   sendJoin(conv.name);
   try {
     const d = await api('/api/messages?lobby=' + encodeURIComponent(conv.name));
@@ -454,7 +455,7 @@ async function openConv(conv) {
       oldestTs = d.messages[0].created_at;
       if (d.messages.length >= 100) showLoadOlder(); else hideLoadOlder();
     } else {
-      addSystemMessage('No messages yet — say hello.');
+      addSystemMessage(tt('chat.noMessages'));
     }
   } catch (e) {}
   // Existing reactions for the room, so a reopened chat paints the emoji
@@ -483,6 +484,11 @@ async function openConv(conv) {
   if (window.cudicChatCommunity) window.cudicChatCommunity.onConv(conv);
 }
 
+function chatUrl(path) {
+  var l = '';
+  try { l = new URLSearchParams(location.search).get('lang') || ''; } catch (e) {}
+  return path + (l ? (path.indexOf('?') >= 0 ? '&' : '?') + 'lang=' + encodeURIComponent(l) : '');
+}
 function showEmpty() {
   chatTopbar.hidden = true;
   messagesEl.hidden = true;
@@ -490,17 +496,17 @@ function showEmpty() {
   chatEmpty.style.display = 'flex';
   chatForm.hidden = true;
   if (convLoadFailed) {
-    emptyTitle.textContent = "Couldn't load conversations";
-    emptyText.textContent = 'Check your connection, then try again.';
-    emptyFind.textContent = 'Try again';
+    emptyTitle.textContent = tt('chat.convFailedTitle');
+    emptyText.textContent = tt('chat.convFailedText');
+    emptyFind.textContent = tt('chat.tryAgain');
     emptyFind.onclick = () => window.location.reload();
   } else {
-    emptyTitle.textContent = 'No conversations yet';
-    emptyText.textContent = 'Message a friend or join a server to get started.';
-    emptyFind.textContent = 'Find friends';
+    emptyTitle.textContent = tt('chat.emptyTitle');
+    emptyText.textContent = tt('chat.emptyStartText');
+    emptyFind.textContent = tt('chat.findFriends');
     emptyFind.onclick = () => showSearch();
   }
-  try { history.replaceState(null, '', '/chat'); } catch (e) {}
+  try { history.replaceState(null, '', chatUrl('/chat')); } catch (e) {}
 }
 
 // ── Read receipts ────────────────────────────────────────────────
@@ -536,7 +542,7 @@ function paintTicks() {
     const seen = !!(pr && t && t <= pr);
     el.innerHTML = seen ? TICK_SVG_SEEN : TICK_SVG;
     el.classList.toggle('seen', seen);
-    el.title = seen ? 'Read' : 'Sent';
+    el.title = tt(seen ? 'chat.read' : 'chat.sent');
   });
 }
 
@@ -545,9 +551,9 @@ function renderOnline() {
   if (!current) { onlineCountEl.textContent = ''; return; }
   if (current.kind === 'dm' && current.peer) {
     const here = onlineUsers.some(u => u === current.peer.display_name);
-    onlineCountEl.innerHTML = here ? '<span class="dot">●</span> online' : '<span>○</span> offline';
+    onlineCountEl.innerHTML = here ? '<span class="dot">●</span> ' + escapeHtml(tt('chat.online')) : '<span>○</span> ' + escapeHtml(tt('chat.offline'));
   } else {
-    onlineCountEl.textContent = onlineUsers.length ? onlineUsers.length + ' online' : '';
+    onlineCountEl.textContent = onlineUsers.length ? tt('chat.online') + ' ' + onlineUsers.length : '';
   }
 }
 
@@ -580,7 +586,7 @@ async function refreshPanel() {
     panelStatus.textContent = '';
     renderFriends(d.friends || []);
     renderRequests(d.incoming || [], d.outgoing || []);
-  } catch (e) { panelStatus.textContent = 'Could not load friends. Check your connection.'; }
+  } catch (e) { panelStatus.textContent = tt('chat.friendsFailed'); }
 }
 
 function avatarHtml(u, size) {
@@ -593,7 +599,7 @@ function avatarHtml(u, size) {
 
 function renderFriends(list) {
   if (!list.length) {
-    friendsListEl.innerHTML = '<div style="font-size:0.8rem;color:var(--text-tertiary)">No friends yet — search above to message or add people.</div>';
+    friendsListEl.innerHTML = '<div style="font-size:0.8rem;color:var(--text-tertiary)">' + escapeHtml(tt('chat.noFriends')) + '</div>';
     return;
   }
   friendsListEl.replaceChildren();
@@ -603,7 +609,7 @@ function renderFriends(list) {
     row.innerHTML = avatarHtml(u) + '<span>' + escapeHtml(u.display_name) + '</span>';
     const btn = document.createElement('button');
     btn.className = 'go';
-    btn.textContent = 'Message';
+    btn.textContent = tt('chat.message');
     btn.addEventListener('click', () => openDm(u.id, btn));
     row.appendChild(btn);
     friendsListEl.appendChild(row);
@@ -617,14 +623,14 @@ function renderRequests(incoming, outgoing) {
   } else {
     reqBadge.hidden = true;
   }
-  reqIncoming.innerHTML = incoming.length ? '' : '<div style="font-size:0.8rem;color:var(--text-tertiary)">Nothing waiting.</div>';
+  reqIncoming.innerHTML = incoming.length ? '' : '<div style="font-size:0.8rem;color:var(--text-tertiary)">' + escapeHtml(tt('chat.nothingWaiting')) + '</div>';
   incoming.forEach(u => {
     const row = document.createElement('div');
     row.className = 'person-row';
     row.innerHTML = avatarHtml(u) + '<span>' + escapeHtml(u.display_name) + '</span>';
     const ok = document.createElement('button');
     ok.className = 'go';
-    ok.textContent = 'Accept';
+    ok.textContent = tt('chat.accept');
     ok.addEventListener('click', async () => {
       ok.disabled = true;
       await api('/api/friends/' + u.id + '/accept', { method: 'POST' }).catch(() => null);
@@ -632,7 +638,7 @@ function renderRequests(incoming, outgoing) {
       refreshConvs();
     });
     const no = document.createElement('button');
-    no.textContent = 'Decline';
+    no.textContent = tt('chat.decline');
     no.addEventListener('click', async () => {
       no.disabled = true;
       await api('/api/friends/' + u.id + '/decline', { method: 'POST' }).catch(() => null);
@@ -642,11 +648,11 @@ function renderRequests(incoming, outgoing) {
     row.appendChild(no);
     reqIncoming.appendChild(row);
   });
-  reqOutgoing.innerHTML = outgoing.length ? '' : '<div style="font-size:0.8rem;color:var(--text-tertiary)">Nothing sent.</div>';
+  reqOutgoing.innerHTML = outgoing.length ? '' : '<div style="font-size:0.8rem;color:var(--text-tertiary)">' + escapeHtml(tt('chat.nothingSent')) + '</div>';
   outgoing.forEach(u => {
     const row = document.createElement('div');
     row.className = 'person-row';
-    row.innerHTML = avatarHtml(u) + '<span>' + escapeHtml(u.display_name) + '</span><span class="dim">waiting</span>';
+    row.innerHTML = avatarHtml(u) + '<span>' + escapeHtml(u.display_name) + '</span><span class="dim">' + escapeHtml(tt('chat.waiting')) + '</span>';
     reqOutgoing.appendChild(row);
   });
 }
@@ -661,7 +667,7 @@ async function runSearch() {
   if (q.length < 2) { peopleResults.replaceChildren(); return; }
   var d;
   try { d = await api('/api/people?q=' + encodeURIComponent(q)); panelStatus.textContent = ''; }
-  catch (e) { panelStatus.textContent = 'Search failed. Check your connection.'; return; }
+  catch (e) { panelStatus.textContent = tt('chat.searchFailed'); return; }
   peopleResults.replaceChildren();
   (d.people || []).forEach(u => {
     const row = document.createElement('div');
@@ -669,17 +675,17 @@ async function runSearch() {
     row.innerHTML = avatarHtml(u) + '<span>' + escapeHtml(u.display_name) + '</span>';
     const msgBtn = document.createElement('button');
     msgBtn.className = 'go';
-    msgBtn.textContent = 'Message';
+    msgBtn.textContent = tt('chat.message');
     msgBtn.addEventListener('click', () => openDm(u.id, msgBtn));
     row.appendChild(msgBtn);
     if (u.friendship === 'pending_out') {
       const st = document.createElement('button');
-      st.textContent = 'Requested';
+      st.textContent = tt('chat.requested');
       st.disabled = true;
       row.appendChild(st);
     } else if (u.friendship === 'pending_in') {
       const acc = document.createElement('button');
-      acc.textContent = 'Accept';
+      acc.textContent = tt('chat.accept');
       acc.addEventListener('click', async () => {
         acc.disabled = true;
         await api('/api/friends/' + u.id + '/accept', { method: 'POST' }).catch(() => null);
@@ -689,19 +695,19 @@ async function runSearch() {
       row.appendChild(acc);
     } else if (u.friendship !== 'accepted') {
       const add = document.createElement('button');
-      add.textContent = 'Add';
+      add.textContent = tt('chat.add');
       add.addEventListener('click', async () => {
         add.disabled = true;
         const r = await api('/api/friends', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ userId: u.id }) }).catch(() => null);
         if (r && r.status === 'accepted') { refreshPanel(); runSearch(); }
-        else { add.textContent = 'Requested'; }
+        else { add.textContent = tt('chat.requested'); }
       });
       row.appendChild(add);
     }
     peopleResults.appendChild(row);
   });
   if (!(d.people || []).length) {
-    peopleResults.innerHTML = '<div style="font-size:0.8rem;color:var(--text-tertiary)">No one found. Try a display name or #id.</div>';
+    peopleResults.innerHTML = '<div style="font-size:0.8rem;color:var(--text-tertiary)">' + escapeHtml(tt('chat.noPeople')) + '</div>';
   }
 }
 
@@ -709,7 +715,7 @@ async function openDm(userId, btn) {
   if (btn) { btn.disabled = true; }
   var d;
   try { d = await api('/api/dm', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ userId }) }); }
-  catch (e) { panelStatus.textContent = 'Could not start the conversation.'; if (btn) btn.disabled = false; return; }
+  catch (e) { panelStatus.textContent = tt('chat.dmFailed'); if (btn) btn.disabled = false; return; }
   await refreshConvs();
   const c = convs.find(x => x.id === d.id);
   if (c) openConv(c);
@@ -738,15 +744,15 @@ function openReport(btn) {
   repUid = btn.dataset.uid;
   const main = btn.closest('.msg-main');
   repName = main ? (main.querySelector('.author') || {}).textContent || '' : '';
-  document.getElementById('reportUserLabel').textContent = repName ? 'Its sender (' + repName + ')' : 'Its sender';
+  document.getElementById('reportUserLabel').textContent = repName ? tt('chat.itsSenderNamed', { name: repName }) : tt('chat.itsSender');
   document.querySelector('input[name="repTarget"][value="message"]').checked = true;
   document.getElementById('reportReason').value = 'inappropriate';
   document.getElementById('reportDetails').value = '';
   const m = document.getElementById('reportMsg');
   m.textContent = ''; m.className = 'status-msg';
-  document.getElementById('reportTitle').textContent = 'Report message';
+  document.getElementById('reportTitle').textContent = tt('chat.reportTitle');
   document.getElementById('reportSend').disabled = false;
-  document.getElementById('reportSend').textContent = 'Send report';
+  document.getElementById('reportSend').textContent = tt('chat.sendReport');
   document.getElementById('reportOverlay').hidden = false;
 }
 messagesEl.addEventListener('click', (e) => {
@@ -764,7 +770,7 @@ document.getElementById('reportSend').addEventListener('click', async () => {
   const m = document.getElementById('reportMsg');
   const target = (document.querySelector('input[name="repTarget"]:checked') || {}).value || 'message';
   btn.disabled = true;
-  btn.textContent = 'Sending…';
+  btn.textContent = tt('chat.sending');
   try {
     const d = await api('/api/reports', {
       method: 'POST',
@@ -778,14 +784,14 @@ document.getElementById('reportSend').addEventListener('click', async () => {
     });
     if (d && d.error) throw new Error(d.error);
     m.className = 'status-msg ok';
-    m.textContent = 'Report sent — a human will review it.';
-    btn.textContent = 'Sent';
+    m.textContent = tt('chat.reportSent');
+    btn.textContent = tt('chat.sent');
     setTimeout(() => { document.getElementById('reportOverlay').hidden = true; }, 1400);
   } catch (err) {
     m.className = 'status-msg err';
-    m.textContent = (err && err.message) || 'Report failed.';
+    m.textContent = (err && err.message) || tt('chat.reportFailed');
     btn.disabled = false;
-    btn.textContent = 'Send report';
+    btn.textContent = tt('chat.sendReport');
   }
 });
 
@@ -812,14 +818,14 @@ document.getElementById('chatMain').addEventListener('click', () => {
 // ── Rules gate: accept before talking ────────────────────────────
 async function openRulesGate(serverId) {
   pendingRulesServer = serverId;
-  document.getElementById('rulesOverlayText').textContent = 'Loading rules…';
+  document.getElementById('rulesOverlayText').textContent = tt('chat.loadingRules');
   rulesOverlay.hidden = false;
   try {
     const d = await api('/api/servers');
     const s = (d.servers || []).find(x => x.id === serverId);
-    document.getElementById('rulesOverlayText').textContent = (s && s.rules) || 'This server requires accepting its rules.';
+    document.getElementById('rulesOverlayText').textContent = (s && s.rules) || tt('chat.rulesRequired');
   } catch (e) {
-    document.getElementById('rulesOverlayText').textContent = 'Could not load the rules.';
+    document.getElementById('rulesOverlayText').textContent = tt('chat.rulesFailed');
   }
 }
 document.getElementById('rulesOverlayLater').addEventListener('click', () => {
@@ -848,8 +854,8 @@ function pinIcon(active) {
   return '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9.6 1.6 14.4 6.4 12.5 7.1 9.8 9.8 9.2 12.8 3.2 6.8 6.2 6.2 8.9 3.5z" fill="' + (active ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg>';
 }
 function setPinLabel(btn, active) {
-  btn.innerHTML = pinIcon(active) + '<span>' + (active ? 'Unpin' : 'Pin') + '</span>';
-  btn.title = active ? 'Unpin this message' : 'Pin this message';
+  btn.innerHTML = pinIcon(active) + '<span>' + escapeHtml(tt(active ? 'chat.unpin' : 'chat.pin')) + '</span>';
+  btn.title = tt(active ? 'chat.unpinTitle' : 'chat.pinTitle');
   btn.setAttribute('aria-label', btn.title);
   btn.setAttribute('aria-pressed', active ? 'true' : 'false');
 }
@@ -868,7 +874,7 @@ function addChatMessage(author, text, time, avatar, userId, ts, mid, cid, pinned
     + '<div class="msg-main"><span class="author" style="color:' + nameColor(author) + '">' + escapeHtml(author) + '</span>'
     + (mine ? '' : '<span class="time">' + time + '</span>')
     + '<div class="msg-text">' + renderMsgText(text) + '</div>'
-    + (mine ? '<div class="msg-meta"><span class="time">' + time + '</span><span class="ticks" data-ts="' + escapeHtml(ts || '') + '" title="Sent">' + TICK_SVG + '</span></div>' : '')
+            + (mine ? '<div class="msg-meta"><span class="time">' + time + '</span><span class="ticks" data-ts="' + escapeHtml(ts || '') + '" title="' + escapeHtml(tt('chat.sent')) + '">' + TICK_SVG + '</span></div>' : '')
     + '</div><div class="msg-actions"></div>';
   messagesEl.appendChild(div);
   if (!mine && mid) armFlag(div, mid, userId);  if (mid) { div.dataset.mid = mid; armActions(div, mid, userId); }
@@ -887,8 +893,8 @@ function armFlag(div, mid, uid) {
   const b = document.createElement('button');
   b.type = 'button';
   b.className = 'msg-flag';
-  b.textContent = 'Flag';
-  b.setAttribute('aria-label', 'Report this message');
+  b.textContent = tt('chat.flag');
+  b.setAttribute('aria-label', tt('chat.reportTitle'));
   b.dataset.mid = mid;
   b.dataset.uid = uid;
   const main = div.querySelector('.msg-main');
@@ -919,48 +925,48 @@ function armActions(div, mid, uid) {
   react.type = 'button';
   react.className = 'msg-react';
   react.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
-  react.title = 'Add reaction';
+  react.title = tt('chat.addReaction');
   react.dataset.mid = mid;
-  react.setAttribute('aria-label', 'React to this message');
+  react.setAttribute('aria-label', tt('chat.reactAria'));
   row.appendChild(react);
   // Personal tools: remind me about this message, or pin it for me. Both
   // are handled by chat-extras.js; the server decides what is allowed.
   const remind = document.createElement('button');
   remind.type = 'button';
   remind.className = 'msg-react msg-remind';
-  remind.textContent = 'Remind';
-  remind.title = 'Remind me about this message';
+  remind.textContent = tt('chat.remind');
+  remind.title = tt('chat.remindTitle');
   remind.dataset.mid = mid;
   row.appendChild(remind);
   if (current && current.kind === 'dm') {
     const keep = document.createElement('button');
     keep.type = 'button';
     keep.className = 'msg-react msg-keep';
-    keep.textContent = 'Keep';
-    keep.title = 'Pin this message for me';
+    keep.textContent = tt('chat.keep');
+    keep.title = tt('chat.keepTitle');
     keep.dataset.mid = mid;
     row.appendChild(keep);
   }
   const collect = document.createElement('button');
   collect.type = 'button';
   collect.className = 'msg-react msg-collect';
-  collect.textContent = 'Collect';
-  collect.title = 'Save this message into a collection';
+  collect.textContent = tt('chat.collect');
+  collect.title = tt('chat.collectTitle');
   collect.dataset.mid = mid;
   row.appendChild(collect);
   if (div.classList.contains('mine')) {
     const edit = document.createElement('button');
     edit.type = 'button';
     edit.className = 'msg-react msg-edit';
-    edit.textContent = 'Edit';
-    edit.title = 'Edit this message';
+    edit.textContent = tt('chat.edit');
+    edit.title = tt('chat.editTitle');
     edit.dataset.mid = mid;
     row.appendChild(edit);
     const hist = document.createElement('button');
     hist.type = 'button';
     hist.className = 'msg-react msg-history';
-    hist.textContent = 'History';
-    hist.title = 'See previous versions';
+    hist.textContent = tt('chat.history');
+    hist.title = tt('chat.historyTitle');
     hist.dataset.mid = mid;
     row.appendChild(hist);
   }
@@ -1002,7 +1008,7 @@ function paintReactions(mid, counts) {
     chip.textContent = emoji + ' ' + counts[emoji];
     chip.dataset.mid = mid;
     chip.dataset.emoji = emoji;
-    chip.title = 'React with ' + emoji;
+    chip.title = tt('chat.reactWith', { emoji: emoji });
     row.appendChild(chip);
   });
 }
@@ -1018,7 +1024,7 @@ function toggleReact(mid, emoji) {
       if (d && d.error) { addSystemMessage(d.error); return; }
       if (d && d.counts) paintReactions(mid, d.counts);
     })
-    .catch(function () { addSystemMessage('Could not react.'); });
+    .catch(function () { addSystemMessage(tt('chat.reactFailed')); });
 }
 function me_visibleRow(mid) { return current && messagesEl.querySelector('.msg[data-mid="' + mid + '"]'); }
 
@@ -1038,7 +1044,7 @@ function togglePin(mid) {
       }
       loadPinned();
     })
-    .catch(function () { addSystemMessage('Pin failed.'); });
+    .catch(function () { addSystemMessage(tt('chat.pinFailed')); });
 }
 
 // Only owner/mods see the pin button; a fresh member's rows won't have
@@ -1055,7 +1061,7 @@ function addSystemMessage(text, cls) {
 
 function showTyping(name, preview) {
   var p = String(preview || '').replace(/\s+/g, ' ').trim().slice(0, 80);
-  typingEl.textContent = p ? name + ': ' + p + (p.length >= 80 ? '…' : '') : name + ' is typing…';
+  typingEl.textContent = p ? tt('chat.typingPreview', { name: name, text: p }) + (p.length >= 80 ? '…' : '') : tt('chat.isTyping', { name: name });
   typingEl.style.display = 'block';
   clearTimeout(showTyping._t);
   showTyping._t = setTimeout(() => { typingEl.style.display = 'none'; }, 3000);
@@ -1095,10 +1101,10 @@ function fmtTime(iso) {
 function fmtAgo(iso) {
   if (!iso) return '';
   const s = Math.floor((Date.now() - new Date(iso).getTime()) / 1000);
-  if (s < 60) return 'now';
-  if (s < 3600) return Math.floor(s / 60) + 'm';
-  if (s < 86400) return Math.floor(s / 3600) + 'h';
-  if (s < 604800) return Math.floor(s / 86400) + 'd';
+  if (s < 60) return tt('chat.now');
+  if (s < 3600) return tt('chat.minutesShort', { n: Math.floor(s / 60) });
+  if (s < 86400) return tt('chat.hoursShort', { n: Math.floor(s / 3600) });
+  if (s < 604800) return tt('chat.daysShort', { n: Math.floor(s / 86400) });
   try { return new Date(iso).toLocaleDateString([], { month: 'short', day: 'numeric' }); }
   catch (e) { return ''; }
 }
@@ -1120,19 +1126,19 @@ function showProfileModal(e, uid) {
   overlay = document.createElement('div');
   overlay.id = 'userModal';
   overlay.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;padding:20px;';
-  overlay.innerHTML = '<div style="background:var(--panel,#14161b);border:1px solid var(--line,#262a33);border-radius:12px;padding:24px;max-width:320px;width:92vw;color:var(--ink,#f7f5ec);"><h3 style="font-family:var(--font-head);font-size:1rem;margin-bottom:4px">Loading...</h3></div>';
+  overlay.innerHTML = '<div style="background:var(--panel,#14161b);border:1px solid var(--line,#262a33);border-radius:12px;padding:24px;max-width:320px;width:92vw;color:var(--ink,#f7f5ec);"><h3 style="font-family:var(--font-head);font-size:1rem;margin-bottom:4px">' + escapeHtml(tt('chat.loadingProfile')) + '</h3></div>';
   document.body.appendChild(overlay);
   fetch('/api/user?id=' + encodeURIComponent(uid)).then(function(r){ return r.json(); }).then(function(d){
     var p = d.profile || {};
     overlay.innerHTML = '<div style="background:var(--panel,#14161b);border:1px solid var(--line,#262a33);border-radius:12px;padding:24px;max-width:320px;width:92vw;color:var(--ink,#f7f5ec);">' +
-      '<div style="display:flex;gap:12px;align-items:center;margin-bottom:14px;"><div style="width:48px;height:48px;border-radius:50%;background:var(--signal-tint);color:var(--signal);display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:700;font-size:1.2rem;flex-shrink:0;overflow:hidden;">' + (p.display_name ? String(p.display_name).split(' ').map(function(w){return w[0];}).join('').substring(0,2).toUpperCase() : '?') + '</div><div><div style="font-family:var(--font-head);font-weight:600;font-size:1.05rem;">' + (p.display_name || '?') + '</div><div style="font-size:0.78rem;color:var(--text-secondary);font-family:Geist Mono,monospace;">cudic id #' + (p.user_id || '?') + ' · joined ' + (p.created_at ? new Date(p.created_at).toLocaleDateString() : '?') + '</div></div></div>' +
+      '<div style="display:flex;gap:12px;align-items:center;margin-bottom:14px;"><div style="width:48px;height:48px;border-radius:50%;background:var(--signal-tint);color:var(--signal);display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:700;font-size:1.2rem;flex-shrink:0;overflow:hidden;">' + (p.display_name ? String(p.display_name).split(' ').map(function(w){return w[0];}).join('').substring(0,2).toUpperCase() : '?') + '</div><div><div style="font-family:var(--font-head);font-weight:600;font-size:1.05rem;">' + (p.display_name || '?') + '</div><div style="font-size:0.78rem;color:var(--text-secondary);font-family:Geist Mono,monospace;">' + escapeHtml(tt('chat.profileJoined', { id: p.user_id || '?', date: p.created_at ? new Date(p.created_at).toLocaleDateString() : '?' })) + '</div></div></div>' +
       (p.bio ? '<p style="font-size:0.85rem;color:var(--text-secondary);line-height:1.55;margin-bottom:12px;">' + p.bio + '</p>' : '') +
       (p.interests && p.interests.length ? '<div style="font-size:0.78rem;color:var(--text-secondary);margin-top:6px;">' + p.interests.join(', ') + '</div>' : '') +
-      (p.games && p.games.length ? '<div style="margin-top:12px;"><div style="font-size:0.75rem;color:var(--text-tertiary);margin-bottom:4px;">Published games</div>' + p.games.map(function(g){ return '<a href="/view.html?id=' + encodeURIComponent(g.id) + '" style="display:block;padding:3px 0;color:var(--signal);text-decoration:none;font-size:0.85rem;font-weight:600;">' + escapeHtml(g.title) + '</a>'; }).join('') + '</div>' : '') +
-      (p.packs && p.packs.length ? '<div style="margin-top:12px;"><div style="font-size:0.75rem;color:var(--text-tertiary);margin-bottom:4px;">Published packs</div>' + p.packs.map(function(pk){ return '<a href="/themes" style="display:block;padding:3px 0;color:var(--signal);text-decoration:none;font-size:0.85rem;font-weight:600;">' + escapeHtml(pk.name || pk.slug) + '</a>'; }).join('') + '</div>' : '') +
-      (p.pack_slug ? '<div style="font-size:0.78rem;color:var(--signal);margin-top:10px;">Theme pack: <a href="/themes" style="color:inherit">' + escapeHtml(p.pack_slug) + '</a></div>' : '') +
+      (p.games && p.games.length ? '<div style="margin-top:12px;"><div style="font-size:0.75rem;color:var(--text-tertiary);margin-bottom:4px;">' + escapeHtml(tt('chat.publishedGames')) + '</div>' + p.games.map(function(g){ return '<a href="/view.html?id=' + encodeURIComponent(g.id) + '" style="display:block;padding:3px 0;color:var(--signal);text-decoration:none;font-size:0.85rem;font-weight:600;">' + escapeHtml(g.title) + '</a>'; }).join('') + '</div>' : '') +
+      (p.packs && p.packs.length ? '<div style="margin-top:12px;"><div style="font-size:0.75rem;color:var(--text-tertiary);margin-bottom:4px;">' + escapeHtml(tt('chat.publishedPacks')) + '</div>' + p.packs.map(function(pk){ return '<a href="/themes" style="display:block;padding:3px 0;color:var(--signal);text-decoration:none;font-size:0.85rem;font-weight:600;">' + escapeHtml(pk.name || pk.slug) + '</a>'; }).join('') + '</div>' : '') +
+      (p.pack_slug ? '<div style="font-size:0.78rem;color:var(--signal);margin-top:10px;">' + escapeHtml(tt('chat.themePack', { slug: p.pack_slug })) + ' <a href="/themes" style="color:inherit">' + escapeHtml(p.pack_slug) + '</a></div>' : '') +
       '</div>';
-  }).catch(function() { overlay.innerHTML = '<div style="background:var(--panel,#14161b);border:1px solid var(--line);border-radius:12px;padding:24px;max-width:320px;color:var(--ink);">Profile not found.</div>'; });
+  }).catch(function() { overlay.innerHTML = '<div style="background:var(--panel,#14161b);border:1px solid var(--line);border-radius:12px;padding:24px;max-width:320px;color:var(--ink);">' + escapeHtml(tt('chat.profileNotFound')) + '</div>'; });
   overlay.addEventListener('click', function(ev) { if (ev.target === overlay) overlay.remove(); });
 }
 // ── Rich text + emoji rendering ──────────────────────────────────
@@ -1147,6 +1153,13 @@ var EMOJI_MAP = {
   ':ok:':'👌',':100:':'💯',':sparkles:':'✨',':zap:':'⚡',':sun:':'☀️',
   ':moon:':'🌙',':cloud:':'☁️',':rain:':'🌧️',':snow:':'❄️',':music:':'🎵'
 };
+document.addEventListener('cudic:lang', function () {
+  try { renderConvs(); } catch (e) {}
+  if (searchView && !searchView.hidden) { try { refreshPanel(); } catch (e) {} return; }
+  if (current) { try { openConv(current); } catch (e) {} }
+  else { try { showEmpty(); } catch (e) {} }
+});
+
 // Shop emoji packs: every pack's glyphs render for everyone (so a sent
 // :cozy_cat: reads the same in every client), but the picker only lists the
 // packs you own — that's what buying one buys.
@@ -1179,7 +1192,7 @@ function inlineFmt(s) {
 function codeBlock(lang, code) {
   var label = String(lang || 'code').replace(/[^a-z0-9+#._-]/gi, '').slice(0, 18) || 'code';
   return '<div class="msg-code"><div class="msg-code-head"><span>' + escapeHtml(label) + '</span>' +
-    '<button type="button" class="msg-code-copy" aria-label="Copy code">Copy</button></div>' +
+    '<button type="button" class="msg-code-copy" aria-label="' + escapeHtml(tt('chat.copyCode')) + '">' + escapeHtml(tt('chat.copy')) + '</button></div>' +
     '<pre><code>' + escapeHtml(code) + '</code></pre></div>';
 }
 function renderMsgText(raw) {
@@ -1245,7 +1258,7 @@ document.addEventListener('click', function (e) {
   var code = box && box.querySelector('code');
   if (!code) return;
   var text = code.textContent || '';
-  var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1400); };
+  var done = function () { b.textContent = tt('chat.copied'); setTimeout(function () { b.textContent = tt('chat.copy'); }, 1400); };
   if (navigator.clipboard && window.isSecureContext) {
     navigator.clipboard.writeText(text).then(done).catch(function () {});
   } else {
@@ -1309,7 +1322,7 @@ function showLoadOlder() { if (loadOlderBtn) loadOlderBtn.hidden = false; }
 function hideLoadOlder() { if (loadOlderBtn) loadOlderBtn.hidden = true; }
 async function loadOlderMessages() {
   if (!current || !oldestTs) return;
-  if (loadOlderBtn) { loadOlderBtn.disabled = true; loadOlderBtn.textContent = 'Loading...'; }
+  if (loadOlderBtn) { loadOlderBtn.disabled = true; loadOlderBtn.textContent = tt('chat.loadingDots'); }
   try {
     const d = await api('/api/messages?lobby=' + encodeURIComponent(current.name) + '&before=' + encodeURIComponent(oldestTs));
     const msgs = d.messages || [];
@@ -1334,9 +1347,9 @@ async function loadOlderMessages() {
     oldestTs = msgs[0].created_at;
     if (msgs.length < 100) hideLoadOlder();
   } catch (e) {
-    addSystemMessage('Could not load older messages.');
+    addSystemMessage(tt('chat.olderFailed'));
   } finally {
-    if (loadOlderBtn) { loadOlderBtn.disabled = false; loadOlderBtn.textContent = 'Load older messages'; }
+    if (loadOlderBtn) { loadOlderBtn.disabled = false; loadOlderBtn.textContent = tt('chat.loadOlder'); }
   }
 }
 if (loadOlderBtn) loadOlderBtn.addEventListener('click', loadOlderMessages);
@@ -1419,7 +1432,7 @@ async function loadPinned() {
 function renderPinnedShelf() {
   if (!pinnedShelf) return;
   if (!pinnedRows.length) { pinnedShelf.hidden = true; pinnedShelf.replaceChildren(); return; }
-  var html = '<div class="ps-head">📌 Pinned</div>';
+  var html = '<div class="ps-head">' + escapeHtml(tt('chat.pinnedHead')) + '</div>';
   pinnedRows.forEach(function (m) {
     html += '<div class="ps-row" data-pin-mid="' + escapeHtml(m.id || '') + '"><b>' + escapeHtml(m.display_name || '?') + '</b> '
       + escapeHtml(String(m.text || '').replace(/\s+/g, ' ').substring(0, 120)) + '</div>';
@@ -1435,7 +1448,7 @@ function renderPinnedShelf() {
         div.classList.add('pin-flash');
         setTimeout(function () { div.classList.remove('pin-flash'); }, 1200);
       } else {
-        addSystemMessage('That message is older than the loaded history.');
+        addSystemMessage(tt('chat.olderThanHistory'));
       }
     });
   });
@@ -1447,39 +1460,39 @@ function renderPinnedShelf() {
 // same rules, so a stale role hides buttons but can't do anything.
 modOpener.addEventListener('click', async function () {
   if (!current || !current.server_id) return;
-  if (!modPanel.hidden) { modPanel.hidden = true; modPanel.replaceChildren(); modOpener.textContent = 'Mod'; return; }
+  if (!modPanel.hidden) { modPanel.hidden = true; modPanel.replaceChildren(); modOpener.textContent = tt('chat.mod'); return; }
   modPanel.hidden = false;
-  modPanel.innerHTML = '<div class="mp-head"><b>Members</b></div><div class="mp-empty">Loading…</div>';
+  modPanel.innerHTML = '<div class="mp-head"><b>' + escapeHtml(tt('chat.members')) + '</b></div><div class="mp-empty">' + escapeHtml(tt('chat.loading')) + '</div>';
   try {
     var d = await api('/api/servers/' + current.server_id + '/members');
     renderModPanel(d);
   } catch (e) {
-    modPanel.innerHTML = '<div class="mp-empty">Could not load members.</div>';
+    modPanel.innerHTML = '<div class="mp-empty">' + escapeHtml(tt('chat.membersFailed')) + '</div>';
   }
 });
 
 function renderModPanel(d) {
   var members = (d && d.members) || [];
   var bans = (d && d.bans) || [];
-  var html = '<div class="mp-head"><b>Members</b><span class="mp-tag">' + members.length + '</span></div>';
-  if (!members.length) html += '<div class="mp-empty">Nobody here yet.</div>';
+  var html = '<div class="mp-head"><b>' + escapeHtml(tt('chat.members')) + '</b><span class="mp-tag">' + members.length + '</span></div>';
+  if (!members.length) html += '<div class="mp-empty">' + escapeHtml(tt('chat.nobodyHere')) + '</div>';
   members.forEach(function (m) {
     if (m.role === 'owner' || m.user_id === ME) return;   // owner + self: not actionable
     var acts = '';
     if (myRole === 'owner') {
-      acts += '<button class="mp-btn" data-mact="role" data-uid="' + m.user_id + '">' + (m.role === 'mod' ? 'Demote' : 'Make mod') + '</button>';
+      acts += '<button class="mp-btn" data-mact="role" data-uid="' + m.user_id + '">' + (m.role === 'mod' ? tt('chat.demote') : tt('chat.makeMod')) + '</button>';
     }
-    acts += '<button class="mp-btn" data-mact="kick" data-uid="' + m.user_id + '">Kick</button>';
-    acts += '<button class="mp-btn danger" data-mact="ban" data-uid="' + m.user_id + '">Ban</button>';
-    html += '<div class="mp-row"><span class="mp-name">' + escapeHtml(m.display_name || 'Unknown') + '</span>'
-      + '<span class="mp-tag">' + (m.role || 'member') + '</span>' + acts + '</div>';
+    acts += '<button class="mp-btn" data-mact="kick" data-uid="' + m.user_id + '">' + escapeHtml(tt('chat.kick')) + '</button>';
+    acts += '<button class="mp-btn danger" data-mact="ban" data-uid="' + m.user_id + '">' + escapeHtml(tt('chat.ban')) + '</button>';
+    html += '<div class="mp-row"><span class="mp-name">' + escapeHtml(m.display_name || tt('chat.unknown')) + '</span>'
+      + '<span class="mp-tag">' + escapeHtml(m.role === 'owner' ? tt('chat.roleOwner') : m.role === 'mod' ? tt('chat.roleMod') : tt('chat.roleMember')) + '</span>' + acts + '</div>';
   });
   if (bans.length) {
-    html += '<div class="mp-head" style="margin-top:10px"><b>Banned</b></div>';
+    html += '<div class="mp-head" style="margin-top:10px"><b>' + escapeHtml(tt('chat.banned')) + '</b></div>';
     bans.forEach(function (b) {
       var act = (myRole === 'owner' || myRole === 'mod')
-        ? '<button class="mp-btn" data-mact="unban" data-uid="' + b.user_id + '">Unban</button>' : '';
-      html += '<div class="mp-row"><span class="mp-name">' + escapeHtml(b.name || 'Unknown') + '</span>'
+        ? '<button class="mp-btn" data-mact="unban" data-uid="' + b.user_id + '">' + escapeHtml(tt('chat.unban')) + '</button>' : '';
+      html += '<div class="mp-row"><span class="mp-name">' + escapeHtml(b.name || tt('chat.unknown')) + '</span>'
         + (b.reason ? '<span class="mp-tag">' + escapeHtml(String(b.reason).substring(0, 40)) + '</span>' : '') + act + '</div>';
     });
   }
@@ -1510,7 +1523,7 @@ modPanel.addEventListener('click', async function (ev) {
     renderModPanel(d);
   } catch (e) {
     btn.disabled = false;
-    addSystemMessage('That did not go through — try again.');
+    addSystemMessage(tt('chat.modActionFailed'));
   }
 });
 

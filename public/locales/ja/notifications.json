@@ -1,0 +1,13 @@
+{
+  "notif.pageTitle": "通知 — Cudic",
+  "notif.title": "通知",
+  "notif.push": "プッシュ通知を有効にする",
+  "notif.markAll": "すべて既読にする",
+  "notif.empty": "通知はまだありません。",
+  "notif.loadError": "読み込めませんでした。",
+  "notif.open": "開く",
+  "notif.pushUnavailable": "プッシュ通知は利用できません",
+  "notif.pushBlocked": "プッシュ通知がブロックされています",
+  "notif.pushOn": "プッシュ通知オン",
+  "notif.pushFailed": "プッシュ通知に失敗しました"
+}

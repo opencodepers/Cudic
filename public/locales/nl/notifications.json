@@ -1,0 +1,13 @@
+{
+  "notif.pageTitle": "Meldingen — Cudic",
+  "notif.title": "Meldingen",
+  "notif.push": "Push inschakelen",
+  "notif.markAll": "Alles als gelezen markeren",
+  "notif.empty": "Nog geen meldingen.",
+  "notif.loadError": "Kon niet laden.",
+  "notif.open": "Openen",
+  "notif.pushUnavailable": "Push niet beschikbaar",
+  "notif.pushBlocked": "Push geblokkeerd",
+  "notif.pushOn": "Push aan",
+  "notif.pushFailed": "Push mislukt"
+}

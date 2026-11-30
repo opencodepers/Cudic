@@ -1,0 +1,22 @@
+{
+  "polls.title": "Ankiety",
+  "polls.anonymous": "anonimowa",
+  "polls.voteOne": "{n} głos",
+  "polls.voteMany": "{n} głosów",
+  "polls.youVoted": "Zagłosowano",
+  "polls.closePoll": "Zamknij ankietę",
+  "polls.closed": "Zamknięta",
+  "polls.dialogTitle": "Ankieta w tej rozmowie",
+  "polls.close": "Zamknij",
+  "polls.questionPh": "Pytanie",
+  "polls.questionAria": "Pytanie ankiety",
+  "polls.optionN": "Opcja {n}",
+  "polls.addOption": "Dodaj opcję",
+  "polls.maxOptions": "Maksymalnie 10 opcji",
+  "polls.anonVotes": "Głosy anonimowe",
+  "polls.cancel": "Anuluj",
+  "polls.create": "Utwórz ankietę",
+  "polls.needTwo": "Dodaj co najmniej dwie opcje.",
+  "polls.posted": "Ankieta opublikowana.",
+  "polls.requestFailed": "Żądanie nie powiodło się."
+}

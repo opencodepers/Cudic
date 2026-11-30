@@ -50,5 +50,17 @@
   "gallery.sortTrending": "Popularne",
   "gallery.sortMostPlayed": "Najczęściej grane",
   "gallery.sortOldest": "Najstarsze",
-  "gallery.sortAZ": "A–Z"
+  "gallery.sortAZ": "A–Z",
+  "doc.onThisPage": "Na tej stronie",
+  "doc.back": "Wstecz",
+  "consent.title": "Twój wybór plików cookie",
+  "consent.body": "Pliki cookie utrzymują logowanie i zapamiętują ustawienia. Analityka i reklamy działają tylko po wyrażeniu zgody.",
+  "consent.bodyAds": "Pliki cookie utrzymują logowanie i zapamiętują ustawienia. Reklamy działają tylko po wyrażeniu zgody.",
+  "consent.privacy": "Polityka prywatności",
+  "consent.accept": "Akceptuj wszystko",
+  "consent.reject": "Odrzuć wszystko",
+  "consent.close": "Zamknij",
+  "consent.statusOn": "Reklamy są obecnie włączone.",
+  "consent.statusOff": "Reklamy są obecnie wyłączone.",
+  "ad.label": "Reklama"
 }

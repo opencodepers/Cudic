@@ -1,0 +1,13 @@
+{
+  "notif.pageTitle": "Benachrichtigungen — Cudic",
+  "notif.title": "Benachrichtigungen",
+  "notif.push": "Push aktivieren",
+  "notif.markAll": "Alles als gelesen markieren",
+  "notif.empty": "Noch keine Benachrichtigungen.",
+  "notif.loadError": "Konnte nicht geladen werden.",
+  "notif.open": "Öffnen",
+  "notif.pushUnavailable": "Push nicht verfügbar",
+  "notif.pushBlocked": "Push blockiert",
+  "notif.pushOn": "Push aktiv",
+  "notif.pushFailed": "Push fehlgeschlagen"
+}

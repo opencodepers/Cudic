@@ -50,5 +50,17 @@
   "gallery.sortTrending": "인기",
   "gallery.sortMostPlayed": "플레이 많은 순",
   "gallery.sortOldest": "오래된순",
-  "gallery.sortAZ": "A–Z"
+  "gallery.sortAZ": "A–Z",
+  "doc.onThisPage": "이 페이지",
+  "doc.back": "뒤로",
+  "consent.title": "쿠키 선택",
+  "consent.body": "쿠키는 로그인 상태와 설정을 기억합니다. 분석과 광고는 동의한 경우에만 실행됩니다.",
+  "consent.bodyAds": "쿠키는 로그인 상태와 설정을 기억합니다. 광고는 동의한 경우에만 실행됩니다.",
+  "consent.privacy": "개인정보 처리방침",
+  "consent.accept": "모두 허용",
+  "consent.reject": "모두 거부",
+  "consent.close": "닫기",
+  "consent.statusOn": "광고가 현재 켜져 있습니다.",
+  "consent.statusOff": "광고가 현재 꺼져 있습니다.",
+  "ad.label": "광고"
 }

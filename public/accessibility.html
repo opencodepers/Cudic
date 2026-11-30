@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-i18n-ns="accessibility" data-i18n-page-title="accessibility.title">
 
 <head>
 <meta name="color-scheme" content="light dark">
-    <script src="/consent.js?v=3"></script>
+    <script src="/consent.js?v=4"></script>
 <script>try{if(localStorage.getItem('glox_theme')!=='light')document.documentElement.dataset.theme='dark';}catch(e){}try{var _cudicScheme=document.querySelector('meta[name="color-scheme"]');if(_cudicScheme)_cudicScheme.setAttribute('content',document.documentElement.dataset.theme==='light'?'light':'dark');}catch(e){}</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -20,7 +20,7 @@
     <link rel="icon" type="image/svg+xml" href="/cudic_sfsvg.svg">
   <link rel="manifest" href="/manifest.webmanifest">
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/docpage.css?v=7">
+    <link rel="stylesheet" href="/docpage.css?v=8">
 <link rel="stylesheet" href="/mobile.css?v=1">
 <link rel="stylesheet" href="/docs-sheet.css?v=2">
 </head>
@@ -30,65 +30,65 @@
         <div class="docgrid">
             <aside class="docside">
                 <a class="brandrow" href="/"><img class="mark" src="/cudic-assets/brand/logo/cudic-mark-cream.svg" width="20" height="24" alt="Cudic home"><span class="brand-name">Cudic</span><span class="h-tag">a11y</span></a>
-                <nav id="docNav" aria-label="Accessibility sections"></nav>
-                <button id="backBtn" aria-label="Go back"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Back</button>
+                <nav id="docNav" aria-label="Accessibility sections" data-i18n-aria="accessibility.navAria"></nav>
+                <button id="backBtn" aria-label="Go back"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><path d="M19 12H5M11 18l-6-6 6-6"/></svg><span data-i18n="doc.back">Back</span></button>
             </aside>
 
             <main class="docmain">
                 <header class="docHead">
-                    <p class="kick"><span>›</span><span class="cur2" id="crumbSec">Accessibility</span></p>
-                    <h1>Accessibility</h1>
-                    <p class="lead">What works today, what is being fixed, and how to report something you cannot use. Plain version: Cudic aims at WCAG 2.1 AA but has not been audited, and we fix reported barriers rather than claiming conformance.</p>
+                    <p class="kick"><span>›</span><span class="cur2" id="crumbSec" data-i18n="accessibility.crumb">Accessibility</span></p>
+                    <h1 data-i18n="accessibility.h1">Accessibility</h1>
+                    <p class="lead" data-i18n="accessibility.lead">What works today, what is being fixed, and how to report something you cannot use. Plain version: Cudic aims at WCAG 2.1 AA but has not been audited, and we fix reported barriers rather than claiming conformance.</p>
                 </header>
                 <div class="docbody">
                     <article>
-                        <p class="updated">Last updated 14 November 2026.</p>
+                        <p class="updated" data-i18n="accessibility.updated">Last updated 14 November 2026.</p>
 
                         <section id="statement">
-                            <h2>This statement</h2>
-                            <p>Cudic is built and run by one developer, not an agency with an accessibility budget. This page says what is true today rather than what we wish were true: we aim at WCAG 2.1 level AA, we have not paid for an audit, and we do not claim conformance yet.</p>
+                            <h2 data-i18n="accessibility.s1.h2">This statement</h2>
+                            <p data-i18n="accessibility.s1.p">Cudic is built and run by one developer, not an agency with an accessibility budget. This page says what is true today rather than what we wish were true: we aim at WCAG 2.1 level AA, we have not paid for an audit, and we do not claim conformance yet.</p>
                         </section>
 
                         <section id="works">
-                            <h2>What is in place</h2>
+                            <h2 data-i18n="accessibility.s2.h2">What is in place</h2>
                             <ul>
-                                <li>Every page has a meaningful title, a language attribute, and keyboard-reachable navigation.</li>
-                                <li>Decorative icons carry <code>aria-hidden</code>; interactive controls carry a label.</li>
-                                <li>Text contrast is checked against both the dark and light themes as a shipping rule.</li>
-                                <li>Motion can be switched off in profile settings, and the game player respects <code>prefers-reduced-motion</code>.</li>
-                                <li>Errors in forms and chat appear as text, not colour alone.</li>
-                                <li>Games run in a sandboxed frame, so a broken or flashing game is contained rather than taking the page with it.</li>
+                                <li data-i18n="accessibility.s2.li1">Every page has a meaningful title, a language attribute, and keyboard-reachable navigation.</li>
+                                <li data-i18n-html="accessibility.s2.li2">Decorative icons carry <code>aria-hidden</code>; interactive controls carry a label.</li>
+                                <li data-i18n="accessibility.s2.li3">Text contrast is checked against both the dark and light themes as a shipping rule.</li>
+                                <li data-i18n-html="accessibility.s2.li4">Motion can be switched off in profile settings, and the game player respects <code>prefers-reduced-motion</code>.</li>
+                                <li data-i18n="accessibility.s2.li5">Errors in forms and chat appear as text, not colour alone.</li>
+                                <li data-i18n="accessibility.s2.li6">Games run in a sandboxed frame, so a broken or flashing game is contained rather than taking the page with it.</li>
                             </ul>
                         </section>
 
                         <section id="gaps">
-                            <h2>Known gaps</h2>
+                            <h2 data-i18n="accessibility.s3.h2">Known gaps</h2>
                             <ul>
-                                <li>The Studio editor is dense: screen-reader traversal of the file tree and the code editor is workable but slow.</li>
-                                <li>Some tertiary text in the dark theme sits close to the 4.5:1 line and is being raised.</li>
-                                <li>Drag-and-drop ordering has no complete keyboard equivalent outside chat and collections.</li>
-                                <li>Games published by other users are outside our control: an unusable one can be removed, but not every user-made game can be promised to be accessible.</li>
+                                <li data-i18n="accessibility.s3.li1">The Studio editor is dense: screen-reader traversal of the file tree and the code editor is workable but slow.</li>
+                                <li data-i18n="accessibility.s3.li2">Some tertiary text in the dark theme sits close to the 4.5:1 line and is being raised.</li>
+                                <li data-i18n="accessibility.s3.li3">Drag-and-drop ordering has no complete keyboard equivalent outside chat and collections.</li>
+                                <li data-i18n="accessibility.s3.li4">Games published by other users are outside our control: an unusable one can be removed, but not every user-made game can be promised to be accessible.</li>
                             </ul>
                         </section>
 
                         <section id="report">
-                            <h2>Report a barrier</h2>
-                            <p>If something here stops you using Cudic, email <strong>nathen.t2023@gmail.com</strong> with the page, what you tried to do, and the assistive technology you were using. We aim to reply within 10 working days, and blocking issues are fixed before cosmetic ones. A suggested fix is genuinely useful and usually ships faster than a report without one.</p>
+                            <h2 data-i18n="accessibility.s4.h2">Report a barrier</h2>
+                            <p data-i18n-html="accessibility.s4.p">If something here stops you using Cudic, email <strong>nathen.t2023@gmail.com</strong> with the page, what you tried to do, and the assistive technology you were using. We aim to reply within 10 working days, and blocking issues are fixed before cosmetic ones. A suggested fix is genuinely useful and usually ships faster than a report without one.</p>
                         </section>
 
                         <section id="enforcement">
-                            <h2>If we get it wrong</h2>
-                            <p>This statement is not a legal conformance claim and is not a substitute for rights you have under the Equality Act 2010. It is a plain record of where the site stands and how to get a barrier fixed.</p>
+                            <h2 data-i18n="accessibility.s5.h2">If we get it wrong</h2>
+                            <p data-i18n="accessibility.s5.p">This statement is not a legal conformance claim and is not a substitute for rights you have under the Equality Act 2010. It is a plain record of where the site stands and how to get a barrier fixed.</p>
                         </section>
                     </article>
                 </div>
-                <footer class="mono">Cudic · <a href="/">cudic.vercel.app</a> · <a href="/privacy">privacy</a> · <a href="/terms">terms</a></footer>
+                <footer class="mono" data-i18n-html="accessibility.foot">Cudic · <a href="/">cudic.vercel.app</a> · <a href="/privacy">privacy</a> · <a href="/terms">terms</a></footer>
             </main>
 
-            <aside class="subtoc" id="subToc"><div class="toc-label">On this page</div><div id="subTocLinks"></div></aside>
+            <aside class="subtoc" id="subToc"><div class="toc-label" data-i18n="doc.onThisPage">On this page</div><div id="subTocLinks"></div></aside>
         </div>
     </div>
-<script src="/docpage.js?v=6"></script>
-<script src="/i18n.js?v=2"></script>
+<script src="/docpage.js?v=8"></script>
+<script src="/i18n.js?v=4"></script>
 </body>
 </html>

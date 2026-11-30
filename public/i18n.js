@@ -16,7 +16,7 @@
   // Bump with i18n.js?v= whenever a dictionary gains or changes keys: the
   // per-language files are cached in localStorage under this version, so a
   // stale cache is how a page ends up showing raw keys like "gallery.title".
-  var LOCALE_V = 'v2';
+  var LOCALE_V = 'v3';
   var BASE = '/locales/';
 
   // Discord's model: one document, the language is a setting. Order matters —
@@ -156,21 +156,44 @@
     return out == null ? key : out;
   }
 
+  // A page that only ships English prose still gets a translated rail and
+  // account row. Those fragments then carry lang="<chosen>" so a screen reader
+  // pronounces them correctly while the rest of the document stays English.
+  function stampLang(el) {
+    if (current === 'en') { if (el.hasAttribute('lang')) el.removeAttribute('lang'); return; }
+    if (document.documentElement.lang !== current) el.setAttribute('lang', current);
+  }
+
   function applyText(el) {
+    // Prose pages carry a whole block (a paragraph with its links, a list item
+    // with its code sample) in one dictionary value. The dictionaries are
+    // same-origin files shipped with the site, not user input.
+    var htmlKey = el.getAttribute('data-i18n-html');
+    if (htmlKey) {
+      var html = t(htmlKey);
+      if (html && html !== htmlKey) { el.innerHTML = html; stampLang(el); }
+    }
     var key = el.getAttribute('data-i18n');
-    if (key) el.textContent = t(key);
+    if (key) { el.textContent = t(key); stampLang(el); }
     var title = el.getAttribute('data-i18n-title');
-    if (title) { var s = t(title); el.setAttribute('title', s); if (el.hasAttribute('aria-label')) el.setAttribute('aria-label', s); }
+    if (title) { var s = t(title); el.setAttribute('title', s); if (el.hasAttribute('aria-label')) el.setAttribute('aria-label', s); stampLang(el); }
     var aria = el.getAttribute('data-i18n-aria');
-    if (aria) el.setAttribute('aria-label', t(aria));
+    if (aria) { el.setAttribute('aria-label', t(aria)); stampLang(el); }
     var ph = el.getAttribute('data-i18n-ph');
-    if (ph) el.setAttribute('placeholder', t(ph));
+    if (ph) { el.setAttribute('placeholder', t(ph)); stampLang(el); }
   }
 
   function apply(root) {
     var scope = root || document;
+    // The tab title keeps its English text in <title>; the page points at a
+    // key instead so the markup stays readable and the title still follows.
+    var pageTitleKey = document.documentElement.getAttribute('data-i18n-page-title');
+    if (pageTitleKey) {
+      var pageTitle = t(pageTitleKey);
+      if (pageTitle && pageTitle !== pageTitleKey) document.title = pageTitle;
+    }
     if (scope.nodeType === 1 && scope.hasAttribute && scope.hasAttribute('data-i18n')) applyText(scope);
-    var els = scope.querySelectorAll ? scope.querySelectorAll('[data-i18n],[data-i18n-title],[data-i18n-aria],[data-i18n-ph]') : [];
+    var els = scope.querySelectorAll ? scope.querySelectorAll('[data-i18n],[data-i18n-html],[data-i18n-title],[data-i18n-aria],[data-i18n-ph]') : [];
     for (var i = 0; i < els.length; i++) applyText(els[i]);
     // Custom dropdowns copy their <option> text once, at build time.
     if (scope.querySelectorAll) {
@@ -199,8 +222,17 @@
     } catch (e) {}
   }
 
+  // True when this document has a dictionary for its own body. A page that is
+  // still English must not claim the chosen language: <html lang="de"> around
+  // English prose makes screen readers mispronounce the page and spoils
+  // hyphenation and spellcheck. Its translated chrome is stamped instead.
+  function pageTranslated() {
+    var de = document.documentElement;
+    return !!(de.getAttribute('data-i18n-ns') || de.getAttribute('data-i18n-page-title'));
+  }
+
   function paintChrome(lang) {
-    document.documentElement.lang = lang;
+    document.documentElement.lang = (lang === 'en' || pageTranslated()) ? lang : 'en';
     var l = byCode[lang.toLowerCase()];
     document.documentElement.dir = (l && l.dir) || 'ltr';
   }
@@ -213,6 +245,18 @@
     if (!opts.quiet) writeStore(want);
     current = want;
     paintChrome(want);
+    // ?lang= wins on load, so a link that still says the old code would send
+    // the next reload (or a copied URL) back to the previous language. Keep
+    // the address bar in step with the choice; no reload, no new URL.
+    if (!opts.quiet) {
+      try {
+        var u = new URL(location.href);
+        if (u.searchParams.has('lang')) {
+          u.searchParams.set('lang', want);
+          history.replaceState(null, '', u.pathname + u.search + u.hash);
+        }
+      } catch (e) {}
+    }
     return loadAll(want).then(function () {
       apply(document);
       try {
@@ -239,13 +283,14 @@
     wrap.setAttribute('role', 'dialog');
     wrap.setAttribute('aria-modal', 'true');
     wrap.setAttribute('aria-label', t('common.language'));
+    if (current !== 'en') wrap.setAttribute('lang', current);
     wrap.style.cssText = 'position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);padding:20px';
     var list = LANGS.map(function (l) {
       var on = l.code === current;
       return '<button type="button" data-lang="' + l.code + '" style="display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;text-align:left;background:' +
         (on ? 'var(--signal-tint,rgba(255,140,26,.14))' : 'transparent') + ';border:1px solid ' + (on ? 'var(--signal,#ff8c1a)' : 'var(--line,#2a2d35)') +
         ';border-radius:8px;padding:10px 12px;color:var(--text-primary,#f2f2f2);font:inherit;cursor:pointer">' +
-        '<span>' + (on ? '✓ ' : '') + l.name + '</span><code style="opacity:.55;font-size:12px">' + l.code + '</code></button>';
+        '<span lang="' + l.code + '">' + (on ? '✓ ' : '') + l.name + '</span><code style="opacity:.55;font-size:12px">' + l.code + '</code></button>';
     }).join('');
     wrap.innerHTML = '<div style="width:min(440px,100%);max-height:80vh;overflow:auto;background:var(--panel,#16181d);border:1px solid var(--line,#2a2d35);border-radius:12px;padding:16px">' +
       '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">' +

@@ -1,6 +1,6 @@
-﻿<!DOCTYPE html><html lang="en"><head>
+﻿<!DOCTYPE html><html lang="en" data-i18n-ns="forums" data-i18n-page-title="forums.pageTitle"><head>
 <meta name="color-scheme" content="light dark">
-    <script src="/consent.js?v=3"></script>
+    <script src="/consent.js?v=4"></script>
 <script>try{if(localStorage.getItem('glox_theme')!=='light')document.documentElement.dataset.theme='dark';}catch(e){}try{var _cudicScheme=document.querySelector('meta[name="color-scheme"]');if(_cudicScheme)_cudicScheme.setAttribute('content',document.documentElement.dataset.theme==='light'?'light':'dark');}catch(e){}</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -82,43 +82,43 @@
 <body data-page="forums">
   <div class="forums-layout page-panel ck ck-page">
     <div class="topbar">
-      <div class="page-title" style="font-family:var(--font-head);font-size:32px;font-weight:800;line-height:1.15;letter-spacing:-.01em;margin:0;color:inherit">Forums</div>
+      <div class="page-title" style="font-family:var(--font-head);font-size:32px;font-weight:800;line-height:1.15;letter-spacing:-.01em;margin:0;color:inherit" data-i18n="forums.title">Forums</div>
       <div style="flex:1"></div>
-      <button class="ck-btn ck-btn-primary ck-btn-sm" id="newBtn" type="button">New thread</button>
+      <button class="ck-btn ck-btn-primary ck-btn-sm" id="newBtn" type="button" data-i18n="forums.newThread">New thread</button>
     </div>
     <div class="forums-content">
       <section class="hero">
-        <h1>Ask, show, answer.</h1>
-        <p>Talk about what you're building, get help, and answer someone else.</p>
+        <h1 data-i18n="forums.heroTitle">Ask, show, answer.</h1>
+        <p data-i18n="forums.heroP">Talk about what you're building, get help, and answer someone else.</p>
       </section>
       <main class="f-main" id="fMain">
       <div class="f-inner">
 
         <section id="listView">
           <div class="f-bar">
-            <input class="ck-input" id="q" type="search" placeholder="Search threads" aria-label="Search threads">
-            <div class="ck-chips" id="sortChips" role="group" aria-label="Sort threads">
-              <button class="ck-chip" type="button" data-sort="active" aria-pressed="true">Active</button>
-              <button class="ck-chip" type="button" data-sort="new" aria-pressed="false">Newest</button>
+            <input class="ck-input" id="q" type="search" placeholder="Search threads" aria-label="Search threads" data-i18n-ph="forums.searchPh" data-i18n-aria="forums.searchPh">
+            <div class="ck-chips" id="sortChips" role="group" aria-label="Sort threads" data-i18n-aria="forums.sortAria">
+              <button class="ck-chip" type="button" data-sort="active" aria-pressed="true" data-i18n="forums.sortActive">Active</button>
+              <button class="ck-chip" type="button" data-sort="new" aria-pressed="false" data-i18n="forums.sortNew">Newest</button>
             </div>
           </div>
           <div class="f-catbar">
-            <div class="ck-chips" id="catChips" role="group" aria-label="Filter by category">
-              <button class="ck-chip" type="button" data-cat="" aria-pressed="true">All</button>
-              <button class="ck-chip" type="button" data-cat="help" aria-pressed="false">Help</button>
-              <button class="ck-chip" type="button" data-cat="showcase" aria-pressed="false">Showcase</button>
-              <button class="ck-chip" type="button" data-cat="bug" aria-pressed="false">Bug</button>
+            <div class="ck-chips" id="catChips" role="group" aria-label="Filter by category" data-i18n-aria="forums.catAria">
+              <button class="ck-chip" type="button" data-cat="" aria-pressed="true" data-i18n="forums.catAll">All</button>
+              <button class="ck-chip" type="button" data-cat="help" aria-pressed="false" data-i18n="forums.catHelp">Help</button>
+              <button class="ck-chip" type="button" data-cat="showcase" aria-pressed="false" data-i18n="forums.catShowcase">Showcase</button>
+              <button class="ck-chip" type="button" data-cat="bug" aria-pressed="false" data-i18n="forums.catBug">Bug</button>
             </div>
           </div>
           <div class="f-list" id="list">
-            <div class="ck-loading" aria-label="Loading threads"><i></i><i></i><i></i></div>
+            <div class="ck-loading" aria-label="Loading threads" data-i18n-aria="forums.loadingThreads"><i></i><i></i><i></i></div>
           </div>
         </section>
 
         <section id="threadView" hidden>
-          <button class="ck-btn ck-btn-sm f-back" id="backBtn" type="button">All threads</button>
+          <button class="ck-btn ck-btn-sm f-back" id="backBtn" type="button" data-i18n="forums.allThreads">All threads</button>
           <article class="ck-card" id="threadCard"></article>
-          <h2 class="f-h2" id="repliesHead">Replies</h2>
+          <h2 class="f-h2" id="repliesHead" data-i18n="forums.replies">Replies</h2>
           <div class="f-replies" id="replies"></div>
           <div class="f-composer" id="composer"></div>
         </section>
@@ -129,44 +129,50 @@
   </div>
 
   <dialog class="ck ck-dialog" id="newDlg" aria-labelledby="newDlgTitle">
-    <h2 id="newDlgTitle">Start a thread</h2>
+    <h2 id="newDlgTitle" data-i18n="forums.startThread">Start a thread</h2>
     <div class="ck-field">
-      <label class="ck-label" for="ntTitle">Title</label>
-      <input class="ck-input" id="ntTitle" maxlength="90" placeholder="What is this about?">
-      <span class="ck-hint">A question, a bug, something you made.</span>
+      <label class="ck-label" for="ntTitle" data-i18n="forums.fieldTitle">Title</label>
+      <input class="ck-input" id="ntTitle" maxlength="90" placeholder="What is this about?" data-i18n-ph="forums.titlePh">
+      <span class="ck-hint" data-i18n="forums.titleHint">A question, a bug, something you made.</span>
     </div>
     <div class="ck-field" style="margin-top:16px">
-      <label class="ck-label" for="ntCategory">Category</label>
+      <label class="ck-label" for="ntCategory" data-i18n="forums.fieldCategory">Category</label>
       <select class="ck-input" id="ntCategory">
-        <option value="help">Help</option>
-        <option value="showcase">Showcase</option>
-        <option value="bug">Bug</option>
+        <option value="help" data-i18n="forums.catHelp">Help</option>
+        <option value="showcase" data-i18n="forums.catShowcase">Showcase</option>
+        <option value="bug" data-i18n="forums.catBug">Bug</option>
       </select>
     </div>
     <div class="ck-field" style="margin-top:16px">
-      <label class="ck-label" for="ntGame">Game link <span class="ck-muted">(optional)</span></label>
+      <label class="ck-label" for="ntGame" data-i18n-html="forums.fieldGame">Game link <span class="ck-muted">(optional)</span></label>
       <input class="ck-input" id="ntGame" maxlength="500" placeholder="https://cudic.vercel.app/view.html?id=…">
-      <span class="ck-hint">Attach a published game so people can play it from the thread.</span>
+      <span class="ck-hint" data-i18n="forums.gameHint">Attach a published game so people can play it from the thread.</span>
     </div>
     <div class="ck-field" style="margin-top:16px">
-      <label class="ck-label" for="ntBody">First post</label>
-      <textarea class="ck-textarea" id="ntBody" maxlength="5000" placeholder="Say more about it (optional)"></textarea>
+      <label class="ck-label" for="ntBody" data-i18n="forums.firstPost">First post</label>
+      <textarea class="ck-textarea" id="ntBody" maxlength="5000" placeholder="Say more about it (optional)" data-i18n-ph="forums.postPh"></textarea>
     </div>
     <div class="ck-btn-row">
-      <button class="ck-btn" id="ntCancel" type="button">Never mind</button>
-      <button class="ck-btn ck-btn-primary" id="ntCreate" type="button">Post thread</button>
+      <button class="ck-btn" id="ntCancel" type="button" data-i18n="forums.neverMind">Never mind</button>
+      <button class="ck-btn ck-btn-primary" id="ntCreate" type="button" data-i18n="forums.postThread">Post thread</button>
     </div>
   </dialog>
 
   <script src="/config.js"></script>
   <script src="/auth.js"></script>
-  <script src="/i18n.js?v=2"></script>
-<script src="/sidebar.js?v=38"></script>
+  <script src="/i18n.js?v=4"></script>
+<script src="/sidebar.js?v=39"></script>
   <script src="/csel.js?v=2"></script>
   <script src="/cudic-kit.js?v=2"></script>
   <script>
     var apiBase = (typeof WS_URL !== 'undefined' && WS_URL) ? WS_URL.replace(/^wss?:\/\//, 'https://') : '';
     var LABELS = ['answered', 'solved', 'good point', 'funny', 'off-topic'];
+    var LABEL_KEYS = {
+      answered: 'forums.labelAnswered', solved: 'forums.labelSolved', 'good point': 'forums.labelGoodPoint',
+      funny: 'forums.labelFunny', 'off-topic': 'forums.labelOffTopic'
+    };
+    function tt(k, vars) { try { return window.CudicI18n ? CudicI18n.t(k, vars) : k; } catch (e) { return k; } }
+    function labelText(l) { return LABEL_KEYS[l] ? tt(LABEL_KEYS[l]) : l; }
     var listEl = document.getElementById('list');
     var listView = document.getElementById('listView');
     var threadView = document.getElementById('threadView');
@@ -185,24 +191,24 @@
     function rel(ts) {
       var d = (Date.now() - new Date(ts).getTime()) / 1000;
       if (isNaN(d)) return '';
-      if (d < 60) return 'just now';
-      if (d < 3600) return Math.floor(d / 60) + 'm ago';
-      if (d < 86400) return Math.floor(d / 3600) + 'h ago';
-      if (d < 604800) return Math.floor(d / 86400) + 'd ago';
+      if (d < 60) return tt('forums.justNow');
+      if (d < 3600) return tt('forums.minutesAgo', { n: Math.floor(d / 60) });
+      if (d < 86400) return tt('forums.hoursAgo', { n: Math.floor(d / 3600) });
+      if (d < 604800) return tt('forums.daysAgo', { n: Math.floor(d / 86400) });
       return new Date(ts).toLocaleDateString([], { month: 'short', day: 'numeric' });
     }
     function initial(name) { return String(name || '?').trim().charAt(0).toUpperCase() || '?'; }
     var CATS = {
-      help: { label: 'Help', cls: 'ck-badge-sky' },
-      showcase: { label: 'Showcase', cls: 'ck-badge-mint' },
-      bug: { label: 'Bug', cls: 'ck-badge-berry' }
+      help: { label: 'forums.catHelp', cls: 'ck-badge-sky' },
+      showcase: { label: 'forums.catShowcase', cls: 'ck-badge-mint' },
+      bug: { label: 'forums.catBug', cls: 'ck-badge-berry' }
     };
     function catBadge(c) {
       var x = CATS[c] || CATS.help;
-      return '<span class="ck-badge f-cat ' + x.cls + '">' + x.label + '</span>';
+      return '<span class="ck-badge f-cat ' + x.cls + '">' + esc(tt(x.label)) + '</span>';
     }
     function ava(u) {
-      var name = (u && u.display_name) || 'Unknown';
+      var name = (u && u.display_name) || tt('forums.unknown');
       if (u && u.avatar_url && String(u.avatar_url).indexOf('"') === -1) {
         return '<img class="ck-ava f-ava" src="' + esc(u.avatar_url) + '" alt="">';
       }
@@ -223,7 +229,7 @@
       if (opts.body) headers['Content-Type'] = 'application/json';
       if (opts.auth || opts.optionalAuth) {
         var t = await getToken();
-        if (!t && opts.auth) { location.href = '/login'; throw new Error('Sign in first.'); }
+        if (!t && opts.auth) { location.href = '/login'; throw new Error(tt('forums.signInFirst')); }
         if (t) {
           headers['Authorization'] = 'Bearer ' + t;
           try { var s = localStorage.getItem('cudic_seat'); if (s) headers['X-Seat'] = s; } catch (e) {}
@@ -237,9 +243,9 @@
       var d = null;
       try { d = await r.json(); } catch (e) {}
       if (!r.ok) {
-        var msg = (d && d.error) || 'Something went wrong.';
-        if (msg === 'email_unconfirmed') msg = 'Confirm your email first — check your inbox.';
-        if (msg === 'session_superseded') msg = 'Another tab took over. Reload to keep going here.';
+        var msg = (d && d.error) || tt('forums.errGeneric');
+        if (msg === 'email_unconfirmed') msg = tt('forums.errEmail');
+        if (msg === 'session_superseded') msg = tt('forums.errSession');
         throw new Error(msg);
       }
       return d || {};
@@ -248,7 +254,7 @@
     // ── List view ────────────────────────────────────────────────
     function threadRow(t) {
       var u = t.users || {};
-      var name = u.display_name || 'Unknown';
+      var name = u.display_name || tt('forums.unknown');
       var replies = t.comment_count || 0;
       return '<a class="ck-card ck-card-hover f-thread" href="/forums/' + t.id + '" data-id="' + t.id + '">'
         + '<span class="f-thread-main">'
@@ -258,28 +264,28 @@
         + '<span class="f-meta">' + ava(u) + '<b>' + esc(name) + '</b>'
         + (u.user_id ? '<span class="ck-muted">#' + esc(u.user_id) + '</span>' : '')
         + '<span class="ck-muted">' + rel(t.last_at || t.created_at) + '</span>'
-        + (t.game ? '<span class="ck-badge ck-badge-ghost f-gamechip">Game: ' + esc(t.game.title) + '</span>' : '')
+        + (t.game ? '<span class="ck-badge ck-badge-ghost f-gamechip">' + esc(tt('forums.gameChip', { title: t.game.title })) + '</span>' : '')
         + '</span>'
         + '</span>'
-        + '<span class="f-side"><span class="ck-badge' + (replies ? ' ck-badge-mint' : ' ck-badge-ghost') + '">' + replies + (replies === 1 ? ' reply' : ' replies') + '</span>'
-        + (t.pinned ? '<span class="ck-stamp ck-stamp-gold">pinned</span>' : '')
+        + '<span class="f-side"><span class="ck-badge' + (replies ? ' ck-badge-mint' : ' ck-badge-ghost') + '">' + esc(tt(replies === 1 ? 'forums.replyOne' : 'forums.replyMany', { n: replies })) + '</span>'
+        + (t.pinned ? '<span class="ck-stamp ck-stamp-gold">' + esc(tt('forums.pinned')) + '</span>' : '')
         + '</span>'
         + '</a>';
     }
     function emptyList() {
-      var catName = CATS[cat] ? CATS[cat].label : '';
+      var catName = CATS[cat] ? tt(CATS[cat].label) : '';
       var filtered = q || cat;
       return '<div class="ck-empty"><div class="plate f-empty-plate">'
         + '<svg viewBox="0 0 24 24"><path d="M3 5h11v8H7l-4 3V5Z"/><path d="M10 10h11v7l-3-3h-5"/></svg></div>'
-        + '<h3>' + (q ? 'Nothing matches that.' : cat ? 'No ' + catName + ' threads yet.' : 'No threads yet.') + '</h3>'
-        + '<p>' + (q ? 'Try a shorter search.' : cat ? 'Try another category, or start the first one.' : 'Ask a question or post what you are building — the first thread sets the tone.') + '</p>'
-        + (filtered ? '' : '<button class="ck-btn ck-btn-primary" type="button" id="emptyNew">Start the first thread</button>')
+        + '<h3>' + (q ? esc(tt('forums.emptyNoMatchTitle')) : cat ? esc(tt('forums.emptyCatTitle', { cat: catName })) : esc(tt('forums.emptyNoneTitle'))) + '</h3>'
+        + '<p>' + (q ? esc(tt('forums.emptyNoMatchP')) : cat ? esc(tt('forums.emptyCatP')) : esc(tt('forums.emptyNoneP'))) + '</p>'
+        + (filtered ? '' : '<button class="ck-btn ck-btn-primary" type="button" id="emptyNew">' + esc(tt('forums.emptyStart')) + '</button>')
         + '</div>';
     }
     async function loadList() {
       listView.hidden = false;
       threadView.hidden = true;
-      listEl.innerHTML = '<div class="ck-loading" aria-label="Loading threads"><i></i><i></i><i></i></div>';
+      listEl.innerHTML = '<div class="ck-loading" aria-label="' + esc(tt('forums.loadingThreads')) + '"><i></i><i></i><i></i></div>';
       try {
         var d = await api('/api/forums/threads?sort=' + encodeURIComponent(sort) + (cat ? '&category=' + encodeURIComponent(cat) : '') + (q ? '&q=' + encodeURIComponent(q) : ''));
         var threads = d.threads || [];
@@ -287,7 +293,7 @@
         var en = document.getElementById('emptyNew');
         if (en) en.addEventListener('click', openNewDialog);
       } catch (e) {
-        listEl.innerHTML = '<div class="ck-empty"><h3>Could not load the forum.</h3><p>' + esc(e.message) + '</p><button class="ck-btn" type="button" id="retryBtn">Try again</button></div>';
+        listEl.innerHTML = '<div class="ck-empty"><h3>' + esc(tt('forums.loadFailed')) + '</h3><p>' + esc(e.message) + '</p><button class="ck-btn" type="button" id="retryBtn">' + esc(tt('forums.tryAgain')) + '</button></div>';
         var rb = document.getElementById('retryBtn');
         if (rb) rb.addEventListener('click', loadList);
       }
@@ -297,7 +303,7 @@
     function labelStamp(label) {
       if (!label) return '';
       var cls = label === 'answered' || label === 'solved' ? '' : label === 'funny' ? ' ck-stamp-gold' : ' ck-stamp-sky';
-      return '<span class="ck-stamp' + cls + '">' + esc(label) + '</span>';
+      return '<span class="ck-stamp' + cls + '">' + esc(labelText(label)) + '</span>';
     }
     function replyHtml(c, isOpThread) {
       var mine = me && c.user_id === me;
@@ -305,33 +311,33 @@
       return '<div class="ck-card f-reply" data-cid="' + c.id + '">'
         + '<div class="f-reply-head">' + ava({ display_name: c.display_name })
         + '<b>' + esc(c.display_name) + '</b>'
-        + (op ? '<span class="ck-badge ck-badge-ghost">thread author</span>' : '')
+        + (op ? '<span class="ck-badge ck-badge-ghost">' + esc(tt('forums.threadAuthor')) + '</span>' : '')
         + labelStamp(c.label)
         + '<span class="f-when">' + rel(c.created_at) + '</span>'
         + '</div>'
         + '<p class="f-reply-text">' + esc(c.text) + '</p>'
         + (isOpThread || mine ? '<div class="f-labelrow" hidden data-for="' + c.id + '">'
-          + '<span class="f-lab-lbl">Label</span>'
+          + '<span class="f-lab-lbl">' + esc(tt('forums.label')) + '</span>'
           + LABELS.map(function (l) {
-              return '<button class="ck-chip" type="button" data-label="' + esc(l) + '" aria-pressed="' + (c.label === l) + '">' + esc(l) + '</button>';
+              return '<button class="ck-chip" type="button" data-label="' + esc(l) + '" aria-pressed="' + (c.label === l) + '">' + esc(labelText(l)) + '</button>';
             }).join('')
-          + '<button class="ck-chip" type="button" data-label="">Clear</button>'
+          + '<button class="ck-chip" type="button" data-label="">' + esc(tt('forums.clearLabel')) + '</button>'
           + '</div>' : '')
         + '<div class="f-reply-acts">'
-        + (isOpThread ? '<button class="ck-btn ck-btn-sm" type="button" data-act="label">Label</button>' : '')
-        + (mine || isOpThread ? '<button class="ck-btn ck-btn-sm" type="button" data-act="del">Delete</button>' : '')
+        + (isOpThread ? '<button class="ck-btn ck-btn-sm" type="button" data-act="label">' + esc(tt('forums.label')) + '</button>' : '')
+        + (mine || isOpThread ? '<button class="ck-btn ck-btn-sm" type="button" data-act="del">' + esc(tt('forums.delete')) + '</button>' : '')
         + '</div>'
         + '</div>';
     }
     function composerHtml() {
       if (!me) {
-        return '<div class="ck-card"><div class="ck-empty" style="padding:24px 12px"><h3>Sign in to reply</h3>'
-          + '<p>Anyone can read the forum. Signing in lets you post.</p>'
-          + '<a class="ck-btn ck-btn-primary" href="/login">Sign in</a></div></div>';
+        return '<div class="ck-card"><div class="ck-empty" style="padding:24px 12px"><h3>' + esc(tt('forums.signInReplyTitle')) + '</h3>'
+          + '<p>' + esc(tt('forums.signInReplyP')) + '</p>'
+          + '<a class="ck-btn ck-btn-primary" href="/login">' + esc(tt('forums.signIn')) + '</a></div></div>';
       }
-      return '<div class="ck-card"><div class="ck-field"><label class="ck-label" for="replyText">Your reply</label>'
-        + '<textarea class="ck-textarea" id="replyText" maxlength="2000" placeholder="Write a reply"></textarea></div>'
-        + '<div class="ck-btn-row"><button class="ck-btn ck-btn-primary" type="button" id="replyBtn">Post reply</button></div></div>';
+      return '<div class="ck-card"><div class="ck-field"><label class="ck-label" for="replyText">' + esc(tt('forums.yourReply')) + '</label>'
+        + '<textarea class="ck-textarea" id="replyText" maxlength="2000" placeholder="' + esc(tt('forums.replyPh')) + '"></textarea></div>'
+        + '<div class="ck-btn-row"><button class="ck-btn ck-btn-primary" type="button" id="replyBtn">' + esc(tt('forums.postReply')) + '</button></div></div>';
     }
     function gameCard(g) {
       if (!g) return '';
@@ -339,24 +345,24 @@
         ? '<img class="f-gamethumb" src="' + apiBase + '/api/games/' + encodeURIComponent(g.id) + '/thumbnail" alt="" loading="lazy">'
         : '<span class="f-gamethumb f-gamethumb-empty" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 7v10l8 4 8-4V7L12 3Z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg></span>';
       return '<a class="f-gamecard" href="/view.html?id=' + encodeURIComponent(g.id) + '">' + thumb
-        + '<span class="f-gamecard-main"><b>' + esc(g.title) + '</b><small>Play the attached game</small></span>'
-        + '<span class="ck-btn ck-btn-sm">Play</span></a>';
+        + '<span class="f-gamecard-main"><b>' + esc(g.title) + '</b><small>' + esc(tt('forums.playGame')) + '</small></span>'
+        + '<span class="ck-btn ck-btn-sm">' + esc(tt('forums.play')) + '</span></a>';
     }
     function paintThread() {
       var t = current.thread;
       var u = t.users || {};
       var opThread = me && me === t.user_id;
       threadCard.innerHTML = '<h2 style="margin:0 0 10px;font-size:2rem;font-weight:800;line-height:1.15;letter-spacing:-.01em">' + esc(t.title) + '</h2>'
-        + '<div class="f-meta" style="margin-bottom:14px">' + ava(u) + '<b>' + esc(u.display_name || 'Unknown') + '</b>'
+        + '<div class="f-meta" style="margin-bottom:14px">' + ava(u) + '<b>' + esc(u.display_name || tt('forums.unknown')) + '</b>'
         + catBadge(t.category)
-        + '<span class="ck-muted">started ' + rel(t.created_at) + '</span></div>'
+        + '<span class="ck-muted">' + esc(tt('forums.started', { when: rel(t.created_at) })) + '</span></div>'
         + gameCard(t.game)
         + (t.body ? '<p class="f-threadbody">' + esc(t.body) + '</p>' : '')
-        + (opThread ? '<div class="ck-btn-row" style="margin-top:16px"><button class="ck-btn ck-btn-sm ck-btn-berry" type="button" id="delThread">Delete thread</button></div>' : '');
+        + (opThread ? '<div class="ck-btn-row" style="margin-top:16px"><button class="ck-btn ck-btn-sm ck-btn-berry" type="button" id="delThread">' + esc(tt('forums.deleteThread')) + '</button></div>' : '');
       var comments = current.comments || [];
-      repliesHead.textContent = comments.length ? (comments.length === 1 ? '1 reply' : comments.length + ' replies') : 'No replies yet';
+      repliesHead.textContent = comments.length ? tt(comments.length === 1 ? 'forums.replyOne' : 'forums.replyMany', { n: comments.length }) : tt('forums.noReplies');
       repliesEl.innerHTML = comments.map(function (c) { return replyHtml(c, opThread); }).join('')
-        || '<p class="ck-muted">Be the first to reply.</p>';
+        || '<p class="ck-muted">' + esc(tt('forums.beFirst')) + '</p>';
       composerEl.innerHTML = composerHtml();
       wireThread();
     }
@@ -385,7 +391,7 @@
     async function openThread(id, push) {
       listView.hidden = true;
       threadView.hidden = false;
-      threadCard.innerHTML = '<div class="ck-loading" aria-label="Loading thread"><i></i><i></i><i></i></div>';
+      threadCard.innerHTML = '<div class="ck-loading" aria-label="' + esc(tt('forums.loadingThread')) + '"><i></i><i></i><i></i></div>';
       repliesEl.replaceChildren();
       composerEl.replaceChildren();
       document.getElementById('fMain').scrollTop = 0;
@@ -396,8 +402,8 @@
         paintThread();
       } catch (e) {
         current = null;
-        threadCard.innerHTML = '<h2>Thread not found.</h2><p class="ck-muted">' + esc(e.message) + '</p>'
-          + '<button class="ck-btn" type="button" id="toList">Back to all threads</button>';
+        threadCard.innerHTML = '<h2>' + esc(tt('forums.threadNotFound')) + '</h2><p class="ck-muted">' + esc(e.message) + '</p>'
+          + '<button class="ck-btn" type="button" id="toList">' + esc(tt('forums.backThreads')) + '</button>';
         var tl = document.getElementById('toList');
         if (tl) tl.addEventListener('click', function () { closeThread(); });
       }
@@ -412,40 +418,40 @@
     async function postReply() {
       var el = document.getElementById('replyText');
       var text = (el && el.value || '').trim();
-      if (!text) { CudicKit.toast('Write something first.', 'bad'); return; }
+      if (!text) { CudicKit.toast(tt('forums.writeSomething'), 'bad'); return; }
       var btn = document.getElementById('replyBtn');
-      if (btn) { btn.disabled = true; btn.textContent = 'Posting…'; }
+      if (btn) { btn.disabled = true; btn.textContent = tt('forums.posting'); }
       try {
         await api('/api/forums/threads/' + current.thread.id + '/comments', { method: 'POST', auth: true, body: { text: text } });
-        CudicKit.toast('Reply posted', 'ok');
+        CudicKit.toast(tt('forums.replyPosted'), 'ok');
         openThread(current.thread.id, false);
       } catch (e) {
         CudicKit.toast(e.message, 'bad');
-        if (btn) { btn.disabled = false; btn.textContent = 'Post reply'; }
+        if (btn) { btn.disabled = false; btn.textContent = tt('forums.postReply'); }
       }
     }
     async function setLabel(cid, label) {
       try {
         await api('/api/forums/threads/' + current.thread.id + '/comments/' + cid + '/label', { method: 'POST', auth: true, body: { label: label } });
-        CudicKit.toast(label ? 'Labelled "' + label + '"' : 'Label removed', 'ok');
+        CudicKit.toast(label ? tt('forums.labelled', { label: labelText(label) }) : tt('forums.labelRemoved'), 'ok');
         openThread(current.thread.id, false);
       } catch (e) { CudicKit.toast(e.message, 'bad'); }
     }
     async function deleteComment(cid, box) {
-      var ok = await CudicKit.confirm('Delete this reply? It cannot be undone.', { ok: 'Delete reply', danger: true });
+      var ok = await CudicKit.confirm(tt('forums.deleteReplyConfirm'), { ok: tt('forums.deleteReplyOk'), danger: true });
       if (!ok) return;
       try {
         await api('/api/forums/comments/' + cid, { method: 'DELETE', auth: true });
-        CudicKit.toast('Reply deleted', 'ok');
+        CudicKit.toast(tt('forums.replyDeleted'), 'ok');
         openThread(current.thread.id, false);
       } catch (e) { CudicKit.toast(e.message, 'bad'); }
     }
     async function deleteThread() {
-      var ok = await CudicKit.confirm('Delete this thread and every reply in it? It cannot be undone.', { ok: 'Delete thread', danger: true });
+      var ok = await CudicKit.confirm(tt('forums.deleteThreadConfirm'), { ok: tt('forums.deleteThread'), danger: true });
       if (!ok) return;
       try {
         await api('/api/forums/threads/' + current.thread.id, { method: 'DELETE', auth: true });
-        CudicKit.toast('Thread deleted', 'ok');
+        CudicKit.toast(tt('forums.threadDeleted'), 'ok');
         closeThread();
       } catch (e) { CudicKit.toast(e.message, 'bad'); }
     }
@@ -467,19 +473,19 @@
       var body = document.getElementById('ntBody').value.trim();
       var category = document.getElementById('ntCategory').value;
       var game = document.getElementById('ntGame').value.trim();
-      if (title.length < 4) { CudicKit.toast('Give the thread a title (at least 4 characters).', 'bad'); return; }
+      if (title.length < 4) { CudicKit.toast(tt('forums.titleNeeded'), 'bad'); return; }
       this.disabled = true;
-      this.textContent = 'Posting…';
+      this.textContent = tt('forums.posting');
       try {
         var d = await api('/api/forums/threads', { method: 'POST', auth: true, body: { title: title, body: body, category: category, game: game } });
         newDlg.close();
-        CudicKit.toast('Thread posted', 'ok');
+        CudicKit.toast(tt('forums.threadPosted'), 'ok');
         if (d.thread && d.thread.id) openThread(d.thread.id); else loadList();
       } catch (e) {
         CudicKit.toast(e.message, 'bad');
       }
       this.disabled = false;
-      this.textContent = 'Post thread';
+      this.textContent = tt('forums.postThread');
     });
 
     // ── Search, sort, routing ────────────────────────────────────
@@ -523,7 +529,13 @@
       return qid && /^[0-9a-fA-F-]{36}$/.test(qid) ? qid : null;
     }
 
+    document.addEventListener('cudic:lang', function () {
+      if (current && current.thread) paintThread();
+      else loadList();
+    });
+
     (async function boot() {
+      try { if (window.CudicI18n) await CudicI18n.ready(); } catch (e) {}
       try {
         var d = await api('/api/session', { optionalAuth: true });
         me = d.user && d.user.id ? d.user.id : null;

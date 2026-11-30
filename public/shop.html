@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-i18n-ns="shop" data-i18n-page-title="shop.pageTitle">
 <head>
 <meta name="color-scheme" content="light dark">
-    <script src="/consent.js?v=3"></script>
+    <script src="/consent.js?v=4"></script>
 
 <script>try{if(localStorage.getItem('glox_theme')!=='light')document.documentElement.dataset.theme='dark';}catch(e){}try{var _cudicScheme=document.querySelector('meta[name="color-scheme"]');if(_cudicScheme)_cudicScheme.setAttribute('content',document.documentElement.dataset.theme==='light'?'light':'dark');}catch(e){}</script>
 <meta charset="UTF-8">
@@ -105,36 +105,36 @@
 <body data-page="shop">
 <div class="shop-layout page-panel">
   <div class="topbar">
-    <h1>Shop</h1>
-    <span class="balance"><span class="coin" aria-hidden="true"></span><b id="balanceNum">—</b>&nbsp;coins</span>
+    <h1 data-i18n="shop.title">Shop</h1>
+    <span class="balance"><span class="coin" aria-hidden="true"></span><b id="balanceNum">—</b>&nbsp;<span data-i18n="shop.coins">coins</span></span>
   </div>
   <div class="shop-scroll">
     <div class="shop-inner">
 
-      <section class="look" id="lookCard" style="display:none" aria-label="Your current look">
+      <section class="look" id="lookCard" style="display:none" aria-label="Your current look" data-i18n-aria="shop.yourLook">
         <div class="lookhead" id="lookBanner"></div>
         <div class="lookava" id="lookAvatar">?</div>
         <div>
-          <div class="lookname"><span id="lookName">you</span><span id="lookTitle"></span></div>
-          <div class="lookmeta" id="lookMeta">Nothing equipped yet.</div>
+          <div class="lookname"><span id="lookName" data-i18n="shop.you">you</span><span id="lookTitle"></span></div>
+          <div class="lookmeta" id="lookMeta" data-i18n="shop.nothingEquipped">Nothing equipped yet.</div>
         </div>
         <div class="looksave" id="lookMsg" role="status"></div>
       </section>
 
       <div class="tabs" role="tablist" id="tabs">
-        <button class="tab" role="tab" data-k="" aria-selected="true">Everything</button>
-        <button class="tab" role="tab" data-k="frame" aria-selected="false">Frames</button>
-        <button class="tab" role="tab" data-k="banner" aria-selected="false">Banners</button>
-        <button class="tab" role="tab" data-k="effect" aria-selected="false">Effects</button>
-        <button class="tab" role="tab" data-k="name" aria-selected="false">Name</button>
-        <button class="tab" role="tab" data-k="title" aria-selected="false">Titles</button>
-        <button class="tab" role="tab" data-k="emoji" aria-selected="false">Emoji</button>
+        <button class="tab" role="tab" data-k="" aria-selected="true" data-i18n="shop.tabEverything">Everything</button>
+        <button class="tab" role="tab" data-k="frame" aria-selected="false" data-i18n="shop.tabFrames">Frames</button>
+        <button class="tab" role="tab" data-k="banner" aria-selected="false" data-i18n="shop.tabBanners">Banners</button>
+        <button class="tab" role="tab" data-k="effect" aria-selected="false" data-i18n="shop.tabEffects">Effects</button>
+        <button class="tab" role="tab" data-k="name" aria-selected="false" data-i18n="shop.tabName">Name</button>
+        <button class="tab" role="tab" data-k="title" aria-selected="false" data-i18n="shop.tabTitles">Titles</button>
+        <button class="tab" role="tab" data-k="emoji" aria-selected="false" data-i18n="shop.tabEmoji">Emoji</button>
       </div>
 
       <div class="grid" id="grid"></div>
-      <div class="empty" id="empty" style="display:none">Sign in to buy and wear cosmetics.</div>
+      <div class="empty" id="empty" style="display:none" data-i18n="shop.signInToBuy">Sign in to buy and wear cosmetics.</div>
 
-      <p class="note">Coins come from <a href="/quests">quests</a>, the daily check-in, chatting, and weekly game jams. Cosmetics are cosmetic only — nothing here changes how games play or what you can publish.</p>
+      <p class="note" data-i18n-html="shop.note">Coins come from <a href="/quests">quests</a>, the daily check-in, chatting, and weekly game jams. Cosmetics are cosmetic only — nothing here changes how games play or what you can publish.</p>
 
     </div>
   </div>
@@ -142,13 +142,16 @@
 
 <script src="/config.js"></script>
 <script src="/auth.js"></script>
-<script src="/i18n.js?v=2"></script>
-<script src="/sidebar.js?v=38"></script>
+<script src="/i18n.js?v=4"></script>
+<script src="/sidebar.js?v=39"></script>
 <script src="/cudic-cosmetics.js?v=1"></script>
 <script>
 (function(){
+  // The dictionary may still be loading when this script runs, so the cards hold
+  // keys and look them up when they paint.
+  function tt(k,vars){ try { return window.CudicI18n ? CudicI18n.t(k,vars) : k; } catch(e){ return k; } }
   var SLOT_OF = { frame:'fr', banner:'bn', effect:'ef', name:'ne', title:'ti', emoji:'em' };
-  var KIND_LABEL = { frame:'Frame', banner:'Banner', effect:'Profile effect', name:'Name style', title:'Title', emoji:'Emoji pack' };
+  var KIND_KEY = { frame:'shop.kindFrame', banner:'shop.kindBanner', effect:'shop.kindEffect', name:'shop.kindName', title:'shop.kindTitle', emoji:'shop.kindEmoji' };
   var state = { catalog:[], owned:{}, worn:{}, balance:0, filter:'', busy:false };
 
   function esc(s){ var d=document.createElement('div'); d.textContent=s==null?'':s; return d.innerHTML; }
@@ -193,21 +196,21 @@
     var canAfford = state.balance >= c.price;
     var cls = 'item'+(owned?' owned':'')+(worn?' worn':'');
     var act;
-    if (worn) act = '<button class="btn off" data-act="unequip" data-code="'+c.code+'" data-slot="'+c.slot+'">Take off</button>';
-    else if (owned) act = '<button class="btn primary" data-act="equip" data-code="'+c.code+'" data-slot="'+c.slot+'">Wear</button>';
-    else act = '<button class="btn primary" data-act="buy" data-code="'+c.code+'"'+(canAfford?'':' disabled title="Not enough coins yet"')+'>'+(canAfford?'Buy':'Need more')+'</button>';
+    if (worn) act = '<button class="btn off" data-act="unequip" data-code="'+c.code+'" data-slot="'+c.slot+'">'+esc(tt('shop.takeOff'))+'</button>';
+    else if (owned) act = '<button class="btn primary" data-act="equip" data-code="'+c.code+'" data-slot="'+c.slot+'">'+esc(tt('shop.wear'))+'</button>';
+    else act = '<button class="btn primary" data-act="buy" data-code="'+c.code+'"'+(canAfford?'':' disabled title="'+esc(tt('shop.notEnough'))+'"')+'>'+esc(canAfford?tt('shop.buy'):tt('shop.needMore'))+'</button>';
     return '<article class="'+cls+'" data-kind="'+c.kind+'">'
       + '<div class="pv">'+preview(c)+'</div>'
-      + '<div class="info"><div class="kind">'+esc(KIND_LABEL[c.kind]||c.kind)+'</div>'
+      + '<div class="info"><div class="kind">'+esc(tt(KIND_KEY[c.kind]||'shop.kindFrame'))+'</div>'
       + '<div class="title">'+esc(c.label)+'</div><div class="blurb">'+esc(c.blurb||'')+'</div></div>'
-      + '<div class="acts"><span class="price'+(owned?' free':'')+'">'+(owned?'<span style="color:var(--signal)">Owned</span>':'<span class="coin" aria-hidden="true"></span>'+c.price)+'</span>'+act+'</div>'
+      + '<div class="acts"><span class="price'+(owned?' free':'')+'">'+(owned?'<span style="color:var(--signal)">'+esc(tt('shop.owned'))+'</span>':'<span class="coin" aria-hidden="true"></span>'+c.price)+'</span>'+act+'</div>'
       + '</article>';
   }
 
   function render(){
     var grid=document.getElementById('grid');
     var list = state.catalog.filter(function(c){ return !state.filter || c.kind===state.filter; });
-    grid.innerHTML = list.length ? list.map(card).join('') : '<div class="empty">Nothing in this shelf yet.</div>';
+    grid.innerHTML = list.length ? list.map(card).join('') : '<div class="empty">'+esc(tt('shop.emptyShelf'))+'</div>';
     document.getElementById('balanceNum').textContent = state.balance;
     paintLook();
   }
@@ -225,12 +228,14 @@
     var tc = wornCode('ti');
     if (tc) {
       var item = state.catalog.find(function(x){ return x.code===tc; });
-      c.title = { code: tc, label: item ? item.label : 'Title' };
+      c.title = { code: tc, label: item ? item.label : tt('shop.kindTitle') };
     }
     bn.className = 'lookhead';
     CudicCosmetics.paint({ avatar: av, name: nm, banner: bn, titleHost: ti }, c);
     var worn = ['fr','bn','ef','ne'].filter(function(s){ return !!state.worn[s]; }).length + (tc?1:0);
-    document.getElementById('lookMeta').textContent = worn ? worn + ' cosmetic' + (worn===1?'':'s') + ' worn' : 'Nothing equipped yet.';
+    document.getElementById('lookMeta').textContent = worn
+      ? tt(worn===1 ? 'shop.wornOne' : 'shop.wornMany', { n: worn })
+      : tt('shop.nothingEquipped');
     card.style.display = '';
   }
 
@@ -280,10 +285,10 @@
     if (act==='buy') {
       api('POST','/api/cosmetics/buy',{code:code}).then(function(r){
         state.busy=false;
-        if (!r.ok) { msg(r.d.error || 'Buy failed.', false); render(); return; }
+        if (!r.ok) { msg(r.d.error || tt('shop.buyFailed'), false); render(); return; }
         state.owned[code]=true;
         if (typeof r.d.balance==='number') state.balance=r.d.balance;
-        msg('Bought — wear it from the card or your profile.', true);
+        msg(tt('shop.bought'), true);
         return load();
       });
       return;
@@ -293,9 +298,9 @@
     var s = b.dataset.slot || '';
     api('POST','/api/cosmetics/equip',{slot:s, code: act==='unequip' ? null : code}).then(function(r){
       state.busy=false;
-      if (!r.ok) { msg(r.d.error || 'Could not save.', false); render(); return; }
+      if (!r.ok) { msg(r.d.error || tt('shop.saveFailed'), false); render(); return; }
       state.worn = r.d.worn || state.worn;
-      msg(act==='unequip' ? 'Taken off.' : 'Worn — it shows on your profile and creator page.', true);
+      msg(act==='unequip' ? tt('shop.takenOff') : tt('shop.wornMsg'), true);
       render();
       try { localStorage.setItem('cudic_cosmetics_dirty','1'); } catch(e){}
     });
@@ -320,8 +325,12 @@
     var av=document.getElementById('lookAvatar');
     if (p.avatar_url) av.innerHTML='<img src="'+esc(p.avatar_url)+'" alt="">';
     else av.textContent=(p.display_name||'?').substring(0,2).toUpperCase();
-    document.getElementById('lookName').textContent = p.display_name || 'you';
+    document.getElementById('lookName').textContent = p.display_name || tt('shop.you');
   });
+
+  // A language switch repaints the cards in place; the catalog itself is data
+  // from the server and never translated.
+  document.addEventListener('cudic:lang', function(){ if (state.catalog.length) render(); });
 
   try { if (window.CudicCosmetics) CudicCosmetics.injectCss(); } catch(e){}
   load();
