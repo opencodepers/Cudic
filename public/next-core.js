@@ -83,11 +83,83 @@
     obj[parts[parts.length - 1]] = value;
   };
 
+  // The workspace shell renders its copy from script, so the dictionary lives
+  // here and next.js uses NX.tx. English stays as the pre-dictionary fallback.
+  var EN = {
+    'next.saveFailed': 'This browser could not save the model.',
+    'next.chooseImage': 'Choose an image file.',
+    'next.fileUnreadable': 'That file could not be read.',
+    'next.imageUndecodable': 'That image could not be decoded.',
+    'next.cannotResize': 'This browser cannot resize that image.',
+    'next.statusLine': '{models} working models · {slate} on the slate',
+    'next.reset': 'Reset models',
+    'next.resetConfirm': 'Click again to reset',
+    'next.resetToast': 'This clears the model state in this browser.',
+    'next.resetDone': 'Models reset to their seed state.',
+    'next.introLede': '{total} working models across chat and servers, arranged by the job they do. Pick one, use it, and read the ship gate beside it. The {slate} unshipped or partial server moves are indexed below with their dependency and risk, and the {added} that now have a model are flagged Added.',
+    'next.searchPh': 'Search the {n}',
+    'next.browseAria': 'All {n} features',
+    'next.noMatch': 'No feature matches that search.',
+    'next.slateSearchPh': 'Search the {n}…',
+    'next.slateCount': '{shown} of {total} items',
+    'next.slateLede': 'The {models} server models above cover the moves that already have a shape. These {slate} are the remaining unshipped or partial server items — read them, search them, and open one for its dependency and risk. Added means a working model exists above; Modelled means an existing chat specimen already covers the shape.',
+    'next.footMono': 'cudic next · {moves} moves + {slate} on the slate · built to be judged',
+    'next.comments': 'Comments',
+    'next.commentsSub': 'Would this move help your room? Say what works and what would get in the way.',
+    'next.noComments': 'No comments yet. Start the conversation.',
+    'next.someone': 'Someone',
+    'next.checkingSignIn': 'Checking sign-in…',
+    'next.signInToComment': 'Sign in to add a comment.',
+    'next.signIn': 'Sign in',
+    'next.commentOn': 'Comment on {title}',
+    'next.commentPh': 'Would this help your room? What would you change?',
+    'next.signedIn': 'Signed in.',
+    'next.postComment': 'Post comment',
+    'next.tryAgain': 'Try again',
+    'next.loadingComments': 'Loading comments…',
+    'next.commentsOne': '1 comment',
+    'next.commentsOther': '{n} comments',
+    'next.commentsFailed': 'Could not load comments.',
+    'next.commentsFailedConn': 'Could not load comments. Check your connection.',
+    'next.writeFirst': 'Write a comment first.',
+    'next.posting': 'Posting…',
+    'next.commentFailed': 'Could not post the comment.',
+    'next.commentPosted': 'Comment posted.',
+    'next.sideChat': 'Chat & community',
+    'next.sideServer': 'Server',
+    'next.shippedTag': 'Shipped',
+    'next.shippedTitle': 'Already added to Cudic',
+    'next.planMeta': 'Plan #{n} · {side}',
+    'next.noFeatures': 'No features loaded.',
+    'next.specimenFailed': 'This specimen could not render. The rest of the workspace is intact.',
+    'next.prevFeature': 'Previous feature',
+    'next.nextFeature': 'Next feature',
+    'next.liveSpecimen': 'Live specimen',
+    'next.workingModel': 'Working model',
+    'next.whyNow': 'Why this, now',
+    'next.definitionDone': 'Definition of done',
+    'next.shipGate': 'Ship gate',
+    'next.actionFailed': 'That action could not complete.'
+  };
+  NX.tx = function (key, vars) {
+    var full = key.indexOf('pages.') === 0 ? key : 'pages.' + key;
+    try { if (window.CudicI18n) { var hit = CudicI18n.t(full, vars); if (hit && hit !== full) return hit; } } catch (e) {}
+    var text = EN[key] || key;
+    return vars ? text.replace(/\{(\w+)\}/g, function (m, name) { return vars[name] != null ? vars[name] : m; }) : text;
+  };
+  // Same substitution, but the values are trusted HTML (e.g. a <span> the
+  // slate script keeps updating), so the template text is escaped first.
+  NX.htmlTx = function (key, vars) {
+    var out = NX.esc(NX.tx(key));
+    Object.keys(vars || {}).forEach(function (name) { out = out.split('{' + name + '}').join(vars[name]); });
+    return out;
+  };
+
   NX.save = function () {
     try {
       localStorage.setItem('cudic_next_v1', JSON.stringify({ v: 1, state: NX.state }));
     } catch (e) {
-      try { NX.toast('This browser could not save the model.'); } catch (x) {}
+      try { NX.toast(NX.tx('next.saveFailed')); } catch (x) {}
     }
   };
 
@@ -122,12 +194,12 @@
 
   NX.readImage = function (file) {
     return new Promise(function (resolve, reject) {
-      if (!file || !/^image\//.test(file.type || '')) return reject(new Error('Choose an image file.'));
+      if (!file || !/^image\//.test(file.type || '')) return reject(new Error(NX.tx('next.chooseImage')));
       var reader = new FileReader();
-      reader.onerror = function () { reject(new Error('That file could not be read.')); };
+      reader.onerror = function () { reject(new Error(NX.tx('next.fileUnreadable'))); };
       reader.onload = function () {
         var img = new Image();
-        img.onerror = function () { reject(new Error('That image could not be decoded.')); };
+        img.onerror = function () { reject(new Error(NX.tx('next.imageUndecodable'))); };
         img.onload = function () {
           var max = 560;
           var scale = Math.min(1, max / Math.max(img.width, img.height));
@@ -135,7 +207,7 @@
           canvas.width = Math.max(1, Math.round(img.width * scale));
           canvas.height = Math.max(1, Math.round(img.height * scale));
           var ctx = canvas.getContext('2d');
-          if (!ctx) return reject(new Error('This browser cannot resize that image.'));
+          if (!ctx) return reject(new Error(NX.tx('next.cannotResize')));
           ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
           resolve(canvas.toDataURL('image/jpeg', 0.68));
         };

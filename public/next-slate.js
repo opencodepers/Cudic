@@ -655,7 +655,11 @@
   put('nxSlateAdded', addedCount);
   put('nxSlateFilterAll', total);
   put('nxFootSlate', total);
-  if (search) search.placeholder = 'Search the ' + total + '…';
+  if (search) search.placeholder = NX.tx('next.slateSearchPh', { n: total });
+  document.addEventListener('cudic:lang', function () {
+    if (search) search.placeholder = NX.tx('next.slateSearchPh', { n: total });
+    render();
+  });
 
   if (!list || !search) return;
 
@@ -694,7 +698,7 @@
   function render() {
     var visible = items.filter(matches);
     list.innerHTML = visible.map(row).join('');
-    if (count) count.textContent = visible.length + ' of ' + items.length + ' items';
+    if (count) count.textContent = NX.tx('next.slateCount', { shown: visible.length, total: items.length });
     if (empty) empty.hidden = visible.length !== 0;
   }
 

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-i18n-ns="pages" data-i18n-page-title="pages.next.pageTitle">
 <head>
 <meta name="color-scheme" content="light dark">
   <script src="/consent.js?v=4"></script>
@@ -22,90 +22,90 @@
   <header class="topbar nx-topbar">
     <h1>Next</h1>
     <div class="nx-top-actions">
-      <span class="nx-status"><span class="nx-status-dot" aria-hidden="true"></span><span id="nxModelCount">40</span> working models · <span id="nxSlateTop">61</span> on the slate</span>
-      <button class="btn btn-secondary nx-reset" id="nxReset" type="button">Reset models</button>
+      <span class="nx-status"><span class="nx-status-dot" aria-hidden="true"></span><span id="nxStatusLine"><span id="nxModelCount">40</span> working models · <span id="nxSlateTop">61</span> on the slate</span></span>
+      <button class="btn btn-secondary nx-reset" id="nxReset" type="button" data-i18n="pages.next.reset">Reset models</button>
     </div>
   </header>
 
   <main class="nx-scroll">
     <section class="nx-intro" aria-labelledby="nxIntroTitle">
       <div class="nx-intro-copy">
-        <p class="nx-eyebrow">Product model · 2026</p>
-        <h2 id="nxIntroTitle">Forty models for chat and servers.</h2>
-        <p class="nx-lede"><span id="nxIntroTotal">40</span> working models across chat and servers, arranged by the job they do. Pick one, use it, and read the ship gate beside it. The <span id="nxSlateIntro">61</span> unshipped or partial server moves are indexed below with their dependency and risk, and the <span id="nxSlateAdded">8</span> that now have a model are flagged Added.</p>
+        <p class="nx-eyebrow" data-i18n="pages.next.eyebrow">Product model · 2026</p>
+        <h2 id="nxIntroTitle" data-i18n="pages.next.introTitle">Forty models for chat and servers.</h2>
+        <p class="nx-lede" id="nxLede"><span id="nxIntroTotal">40</span> working models across chat and servers, arranged by the job they do. Pick one, use it, and read the ship gate beside it. The <span id="nxSlateIntro">61</span> unshipped or partial server moves are indexed below with their dependency and risk, and the <span id="nxSlateAdded">8</span> that now have a model are flagged Added.</p>
       </div>
-      <dl class="nx-intro-stats" aria-label="Scope">
-        <div><dt id="nxStatChat">15</dt><dd>chat &amp; community</dd></div>
-        <div><dt id="nxStatServer">25</dt><dd>server</dd></div>
-        <div><dt>2</dt><dd>foundations first</dd></div>
-        <div><dt id="nxSlateStat">61</dt><dd>on the server slate</dd></div>
+      <dl class="nx-intro-stats" aria-label="Scope" data-i18n-aria="pages.next.scope">
+        <div><dt id="nxStatChat">15</dt><dd data-i18n="pages.next.statChat">chat &amp; community</dd></div>
+        <div><dt id="nxStatServer">25</dt><dd data-i18n="pages.next.statServer">server</dd></div>
+        <div><dt>2</dt><dd data-i18n="pages.next.statFoundation">foundations first</dd></div>
+        <div><dt id="nxSlateStat">61</dt><dd data-i18n="pages.next.statSlate">on the server slate</dd></div>
       </dl>
     </section>
 
     <div class="nx-prereq" role="note">
       <span class="nx-prereq-mark" aria-hidden="true">!</span>
-      <p><b>Start with the two foundations.</b> F2 is one permission resolver used by REST and WebSocket. F6 is the attachment and storage policy. Several specimens below are gated until those exist; the gate is written on every one.</p>
+      <p><b data-i18n="pages.next.prereqLead">Start with the two foundations.</b> <span data-i18n="pages.next.prereqBody">F2 is one permission resolver used by REST and WebSocket. F6 is the attachment and storage policy. Several specimens below are gated until those exist; the gate is written on every one.</span></p>
     </div>
 
     <div class="nx-mobile-jump">
-      <label for="nxJump">Jump to a feature</label>
+      <label for="nxJump" data-i18n="pages.next.jump">Jump to a feature</label>
       <select id="nxJump"></select>
     </div>
 
     <div class="nx-workspace">
-      <aside class="nx-browser" aria-label="All 40 features">
+      <aside class="nx-browser" id="nxBrowser" aria-label="All 40 features">
         <div class="nx-browser-head">
-          <label class="nx-sr" for="nxSearch">Search features</label>
+          <label class="nx-sr" for="nxSearch" data-i18n="pages.next.searchFeatures">Search features</label>
           <div class="nx-search">
             <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 10.5 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
             <input id="nxSearch" type="search" placeholder="Search the 40" autocomplete="off">
           </div>
-          <div class="nx-seg" role="tablist" aria-label="Filter features">
-            <button type="button" role="tab" data-filter="all" aria-selected="true">All <span id="nxCountAll">40</span></button>
-            <button type="button" role="tab" data-filter="chat" aria-selected="false">Chat <span id="nxCountChat">15</span></button>
-            <button type="button" role="tab" data-filter="server" aria-selected="false">Server <span id="nxCountServer">25</span></button>
+          <div class="nx-seg" role="tablist" aria-label="Filter features" data-i18n-aria="pages.next.featureList">
+            <button type="button" role="tab" data-filter="all" aria-selected="true"><span data-i18n="pages.next.filterAll">All</span> <span id="nxCountAll">40</span></button>
+            <button type="button" role="tab" data-filter="chat" aria-selected="false"><span data-i18n="pages.next.filterChat">Chat</span> <span id="nxCountChat">15</span></button>
+            <button type="button" role="tab" data-filter="server" aria-selected="false"><span data-i18n="pages.next.filterServer">Server</span> <span id="nxCountServer">25</span></button>
           </div>
         </div>
-        <nav class="nx-index" id="nxIndex" aria-label="Feature list"></nav>
-        <p class="nx-index-empty" id="nxEmpty" hidden>No feature matches that search.</p>
+        <nav class="nx-index" id="nxIndex" aria-label="Feature list" data-i18n-aria="pages.next.featureList"></nav>
+        <p class="nx-index-empty" id="nxEmpty" hidden data-i18n="pages.next.noMatch">No feature matches that search.</p>
       </aside>
 
       <div class="nx-stage-column">
         <section class="nx-stage" id="nxStage" aria-labelledby="nxStageTitle"></section>
-        <section class="nx-comments" id="nxComments" aria-label="Comments"></section>
+        <section class="nx-comments" id="nxComments" aria-label="Comments" data-i18n-aria="pages.next.comments"></section>
       </div>
     </div>
 
     <section class="nx-slate" aria-labelledby="nxSlateTitle">
       <header class="nx-slate-head">
         <div>
-          <p class="nx-eyebrow">The rest of the server slate</p>
-          <h2 id="nxSlateTitle">Still to ship.</h2>
-          <p class="nx-slate-lede">The <span id="nxSlateModels">25</span> server models above cover the moves that already have a shape. These <span id="nxSlateLede">61</span> are the remaining unshipped or partial server items — read them, search them, and open one for its dependency and risk. Added means a working model exists above; Modelled means an existing chat specimen already covers the shape.</p>
+          <p class="nx-eyebrow" data-i18n="pages.next.slateEyebrow">The rest of the server slate</p>
+          <h2 id="nxSlateTitle" data-i18n="pages.next.slateTitle">Still to ship.</h2>
+          <p class="nx-slate-lede" id="nxSlateLedeP">The <span id="nxSlateModels">25</span> server models above cover the moves that already have a shape. These <span id="nxSlateLede">61</span> are the remaining unshipped or partial server items — read them, search them, and open one for its dependency and risk. Added means a working model exists above; Modelled means an existing chat specimen already covers the shape.</p>
         </div>
         <div class="nx-slate-tools">
-          <label class="nx-sr" for="nxSlateSearch">Search the unshipped server slate</label>
+          <label class="nx-sr" for="nxSlateSearch" data-i18n="pages.next.slateSearch">Search the unshipped server slate</label>
           <div class="nx-search nx-slate-search">
             <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 10.5 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
             <input id="nxSlateSearch" type="search" placeholder="Search the 61…" autocomplete="off">
           </div>
-          <div class="nx-slate-filters" role="group" aria-label="Filter by effort">
-            <button type="button" class="nx-chip on" data-slate-filter="all" aria-pressed="true">All <span id="nxSlateFilterAll">61</span></button>
-            <button type="button" class="nx-chip" data-slate-filter="s" aria-pressed="false" aria-label="Small effort">S</button>
-            <button type="button" class="nx-chip" data-slate-filter="m" aria-pressed="false" aria-label="Medium effort">M</button>
-            <button type="button" class="nx-chip" data-slate-filter="l" aria-pressed="false" aria-label="Large effort">L</button>
+          <div class="nx-slate-filters" role="group" aria-label="Filter by effort" data-i18n-aria="pages.next.effort">
+            <button type="button" class="nx-chip on" data-slate-filter="all" aria-pressed="true"><span data-i18n="pages.next.filterAll">All</span> <span id="nxSlateFilterAll">61</span></button>
+            <button type="button" class="nx-chip" data-slate-filter="s" aria-pressed="false" aria-label="Small effort" data-i18n-aria="pages.next.effortS">S</button>
+            <button type="button" class="nx-chip" data-slate-filter="m" aria-pressed="false" aria-label="Medium effort" data-i18n-aria="pages.next.effortM">M</button>
+            <button type="button" class="nx-chip" data-slate-filter="l" aria-pressed="false" aria-label="Large effort" data-i18n-aria="pages.next.effortL">L</button>
           </div>
           <p class="nx-slate-count" id="nxSlateCount" aria-live="polite">61 of 61 items</p>
         </div>
       </header>
       <div class="nx-slate-grid" id="nxSlateList"></div>
-      <p class="nx-index-empty" id="nxSlateEmpty" hidden>No server item matches that search.</p>
-      <p class="nx-slate-note">Fully shipped server items from the 101–200 list are not repeated here. Statuses follow the server plan; “partial” means an earlier batch shipped part of the move.</p>
+      <p class="nx-index-empty" id="nxSlateEmpty" hidden data-i18n="pages.next.slateEmpty">No server item matches that search.</p>
+      <p class="nx-slate-note" data-i18n="pages.next.slateNote">Fully shipped server items from the 101–200 list are not repeated here. Statuses follow the server plan; “partial” means an earlier batch shipped part of the move.</p>
     </section>
 
     <footer class="nx-foot">
-      <p><b>Model, not migration.</b> The specimens write to this browser so you can test the shape without touching a live server. Comments are the exception: they are shared and saved so the feedback reaches us. The production path and the gate are on each specimen. <b>Kept to 50:</b> when a new model takes the index past the cap, the oldest shipped model rolls off first.</p>
-      <p class="nx-foot-mono">cudic next · <span id="nxFootTotal">40</span> moves + <span id="nxFootSlate">61</span> on the slate · built to be judged</p>
+      <p><b data-i18n="pages.next.footModel">Model, not migration.</b> <span data-i18n="pages.next.footBody">The specimens write to this browser so you can test the shape without touching a live server. Comments are the exception: they are shared and saved so the feedback reaches us. The production path and the gate are on each specimen. <b>Kept to 50:</b> when a new model takes the index past the cap, the oldest shipped model rolls off first.</span></p>
+      <p class="nx-foot-mono" id="nxFootMono">cudic next · <span id="nxFootTotal">40</span> moves + <span id="nxFootSlate">61</span> on the slate · built to be judged</p>
     </footer>
   </main>
 </div>
@@ -116,10 +116,10 @@
 <script src="/auth.js"></script>
 <script src="/i18n.js?v=4"></script>
 <script src="/sidebar.js?v=39"></script>
-<script src="/next-core.js?v=4"></script>
+<script src="/next-core.js?v=5"></script>
 <script src="/next-chat.js?v=2"></script>
 <script src="/next-server.js?v=4"></script>
-<script src="/next.js?v=6"></script>
+<script src="/next.js?v=7"></script>
 <script src="/next-slate.js?v=3"></script>
 </body>
 </html>
