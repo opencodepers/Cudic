@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-i18n-ns="pages" data-i18n-page-title="pages.community.pageTitle">
 <head>
 <meta name="color-scheme" content="light dark">
   <script src="/consent.js?v=4"></script>
@@ -71,22 +71,22 @@
 <body data-page="servers">
 <div class="cm-layout page-panel">
 <main class="cm-wrap">
-  <div class="cm-top"><a class="cm-back" id="cmBack" href="/servers" aria-label="Back to server"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg><span>Back</span></a><a id="cmServerLink" href="/servers">Open server</a><a href="/next">Next models</a></div>
+  <div class="cm-top"><a class="cm-back" id="cmBack" href="/servers" aria-label="Back to server" data-i18n-aria="pages.community.backAria"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg><span data-i18n="pages.community.back">Back</span></a><a id="cmServerLink" href="/servers" data-i18n="pages.community.openServer">Open server</a><a href="/next" data-i18n="pages.community.nextModels">Next models</a></div>
   <div class="cm-head">
     <div>
-      <h1 id="cmName">Community</h1>
-      <div class="cm-sub" id="cmSub">Loading the room…</div>
+      <h1 id="cmName" data-i18n="pages.community.title">Community</h1>
+      <div class="cm-sub" id="cmSub" data-i18n="pages.community.subLoading">Loading the room…</div>
     </div>
     <span class="cm-role" id="cmRole" hidden></span>
   </div>
   <div id="cmWarnings"></div>
-  <nav class="cm-tabs" aria-label="Community sections">
-    <button type="button" class="cm-tab active" data-tab="overview">Overview</button>
-    <button type="button" class="cm-tab" data-tab="suggestions">Suggestions</button>
-    <button type="button" class="cm-tab" data-tab="lfg">LFG</button>
-    <button type="button" class="cm-tab" data-tab="nights">Game nights</button>
-    <button type="button" class="cm-tab" data-tab="members">Members</button>
-    <button type="button" class="cm-tab" data-tab="me">My card</button>
+  <nav class="cm-tabs" aria-label="Community sections" data-i18n-aria="pages.community.sectionsAria">
+    <button type="button" class="cm-tab active" data-tab="overview" data-i18n="pages.community.tabOverview">Overview</button>
+    <button type="button" class="cm-tab" data-tab="suggestions" data-i18n="pages.community.tabSuggestions">Suggestions</button>
+    <button type="button" class="cm-tab" data-tab="lfg" data-i18n="pages.community.tabLfg">LFG</button>
+    <button type="button" class="cm-tab" data-tab="nights" data-i18n="pages.community.tabNights">Game nights</button>
+    <button type="button" class="cm-tab" data-tab="members" data-i18n="pages.community.tabMembers">Members</button>
+    <button type="button" class="cm-tab" data-tab="me" data-i18n="pages.community.tabMe">My card</button>
   </nav>
 
   <section class="cm-pane" data-pane="overview" id="cmOverview"></section>
@@ -99,7 +99,7 @@
 </div>
 <script src="/config.js?v=2"></script>
 <script src="/auth.js"></script>
-<script src="/server-community.js?v=4"></script>
+<script src="/server-community.js?v=5"></script>
 <script src="/i18n.js?v=4"></script>
 </body>
 </html>
