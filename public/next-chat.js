@@ -209,8 +209,8 @@
       var s = NX.state.polls;
       var total = s.options.reduce(function (n, o) { return n + o.votes; }, 0);
       var show = s.voted || s.closed;
-      return '<div class="nx-poll"><div class="nx-comp-head"><div><p class="nx-poll-q">Which game for Friday?</p><p class="nx-poll-meta">Pick up to two · closes 6:00 PM</p></div>'
-        + (s.closed ? '<span class="nx-badge warn">Closed</span>' : '<span class="nx-badge">' + total + ' votes</span>') + '</div>'
+      return '<div class="nx-poll"><div class="nx-comp-head"><div><p class="nx-poll-q">' + e(tx('nc.polls.q')) + '</p><p class="nx-poll-meta">' + e(tx('nc.polls.meta')) + '</p></div>'
+        + (s.closed ? '<span class="nx-badge warn">' + e(tx('nc.polls.closed')) + '</span>' : '<span class="nx-badge">' + e(tx('nc.polls.votesN', { n: total })) + '</span>') + '</div>'
         + s.options.map(function (o, i) {
           var pct = total ? Math.round((o.votes / total) * 100) : 0;
           var on = s.selected.indexOf(o.label) !== -1;
@@ -219,8 +219,8 @@
             + (show ? '<span class="nx-bar" style="width:' + pct + '%"></span>' : '')
             + '<span>' + e(o.label) + '</span>' + (show ? '<b>' + o.votes + ' · ' + pct + '%</b>' : '') + '</button>';
         }).join('')
-        + '<div class="nx-poll-foot"><span class="nx-muted">' + (s.voted ? 'Your vote is locked in.' : s.closed ? 'Voting is closed.' : 'Select all that apply.') + '</span>'
-        + (s.voted || s.closed ? '' : NX.action('Vote', 'poll-vote', s.selected.length ? '' : 'disabled', 'primary') + NX.action('Close', 'poll-close', '', 'quiet')) + '</div></div>';
+        + '<div class="nx-poll-foot"><span class="nx-muted">' + e(s.voted ? tx('nc.polls.locked') : s.closed ? tx('nc.polls.closedNote') : tx('nc.polls.selectAll')) + '</span>'
+        + (s.voted || s.closed ? '' : NX.action(tx('nc.polls.vote'), 'poll-vote', s.selected.length ? '' : 'disabled', 'primary') + NX.action(tx('nc.polls.close'), 'poll-close', '', 'quiet')) + '</div></div>';
     },
     actions: {
       'poll-toggle': function (el) {
@@ -231,20 +231,20 @@
         if (!label) return;
         var at = s.selected.indexOf(label);
         if (at === -1) {
-          if (s.selected.length >= 2) { NX.toast('This poll allows two choices.'); return; }
+          if (s.selected.length >= 2) { NX.toast(tx('nc.polls.twoChoices')); return; }
           s.selected.push(label);
         } else s.selected.splice(at, 1);
         NX.commit();
       },
       'poll-vote': function () {
         var s = NX.state.polls;
-        if (!s.selected.length) { NX.toast('Pick at least one option.'); return; }
+        if (!s.selected.length) { NX.toast(tx('nc.polls.pickOne')); return; }
         if (s.voted) return;
         s.options.forEach(function (o) { if (s.selected.indexOf(o.label) !== -1) o.votes += 1; });
         s.voted = true;
-        NX.commit('Vote counted.');
+        NX.commit(tx('nc.polls.counted'));
       },
-      'poll-close': function () { NX.state.polls.closed = true; NX.commit('Poll closed with its counts intact.'); }
+      'poll-close': function () { NX.state.polls.closed = true; NX.commit(tx('nc.polls.closedToast')); }
     }
   });
 
@@ -256,19 +256,19 @@
     gate: 'A small allow-list of languages and one highlighter. No HTML injection from message content.',
     render: function () {
       var s = NX.state.syntax;
-      return '<div class="nx-code"><div class="nx-code-bar"><select class="nx-select" data-change="syntax.lang" aria-label="Code language" style="max-width:112px;min-height:28px;padding:3px 6px;font-size:.72rem">'
+      return '<div class="nx-code"><div class="nx-code-bar"><select class="nx-select" data-change="syntax.lang" aria-label="' + e(tx('nc.syntax.langAria')) + '" style="max-width:112px;min-height:28px;padding:3px 6px;font-size:.72rem">'
         + '<option value="js"' + (s.lang === 'js' ? ' selected' : '') + '>JavaScript</option><option value="py"' + (s.lang === 'py' ? ' selected' : '') + '>Python</option></select>'
-        + NX.action('Copy code', 'code-copy', '', 'quiet') + '</div>'
+        + NX.action(tx('nc.syntax.copy'), 'code-copy', '', 'quiet') + '</div>'
         + '<pre><code>' + (NX.codeHtml[s.lang] || NX.codeHtml.js) + '</code></pre></div>'
-        + '<p class="nx-preview-note">Tokens only: keyword, string, number, comment. Copy always returns the original text.</p>';
+        + '<p class="nx-preview-note">' + e(tx('nc.syntax.note')) + '</p>';
     },
     actions: {
       'code-copy': function () {
         var lang = NX.state.syntax.lang || 'js';
         var text = NX.codeText[lang] || NX.codeText.js;
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(function () { NX.toast('Code copied.'); }).catch(function () { NX.toast('Copy is blocked in this browser.'); });
-        } else NX.toast('Copy is not available here.');
+          navigator.clipboard.writeText(text).then(function () { NX.toast(tx('nc.syntax.copied')); }).catch(function () { NX.toast(tx('nc.syntax.blocked')); });
+        } else NX.toast(tx('nc.syntax.unavailable'));
       }
     }
   });
@@ -281,16 +281,16 @@
     gate: 'AI consent per account, a server-side model call, and message citations. This specimen is the interaction shape.',
     render: function () {
       var s = NX.state.summary;
-      return '<div class="nx-chat"><div class="nx-chat-bar"><span class="nx-dot"></span>#build-log<span style="margin-left:auto">' + NX.action(s.shown ? 'Hide summary' : 'Catch me up', 'summary-toggle', '', 'quiet') + '</span></div>'
+      return '<div class="nx-chat"><div class="nx-chat-bar"><span class="nx-dot"></span>#build-log<span style="margin-left:auto">' + NX.action(s.shown ? tx('nc.summary.hide') : tx('nc.summary.catchUp'), 'summary-toggle', '', 'quiet') + '</span></div>'
         + '<div class="nx-chat-log">'
         + NX.msg('Jon Bell', 'JB', '18m', 'The respawn timer is the thing making it feel unfair, not the jump height.')
         + NX.msg('Maya Chen', 'MC', '12m', 'Agreed. I’ll cut it to 1.2s and keep the camera snap.')
         + NX.msg('Theo Park', 'TP', '6m', 'Can we test the new timer before Friday? I have a build with three levels.')
-        + (s.shown ? '<div class="nx-summary"><div class="nx-summary-head"><b>Catch-up · 24 messages</b><span class="nx-badge signal">3 min read</span></div><ul>'
-          + '<li>The unfairness is the <b>respawn timer</b>, not the jump height.</li>'
-          + '<li>Maya will cut it to <b>1.2s</b> and keep the camera snap.</li>'
-          + '<li>Theo has a <b>three-level build</b> ready for a Friday test.</li>'
-          + '</ul><p class="nx-preview-note">Every line cites the message it came from. Generated only after you opt in.</p></div>' : '')
+        + (s.shown ? '<div class="nx-summary"><div class="nx-summary-head"><b>' + e(tx('nc.summary.head')) + '</b><span class="nx-badge signal">' + e(tx('nc.summary.badge')) + '</span></div><ul>'
+          + '<li>' + tx('nc.summary.b1') + '</li>'
+          + '<li>' + tx('nc.summary.b2') + '</li>'
+          + '<li>' + tx('nc.summary.b3') + '</li>'
+          + '</ul><p class="nx-preview-note">' + e(tx('nc.summary.note')) + '</p></div>' : '')
         + '</div></div>';
     },
     actions: { 'summary-toggle': function () { NX.state.summary.shown = !NX.state.summary.shown; NX.commit(); } }
@@ -305,11 +305,11 @@
     render: function () {
       var s = NX.state.notify;
       var interruptions = s.mentions ? 1 : 0;
-      return '<div class="nx-setting"><div><b>Mentions only</b><small>Direct mentions and replies still break through. Everything else waits.</small></div>' + NX.toggle('notify.mentions', s.mentions, 'Mentions only') + '</div>'
-        + '<div class="nx-setting"><div><b>Daily digest</b><small>One summary at 18:00 instead of a ping per message.</small></div>' + NX.toggle('notify.digest', s.digest, 'Daily digest') + '</div>'
-        + '<div class="nx-setting"><div><b>Quiet hours</b><small>22:00–08:00 · push held, inbox still written.</small></div>' + NX.toggle('notify.quiet', s.quiet, 'Quiet hours') + '</div>'
-        + '<div class="nx-result"><span class="nx-result-mark">' + interruptions + '</span><div><b>' + interruptions + ' notification would interrupt you</b>'
-        + '<small>' + (s.quiet ? 'Quiet hours are on, so it will wait until 08:00.' : 'Quiet hours are off.') + ' ' + (s.digest ? 'The digest will include 6 other messages.' : 'Six other messages are muted.') + '</small></div></div>';
+      return '<div class="nx-setting"><div><b>' + e(tx('nc.notifications.mentions')) + '</b><small>' + e(tx('nc.notifications.mentionsSmall')) + '</small></div>' + NX.toggle('notify.mentions', s.mentions, tx('nc.notifications.mentions')) + '</div>'
+        + '<div class="nx-setting"><div><b>' + e(tx('nc.notifications.digest')) + '</b><small>' + e(tx('nc.notifications.digestSmall')) + '</small></div>' + NX.toggle('notify.digest', s.digest, tx('nc.notifications.digest')) + '</div>'
+        + '<div class="nx-setting"><div><b>' + e(tx('nc.notifications.quiet')) + '</b><small>' + e(tx('nc.notifications.quietSmall')) + '</small></div>' + NX.toggle('notify.quiet', s.quiet, tx('nc.notifications.quiet')) + '</div>'
+        + '<div class="nx-result"><span class="nx-result-mark">' + interruptions + '</span><div><b>' + e(tx('nc.notifications.interrupts', { n: interruptions })) + '</b>'
+        + '<small>' + e((s.quiet ? tx('nc.notifications.quietOn') : tx('nc.notifications.quietOff')) + ' ' + (s.digest ? tx('nc.notifications.digestOn') : tx('nc.notifications.digestOff'))) + '</small></div></div>';
     },
     actions: {}
   });
@@ -323,19 +323,19 @@
     render: function () {
       var s = NX.state.smartreplies;
       var variants = [
-        ['I can test it after lunch.', 'Send the link — I have five minutes.', 'Looks good. Ping me when it’s live.'],
-        ['I’m in. What should I look for?', 'The jump felt off last time; is that fixed?', 'Can’t today, but send a build.']
+        [tx('nc.smartreplies.blockA'), tx('nc.smartreplies.blockB'), tx('nc.smartreplies.blockC')],
+        [tx('nc.smartreplies.blockD'), tx('nc.smartreplies.blockE'), tx('nc.smartreplies.blockF')]
       ];
       var picks = variants[s.variant % variants.length];
       return NX.msg('Theo Park', 'TP', 'just now', 'Anyone up for testing the new build? It is three levels and one very suspicious lift.',
-        s.sent ? '<span class="nx-badge ok">Reply sent</span>' : picks.map(function (text) {
+        s.sent ? '<span class="nx-badge ok">' + e(tx('nc.smartreplies.sentBadge')) + '</span>' : picks.map(function (text) {
           return '<button type="button" class="nx-chip" data-act="reply-pick" data-text="' + e(text) + '">' + e(text) + '</button>';
         }).join(''))
-        + (s.sent ? '<div class="nx-result"><span class="nx-result-mark">' + NX.icon('check') + '</span><div><b>Sent</b><small>' + e(s.chosen) + '</small></div></div>' : '')
-        + '<div class="nx-divider"></div><div class="nx-row-fields"><input class="nx-input" id="nxReplyInput" data-live="smartreplies.chosen" value="' + e(s.chosen) + '" placeholder="Write your own or pick a suggestion">'
-        + NX.action('Send', 'reply-send', s.chosen.trim() ? '' : 'disabled', 'primary') + '</div>'
-        + '<div class="nx-inline" style="margin-top:7px">' + NX.action('Shuffle suggestions', 'reply-shuffle', '', 'quiet') + '</div>'
-        + '<p class="nx-preview-note">Suggestions are drafts. Nothing is sent until you press Send.</p>';
+        + (s.sent ? '<div class="nx-result"><span class="nx-result-mark">' + NX.icon('check') + '</span><div><b>' + e(tx('nc.smartreplies.sent')) + '</b><small>' + e(s.chosen) + '</small></div></div>' : '')
+        + '<div class="nx-divider"></div><div class="nx-row-fields"><input class="nx-input" id="nxReplyInput" data-live="smartreplies.chosen" value="' + e(s.chosen) + '" placeholder="' + e(tx('nc.smartreplies.ownPh')) + '">'
+        + NX.action(tx('nc.smartreplies.send'), 'reply-send', s.chosen.trim() ? '' : 'disabled', 'primary') + '</div>'
+        + '<div class="nx-inline" style="margin-top:7px">' + NX.action(tx('nc.smartreplies.shuffle'), 'reply-shuffle', '', 'quiet') + '</div>'
+        + '<p class="nx-preview-note">' + e(tx('nc.smartreplies.note')) + '</p>';
     },
     actions: {
       'reply-pick': function (el) {
@@ -351,10 +351,10 @@
       },
       'reply-send': function () {
         var text = String(NX.state.smartreplies.chosen || '').trim();
-        if (!text) { NX.toast('Pick or write a reply first.'); return; }
+        if (!text) { NX.toast(tx('nc.smartreplies.pickFirst')); return; }
         NX.state.smartreplies.chosen = text;
         NX.state.smartreplies.sent = true;
-        NX.commit('Reply sent.');
+        NX.commit(tx('nc.smartreplies.sentToast'));
       }
     }
   });
@@ -368,13 +368,13 @@
     render: function () {
       var s = NX.state.translation;
       return NX.msg('Lena Ortiz', 'LO', '3m', '¿Alguien quiere probar mi juego esta noche?',
-        '<span class="nx-badge">Spanish</span>' + NX.action('Translate', 'translate', '', 'quiet'))
-        + '<div class="nx-row-fields" style="margin-top:8px"><select class="nx-select" data-change="translation.lang" aria-label="Translate into">'
-        + [['en', 'English'], ['fr', 'French'], ['es', 'Spanish']].map(function (pair) {
-          return '<option value="' + pair[0] + '"' + (s.lang === pair[0] ? ' selected' : '') + '>' + pair[1] + '</option>';
-        }).join('') + '</select><span class="nx-muted">Translated for you only</span></div>'
-        + (s.shown ? '<div class="nx-summary" style="margin-top:9px"><div class="nx-summary-head"><b>' + (s.lang === 'es' ? 'Original' : 'Translation') + '</b><span class="nx-badge">Auto-detected</span></div><p class="nx-msg-text">' + e(NX.translations[s.lang] || NX.translations.en) + '</p><p class="nx-preview-note">Original: “¿Alguien quiere probar mi juego esta noche?”</p></div>' : '')
-        + '<p class="nx-preview-note">The original message is never replaced. The translation is a reading layer.</p>';
+        '<span class="nx-badge">' + e(tx('nc.translation.spanish')) + '</span>' + NX.action(tx('nc.translation.translate'), 'translate', '', 'quiet'))
+        + '<div class="nx-row-fields" style="margin-top:8px"><select class="nx-select" data-change="translation.lang" aria-label="' + e(tx('nc.translation.into')) + '">'
+        + [['en', tx('nc.translation.english')], ['fr', tx('nc.translation.french')], ['es', tx('nc.translation.spanish')]].map(function (pair) {
+          return '<option value="' + pair[0] + '"' + (s.lang === pair[0] ? ' selected' : '') + '>' + e(pair[1]) + '</option>';
+        }).join('') + '</select><span class="nx-muted">' + e(tx('nc.translation.forYou')) + '</span></div>'
+        + (s.shown ? '<div class="nx-summary" style="margin-top:9px"><div class="nx-summary-head"><b>' + e(s.lang === 'es' ? tx('nc.translation.original') : tx('nc.translation.translation')) + '</b><span class="nx-badge">' + e(tx('nc.translation.auto')) + '</span></div><p class="nx-msg-text">' + e(NX.translations[s.lang] || NX.translations.en) + '</p><p class="nx-preview-note">' + e(tx('nc.translation.originalLabel')) + ' “¿Alguien quiere probar mi juego esta noche?”</p></div>' : '')
+        + '<p class="nx-preview-note">' + e(tx('nc.translation.note')) + '</p>';
     },
     actions: { translate: function () { NX.state.translation.shown = true; NX.commit(); } },
     change: function (el, path) { if (path === 'translation.lang') NX.state.translation.shown = false; }
@@ -389,19 +389,20 @@
     render: function () {
       var s = NX.state.perms;
       var roles = ['Member', 'Mod', 'Guest'];
-      var perms = [['view', 'View'], ['post', 'Post'], ['attach', 'Attach'], ['pin', 'Pin']];
-      return '<div class="nx-matrix-wrap"><table class="nx-matrix"><thead><tr><th>Role</th>'
-        + perms.map(function (p) { return '<th>' + p[1] + '</th>'; }).join('') + '</tr></thead><tbody>'
+      var roleLabel = { Member: tx('nc.permissions.member'), Mod: tx('nc.permissions.mod'), Guest: tx('nc.permissions.guest') };
+      var perms = [['view', tx('nc.permissions.view')], ['post', tx('nc.permissions.post')], ['attach', tx('nc.permissions.attach')], ['pin', tx('nc.permissions.pin')]];
+      return '<div class="nx-matrix-wrap"><table class="nx-matrix"><thead><tr><th>' + e(tx('nc.permissions.role')) + '</th>'
+        + perms.map(function (p) { return '<th>' + e(p[1]) + '</th>'; }).join('') + '</tr></thead><tbody>'
         + roles.map(function (role) {
-          return '<tr><th scope="row">' + role + '</th>' + perms.map(function (p) {
+          return '<tr><th scope="row">' + e(roleLabel[role]) + '</th>' + perms.map(function (p) {
             var v = s[role][p[0]];
             var label = v === 'allow' ? 'A' : v === 'inherit' ? 'I' : 'D';
-            var word = v === 'allow' ? 'Allow' : v === 'inherit' ? 'Inherit' : 'Deny';
-            return '<td><button type="button" class="nx-perm" data-v="' + v + '" data-act="perm-cycle" data-role="' + role + '" data-perm="' + p[0] + '" aria-label="' + role + ' ' + p[1] + ': ' + word + '">' + label + '</button></td>';
+            var word = v === 'allow' ? tx('nc.permissions.allow') : v === 'inherit' ? tx('nc.permissions.inherit') : tx('nc.permissions.deny');
+            return '<td><button type="button" class="nx-perm" data-v="' + v + '" data-act="perm-cycle" data-role="' + role + '" data-perm="' + p[0] + '" aria-label="' + e(roleLabel[role] + ' ' + p[1] + ': ' + word) + '">' + label + '</button></td>';
           }).join('') + '</tr>';
         }).join('') + '</tbody></table></div>'
-        + '<div class="nx-legend"><span><b>A</b> allow</span><span><b>I</b> inherit</span><span><b>D</b> deny</span><span>Deny wins at the same level.</span></div>'
-        + '<div class="nx-inline" style="margin-top:9px">' + NX.action('Reset matrix', 'perm-reset', '', 'quiet') + '</div>';
+        + '<div class="nx-legend"><span><b>A</b> ' + e(tx('nc.permissions.allow')) + '</span><span><b>I</b> ' + e(tx('nc.permissions.inherit')) + '</span><span><b>D</b> ' + e(tx('nc.permissions.deny')) + '</span><span>' + e(tx('nc.permissions.legend')) + '</span></div>'
+        + '<div class="nx-inline" style="margin-top:9px">' + NX.action(tx('nc.permissions.reset'), 'perm-reset', '', 'quiet') + '</div>';
     },
     actions: {
       'perm-cycle': function (el) {
@@ -415,7 +416,7 @@
       },
       'perm-reset': function () {
         NX.state.perms = NX.clone(NX.defaults.perms);
-        NX.commit('Permission matrix reset.');
+        NX.commit(tx('nc.permissions.resetToast'));
       }
     }
   });
@@ -429,28 +430,32 @@
     render: function () {
       var s = NX.state.sim;
       var result = simulate(s);
-      return '<div class="nx-row-fields" style="grid-template-columns:1fr 1fr 1fr"><div><label class="nx-label" for="nxSimRole">Role</label><select class="nx-select" id="nxSimRole" data-change="sim.role">'
-        + ['Owner', 'Mod', 'Member', 'Guest'].map(function (r) { return '<option' + (s.role === r ? ' selected' : '') + '>' + r + '</option>'; }).join('') + '</select></div>'
-        + '<div><label class="nx-label" for="nxSimChannel">Channel</label><select class="nx-select" id="nxSimChannel" data-change="sim.channel">'
+      var roleLabel = { Owner: tx('nc.simulator.owner'), Mod: tx('nc.simulator.mod'), Member: tx('nc.simulator.member'), Guest: tx('nc.simulator.guest') };
+      var actionLabel = { view: tx('nc.simulator.view'), post: tx('nc.simulator.post'), attach: tx('nc.simulator.attach'), pin: tx('nc.simulator.pin') };
+      return '<div class="nx-row-fields" style="grid-template-columns:1fr 1fr 1fr"><div><label class="nx-label" for="nxSimRole">' + e(tx('nc.simulator.role')) + '</label><select class="nx-select" id="nxSimRole" data-change="sim.role">'
+        + ['Owner', 'Mod', 'Member', 'Guest'].map(function (r) { return '<option value="' + r + '"' + (s.role === r ? ' selected' : '') + '>' + e(roleLabel[r]) + '</option>'; }).join('') + '</select></div>'
+        + '<div><label class="nx-label" for="nxSimChannel">' + e(tx('nc.simulator.channel')) + '</label><select class="nx-select" id="nxSimChannel" data-change="sim.channel">'
         + ['#general', '#staff', '#art'].map(function (c) { return '<option' + (s.channel === c ? ' selected' : '') + '>' + c + '</option>'; }).join('') + '</select></div>'
-        + '<div><label class="nx-label" for="nxSimAction">Action</label><select class="nx-select" id="nxSimAction" data-change="sim.action">'
-        + ['view', 'post', 'attach', 'pin'].map(function (a) { return '<option' + (s.action === a ? ' selected' : '') + '>' + a + '</option>'; }).join('') + '</select></div></div>'
-        + '<div class="nx-result' + (result.ok ? '' : ' deny') + '"><span class="nx-result-mark">' + NX.icon(result.ok ? 'check' : 'x') + '</span><div><b>' + (result.ok ? 'Allowed' : 'Denied') + ' · ' + e(s.role) + ' can ' + e(s.action) + ' in ' + e(s.channel) + '</b><small>' + e(result.why) + '</small></div></div>'
-        + '<pre class="nx-trace">' + e(result.trace) + '</pre>';
+        + '<div><label class="nx-label" for="nxSimAction">' + e(tx('nc.simulator.action')) + '</label><select class="nx-select" id="nxSimAction" data-change="sim.action">'
+        + ['view', 'post', 'attach', 'pin'].map(function (a) { return '<option value="' + a + '"' + (s.action === a ? ' selected' : '') + '>' + e(actionLabel[a]) + '</option>'; }).join('') + '</select></div></div>'
+        + '<div class="nx-result' + (result.ok ? '' : ' deny') + '"><span class="nx-result-mark">' + NX.icon(result.ok ? 'check' : 'x') + '</span><div><b>' + e((result.ok ? tx('nc.simulator.allowed') : tx('nc.simulator.denied')) + ' · ' + tx('nc.simulator.canDo', { role: roleLabel[s.role], action: actionLabel[s.action], channel: s.channel })) + '</b><small>' + e(tx(result.why, result.vars || {})) + '</small></div></div>'
+        + '<pre class="nx-trace">' + e(tx(result.trace, result.vars || {})) + '</pre>';
     },
     actions: {}
   });
 
   function simulate(s) {
-    if (s.role === 'Owner') return { ok: true, why: 'The owner bypasses channel overrides.', trace: 'owner → allow everything' };
+    var actionWord = { view: tx('nc.simulator.view'), post: tx('nc.simulator.post'), attach: tx('nc.simulator.attach'), pin: tx('nc.simulator.pin') }[s.action] || s.action;
+    var roleWord = { Owner: tx('nc.simulator.owner'), Mod: tx('nc.simulator.mod'), Member: tx('nc.simulator.member'), Guest: tx('nc.simulator.guest') }[s.role] || s.role;
+    if (s.role === 'Owner') return { ok: true, why: 'nc.simulator.whyOwner', trace: 'nc.simulator.traceOwner' };
     if (s.role === 'Guest') {
-      if (s.channel === '#staff') return { ok: false, why: 'Guest is denied by the #staff channel override.', trace: 'Guest → @everyone (allow view) → #staff override (deny view)' };
-      if (s.action === 'view') return { ok: true, why: 'Guest can read public channels but cannot write in them.', trace: 'Guest → @everyone (allow view) → ' + s.channel + ' (inherit)' };
-      return { ok: false, why: 'Guest has read-only access in ' + s.channel + '.', trace: 'Guest → @everyone (allow view) → ' + s.action + ' (deny)' };
+      if (s.channel === '#staff') return { ok: false, why: 'nc.simulator.whyGuestStaff', trace: 'nc.simulator.traceGuestStaff' };
+      if (s.action === 'view') return { ok: true, why: 'nc.simulator.whyGuestView', trace: 'nc.simulator.traceGuestView', vars: { channel: s.channel } };
+      return { ok: false, why: 'nc.simulator.whyGuestReadOnly', trace: 'nc.simulator.traceGuestReadOnly', vars: { channel: s.channel, action: actionWord } };
     }
-    if (s.action === 'pin' && s.role !== 'Mod') return { ok: false, why: 'Pin is a Mod capability; Member inherits View and Post only.', trace: 'Member → @everyone (view, post) → ' + s.channel + ' (inherit) → pin (deny)' };
-    if (s.action === 'attach' && s.role === 'Member' && s.channel === '#staff') return { ok: false, why: 'Member can read #staff, but the channel override denies attachments.', trace: 'Member → @everyone (view, post) → #staff (deny attach)' };
-    return { ok: true, why: s.role + ' inherits the base role, then ' + s.channel + ' allows ' + s.action + '.', trace: s.role + ' → Member (view, post) → ' + s.channel + ' (allow ' + s.action + ')' };
+    if (s.action === 'pin' && s.role !== 'Mod') return { ok: false, why: 'nc.simulator.whyPin', trace: 'nc.simulator.tracePin', vars: { channel: s.channel } };
+    if (s.action === 'attach' && s.role === 'Member' && s.channel === '#staff') return { ok: false, why: 'nc.simulator.whyAttachStaff', trace: 'nc.simulator.traceAttachStaff' };
+    return { ok: true, why: 'nc.simulator.whyInherit', trace: 'nc.simulator.traceInherit', vars: { role: roleWord, channel: s.channel, action: actionWord } };
   }
 
   NX.add({
@@ -461,14 +466,15 @@
     gate: 'F2 and the role model. Cycles must be rejected in the resolver, not only the UI.',
     render: function () {
       var s = NX.state.roles;
-      return '<div class="nx-role-row"><span class="nx-role-swatch" style="background:var(--signal)"></span><span class="nx-role-name">Owner<small>server owner · all permissions</small></span><span class="nx-badge">root</span></div>'
-        + '<div class="nx-role-row"><span class="nx-role-swatch" style="background:#6EA8FF"></span><span class="nx-role-name">Mod<small>parent role · extra moderation powers</small></span>'
-        + '<select class="nx-select" data-change="roles.parent" aria-label="Mod parent role"><option' + (s.parent === 'Member' ? ' selected' : '') + '>Member</option><option' + (s.parent === 'Guest' ? ' selected' : '') + '>Guest</option></select></div>'
-        + '<div class="nx-role-row"><span class="nx-role-swatch" style="background:#3ECF8E"></span><span class="nx-role-name">Member<small>base role · view and post</small></span><span class="nx-badge">base</span></div>'
-        + '<div class="nx-setting" style="margin-top:8px"><div><b>Inherit from parent</b><small>When off, Mod only has its direct grants.</small></div>' + NX.toggle('roles.inherit', s.inherit, 'Mod inherits from parent') + '</div>'
-        + '<div class="nx-inline" style="margin-top:8px"><span class="nx-chip on">View</span><span class="nx-chip on">Post</span>'
-        + (s.inherit ? '<span class="nx-chip on">Moderate</span><span class="nx-chip on">Pin</span>' : '<span class="nx-chip">Moderate</span><span class="nx-chip">Pin</span>') + '</div>'
-        + '<p class="nx-preview-note">' + (s.inherit ? 'Mod inherits View and Post from ' + e(s.parent) + '.' : 'Mod has only its direct grants.') + ' An explicit deny still wins.</p>';
+      var parentLabel = { Member: tx('nc.permissions.member'), Guest: tx('nc.permissions.guest') };
+      return '<div class="nx-role-row"><span class="nx-role-swatch" style="background:var(--signal)"></span><span class="nx-role-name">' + e(tx('nc.roles.ownerName')) + '<small>' + e(tx('nc.roles.ownerSub')) + '</small></span><span class="nx-badge">' + e(tx('nc.roles.root')) + '</span></div>'
+        + '<div class="nx-role-row"><span class="nx-role-swatch" style="background:#6EA8FF"></span><span class="nx-role-name">' + e(tx('nc.roles.modName')) + '<small>' + e(tx('nc.roles.modSub')) + '</small></span>'
+        + '<select class="nx-select" data-change="roles.parent" aria-label="' + e(tx('nc.roles.inheritToggle')) + '"><option value="Member"' + (s.parent === 'Member' ? ' selected' : '') + '>' + e(parentLabel.Member) + '</option><option value="Guest"' + (s.parent === 'Guest' ? ' selected' : '') + '>' + e(parentLabel.Guest) + '</option></select></div>'
+        + '<div class="nx-role-row"><span class="nx-role-swatch" style="background:#3ECF8E"></span><span class="nx-role-name">' + e(tx('nc.roles.memberName')) + '<small>' + e(tx('nc.roles.memberSub')) + '</small></span><span class="nx-badge">' + e(tx('nc.roles.base')) + '</span></div>'
+        + '<div class="nx-setting" style="margin-top:8px"><div><b>' + e(tx('nc.roles.inheritToggle')) + '</b><small>' + e(tx('nc.roles.inheritSmall')) + '</small></div>' + NX.toggle('roles.inherit', s.inherit, tx('nc.roles.inheritLabel')) + '</div>'
+        + '<div class="nx-inline" style="margin-top:8px"><span class="nx-chip on">' + e(tx('nc.permissions.view')) + '</span><span class="nx-chip on">' + e(tx('nc.permissions.post')) + '</span>'
+        + (s.inherit ? '<span class="nx-chip on">' + e(tx('nc.roles.moderate')) + '</span><span class="nx-chip on">' + e(tx('nc.permissions.pin')) + '</span>' : '<span class="nx-chip">' + e(tx('nc.roles.moderate')) + '</span><span class="nx-chip">' + e(tx('nc.permissions.pin')) + '</span>') + '</div>'
+        + '<p class="nx-preview-note">' + e((s.inherit ? tx('nc.roles.inheritedNote', { parent: parentLabel[s.parent] || s.parent }) : tx('nc.roles.directNote')) + ' ' + tx('nc.roles.denyNote')) + '</p>';
     },
     actions: {}
   });
@@ -481,39 +487,39 @@
     gate: 'F2 and the audit log. Rules are server-scoped and owner-only; mods can test but not publish.',
     render: function () {
       var s = NX.state.mod;
-      return '<div class="nx-inline" style="align-items:flex-end"><div style="flex:1;min-width:150px"><label class="nx-label" for="nxRuleWhen">When</label><select class="nx-select" id="nxRuleWhen"><option>a message contains a link</option><option>a new account mentions 5+ people</option><option>a message repeats in 30s</option></select></div>'
-        + '<div style="flex:1;min-width:140px"><label class="nx-label" for="nxRuleThen">Then</label><select class="nx-select" id="nxRuleThen"><option>flag for review</option><option>hold the message</option><option>delete and warn</option></select></div>'
-        + NX.action('Add rule', 'rule-add', '', 'primary') + '</div>'
+      return '<div class="nx-inline" style="align-items:flex-end"><div style="flex:1;min-width:150px"><label class="nx-label" for="nxRuleWhen">' + e(tx('nc.moderation.when')) + '</label><select class="nx-select" id="nxRuleWhen"><option value="link">' + e(tx('nc.moderation.ruleLink')) + '</option><option value="mentions">' + e(tx('nc.moderation.ruleMentions')) + '</option><option value="repeat">' + e(tx('nc.moderation.ruleRepeat')) + '</option></select></div>'
+        + '<div style="flex:1;min-width:140px"><label class="nx-label" for="nxRuleThen">' + e(tx('nc.moderation.then')) + '</label><select class="nx-select" id="nxRuleThen"><option value="flag">' + e(tx('nc.moderation.actFlag')) + '</option><option value="hold">' + e(tx('nc.moderation.actHold')) + '</option><option value="delete">' + e(tx('nc.moderation.actDelete')) + '</option></select></div>'
+        + NX.action(tx('nc.moderation.addRule'), 'rule-add', '', 'primary') + '</div>'
         + '<div class="nx-divider"></div>'
         + (s.rules.length ? s.rules.map(function (r) {
-          return '<div class="nx-rule"><span class="nx-rule-when">WHEN</span><span>' + e(r.when) + '</span><span class="nx-rule-when">THEN</span><b>' + e(r.then) + '</b>'
-            + NX.action(NX.icon('x'), 'rule-remove', 'data-id="' + e(r.id) + '" aria-label="Remove rule"', 'quiet danger') + '</div>';
-        }).join('') : '<p class="nx-muted">No rules yet. Add one above.</p>')
-        + '<div class="nx-divider"></div><label class="nx-label" for="nxRuleTest">Test a message</label><div class="nx-row-fields"><input class="nx-input" id="nxRuleTest" data-live="mod.test" value="' + e(s.test) + '" placeholder="Paste a message…">'
-        + NX.action('Run test', 'rule-test', '', 'primary') + '</div>'
-        + (s.result ? '<div class="nx-result' + (s.result.indexOf('would allow') === 0 ? '' : ' deny') + '"><span class="nx-result-mark">' + NX.icon(s.result.indexOf('would allow') === 0 ? 'check' : 'alert') + '</span><div><b>' + e(s.result) + '</b><small>Test only. No message was changed.</small></div></div>' : '');
+          return '<div class="nx-rule"><span class="nx-rule-when">' + e(tx('nc.moderation.when').toUpperCase()) + '</span><span>' + e(tx(r.when)) + '</span><span class="nx-rule-when">' + e(tx('nc.moderation.then').toUpperCase()) + '</span><b>' + e(tx(r.then)) + '</b>'
+            + NX.action(NX.icon('x'), 'rule-remove', 'data-id="' + e(r.id) + '" aria-label="' + e(tx('nc.moderation.removeRule')) + '"', 'quiet danger') + '</div>';
+        }).join('') : '<p class="nx-muted">' + e(tx('nc.moderation.noRules')) + '</p>')
+        + '<div class="nx-divider"></div><label class="nx-label" for="nxRuleTest">' + e(tx('nc.moderation.testLabel')) + '</label><div class="nx-row-fields"><input class="nx-input" id="nxRuleTest" data-live="mod.test" value="' + e(s.test) + '" placeholder="' + e(tx('nc.moderation.testPh')) + '">'
+        + NX.action(tx('nc.moderation.runTest'), 'rule-test', '', 'primary') + '</div>'
+        + (s.result ? '<div class="nx-result' + (s.result === 'nc.moderation.resAllow' ? '' : ' deny') + '"><span class="nx-result-mark">' + NX.icon(s.result === 'nc.moderation.resAllow' ? 'check' : 'alert') + '</span><div><b>' + e(tx(s.result)) + '</b><small>' + e(tx('nc.moderation.testOnly')) + '</small></div></div>' : '');
     },
     actions: {
       'rule-add': function () {
         var when = (document.getElementById('nxRuleWhen') || {}).value;
         var then = (document.getElementById('nxRuleThen') || {}).value;
         if (!when || !then) return;
-        NX.state.mod.rules.push({ id: 'r' + NX.uid(), when: when, then: then });
-        NX.commit('Rule added to the draft.');
+        NX.state.mod.rules.push({ id: 'r' + NX.uid(), when: 'nc.moderation.rule' + when.charAt(0).toUpperCase() + when.slice(1), then: 'nc.moderation.act' + then.charAt(0).toUpperCase() + then.slice(1) });
+        NX.commit(tx('nc.moderation.added'));
       },
       'rule-remove': function (el) {
         var id = el.getAttribute('data-id');
         NX.state.mod.rules = NX.state.mod.rules.filter(function (r) { return r.id !== id; });
-        NX.commit('Rule removed.');
+        NX.commit(tx('nc.moderation.removed'));
       },
       'rule-test': function () {
         var input = document.getElementById('nxRuleTest');
         var text = (input && input.value || '').trim();
-        if (!text) { NX.toast('Write a message to test.'); return; }
+        if (!text) { NX.toast(tx('nc.moderation.needText')); return; }
         var link = /https?:\/\//i.test(text);
         var mentions = (text.match(/@\w+/g) || []).length;
         NX.state.mod.test = text;
-        NX.state.mod.result = link ? 'would flag for review: link detected' : mentions >= 3 ? 'would hold the message: mention burst' : 'would allow: no rule matched';
+        NX.state.mod.result = link ? 'nc.moderation.resFlag' : mentions >= 3 ? 'nc.moderation.resHold' : 'nc.moderation.resAllow';
         NX.commit();
       }
     }

@@ -335,8 +335,8 @@
     roles: { inherit: true, parent: 'Member' },
     mod: {
       rules: [
-        { id: 'r1', when: 'a message contains a link', then: 'flag for review' },
-        { id: 'r2', when: 'a new account mentions 5+ people', then: 'hold the message' }
+        { id: 'r1', when: 'nc.moderation.ruleLink', then: 'nc.moderation.actFlag' },
+        { id: 'r2', when: 'nc.moderation.ruleMentions', then: 'nc.moderation.actHold' }
       ],
       test: 'hey come play https://example.com',
       result: ''
