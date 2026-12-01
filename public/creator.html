@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-i18n-ns="pages" data-i18n-page-title="pages.creator.title">
 <head>
 <meta name="color-scheme" content="light dark">
 <script src="/config.js"></script>
@@ -74,21 +74,21 @@
 </head>
 <body data-page="games">
 <div class="game-layout page-panel"><div class="game-content" id="content">
-  <a class="back" href="/games"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Gallery</a>
+  <a class="back" href="/games"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><path d="M19 12H5M11 18l-6-6 6-6"/></svg><span data-i18n="pages.creator.gallery">Gallery</span></a>
 
   <div class="card" id="creatorCard">
     <div id="creatorBanner" aria-hidden="true"></div>
     <div class="head">
       <div class="avatar" id="avatar">?</div>
       <div>
-        <h1 id="name">Loading…</h1>
+        <h1 id="name" data-i18n="pages.creator.loading">Loading…</h1>
         <div id="creatorCosTitle" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"></div>
         <div class="idline" id="idline"></div>
       </div>
     </div>
     <div id="creatorAwards" style="display:none;margin-top:12px"></div>
     <div id="followWrap" hidden style="margin-top:14px">
-      <button id="followBtn" type="button" style="border:1px solid var(--line);background:var(--panel);color:var(--text-primary);font:inherit;font-weight:500;font-size:0.8rem;padding:7px 14px;border-radius:var(--radius-sm);cursor:pointer">Follow</button>
+      <button id="followBtn" type="button" style="border:1px solid var(--line);background:var(--panel);color:var(--text-primary);font:inherit;font-weight:500;font-size:0.8rem;padding:7px 14px;border-radius:var(--radius-sm);cursor:pointer" data-i18n="pages.creator.follow">Follow</button>
       <span id="followerCount" style="font-size:0.78rem;color:var(--text-tertiary);margin-left:10px"></span>
     </div>
     <div id="bio" class="bio" hidden></div>
@@ -96,28 +96,28 @@
   </div>
 
   <div id="statsSec" hidden>
-    <div class="sec-title">Your stats <span class="n">only you can see this</span></div>
+    <div class="sec-title"><span data-i18n="pages.creator.yourStats">Your stats</span> <span class="n" data-i18n="pages.creator.onlyYou">only you can see this</span></div>
     <div class="card">
       <div class="stat-tiles" id="statTiles"></div>
-      <p class="stat-note">Plays are all-time; players are signed-in accounts that opened one of your games, and &ldquo;this week&rdquo; is the last seven days. A daily history and an average session length are not stored yet, so they are left out rather than guessed.</p>
+      <p class="stat-note" data-i18n="pages.creator.statsNote">Plays are all-time; players are signed-in accounts that opened one of your games, and &ldquo;this week&rdquo; is the last seven days. A daily history and an average session length are not stored yet, so they are left out rather than guessed.</p>
       <div id="statTop"></div>
     </div>
   </div>
 
   <div id="packsSec" hidden>
-    <div class="sec-title" id="packsTitle">Published packs <span class="n" id="packsCount"></span></div>
+    <div class="sec-title" id="packsTitle"><span data-i18n="pages.creator.packs">Published packs</span> <span class="n" id="packsCount"></span></div>
     <div class="packs" id="packsList"></div>
   </div>
 
-  <div class="sec-title" id="gamesTitle">Games <span class="n" id="gamesCount"></span></div>
+  <div class="sec-title" id="gamesTitle"><span data-i18n="pages.creator.games">Games</span> <span class="n" id="gamesCount"></span></div>
   <div class="grid" id="gamesGrid"></div>
   <div id="err" class="err" hidden></div>
 
-  <div class="sec-title" id="commentsTitle" style="margin-top:36px">Comments <span class="n" id="commentsCount"></span></div>
+  <div class="sec-title" id="commentsTitle" style="margin-top:36px"><span data-i18n="pages.creator.commentsTitle">Comments</span> <span class="n" id="commentsCount"></span></div>
   <div class="card" id="commentsCard">
     <div id="commentForm" hidden>
-      <textarea id="commentInput" maxlength="500" rows="3" placeholder="Say something constructive…"></textarea>
-      <button id="commentSend" type="button">Post comment</button>
+      <textarea id="commentInput" maxlength="500" rows="3" placeholder="Say something constructive…" data-i18n-ph="pages.creator.commentPh"></textarea>
+      <button id="commentSend" type="button" data-i18n="pages.creator.postComment">Post comment</button>
       <span id="commentMsg" class="err" style="margin-left:10px" hidden></span>
     </div>
     <div id="commentList"></div>
@@ -132,6 +132,37 @@
 (function(){
   var urlId = new URLSearchParams(window.location.search).get('id');
   if (!urlId) { window.location.replace('/games'); return; }
+  // English literals stay as the pre-dictionary fallback; boot() runs again on
+  // cudic:lang so the stats, follower count and comments repaint.
+  var EN = {
+    'shared.unknown': 'Unknown',
+    'creator.follow': 'Follow',
+    'creator.following': 'Following',
+    'creator.followerOne': '1 follower',
+    'creator.followerOther': '{n} followers',
+    'creator.plays': 'plays',
+    'creator.players': 'players',
+    'creator.week': 'played this week',
+    'creator.likes': 'likes',
+    'creator.comments': 'comments',
+    'creator.forks': 'forks',
+    'creator.best': 'Best performing',
+    'creator.playsPlayers': '{plays} plays · {players} players',
+    'creator.playCount': '{n} plays',
+    'creator.notFound': 'Creator not found.',
+    'creator.idLine': 'cudic id #{id} · joined {date}',
+    'creator.noGames': 'No published games yet.',
+    'creator.noComments': 'No comments yet.',
+    'creator.sayFirst': 'Say something first.',
+    'creator.signInComment': 'Sign in to comment.',
+    'creator.loadFailed': 'Could not load creator.'
+  };
+  function T(k, v) {
+    var key = k.indexOf('pages.') === 0 ? k : 'pages.' + k;
+    try { if (window.CudicI18n) { var t = CudicI18n.t(key, v); if (t && t !== key) return t; } } catch (e) {}
+    var s = EN[k] || k;
+    return v ? s.replace(/\{(\w+)\}/g, function (m, key2) { return v[key2] != null ? v[key2] : m; }) : s;
+  }
   function esc(s){ var d = document.createElement('div'); d.textContent = s == null ? '' : s; return d.innerHTML; }
   function initials(name){ return name.split(' ').map(function(w){ return w[0]; }).join('').substring(0,2).toUpperCase(); }
   function apiHost(){ return (typeof WS_URL !== 'undefined' && WS_URL) ? WS_URL.replace(/^wss?:\/\//, 'https://') : ''; }
@@ -140,8 +171,8 @@
     var fw = document.getElementById('followWrap'), fb = document.getElementById('followBtn');
     if (isSelf) { fw.hidden = true; return; }
     fw.hidden = false;
-    fb.innerHTML = viewerFollows ? 'Following <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:4px"><path d="M20 6 9 17l-5-5"/></svg>' : 'Follow';
-    document.getElementById('followerCount').textContent = followersN + ' follower' + (followersN === 1 ? '' : 's');
+    fb.innerHTML = viewerFollows ? esc(T('creator.following')) + ' <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:4px"><path d="M20 6 9 17l-5-5"/></svg>' : esc(T('creator.follow'));
+    document.getElementById('followerCount').textContent = followersN === 1 ? T('creator.followerOne') : T('creator.followerOther', { n: followersN });
   }
   document.getElementById('followBtn').addEventListener('click', function(){
     var fb = this;
@@ -173,17 +204,17 @@
           if (!d || !d.totals) return;
           var t2 = d.totals;
           var tiles = [
-            ['plays', t2.plays], ['players', t2.players], ['played this week', t2.week],
-            ['likes', t2.likes], ['comments', t2.comments], ['forks', t2.forks]
+            [T('creator.plays'), t2.plays], [T('creator.players'), t2.players], [T('creator.week'), t2.week],
+            [T('creator.likes'), t2.likes], [T('creator.comments'), t2.comments], [T('creator.forks'), t2.forks]
           ];
           document.getElementById('statTiles').innerHTML = tiles.map(function(x){
-            return '<div class="stat-tile"><div class="stat-num">' + Number(x[1] || 0).toLocaleString() + '</div><div class="stat-lab">' + x[0] + '</div></div>';
+            return '<div class="stat-tile"><div class="stat-num">' + Number(x[1] || 0).toLocaleString() + '</div><div class="stat-lab">' + esc(x[0]) + '</div></div>';
           }).join('');
           var top = d.top || [];
           if (top.length) {
-            document.getElementById('statTop').innerHTML = '<div class="stat-lab" style="margin:16px 0 4px">Best performing</div>' +
+            document.getElementById('statTop').innerHTML = '<div class="stat-lab" style="margin:16px 0 4px">' + esc(T('creator.best')) + '</div>' +
               top.map(function(g){
-                return '<div class="stat-row"><b>' + esc(g.title) + '</b><span>' + g.plays + ' plays · ' + g.players + ' players</span></div>';
+                return '<div class="stat-row"><b>' + esc(g.title) + '</b><span>' + esc(T('creator.playsPlayers', { plays: g.plays, players: g.players })) + '</span></div>';
               }).join('');
           }
           document.getElementById('statsSec').hidden = false;
@@ -192,17 +223,18 @@
     });
   }
 
+  function boot() {
   fetch(apiHost() + '/api/user?id=' + encodeURIComponent(urlId))
     .then(function(r){ return r.json(); })
     .then(function(d){
       var p = d.profile;
-      if (!p) { document.getElementById('err').hidden = false; document.getElementById('err').textContent = 'Creator not found.'; return; }
+      if (!p) { document.getElementById('err').hidden = false; document.getElementById('err').textContent = T('creator.notFound'); return; }
       document.title = p.display_name + ' — Profile on Cudic';
       var av = document.getElementById('avatar');
       if (p.avatar_url) av.innerHTML = '<img src="' + esc(String(p.avatar_url).replace(/"/g,'')) + '" alt="">';
       else av.textContent = initials(p.display_name || '?');
-      document.getElementById('name').textContent = p.display_name || 'Unknown';
-      document.getElementById('idline').textContent = 'cudic id #' + (p.user_id || '?') + ' · joined ' + (p.created_at ? new Date(p.created_at).toLocaleDateString() : '?');
+      document.getElementById('name').textContent = p.display_name || T('shared.unknown');
+      document.getElementById('idline').textContent = T('creator.idLine', { id: p.user_id || '?', date: p.created_at ? new Date(p.created_at).toLocaleDateString() : '?' });
       /* Equipped awards right under the name: title chips + badge/flair icons */
       var awEl = document.getElementById('creatorAwards');
       var aw = p.awards || {};
@@ -277,7 +309,7 @@
       document.getElementById('gamesCount').textContent = '(' + games.length + ')';
       var grid = document.getElementById('gamesGrid');
       if (!showGames) { grid.style.display = 'none'; document.getElementById('gamesTitle').style.display = 'none'; }
-      if (!games.length) { grid.innerHTML = '<div class="empty">No published games yet.</div>'; return; }
+      if (!games.length) { grid.innerHTML = '<div class="empty">' + esc(T('creator.noGames')) + '</div>'; return; }
       games.forEach(function(g){
         var a = document.createElement('a');
         a.className = 'game';
@@ -290,7 +322,7 @@
         t.appendChild(img);
         var b = document.createElement('div'); b.className = 'gbody';
         var bd = document.createElement('b'); bd.textContent = g.title;
-        var pl = document.createElement('span'); pl.textContent = (g.play_count || 0) + ' plays';
+        var pl = document.createElement('span'); pl.textContent = T('creator.playCount', { n: g.play_count || 0 });
         b.appendChild(bd); b.appendChild(pl);
         a.appendChild(t); a.appendChild(b);
         grid.appendChild(a);
@@ -298,8 +330,11 @@
       loadComments();
     })
     .catch(function(){
-      var e = document.getElementById('err'); e.hidden = false; e.textContent = 'Could not load creator.';
+      var e = document.getElementById('err'); e.hidden = false; e.textContent = T('creator.loadFailed');
     });
+  }
+  boot();
+  document.addEventListener('cudic:lang', boot);
 
   function authToken(){
     try {
@@ -321,7 +356,7 @@
         var comments = d.comments || [];
         document.getElementById('commentsCount').textContent = '(' + comments.length + ')';
         commentList.replaceChildren();
-        if (!comments.length) { commentList.innerHTML = '<div class="empty">No comments yet.</div>'; return; }
+        if (!comments.length) { commentList.innerHTML = '<div class="empty">' + esc(T('creator.noComments')) + '</div>'; return; }
         comments.forEach(function(c){
           var row = document.createElement('div');
           row.className = 'comment-row';
@@ -331,12 +366,12 @@
           av.style.cssText = 'width:22px;height:22px;border-radius:50%;background:var(--panel);color:var(--signal);display:inline-flex;align-items:center;justify-content:center;font-size:.65rem;overflow:hidden;flex-shrink:0';
           if (c.users && c.users.avatar_url) av.innerHTML = '<img src="' + esc(String(c.users.avatar_url).replace(/"/g,'')) + '" style="width:100%;height:100%;object-fit:cover" alt="">';
           else av.textContent = initials((c.users && c.users.display_name) || '?');
-          var nm = document.createElement('b'); nm.textContent = (c.users && c.users.display_name) || 'Unknown';
+          var nm = document.createElement('b'); nm.textContent = (c.users && c.users.display_name) || T('shared.unknown');
           var dt = document.createElement('span'); dt.textContent = new Date(c.created_at).toLocaleDateString();
           head.appendChild(av); head.appendChild(nm); head.appendChild(dt);
           if (ME && c.author_id === ME) {
             var del = document.createElement('button');
-            del.textContent = 'delete';
+            del.textContent = T('shared.delete');
             del.className = 'del';
             del.onclick = function(){
               authToken().then(function(t){
@@ -369,10 +404,10 @@
 
   document.getElementById('commentSend').addEventListener('click', function(){
     var text = commentInput.value.trim();
-    if (!text) { commentMsg.hidden = false; commentMsg.textContent = 'Say something first.'; return; }
+    if (!text) { commentMsg.hidden = false; commentMsg.textContent = T('creator.sayFirst'); return; }
     commentMsg.hidden = true;
     authToken().then(function(t){
-      if (!t) { commentMsg.hidden = false; commentMsg.textContent = 'Sign in to comment.'; return; }
+      if (!t) { commentMsg.hidden = false; commentMsg.textContent = T('creator.signInComment'); return; }
       fetch(apiHost() + '/api/creators/' + encodeURIComponent(urlId) + '/comments', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t },

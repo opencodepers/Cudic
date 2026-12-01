@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html><html lang="en"><head>
+﻿<!DOCTYPE html><html lang="en" data-i18n-ns="pages" data-i18n-page-title="pages.moderate.title"><head>
 <meta name="color-scheme" content="light dark">
     <script src="/consent.js?v=4"></script>
 <script>try{if(localStorage.getItem('glox_theme')!=='light')document.documentElement.dataset.theme='dark';}catch(e){}try{var _cudicScheme=document.querySelector('meta[name="color-scheme"]');if(_cudicScheme)_cudicScheme.setAttribute('content',document.documentElement.dataset.theme==='light'?'light':'dark');}catch(e){}</script>
@@ -36,29 +36,29 @@
 </head>
 <body data-page="moderate">
   <div class="mod-layout page-panel"><div class="mod-content">
-    <h1>Moderation</h1>
-    <p class="mod-sub">Reports queue. Every action is logged. <a href="/docs#reports" style="color:var(--signal)">How reporting works</a> · <a href="/grant" style="color:var(--signal)">Grant awards</a></p>
+    <h1 data-i18n="pages.moderate.h1">Moderation</h1>
+    <p class="mod-sub" data-i18n-html="pages.moderate.sub">Reports queue. Every action is logged. <a href="/docs#reports" style="color:var(--signal)">How reporting works</a> · <a href="/grant" style="color:var(--signal)">Grant awards</a></p>
     <div id="modGate" style="display:none" class="rep-card">
-      <div class="rep-prev" id="modGateText">Sign in to continue.</div>
+      <div class="rep-prev" id="modGateText" data-i18n="pages.shared.signIn">Sign in to continue.</div>
     </div>
     <div id="modBody" style="display:none">
       <div class="mod-filters">
-        <select id="fStatus" aria-label="Filter by status">
-          <option value="open">Open</option>
-          <option value="reviewing">Reviewing</option>
-          <option value="actioned">Actioned</option>
-          <option value="dismissed">Dismissed</option>
+        <select id="fStatus" aria-label="Filter by status" data-i18n-aria="pages.moderate.statusAria">
+          <option value="open" data-i18n="pages.moderate.open">Open</option>
+          <option value="reviewing" data-i18n="pages.moderate.reviewing">Reviewing</option>
+          <option value="actioned" data-i18n="pages.moderate.actioned">Actioned</option>
+          <option value="dismissed" data-i18n="pages.moderate.dismissed">Dismissed</option>
         </select>
-        <select id="fType" aria-label="Filter by type">
-          <option value="">All types</option>
-          <option value="game">Games</option>
-          <option value="pack">Packs</option>
-          <option value="message">Messages</option>
-          <option value="user">Users</option>
-          <option value="thread">Forum threads</option>
-          <option value="comment">Forum replies</option>
+        <select id="fType" aria-label="Filter by type" data-i18n-aria="pages.moderate.typeAria">
+          <option value="" data-i18n="pages.moderate.allTypes">All types</option>
+          <option value="game" data-i18n="pages.moderate.games">Games</option>
+          <option value="pack" data-i18n="pages.moderate.packs">Packs</option>
+          <option value="message" data-i18n="pages.moderate.messages">Messages</option>
+          <option value="user" data-i18n="pages.moderate.users">Users</option>
+          <option value="thread" data-i18n="pages.moderate.threads">Forum threads</option>
+          <option value="comment" data-i18n="pages.moderate.replies">Forum replies</option>
         </select>
-        <button class="btn btn-secondary" id="fGo" style="padding:8px 16px;font-size:0.82rem">Refresh</button>
+        <button class="btn btn-secondary" id="fGo" style="padding:8px 16px;font-size:0.82rem" data-i18n="pages.moderate.refresh">Refresh</button>
       </div>
       <div class="status-msg" id="modMsg"></div>
       <div id="repList"></div>
@@ -70,36 +70,62 @@
 <script src="/sidebar.js?v=39"></script>
   <script>
   (async function(){
+    // English literals are the pre-dictionary fallback; the queue refetches on
+    // cudic:lang so the filter selects and every row follow the switch.
+    var EN = {
+      'shared.signIn': 'Sign in to continue.',
+      'moderate.gateMods': 'Moderators only. If you should be one, your auth UUID goes in the moderators table.',
+      'moderate.loadQueue': 'Could not load the queue.',
+      'moderate.nothing': 'Nothing here.',
+      'moderate.btnReviewing': 'Reviewing',
+      'moderate.btnDismiss': 'Dismiss',
+      'moderate.btnActioned': 'Mark actioned',
+      'moderate.btnUnpublish': 'Unpublish',
+      'moderate.btnDeleteMessage': 'Delete message',
+      'moderate.btnDeletePost': 'Delete post',
+      'moderate.gone': '(content gone)',
+      'moderate.meta': 'reason: {reason} · by {by} · {date}',
+      'moderate.confirm': 'This changes or deletes user content. Continue?',
+      'moderate.done': 'Done.',
+      'moderate.actionFailed': 'Action failed.',
+      'moderate.loadFailed': 'Load failed.'
+    };
+    function T(k, v) {
+      var key = k.indexOf('pages.') === 0 ? k : 'pages.' + k;
+      try { if (window.CudicI18n) { var t = CudicI18n.t(key, v); if (t && t !== key) return t; } } catch (e) {}
+      var s = EN[k] || k;
+      return v ? s.replace(/\{(\w+)\}/g, function (m, key2) { return v[key2] != null ? v[key2] : m; }) : s;
+    }
     var TOKEN_KEY = 'sb-qgcydphkaujomxyzwcht-auth-token';
     async function token(){ try { if(window.getAuthToken){ var a=await window.getAuthToken(); if(a) return a; } var s = JSON.parse(localStorage.getItem(TOKEN_KEY)); return s && s.access_token; } catch(e){ return null; } }
     function apiHost(){ return (typeof WS_URL !== 'undefined' && WS_URL) ? WS_URL.replace(/^wss?:\/\//, 'https://') : ''; }
     function esc(s){ var d=document.createElement('div'); d.textContent=(s==null?'':s); return d.innerHTML; }
     function gate(text){ document.getElementById('modGate').style.display='block'; document.getElementById('modGateText').textContent=text; }
     var t = await token();
-    if (!t) { gate('Sign in to continue.'); return; }
+    if (!t) { gate(T('shared.signIn')); return; }
     // Probe: non-moderators get 403 here, which is the whole gate.
     var probe;
     try {
       var pr = await fetch(apiHost() + '/api/reports/queue?status=open', { headers: { 'Authorization': 'Bearer ' + t } });
-      if (pr.status === 403) { gate('Moderators only. If you should be one, your auth UUID goes in the moderators table.'); return; }
-      if (!pr.ok) { gate('Could not load the queue.'); return; }
+      if (pr.status === 403) { gate(T('moderate.gateMods')); return; }
+      if (!pr.ok) { gate(T('moderate.loadQueue')); return; }
       probe = await pr.json();
-    } catch (e) { gate('Could not load the queue.'); return; }
+    } catch (e) { gate(T('moderate.loadQueue')); return; }
     document.getElementById('modBody').style.display = 'block';
     function paint(list) {
       var box = document.getElementById('repList');
-      if (!list.length) { box.innerHTML = '<p class="mod-sub">Nothing here.</p>'; return; }
+      if (!list.length) { box.innerHTML = '<p class="mod-sub">' + esc(T('moderate.nothing')) + '</p>'; return; }
       box.innerHTML = list.map(function(r){
-        var acts = '<button class="btn btn-secondary" data-act="reviewing">Reviewing</button>'
-          + '<button class="btn btn-secondary" data-act="dismiss">Dismiss</button>'
-          + '<button class="btn btn-primary" data-act="actioned">Mark actioned</button>';
-        if (r.content_type === 'game' || r.content_type === 'pack') acts += '<button class="btn btn-secondary danger" data-act="unpublish">Unpublish</button>';
-        if (r.content_type === 'message') acts += '<button class="btn btn-secondary danger" data-act="delete_message">Delete message</button>';
-        if (r.content_type === 'thread' || r.content_type === 'comment') acts += '<button class="btn btn-secondary danger" data-act="delete_post">Delete post</button>';
+        var acts = '<button class="btn btn-secondary" data-act="reviewing">' + esc(T('moderate.btnReviewing')) + '</button>'
+          + '<button class="btn btn-secondary" data-act="dismiss">' + esc(T('moderate.btnDismiss')) + '</button>'
+          + '<button class="btn btn-primary" data-act="actioned">' + esc(T('moderate.btnActioned')) + '</button>';
+        if (r.content_type === 'game' || r.content_type === 'pack') acts += '<button class="btn btn-secondary danger" data-act="unpublish">' + esc(T('moderate.btnUnpublish')) + '</button>';
+        if (r.content_type === 'message') acts += '<button class="btn btn-secondary danger" data-act="delete_message">' + esc(T('moderate.btnDeleteMessage')) + '</button>';
+        if (r.content_type === 'thread' || r.content_type === 'comment') acts += '<button class="btn btn-secondary danger" data-act="delete_post">' + esc(T('moderate.btnDeletePost')) + '</button>';
         return '<div class="rep-card" data-rid="' + r.id + '">'
           + '<div class="rep-top"><span class="rep-kind">' + esc(r.content_type) + '</span>'
-          + '<span class="rep-prev">' + esc(r.preview || '(content gone)') + '</span></div>'
-          + '<div class="rep-meta">reason: ' + esc(r.reason) + ' · by ' + esc(r.reporter_name || '?') + ' · ' + esc(new Date(r.created_at).toLocaleString()) + '</div>'
+          + '<span class="rep-prev">' + esc(r.preview || T('moderate.gone')) + '</span></div>'
+          + '<div class="rep-meta">' + esc(T('moderate.meta', { reason: r.reason, by: r.reporter_name || '?', date: new Date(r.created_at).toLocaleString() })) + '</div>'
           + (r.details ? '<div class="rep-det">' + esc(r.details) + '</div>' : '')
           + '<div class="rep-acts">' + acts + '</div></div>';
       }).join('');
@@ -109,7 +135,7 @@
     }
     async function act(rid, action, btn) {
       var m = document.getElementById('modMsg');
-      if ((action === 'unpublish' || action === 'delete_message' || action === 'delete_post') && !window.confirm('This changes or deletes user content. Continue?')) return;
+      if ((action === 'unpublish' || action === 'delete_message' || action === 'delete_post') && !window.confirm(T('moderate.confirm'))) return;
       btn.disabled = true;
       try {
         var r = await fetch(apiHost() + '/api/reports/' + encodeURIComponent(rid) + '/action', {
@@ -117,10 +143,10 @@
           body: JSON.stringify({ action: action })
         });
         var d = await r.json();
-        if (!r.ok) throw new Error(d.error || 'Action failed.');
-        m.textContent = 'Done.'; m.className = 'status-msg ok';
+        if (!r.ok) throw new Error(d.error || T('moderate.actionFailed'));
+        m.textContent = T('moderate.done'); m.className = 'status-msg ok';
         load();
-      } catch (e) { m.textContent = e.message || 'Action failed.'; m.className = 'status-msg err'; btn.disabled = false; }
+      } catch (e) { m.textContent = e.message || T('moderate.actionFailed'); m.className = 'status-msg err'; btn.disabled = false; }
     }
     async function load() {
       var m = document.getElementById('modMsg'); m.textContent = ''; m.className = 'status-msg';
@@ -129,9 +155,9 @@
       try {
         var r = await fetch(apiHost() + '/api/reports/queue' + qs, { headers: { 'Authorization': 'Bearer ' + t } });
         var d = await r.json();
-        if (!r.ok) throw new Error(d.error || 'Load failed.');
+        if (!r.ok) throw new Error(d.error || T('moderate.loadFailed'));
         paint(d.reports || []);
-      } catch (e) { m.textContent = e.message || 'Load failed.'; m.className = 'status-msg err'; }
+      } catch (e) { m.textContent = e.message || T('moderate.loadFailed'); m.className = 'status-msg err'; }
     }
     document.getElementById('fGo').addEventListener('click', load);
     document.getElementById('fStatus').addEventListener('change', load);
@@ -140,6 +166,7 @@
     (function(){ var s = document.getElementById('fStatus'); if (s.value !== 'open') s.value = 'open'; })();
     if (probe && probe.reports) paint(probe.reports);
     else load();
+    document.addEventListener('cudic:lang', load);
   })();
   </script>
 <script src="/moderate-servers.js?v=1"></script>

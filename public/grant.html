@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html><html lang="en"><head>
+﻿<!DOCTYPE html><html lang="en" data-i18n-ns="pages" data-i18n-page-title="pages.grant.title"><head>
 <meta name="color-scheme" content="light dark">
     <script src="/consent.js?v=4"></script>
 
@@ -52,13 +52,13 @@
 </head>
 <body data-page="grant">
 <div class="g-layout page-panel"><div class="g-content">
-  <h1>Grant awards</h1>
-  <p class="g-sub">Moderators only. Pick a player, then grant or revoke any badge, flair, or title. Granted awards land in their inbox; revoking also unequips the code.</p>
-  <div id="gGate" class="g-gate"><div id="gGateText">Sign in to continue.</div></div>
+  <h1 data-i18n="pages.grant.h1">Grant awards</h1>
+  <p class="g-sub" data-i18n="pages.grant.sub">Moderators only. Pick a player, then grant or revoke any badge, flair, or title. Granted awards land in their inbox; revoking also unequips the code.</p>
+  <div id="gGate" class="g-gate"><div id="gGateText" data-i18n="pages.shared.signIn">Sign in to continue.</div></div>
   <div id="gBody" class="g-body">
     <div class="g-search">
-      <input type="text" id="gQ" placeholder="Search by name or cudic id #">
-      <button class="btn btn-secondary" id="gSearchBtn">Search</button>
+      <input type="text" id="gQ" placeholder="Search by name or cudic id #" data-i18n-ph="pages.grant.searchPh">
+      <button class="btn btn-secondary" id="gSearchBtn" data-i18n="pages.grant.search">Search</button>
     </div>
     <div class="g-results" id="gResults"></div>
     <div id="gTarget" class="g-target" style="display:none">
@@ -69,36 +69,36 @@
       <div class="g-status" id="gStatus"></div>
     </div>
     <div id="gMsg" class="g-target" style="display:none">
-      <h2>Send a message</h2>
-      <div class="sub">Lands in their inbox as a moderator message.</div>
-      <input type="text" id="msgTitle" placeholder="Subject" style="width:100%;box-sizing:border-box;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-sm);padding:9px 12px;color:var(--text-primary);font-family:inherit;font-size:0.85rem;outline:none;margin-bottom:8px">
-      <textarea id="msgBody" rows="4" placeholder="Message" style="width:100%;box-sizing:border-box;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-sm);padding:9px 12px;color:var(--text-primary);font-family:inherit;font-size:0.85rem;outline:none;resize:vertical;margin-bottom:8px"></textarea>
-      <button class="btn btn-secondary" id="msgSend" style="padding:8px 16px;font-size:0.82rem">Send</button>
+      <h2 data-i18n="pages.grant.msgTitle">Send a message</h2>
+      <div class="sub" data-i18n="pages.grant.msgSub">Lands in their inbox as a moderator message.</div>
+      <input type="text" id="msgTitle" placeholder="Subject" data-i18n-ph="pages.grant.subjectPh" style="width:100%;box-sizing:border-box;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-sm);padding:9px 12px;color:var(--text-primary);font-family:inherit;font-size:0.85rem;outline:none;margin-bottom:8px">
+      <textarea id="msgBody" rows="4" placeholder="Message" data-i18n-ph="pages.grant.messagePh" style="width:100%;box-sizing:border-box;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-sm);padding:9px 12px;color:var(--text-primary);font-family:inherit;font-size:0.85rem;outline:none;resize:vertical;margin-bottom:8px"></textarea>
+      <button class="btn btn-secondary" id="msgSend" style="padding:8px 16px;font-size:0.82rem" data-i18n="pages.grant.send">Send</button>
       <div class="g-status" id="msgStatus"></div>
     </div>
     <div id="gWeekly" class="g-target" style="display:block">
-      <h2>Weekly build theme</h2>
-      <div class="sub" id="weeklyStatus">Loading…</div>
+      <h2 data-i18n="pages.grant.weeklyTitle">Weekly build theme</h2>
+      <div class="sub" id="weeklyStatus" data-i18n="pages.grant.loading">Loading…</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
-        <input type="text" id="weeklyInput" placeholder="e.g. ocean, space, one-button" style="flex:1;min-width:180px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-sm);padding:8px 12px;color:var(--text-primary);font-family:inherit;font-size:0.82rem;outline:none">
-        <button class="btn btn-secondary" id="weeklySet" style="padding:8px 16px;font-size:0.82rem">Set theme</button>
+        <input type="text" id="weeklyInput" placeholder="e.g. ocean, space, one-button" data-i18n-ph="pages.grant.weeklyPh" style="flex:1;min-width:180px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-sm);padding:8px 12px;color:var(--text-primary);font-family:inherit;font-size:0.82rem;outline:none">
+        <button class="btn btn-secondary" id="weeklySet" style="padding:8px 16px;font-size:0.82rem" data-i18n="pages.grant.setTheme">Set theme</button>
       </div>
-      <div class="sub" style="margin-top:8px">This becomes this week's homepage challenge and the tag players use to enter. Leave it alone and Cudic picks a random one every Monday.</div>
+      <div class="sub" style="margin-top:8px" data-i18n="pages.grant.weeklyNote">This becomes this week's homepage challenge and the tag players use to enter. Leave it alone and Cudic picks a random one every Monday.</div>
     </div>
     <div id="gBan" class="g-target" style="display:none">
-      <h2>Bans (chat &amp; comments)</h2>
-      <div class="sub" id="banStatus">No active ban.</div>
+      <h2 data-i18n="pages.grant.bans">Bans (chat &amp; comments)</h2>
+      <div class="sub" id="banStatus" data-i18n="pages.grant.noBan">No active ban.</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
         <select id="banHours" style="background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-sm);padding:8px 12px;color:var(--text-primary);font-family:inherit;font-size:0.82rem">
-          <option value="1">1 hour</option>
-          <option value="24" selected>24 hours</option>
-          <option value="168">7 days</option>
-          <option value="720">30 days</option>
-          <option value="8760">1 year</option>
+          <option value="1" data-i18n="pages.grant.hour1">1 hour</option>
+          <option value="24" selected data-i18n="pages.grant.hour24">24 hours</option>
+          <option value="168" data-i18n="pages.grant.day7">7 days</option>
+          <option value="720" data-i18n="pages.grant.day30">30 days</option>
+          <option value="8760" data-i18n="pages.grant.year1">1 year</option>
         </select>
-        <input type="text" id="banReason" placeholder="Reason (optional)" style="flex:1;min-width:180px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-sm);padding:8px 12px;color:var(--text-primary);font-family:inherit;font-size:0.82rem;outline:none">
-        <button class="btn btn-danger" id="banBtn" style="padding:8px 16px;font-size:0.82rem">Ban</button>
-        <button class="btn btn-secondary" id="unbanBtn" style="padding:8px 16px;font-size:0.82rem">Unban</button>
+        <input type="text" id="banReason" placeholder="Reason (optional)" data-i18n-ph="pages.grant.reasonPh" style="flex:1;min-width:180px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-sm);padding:8px 12px;color:var(--text-primary);font-family:inherit;font-size:0.82rem;outline:none">
+        <button class="btn btn-danger" id="banBtn" style="padding:8px 16px;font-size:0.82rem" data-i18n="pages.grant.ban">Ban</button>
+        <button class="btn btn-secondary" id="unbanBtn" style="padding:8px 16px;font-size:0.82rem" data-i18n="pages.grant.unban">Unban</button>
       </div>
       <div class="g-status" id="banMsg"></div>
     </div>
@@ -111,43 +111,84 @@
 <script src="/theme-toggle.js?v=3"></script>
 <script>
 (async function(){
+  // English literals stay as the pre-dictionary fallback; the weekly line and
+  // the results repaint on cudic:lang instead of staying English.
+  var EN = {
+    'shared.signIn': 'Sign in to continue.',
+    'shared.unknown': 'Unknown',
+    'grant.modsOnly': 'Moderators only.',
+    'grant.loadFailed': 'Could not load.',
+    'grant.noTheme': 'No theme set.',
+    'grant.currentTheme': 'Current theme: {theme} · week of {week} · set by a mod',
+    'grant.currentThemeAuto': 'Current theme: {theme} · week of {week} · auto-picked',
+    'grant.themeLoadFailed': 'Could not load the current theme.',
+    'grant.typeTheme': 'Type a theme first.',
+    'grant.setFailed': 'Could not set the theme.',
+    'grant.themeSet': 'Weekly theme is now "{theme}" (week of {week}).',
+    'grant.loading': 'Loading…',
+    'grant.noAwards': 'No awards yet.',
+    'grant.revoke': 'Revoke',
+    'grant.grant': 'Grant',
+    'grant.failed': 'Failed.',
+    'grant.granted': 'Granted {code}.',
+    'grant.revoked': 'Revoked {code}.',
+    'grant.noMatches': 'No matches.',
+    'grant.idLine': 'cudic id #{id} · joined {date}',
+    'grant.noBan': 'No active ban.',
+    'grant.bannedUntil': 'Banned until {when} — {reason}',
+    'grant.bannedUntilShort': 'Banned until {when}.',
+    'grant.selectFirst': 'Select a player first.',
+    'grant.sent': 'Sent.',
+    'grant.unbanned': 'Unbanned.',
+    'creator.idLine': 'cudic id #{id} · joined {date}'
+  };
+  function T(k, v) {
+    var key = k.indexOf('pages.') === 0 ? k : 'pages.' + k;
+    try { if (window.CudicI18n) { var t = CudicI18n.t(key, v); if (t && t !== key) return t; } } catch (e) {}
+    var s = EN[k] || k;
+    return v ? s.replace(/\{(\w+)\}/g, function (m, key2) { return v[key2] != null ? v[key2] : m; }) : s;
+  }
   var TOKEN_KEY = 'sb-qgcydphkaujomxyzwcht-auth-token';
   async function token(){ try { if(window.getAuthToken){ var a=await window.getAuthToken(); if(a) return a; } var s = JSON.parse(localStorage.getItem(TOKEN_KEY)); return s && s.access_token; } catch(e){ return null; } }
   function apiHost(){ return (typeof WS_URL !== 'undefined' && WS_URL) ? WS_URL.replace(/^wss?:\/\//, 'https://') : ''; }
   function esc(s){ var d=document.createElement('div'); d.textContent=(s==null?'':s); return d.innerHTML; }
   function msg(t, ok){ var e=document.getElementById('gStatus'); e.textContent=t; e.className='g-status '+(ok?'ok':'err'); }
   var t = await token();
-  if (!t) { document.getElementById('gGate').style.display='block'; document.getElementById('gGateText').textContent='Sign in to continue.'; return; }
+  if (!t) { document.getElementById('gGate').style.display='block'; document.getElementById('gGateText').textContent=T('shared.signIn'); return; }
   // Gate: any mod endpoint 403s non-mods.
   var probe;
   try {
     var pr = await fetch(apiHost()+'/api/mod/users', { headers: { 'Authorization': 'Bearer ' + t } });
-    if (pr.status === 403) { document.getElementById('gGate').style.display='block'; document.getElementById('gGateText').textContent='Moderators only.'; return; }
-    if (!pr.ok) { document.getElementById('gGate').style.display='block'; document.getElementById('gGateText').textContent='Could not load.'; return; }
+    if (pr.status === 403) { document.getElementById('gGate').style.display='block'; document.getElementById('gGateText').textContent=T('grant.modsOnly'); return; }
+    if (!pr.ok) { document.getElementById('gGate').style.display='block'; document.getElementById('gGateText').textContent=T('grant.loadFailed'); return; }
     probe = await pr.json();
-  } catch (e) { document.getElementById('gGate').style.display='block'; document.getElementById('gGateText').textContent='Could not load.'; return; }
+  } catch (e) { document.getElementById('gGate').style.display='block'; document.getElementById('gGateText').textContent=T('grant.loadFailed'); return; }
   document.getElementById('gBody').style.display='block';
 
   // Weekly build theme: show current, let a mod override it.
   (function(){
     var st = document.getElementById('weeklyStatus');
     function wmsg(text, ok) { st.textContent = text; st.style.color = ok ? 'var(--signal)' : 'var(--danger)'; }
-    fetch(apiHost()+'/api/weekly').then(function(r){ return r.json(); }).then(function(d){
-      if (!d || !d.theme) { st.textContent = 'No theme set.'; return; }
-      st.textContent = 'Current theme: ' + d.theme + ' · week of ' + d.week_start + (d.set_by ? ' · set by a mod' : ' · auto-picked');
-    }).catch(function(){ st.textContent = 'Could not load the current theme.'; });
+    function loadWeekly() {
+      fetch(apiHost()+'/api/weekly').then(function(r){ return r.json(); }).then(function(d){
+        if (!d || !d.theme) { st.textContent = T('grant.noTheme'); return; }
+        st.textContent = T(d.set_by ? 'grant.currentTheme' : 'grant.currentThemeAuto', { theme: d.theme, week: d.week_start });
+      }).catch(function(){ st.textContent = T('grant.themeLoadFailed'); });
+    }
+    loadWeekly();
+    document.addEventListener('cudic:lang', loadWeekly);
     document.getElementById('weeklySet').addEventListener('click', function(){
       var btn = this, theme = document.getElementById('weeklyInput').value.trim();
-      if (!theme) { wmsg('Type a theme first.', false); return; }
+      if (!theme) { wmsg(T('grant.typeTheme'), false); return; }
       btn.disabled = true;
       fetch(apiHost()+'/api/weekly', { method: 'POST', headers: { 'Authorization': 'Bearer ' + t, 'Content-Type': 'application/json' }, body: JSON.stringify({ theme: theme }) })
         .then(function(r){ return r.json().then(function(nd){ return { ok: r.ok, d: nd }; }); })
         .then(function(res){
           btn.disabled = false;
-          if (!res.ok || res.d.error) { wmsg(res.d.error || 'Could not set the theme.', false); return; }
-          wmsg('Weekly theme is now "' + res.d.theme + '" (week of ' + res.d.week_start + ').', true);
+          if (!res.ok || res.d.error) { wmsg(res.d.error || T('grant.setFailed'), false); return; }
+          wmsg(T('grant.themeSet', { theme: res.d.theme, week: res.d.week_start }), true);
         })
-        .catch(function(){ btn.disabled = false; wmsg('Could not set the theme.', false); });
+        .catch(function(){ btn.disabled = false; wmsg(T('grant.setFailed'), false); });
     });
   })();
 
@@ -160,8 +201,8 @@
 
   async function loadTarget(u) {
     selected = u;
-    document.getElementById('gName').textContent = u.display_name || 'Unknown';
-    document.getElementById('gIdline').textContent = 'cudic id #' + (u.user_id || '?') + ' · joined ' + (u.created_at ? new Date(u.created_at).toLocaleDateString() : '?');
+    document.getElementById('gName').textContent = u.display_name || T('shared.unknown');
+    document.getElementById('gIdline').textContent = T('creator.idLine', { id: u.user_id || '?', date: u.created_at ? new Date(u.created_at).toLocaleDateString() : '?' });
     document.getElementById('gTarget').style.display = 'block';
     document.getElementById('gMsg').style.display = 'block';
     document.getElementById('gBan').style.display = 'block';
@@ -176,7 +217,7 @@
 
   function paintOwned() {
     var el = document.getElementById('gOwned');
-    if (!owned.size) { el.innerHTML = '<span class="empty">No awards yet.</span>'; return; }
+    if (!owned.size) { el.innerHTML = '<span class="empty">' + esc(T('grant.noAwards')) + '</span>'; return; }
     el.innerHTML = Array.from(owned).map(function(c){ return '<span class="chip">' + esc(c) + '</span>'; }).join('');
   }
 
@@ -191,7 +232,7 @@
       return '<div class="g-award' + (isOwned ? ' owned' : '') + '">' +
         '<img class="ic" src="/cudic-assets/icons/svg/' + a.icon + '.svg" alt="">' +
         '<div><div class="nm">' + esc(a.label) + '</div><div class="how">' + esc(a.how || '') + ' · ' + esc(a.kind) + '</div></div>' +
-        '<button data-code="' + code + '" data-owned="' + (isOwned ? '1' : '0') + '">' + (isOwned ? 'Revoke' : 'Grant') + '</button>' +
+        '<button data-code="' + code + '" data-owned="' + (isOwned ? '1' : '0') + '">' + esc(isOwned ? T('grant.revoke') : T('grant.grant')) + '</button>' +
         '</div>';
     }).join('');
     el.querySelectorAll('button[data-code]').forEach(function(b){
@@ -202,21 +243,21 @@
         var r = await fetch(apiHost()+'/api/mod/grant', { method: 'POST', headers: { 'Authorization': 'Bearer ' + t, 'Content-Type': 'application/json' }, body: JSON.stringify({ userId: selected.id, code: code, action: action }) });
         var d = await r.json();
         b.disabled = false;
-        if (!r.ok || d.error) { msg(d.error || 'Failed.', false); return; }
+        if (!r.ok || d.error) { msg(d.error || T('grant.failed'), false); return; }
         if (action === 'grant') owned.add(code); else owned.delete(code);
         paintOwned(); paintAwards(); loadBans();
-        msg((action === 'grant' ? 'Granted ' : 'Revoked ') + code + '.', true);
+        msg(T(action === 'grant' ? 'grant.granted' : 'grant.revoked', { code: code }), true);
       });
     });
   }
 
   function renderResults(users) {
     var el = document.getElementById('gResults');
-    if (!users || !users.length) { el.innerHTML = '<div style="color:var(--text-secondary);font-size:0.85rem">No matches.</div>'; return; }
+    if (!users || !users.length) { el.innerHTML = '<div style="color:var(--text-secondary);font-size:0.85rem">' + esc(T('grant.noMatches')) + '</div>'; return; }
     el.innerHTML = users.map(function(u){
       return '<div class="g-user" data-id="' + u.id + '">' +
         '<div class="av">' + (u.avatar_url ? '<img src="' + esc(String(u.avatar_url).replace(/"/g,'')) + '" alt="">' : initials(u.display_name)) + '</div>' +
-        '<div><div class="nm">' + esc(u.display_name || 'Unknown') + '</div><div class="id">#' + (u.user_id || '?') + '</div></div>' +
+        '<div><div class="nm">' + esc(u.display_name || T('shared.unknown')) + '</div><div class="id">#' + (u.user_id || '?') + '</div></div>' +
         '</div>';
     }).join('');
     el.querySelectorAll('.g-user').forEach(function(row){
@@ -241,45 +282,46 @@
       .then(function(r){ return r.json(); }).then(function(d){
         var bs = (d.bans || []).filter(function(b){ return new Date(b.banned_until).getTime() > Date.now(); });
         var st = document.getElementById('banStatus');
-        if (!bs.length) { st.textContent = 'No active ban.'; st.style.color = 'var(--text-secondary)'; return; }
+        if (!bs.length) { st.textContent = T('grant.noBan'); st.style.color = 'var(--text-secondary)'; return; }
         var b = bs[0];
-        st.textContent = 'Banned until ' + new Date(b.banned_until).toLocaleString() + (b.reason ? ' — ' + b.reason : '');
+        var when = new Date(b.banned_until).toLocaleString();
+        st.textContent = b.reason ? T('grant.bannedUntil', { when: when, reason: b.reason }) : T('grant.bannedUntilShort', { when: when });
         st.style.color = 'var(--danger)';
       }).catch(function(){});
   }
 
   document.getElementById('msgSend').addEventListener('click', async function(){
-    if (!selected) { msg('Select a player first.', false); return; }
+    if (!selected) { msg(T('grant.selectFirst'), false); return; }
     var title = document.getElementById('msgTitle').value.trim();
     var body = document.getElementById('msgBody').value.trim();
     var st = document.getElementById('msgStatus');
     var r = await fetch(apiHost()+'/api/mod/message', { method: 'POST', headers: { 'Authorization': 'Bearer ' + t, 'Content-Type': 'application/json' }, body: JSON.stringify({ userId: selected.id, title: title, body: body }) });
     var d = await r.json();
-    if (!r.ok || d.error) { st.textContent = d.error || 'Failed.'; st.className = 'g-status err'; return; }
-    st.textContent = 'Sent.'; st.className = 'g-status ok';
+    if (!r.ok || d.error) { st.textContent = d.error || T('grant.failed'); st.className = 'g-status err'; return; }
+    st.textContent = T('grant.sent'); st.className = 'g-status ok';
     document.getElementById('msgTitle').value = ''; document.getElementById('msgBody').value = '';
   });
 
   document.getElementById('banBtn').addEventListener('click', async function(){
-    if (!selected) { msg('Select a player first.', false); return; }
+    if (!selected) { msg(T('grant.selectFirst'), false); return; }
     var hours = parseInt(document.getElementById('banHours').value, 10);
     var reason = document.getElementById('banReason').value.trim();
     var r = await fetch(apiHost()+'/api/mod/ban', { method: 'POST', headers: { 'Authorization': 'Bearer ' + t, 'Content-Type': 'application/json' }, body: JSON.stringify({ userId: selected.id, kind: 'chat', hours: hours, reason: reason }) });
     var d = await r.json();
     var st = document.getElementById('banMsg');
-    if (!r.ok || d.error) { st.textContent = d.error || 'Failed.'; st.className = 'g-status err'; return; }
-    st.textContent = 'Banned until ' + new Date(d.banned_until).toLocaleString() + '.'; st.className = 'g-status ok';
+    if (!r.ok || d.error) { st.textContent = d.error || T('grant.failed'); st.className = 'g-status err'; return; }
+    st.textContent = T('grant.bannedUntilShort', { when: new Date(d.banned_until).toLocaleString() }); st.className = 'g-status ok';
     loadBans();
   });
 
   document.getElementById('unbanBtn').addEventListener('click', async function(){
-    if (!selected) { msg('Select a player first.', false); return; }
+    if (!selected) { msg(T('grant.selectFirst'), false); return; }
     var r = await fetch(apiHost()+'/api/mod/unban', { method: 'POST', headers: { 'Authorization': 'Bearer ' + t, 'Content-Type': 'application/json' }, body: JSON.stringify({ userId: selected.id, kind: 'chat' }) });
     var d = await r.json();
     var st = document.getElementById('banMsg');
-    if (!r.ok || d.error) { st.textContent = d.error || 'Failed.'; st.className = 'g-status err'; return; }
-    st.textContent = 'Unbanned.'; st.className = 'g-status ok';
-    document.getElementById('banStatus').textContent = 'No active ban.';
+    if (!r.ok || d.error) { st.textContent = d.error || T('grant.failed'); st.className = 'g-status err'; return; }
+    st.textContent = T('grant.unbanned'); st.className = 'g-status ok';
+    document.getElementById('banStatus').textContent = T('grant.noBan');
     document.getElementById('banStatus').style.color = 'var(--text-secondary)';
   });
 
@@ -287,6 +329,7 @@
   document.getElementById('gQ').addEventListener('keydown', function(e){ if (e.isComposing || e.keyCode === 229) return; if (e.key === 'Enter') search(); });
   // Initial list (most recent 20) so the page isn't empty.
   search();
+  document.addEventListener('cudic:lang', function () { if (selected) loadTarget(selected); else search(); });
 })();
 </script>
 <script src="/cudic-modals.js?v=3"></script></body></html>
