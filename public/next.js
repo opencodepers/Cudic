@@ -15,6 +15,18 @@
   var reset = document.getElementById('nxReset');
   var e = NX.esc;
   var tx = NX.tx;
+  // Specimen copy lives in the data objects (next-chat.js, next-server.js), so a
+  // missing dictionary entry falls back to the English the specimen shipped with.
+  function specTx(feature, field, fallback) {
+    var key = 'nc.' + feature.id + '.' + field;
+    var hit = tx(key);
+    return hit === key ? fallback : hit;
+  }
+  function groupTx(name) {
+    var key = 'nc.group.' + String(name).toLowerCase();
+    var hit = tx(key);
+    return hit === key ? name : hit;
+  }
   var chevronLeft = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15 18-6-6 6-6"/></svg>';
   var chevronRight = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg>';
   var features = NX.visibleFeatures();
@@ -231,7 +243,7 @@
     if (filter !== 'all' && feature.side !== filter) return false;
     var q = query.trim().toLowerCase();
     if (!q) return true;
-    return [feature.title, feature.blurb, feature.group, feature.why, 'plan ' + feature.plan, String(feature.plan), feature.added ? 'added shipped' : '']
+    return [feature.title, specTx(feature, 'title', feature.title), feature.blurb, specTx(feature, 'blurb', feature.blurb), feature.group, groupTx(feature.group), feature.why, specTx(feature, 'why', feature.why), 'plan ' + feature.plan, String(feature.plan), feature.added ? 'added shipped' : '']
       .join(' ').toLowerCase().indexOf(q) !== -1;
   }
 
@@ -243,7 +255,7 @@
     visible.forEach(function (feature) {
       var group = byName[feature.group];
       if (!group) {
-        group = byName[feature.group] = { name: feature.group, items: [] };
+        group = byName[feature.group] = { name: groupTx(feature.group), items: [] };
         groups.push(group);
       }
       group.items.push(feature);
@@ -254,7 +266,7 @@
           var isActive = feature.id === active;
           return '<button type="button" class="nx-row" data-id="' + e(feature.id) + '" aria-current="' + isActive + '">'
             + '<span class="nx-row-no">' + String(features.indexOf(feature) + 1).padStart(2, '0') + '</span>'
-            + '<span class="nx-row-copy"><span class="nx-row-line"><span class="nx-row-title">' + e(feature.title) + '</span>'
+            + '<span class="nx-row-copy"><span class="nx-row-line"><span class="nx-row-title">' + e(specTx(feature, 'title', feature.title)) + '</span>'
             + (feature.added ? '<span class="nx-row-tag" title="' + e(tx('next.shippedTitle')) + '">' + e(tx('next.shippedTag')) + '</span>' : '') + '</span>'
             + '<span class="nx-row-meta">' + e(tx('next.planMeta', { n: feature.plan, side: sideLabel(feature) })) + '</span></span>'
             + '<span class="nx-row-pip" aria-hidden="true"></span></button>';
@@ -292,16 +304,16 @@
       + '<button type="button" class="nx-step" id="nxPrev" aria-label="' + e(tx('next.prevFeature')) + '"' + (order === 0 ? ' disabled' : '') + '>' + chevronLeft + '</button>'
       + '<button type="button" class="nx-step" id="nxNext" aria-label="' + e(tx('next.nextFeature')) + '"' + (order === features.length - 1 ? ' disabled' : '') + '>' + chevronRight + '</button>'
       + '</div>'
-      + '<div class="nx-stage-kicker"><span class="nx-stage-no">' + String(order + 1).padStart(2, '0') + '</span>' + e(sideLabel(feature)) + ' · ' + e(feature.group)
+      + '<div class="nx-stage-kicker"><span class="nx-stage-no">' + String(order + 1).padStart(2, '0') + '</span>' + e(sideLabel(feature)) + ' · ' + e(groupTx(feature.group))
       + (feature.added ? ' <span class="nx-badge ok" title="' + e(tx('next.shippedTitle')) + '">' + e(tx('next.shippedTag')) + '</span>' : '') + '</div>'
-      + '<h2 id="nxStageTitle">' + e(feature.title) + '</h2>'
-      + '<p class="nx-stage-blurb">' + e(feature.blurb) + '</p></header>'
+      + '<h2 id="nxStageTitle">' + e(specTx(feature, 'title', feature.title)) + '</h2>'
+      + '<p class="nx-stage-blurb">' + e(specTx(feature, 'blurb', feature.blurb)) + '</p></header>'
       + '<div class="nx-stage-grid"><div class="nx-demo"><div class="nx-demo-head"><div><div class="nx-demo-title">' + e(tx('next.liveSpecimen')) + '</div>'
-      + '<p class="nx-demo-sub">' + e(feature.group) + ' · ' + e(tx('next.planMeta', { n: feature.plan, side: sideLabel(feature) })) + '</p></div><span class="nx-badge">' + e(tx('next.workingModel')) + '</span></div>'
+      + '<p class="nx-demo-sub">' + e(groupTx(feature.group)) + ' · ' + e(tx('next.planMeta', { n: feature.plan, side: sideLabel(feature) })) + '</p></div><span class="nx-badge">' + e(tx('next.workingModel')) + '</span></div>'
       + '<div class="nx-demo-body">' + body + '</div></div>'
-      + '<aside class="nx-notes"><h3>' + e(tx('next.whyNow')) + '</h3><p>' + e(feature.why) + '</p>'
-      + '<h3>' + e(tx('next.definitionDone')) + '</h3><ul class="nx-proof">' + feature.proof.map(function (line) { return '<li>' + e(line) + '</li>'; }).join('') + '</ul>'
-      + '<div class="nx-gate"><span>' + e(tx('next.shipGate')) + '</span><p>' + e(feature.gate) + '</p></div></aside></div>';
+      + '<aside class="nx-notes"><h3>' + e(tx('next.whyNow')) + '</h3><p>' + e(specTx(feature, 'why', feature.why)) + '</p>'
+      + '<h3>' + e(tx('next.definitionDone')) + '</h3><ul class="nx-proof">' + feature.proof.map(function (line, i) { return '<li>' + e(specTx(feature, 'proof' + (i + 1), line)) + '</li>'; }).join('') + '</ul>'
+      + '<div class="nx-gate"><span>' + e(tx('next.shipGate')) + '</span><p>' + e(specTx(feature, 'gate', feature.gate)) + '</p></div></aside></div>';
 
     var prev = document.getElementById('nxPrev');
     var next = document.getElementById('nxNext');

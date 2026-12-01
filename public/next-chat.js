@@ -8,6 +8,7 @@
 
   var NX = window.CudicNext;
   var e = NX.esc;
+  var tx = NX.tx;
 
   NX.add({
     id: 'threads', plan: 15, side: 'chat', group: 'Talk', title: 'Threads everywhere',
@@ -19,14 +20,14 @@
       var s = NX.state.threads;
       var replies = s.replies.map(function (r) { return NX.msg(r.by, r.initials, r.when, e(r.text)); }).join('');
       return '<div class="nx-chat">'
-        + '<div class="nx-chat-bar"><span class="nx-dot"></span>#build-log<span style="margin-left:auto">12 online</span></div>'
+        + '<div class="nx-chat-bar"><span class="nx-dot"></span>#build-log<span style="margin-left:auto">' + e(tx('nc.threads.online')) + '</span></div>'
         + '<div class="nx-chat-log">'
         + NX.msg('Maya Chen', 'MC', '2m', 'The jump feels floaty — try <b>620</b> instead of 540.',
-          NX.action(s.open ? 'Hide thread' : 'Open thread · ' + s.replies.length, 'thread-toggle', '', 'quiet'))
-        + (s.open ? '<div class="nx-thread"><div class="nx-thread-head"><b>Thread · tuning the jump</b><span class="nx-badge">' + s.replies.length + ' replies</span></div>'
+          NX.action(s.open ? tx('nc.threads.hide') : tx('nc.threads.open', { n: s.replies.length }), 'thread-toggle', '', 'quiet'))
+        + (s.open ? '<div class="nx-thread"><div class="nx-thread-head"><b>' + e(tx('nc.threads.head')) + '</b><span class="nx-badge">' + e(tx('nc.repliesN', { n: s.replies.length })) + '</span></div>'
           + replies
-          + '<div class="nx-thread-compose"><input class="nx-input" id="nxThreadInput" maxlength="240" placeholder="Reply in thread…" aria-label="Reply in thread">'
-          + NX.action('Reply', 'thread-add', '', 'primary') + '</div></div>' : '')
+          + '<div class="nx-thread-compose"><input class="nx-input" id="nxThreadInput" maxlength="240" placeholder="' + e(tx('nc.threads.replyPh')) + '" aria-label="' + e(tx('nc.threads.replyPh')) + '">'
+          + NX.action(tx('nc.threads.reply'), 'thread-add', '', 'primary') + '</div></div>' : '')
         + '</div></div>';
     },
     actions: {
@@ -34,9 +35,9 @@
       'thread-add': function () {
         var input = document.getElementById('nxThreadInput');
         var text = (input && input.value || '').trim();
-        if (!text) { NX.toast('Write a reply first.'); if (input) input.focus(); return; }
+        if (!text) { NX.toast(tx('nc.threads.emptyReply')); if (input) input.focus(); return; }
         NX.state.threads.replies.push({ by: 'You', initials: 'Y', when: 'now', text: text });
-        NX.commit('Reply added to the thread.', 'thread-toggle');
+        NX.commit(tx('nc.threads.added'), 'thread-toggle');
       }
     }
   });
@@ -49,15 +50,15 @@
     gate: 'Safe fetch, 2s timeout, cached metadata, and a report control on the card.',
     render: function () {
       var s = NX.state.link;
-      return '<label class="nx-label" for="nxLinkUrl">Paste a link</label><div class="nx-row-fields">'
+      return '<label class="nx-label" for="nxLinkUrl">' + e(tx('nc.link.paste')) + '</label><div class="nx-row-fields">'
         + '<input class="nx-input" id="nxLinkUrl" value="' + e(s.url) + '" placeholder="https://…" inputmode="url">'
-        + NX.action('Preview', 'link-preview', '', 'primary') + '</div>'
+        + NX.action(tx('nc.link.preview'), 'link-preview', '', 'primary') + '</div>'
         + (s.removed
-          ? '<p class="nx-preview-note">Preview removed. The message still keeps the URL, so nothing is lost.</p>' + NX.action('Undo remove', 'link-undo', '', 'quiet')
-          : '<div class="nx-link-card"><span class="nx-link-thumb" aria-hidden="true">CD</span><div><div class="nx-link-domain">' + e(NX.domainOf(s.url) || 'link') + '</div>'
+          ? '<p class="nx-preview-note">' + e(tx('nc.link.removedNote')) + '</p>' + NX.action(tx('nc.link.undo'), 'link-undo', '', 'quiet')
+          : '<div class="nx-link-card"><span class="nx-link-thumb" aria-hidden="true">CD</span><div><div class="nx-link-domain">' + e(NX.domainOf(s.url) || tx('nc.link.linkWord')) + '</div>'
             + '<p class="nx-link-title">Neon Drift — a tiny night drive</p><p class="nx-link-desc">Steer with two keys. Finish the loop before the sun comes up.</p></div>'
-            + NX.action('Remove', 'link-remove', '', 'quiet') + '</div>')
-        + '<p class="nx-preview-note">Fetched on the server with a 2 second timeout. Page scripts are never executed.</p>';
+            + NX.action(tx('nc.link.remove'), 'link-remove', '', 'quiet') + '</div>')
+        + '<p class="nx-preview-note">' + e(tx('nc.link.note')) + '</p>';
     },
     actions: {
       'link-preview': function () {
@@ -68,11 +69,11 @@
           if (!/^https?:$/.test(url.protocol)) throw new Error('http');
           NX.state.link.url = url.href;
           NX.state.link.removed = false;
-          NX.commit('Preview attached.');
-        } catch (err) { NX.toast('Use a full http:// or https:// link.'); if (input) input.focus(); }
+          NX.commit(tx('nc.link.attached'));
+        } catch (err) { NX.toast(tx('nc.link.badUrl')); if (input) input.focus(); }
       },
-      'link-remove': function () { NX.state.link.removed = true; NX.commit('Preview removed.'); },
-      'link-undo': function () { NX.state.link.removed = false; NX.commit('Preview restored.'); }
+      'link-remove': function () { NX.state.link.removed = true; NX.commit(tx('nc.link.removed')); },
+      'link-undo': function () { NX.state.link.removed = false; NX.commit(tx('nc.link.restored')); }
     }
   });
 
@@ -85,15 +86,15 @@
     render: function () {
       var s = NX.state.interactive;
       var c = s.counts;
-      var choices = [['in', 'I’m in'], ['maybe', 'Maybe'], ['out', 'Can’t make it']];
+      var choices = [['in', tx('nc.interactive.choiceIn')], ['maybe', tx('nc.interactive.choiceMaybe')], ['out', tx('nc.interactive.choiceOut')]];
       return NX.msg('Jules Avery', 'JA', '4m', 'Movie night Friday? I made a tiny RSVP card so we stop losing the count.',
         choices.map(function (pair) {
           return '<button type="button" class="nx-choice' + (s.vote === pair[0] ? ' on' : '') + '" data-act="interactive-choice" data-choice="' + pair[0] + '">'
-            + pair[1] + '<small>' + c[pair[0]] + ' now</small></button>';
+            + e(pair[1]) + '<small>' + e(tx('nc.interactive.nowN', { n: c[pair[0]] })) + '</small></button>';
         }).join(''))
-        + (s.form ? '<div class="nx-divider"></div><label class="nx-label" for="nxRsvpTime">Friday start</label><div class="nx-row-fields"><select class="nx-select" id="nxRsvpTime"><option>7:00 PM</option><option>8:00 PM</option><option>9:00 PM</option></select>'
-          + NX.action('Send RSVP', 'rsvp-send', '', 'primary') + '</div>' : '')
-        + '<p class="nx-preview-note">Buttons and forms are allow-listed message metadata. No script, no remote payload.</p>';
+        + (s.form ? '<div class="nx-divider"></div><label class="nx-label" for="nxRsvpTime">' + e(tx('nc.interactive.start')) + '</label><div class="nx-row-fields"><select class="nx-select" id="nxRsvpTime"><option>7:00 PM</option><option>8:00 PM</option><option>9:00 PM</option></select>'
+          + NX.action(tx('nc.interactive.sendRsvp'), 'rsvp-send', '', 'primary') + '</div>' : '')
+        + '<p class="nx-preview-note">' + e(tx('nc.interactive.note')) + '</p>';
     },
     actions: {
       'interactive-choice': function (el) {
@@ -108,7 +109,7 @@
           s.counts[next] += 1;
           s.vote = next;
         }
-        NX.commit('Your answer is on the card.');
+        NX.commit(tx('nc.interactive.answered'));
       },
       'rsvp-send': function () {
         var s = NX.state.interactive;
@@ -118,7 +119,7 @@
           s.vote = 'in';
         }
         s.form = false;
-        NX.commit('RSVP saved to the message.');
+        NX.commit(tx('nc.interactive.saved'));
       }
     }
   });
@@ -137,12 +138,12 @@
       }).join('');
       var picker = s.picker ? '<div class="nx-divider"></div><div class="nx-inline">'
         + ['👍', '🔥', '🎮', '😂', ':pixelheart:', ':partyblob:'].map(function (emoji) {
-          return '<button type="button" class="nx-react" data-act="react-toggle" data-emoji="' + e(emoji) + '" aria-label="React with ' + e(NX.face(emoji)) + '">' + e(NX.face(emoji)) + '</button>';
+          return '<button type="button" class="nx-react" data-act="react-toggle" data-emoji="' + e(emoji) + '" aria-label="' + e(tx('nc.reactions.with', { emoji: NX.face(emoji) })) + '">' + e(NX.face(emoji)) + '</button>';
         }).join('') + '</div>' : '';
       return '<div class="nx-chat"><div class="nx-chat-bar"><span class="nx-dot"></span>#showcase</div><div class="nx-chat-log">'
         + NX.msg('Priya Shah', 'PS', '6m', 'The little crown on the win screen is doing a lot of work.',
-          chips + NX.action(NX.icon('plus'), 'react-open', 'aria-label="Open reaction picker"', 'quiet')) + picker + '</div></div>'
-        + '<p class="nx-preview-note">Custom packs are shared, owned by the server, and reportable from the same picker.</p>';
+          chips + NX.action(NX.icon('plus'), 'react-open', 'aria-label="' + e(tx('nc.reactions.openPicker')) + '"', 'quiet')) + picker + '</div></div>'
+        + '<p class="nx-preview-note">' + e(tx('nc.reactions.note')) + '</p>';
     },
     actions: {
       'react-open': function () { NX.state.reactions.picker = !NX.state.reactions.picker; NX.commit(); },
@@ -172,20 +173,20 @@
     gate: 'Privacy preference on the sender, not the room. No transcript, no replay.',
     render: function () {
       var s = NX.state.typing;
-      return '<div class="nx-setting"><div><b>Share typing previews in DMs</b><small>Only the first 40 characters, only while you are typing.</small></div>'
-        + NX.toggle('typing.enabled', s.enabled, 'Share typing previews in DMs') + '</div>'
-        + '<div class="nx-divider"></div><label class="nx-label" for="nxTypingInput">What you are typing</label>'
+      return '<div class="nx-setting"><div><b>' + e(tx('nc.typing.toggle')) + '</b><small>' + e(tx('nc.typing.toggleSmall')) + '</small></div>'
+        + NX.toggle('typing.enabled', s.enabled, tx('nc.typing.toggle')) + '</div>'
+        + '<div class="nx-divider"></div><label class="nx-label" for="nxTypingInput">' + e(tx('nc.typing.what')) + '</label>'
         + '<input class="nx-input" id="nxTypingInput" data-live="typing.text" maxlength="40" value="' + e(s.text) + '">'
-        + '<div class="nx-inline" style="margin-top:8px">' + NX.action('Simulate', 'typing-simulate', '', 'primary') + '</div>'
+        + '<div class="nx-inline" style="margin-top:8px">' + NX.action(tx('nc.typing.simulate'), 'typing-simulate', '', 'primary') + '</div>'
         + (s.enabled && s.visible
-          ? '<div class="nx-typing" role="status" style="margin-top:10px"><span aria-hidden="true">Maya is typing: </span><span id="nxTypingText">' + e(s.text) + '</span><span aria-hidden="true"><i></i><i></i><i></i></span></div>'
-          : '<p class="nx-preview-note">' + (s.enabled ? 'Preview hidden until the next keystroke.' : 'Typing previews are off. Maya sees a plain “typing…” line or nothing.') + '</p>')
-        + '<p class="nx-preview-note">The preview is ephemeral. It is not written to message history.</p>';
+          ? '<div class="nx-typing" role="status" style="margin-top:10px"><span>' + e(tx('nc.typing.typingLine')) + '</span><span id="nxTypingText">' + e(s.text) + '</span><span aria-hidden="true"><i></i><i></i><i></i></span></div>'
+          : '<p class="nx-preview-note">' + e(s.enabled ? tx('nc.typing.hidden') : tx('nc.typing.off')) + '</p>')
+        + '<p class="nx-preview-note">' + e(tx('nc.typing.ephemeral')) + '</p>';
     },
     actions: {
       'typing-simulate': function () {
         var s = NX.state.typing;
-        if (!s.enabled) { NX.toast('Turn the preview switch on first.'); return; }
+        if (!s.enabled) { NX.toast(tx('nc.typing.needOn')); return; }
         s.visible = true;
         NX.commit();
       }
