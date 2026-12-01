@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-i18n-ns="pages" data-i18n-page-title="pages.events.title">
 <head>
 <meta name="color-scheme" content="light dark">
   <script src="/consent.js?v=4"></script>
@@ -35,9 +35,9 @@
 </head>
 <body data-page="servers">
   <main class="ev-layout page-panel"><div class="ev-content">
-    <h1>Public events</h1>
-    <p class="ev-sub">Game nights and events that servers have opened to everyone. Times are shown in your local timezone.</p>
-    <div id="evList"><p class="ev-sub">Loading events…</p></div>
+    <h1 data-i18n="pages.events.h1">Public events</h1>
+    <p class="ev-sub" data-i18n="pages.events.sub">Game nights and events that servers have opened to everyone. Times are shown in your local timezone.</p>
+    <div id="evList"><p class="ev-sub" data-i18n="pages.events.loading">Loading events…</p></div>
   </div></main>
   <script src="/config.js"></script>
   <script src="/auth.js"></script>
@@ -46,30 +46,52 @@
   <script>
   (function () {
     var host = (typeof WS_URL !== 'undefined' && WS_URL) ? WS_URL.replace(/^wss?:\/\//, 'https://') : '';
+    // English literals stay as the pre-dictionary fallback; a language switch
+    // repaints the list from the rows already fetched, so no second request.
+    var EN = {
+      'events.empty': 'No public events are scheduled yet. <a href="/servers">Browse servers</a> and check their invite pages.',
+      'events.gameNight': 'game night',
+      'events.event': 'event',
+      'events.loadFailed': 'Could not load events.',
+      'events.browseServers': 'Browse servers'
+    };
+    function T(k, v) {
+      var key = k.indexOf('pages.') === 0 ? k : 'pages.' + k;
+      try { if (window.CudicI18n) { var t = CudicI18n.t(key, v); if (t && t !== key) return t; } } catch (e) {}
+      return EN[k] || k;
+    }
     function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+    var lastRows = null;
+    function paint(rows) {
+      var box = document.getElementById('evList');
+      if (!rows.length) {
+        box.innerHTML = '<div class="ev-empty">' + T('events.empty') + '</div>';
+        return;
+      }
+      var day = '', html = '';
+      rows.forEach(function (e) {
+        var d0 = new Date(e.starts_at);
+        var label = d0.toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' });
+        if (label !== day) { day = label; html += '<div class="ev-day">' + esc(label) + '</div>'; }
+        html += '<a class="ev-row" href="/preview/' + encodeURIComponent(e.server_id) + '">'
+          + '<span class="ev-icon">' + (e.icon_url ? '<img src="' + esc(e.icon_url) + '" alt="">' : esc(String(e.server_name || '?').slice(0, 2).toUpperCase())) + '</span>'
+          + '<span class="ev-main"><span class="ev-title">' + esc(e.title) + '<span class="ev-tag">' + esc(e.kind === 'night' ? T('events.gameNight') : T('events.event')) + '</span></span>'
+          + '<span class="ev-meta">' + esc(e.server_name) + ' · ' + esc(d0.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })) + (e.game ? ' · ' + esc(e.game) : '') + '</span>'
+          + (e.note ? '<span class="ev-note">' + esc(e.note) + '</span>' : '') + '</span></a>';
+      });
+      box.innerHTML = html;
+    }
+    document.addEventListener('cudic:lang', function () { if (lastRows) paint(lastRows); });
     fetch(host + '/api/events/public')
-      .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error('Could not load events.')); })
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error('events.loadFailed')); })
       .then(function (d) {
-        var rows = d.events || [];
-        var box = document.getElementById('evList');
-        if (!rows.length) {
-          box.innerHTML = '<div class="ev-empty">No public events are scheduled yet. <a href="/servers">Browse servers</a> and check their invite pages.</div>';
-          return;
-        }
-        var day = '', html = '';
-        rows.forEach(function (e) {
-          var d0 = new Date(e.starts_at);
-          var label = d0.toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' });
-          if (label !== day) { day = label; html += '<div class="ev-day">' + esc(label) + '</div>'; }
-          html += '<a class="ev-row" href="/preview/' + encodeURIComponent(e.server_id) + '">'
-            + '<span class="ev-icon">' + (e.icon_url ? '<img src="' + esc(e.icon_url) + '" alt="">' : esc(String(e.server_name || '?').slice(0, 2).toUpperCase())) + '</span>'
-            + '<span class="ev-main"><span class="ev-title">' + esc(e.title) + '<span class="ev-tag">' + esc(e.kind === 'night' ? 'game night' : 'event') + '</span></span>'
-            + '<span class="ev-meta">' + esc(e.server_name) + ' · ' + esc(d0.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })) + (e.game ? ' · ' + esc(e.game) : '') + '</span>'
-            + (e.note ? '<span class="ev-note">' + esc(e.note) + '</span>' : '') + '</span></a>';
-        });
-        box.innerHTML = html;
+        lastRows = d.events || [];
+        paint(lastRows);
       })
-      .catch(function (e) { document.getElementById('evList').innerHTML = '<div class="ev-empty">' + esc(e.message) + ' <a href="/servers">Browse servers</a></div>'; });
+      .catch(function () {
+        document.getElementById('evList').innerHTML = '<div class="ev-empty">' + esc(T('events.loadFailed')) +
+          ' <a href="/servers">' + esc(T('events.browseServers')) + '</a></div>';
+      });
   })();
   </script>
   <script src="/cudic-modals.js?v=3"></script>

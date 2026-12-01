@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-i18n-ns="pages" data-i18n-page-title="pages.serverPreview.title">
 <head>
 <meta name="color-scheme" content="light dark">
   <script src="/consent.js?v=4"></script>
@@ -44,29 +44,57 @@
 <body data-page="servers">
 <main class="pv-wrap"><div class="pv-card" id="pvCard">
   <div class="pv-banner" id="pvBanner" hidden></div>
-  <div class="pv-head"><div class="pv-icon" id="pvIcon">?</div><div><h1 id="pvName">Loading…</h1><div class="pv-meta" id="pvMeta"></div></div></div>
+  <div class="pv-head"><div class="pv-icon" id="pvIcon">?</div><div><h1 id="pvName" data-i18n="pages.serverPreview.loading">Loading…</h1><div class="pv-meta" id="pvMeta"></div></div></div>
   <p class="pv-desc" id="pvDesc"></p>
   <div class="pv-tags" id="pvTags"></div>
-  <div class="pv-actions"><a class="pv-btn primary" id="pvJoin" href="/servers">Join server</a><a class="pv-btn" href="/servers">All servers</a></div>
-  <div class="pv-sect"><h2>Channels</h2><div id="pvChannels"></div></div>
-  <div class="pv-sect"><h2>Public events</h2><div id="pvNights"></div></div>
-  <div class="pv-sect" id="pvRulesWrap" hidden><h2>Rules</h2><p class="pv-rules" id="pvRules"></p></div>
+  <div class="pv-actions"><a class="pv-btn primary" id="pvJoin" href="/servers" data-i18n="pages.serverPreview.join">Join server</a><a class="pv-btn" href="/servers" data-i18n="pages.serverPreview.allServers">All servers</a></div>
+  <div class="pv-sect"><h2 data-i18n="pages.serverPreview.channels">Channels</h2><div id="pvChannels"></div></div>
+  <div class="pv-sect"><h2 data-i18n="pages.serverPreview.events">Public events</h2><div id="pvNights"></div></div>
+  <div class="pv-sect" id="pvRulesWrap" hidden><h2 data-i18n="pages.serverPreview.rules">Rules</h2><p class="pv-rules" id="pvRules"></p></div>
 </div></main>
 <script src="/config.js?v=2"></script>
 <script>
 (function () {
   var id = (location.pathname.match(/^\/(?:preview|s)\/([0-9a-f-]{36})(?:\/welcome)?$/) || [])[1] || new URLSearchParams(location.search).get('id') || '';
   var host = (typeof WS_URL !== 'undefined' && WS_URL) ? WS_URL.replace(/^wss?:\/\//, 'https://') : '';
+  // English literals stay as the fallback until the dictionaries load; the
+  // last payload is kept so a language switch repaints without refetching.
+  var EN = {
+    'serverPreview.unavailable': 'Preview unavailable',
+    'serverPreview.openFromServer': 'Open this page from a server.',
+    'serverPreview.notFound': 'Server not found.',
+    'serverPreview.publicServer': 'Public server',
+    'serverPreview.memberOne': '1 member',
+    'serverPreview.memberOther': '{n} members',
+    'serverPreview.noChannels': 'No public channels listed.',
+    'serverPreview.noEvents': 'No public events scheduled.'
+  };
+  function T(k, v) {
+    var key = k.indexOf('pages.') === 0 ? k : 'pages.' + k;
+    try { if (window.CudicI18n) { var t = CudicI18n.t(key, v); if (t && t !== key) return t; } } catch (e) {}
+    var s = EN[k] || k;
+    return v ? s.replace(/\{(\w+)\}/g, function (m, key2) { return v[key2] != null ? v[key2] : m; }) : s;
+  }
   function $(x) { return document.getElementById(x); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  if (!id) { $('pvName').textContent = 'Preview unavailable'; $('pvMeta').textContent = 'Open this page from a server.'; return; }
+  if (!id) {
+    // The dictionaries load after this script, so paint again once they are in.
+    $('pvName').textContent = T('serverPreview.unavailable');
+    $('pvMeta').textContent = T('serverPreview.openFromServer');
+    document.addEventListener('cudic:lang', function () {
+      $('pvName').textContent = T('serverPreview.unavailable');
+      $('pvMeta').textContent = T('serverPreview.openFromServer');
+    });
+    return;
+  }
   fetch(host + '/api/servers/' + encodeURIComponent(id) + '/preview')
-    .then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(d.error || 'Server not found.'); return d; }); })
+    .then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(d.error || T('serverPreview.notFound')); return d; }); })
     .then(function (d) {
       var s = d.server;
       document.title = s.name + ' — Cudic';
       $('pvName').textContent = s.name;
-      $('pvMeta').textContent = s.members + ' member' + (s.members === 1 ? '' : 's') + ' · Public server';
+      var members = s.members === 1 ? T('serverPreview.memberOne') : T('serverPreview.memberOther', { n: s.members });
+      $('pvMeta').textContent = members + ' · ' + T('serverPreview.publicServer');
       $('pvDesc').textContent = s.description || '';
       if (s.accent) document.documentElement.style.setProperty('--signal', s.accent);
       if (s.banner) {
@@ -83,13 +111,13 @@
       $('pvChannels').innerHTML = d.channels.length ? d.channels.map(function (c) {
         return '<div class="pv-chan"><b>#' + esc(c.name) + '</b><span style="flex:1">' + esc(c.topic || '') + '</span>'
           + (c.labels || []).map(function (l) { return '<span class="pv-label">' + esc(l) + '</span>'; }).join('') + '</div>';
-      }).join('') : '<div class="pv-empty">No public channels listed.</div>';
+      }).join('') : '<div class="pv-empty">' + esc(T('serverPreview.noChannels')) + '</div>';
       $('pvNights').innerHTML = d.nights.length ? d.nights.map(function (n) {
         return '<div class="pv-night"><b>' + esc(n.title) + '</b>' + (n.game ? ' · ' + esc(n.game) : '') + (n.note ? ' · ' + esc(n.note) : '') + '<time>' + esc(new Date(n.starts_at).toLocaleString()) + '</time></div>';
-      }).join('') : '<div class="pv-empty">No public events scheduled.</div>';
+      }).join('') : '<div class="pv-empty">' + esc(T('serverPreview.noEvents')) + '</div>';
       if (s.rules) { $('pvRules').textContent = s.rules; $('pvRulesWrap').hidden = false; }
     })
-    .catch(function (e) { $('pvName').textContent = 'Preview unavailable'; $('pvMeta').textContent = e.message; });
+    .catch(function (e) { $('pvName').textContent = T('serverPreview.unavailable'); $('pvMeta').textContent = e.message; });
 })();
 </script>
 <script src="/i18n.js?v=4"></script>

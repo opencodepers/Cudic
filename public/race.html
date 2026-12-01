@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-i18n-ns="pages" data-i18n-page-title="pages.race.title">
 
 <head>
 <meta name="color-scheme" content="light dark">
@@ -91,19 +91,19 @@
 <body data-page="race">
     <div class="race-layout page-panel">
         <div class="topbar">
-            <h1>Creator <span style="color:var(--signal,#b8f23a)">Race</span></h1>
+            <h1><span data-i18n="pages.race.h1a">Creator</span> <span style="color:var(--signal,#b8f23a)" data-i18n="pages.race.h1b">Race</span></h1>
         </div>
         <div class="race-scroll">
             <div class="race-inner">
 
                 <div class="card race-week">
                     <div>
-                        <div class="big">Week of <span id="weekLabel">…</span></div>
+                        <div class="big"><span data-i18n="pages.race.weekOfLabel">Week of</span> <span id="weekLabel">…</span></div>
                         <div class="sub" id="totalLine"></div>
                     </div>
                     <div>
                         <div id="clock">…</div>
-                        <div id="clockName">until Monday reset</div>
+                        <div id="clockName" data-i18n="pages.race.untilReset">until Monday reset</div>
                     </div>
                 </div>
 
@@ -111,26 +111,26 @@
 
                 <div class="card" style="padding: 8px 14px 14px;">
                     <table id="board">
-                        <thead><tr><th>#</th><th>Creator</th><th style="text-align:right">Points</th></tr></thead>
+                        <thead><tr><th>#</th><th data-i18n="pages.race.creator">Creator</th><th style="text-align:right" data-i18n="pages.race.points">Points</th></tr></thead>
                         <tbody id="rows"></tbody>
                     </table>
-                    <p class="empty" id="emptyMsg" style="display:none">Nobody scored yet this week. Publish a game, share the link — every player is a point.</p>
+                    <p class="empty" id="emptyMsg" style="display:none" data-i18n="pages.race.nobody">Nobody scored yet this week. Publish a game, share the link — every player is a point.</p>
                 </div>
 
                 <div id="mineWrap"></div>
 
                 <div class="card past">
-                    <div style="font-weight:700;margin-bottom:6px">Last week's winners</div>
+                    <div style="font-weight:700;margin-bottom:6px" data-i18n="pages.race.lastWinners">Last week's winners</div>
                     <ul id="pastWinners" style="list-style:none"></ul>
                 </div>
 
                 <div class="card">
-                    <div style="font-weight:700;margin-bottom:12px">How it works</div>
+                    <div style="font-weight:700;margin-bottom:12px" data-i18n="pages.race.how">How it works</div>
                     <div class="rules">
-                        <div class="rule"><b>1 point = 1 unique player</b><span>Same viewer replaying the same game in one week doesn't stack the score.</span></div>
-                        <div class="rule"><b>Week ends Monday</b><span>Same clock as the weekly jam and the digest email. Scores zero at reset, new week starts.</span></div>
-                        <div class="rule"><b>Prizes bank automatically</b><span>#1 — 500 coins &amp; the Race Champion title · #2 — 300 · #3 — 150 &amp; the Race Podium badge.</span></div>
-                        <div class="rule"><b>Play fair, get found</b><span>Plays are deduped per viewer and rate-limited per hour — sharing the game works better than anything else.</span></div>
+                        <div class="rule"><b data-i18n="pages.race.rule1t">1 point = 1 unique player</b><span data-i18n="pages.race.rule1b">Same viewer replaying the same game in one week doesn't stack the score.</span></div>
+                        <div class="rule"><b data-i18n="pages.race.rule2t">Week ends Monday</b><span data-i18n="pages.race.rule2b">Same clock as the weekly jam and the digest email. Scores zero at reset, new week starts.</span></div>
+                        <div class="rule"><b data-i18n="pages.race.rule3t">Prizes bank automatically</b><span data-i18n="pages.race.rule3b">#1 — 500 coins &amp; the Race Champion title · #2 — 300 · #3 — 150 &amp; the Race Podium badge.</span></div>
+                        <div class="rule"><b data-i18n="pages.race.rule4t">Play fair, get found</b><span data-i18n="pages.race.rule4b">Plays are deduped per viewer and rate-limited per hour — sharing the game works better than anything else.</span></div>
                     </div>
                 </div>
 
@@ -145,6 +145,25 @@
     <script>
         // On Vercel the page is static: the API lives on the Render host.
         var apiBase = (typeof WS_URL !== 'undefined' && WS_URL) ? WS_URL.replace(/^wss?:\/\//, 'https://') : '';
+        // English literals are the pre-dictionary fallback; the race refetches
+        // on cudic:lang so every count and date follows the switch.
+        var EN = {
+            'race.creators': 'Creators racing this week: {n}',
+            'race.place': 'place #{n}',
+            'race.pts': '{n} pts',
+            'race.youAre': 'You are #{place} this week',
+            'race.pointsShort': '{n} points',
+            'race.noPoints': 'You have no points yet this week',
+            'race.getPlayers': 'Get players',
+            'race.noSettled': 'No settled race yet — the first winners appear after your first full week.',
+            'race.loadFailed': 'Could not load the race just now — try again in a moment.'
+        };
+        function T(k, v) {
+            var key = k.indexOf('pages.') === 0 ? k : 'pages.' + k;
+            try { if (window.CudicI18n) { var t = CudicI18n.t(key, v); if (t && t !== key) return t; } } catch (e) {}
+            var s = EN[k] || k;
+            return v ? s.replace(/\{(\w+)\}/g, function (m, key2) { return v[key2] != null ? v[key2] : m; }) : s;
+        }
         function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
         async function getToken() {
             try { if (window.getAuthToken) { var a = await window.getAuthToken(); if (a) return a; } } catch (e) {}
@@ -165,7 +184,7 @@
             var classes = ['m1', 'm2', 'm3'], faces = ['🥇', '🥈', '🥉'];
             for (var i = 0; i < 3 && i < top.length; i++) {
                 var t = top[i];
-                out += '<div class="medal ' + classes[i] + '"><div class="place">' + faces[i] + ' place #' + t.place + '</div><div class="who">' + esc(t.name) + '</div><div class="pts">' + t.points + '</div></div>';
+                out += '<div class="medal ' + classes[i] + '"><div class="place">' + faces[i] + ' ' + esc(T('race.place', { n: t.place })) + '</div><div class="who">' + esc(t.name) + '</div><div class="pts">' + t.points + '</div></div>';
             }
             p.innerHTML = out;
         }
@@ -186,7 +205,7 @@
                 var res = await fetch(apiBase + '/api/race', token ? { headers: { 'Authorization': 'Bearer ' + token } } : undefined);
                 var d = await res.json();
                 document.getElementById('weekLabel').textContent = (d.week || '').substring(5);
-                document.getElementById('totalLine').textContent = d.total_creators + ' creators racing this week';
+                document.getElementById('totalLine').textContent = T('race.creators', { n: d.total_creators });
                 var end = d.ends_at ? new Date(d.ends_at).getTime() : 0;
                 setInterval(function () {
                     document.getElementById('clock').textContent = fmtCountdown(end - Date.now());
@@ -196,28 +215,29 @@
                 drawRows(d.top || []);
                 document.getElementById('emptyMsg').style.display = (!d.top || !d.top.length) ? '' : 'none';
                 if (d.me) {
-                    document.getElementById('mineWrap').innerHTML = '<div class="yourow"><div>You are <b>#' + d.me.place + '</b> this week</div><div><b>' + d.me.points + '</b> points</div></div>';
+                    document.getElementById('mineWrap').innerHTML = '<div class="yourow"><div>' + esc(T('race.youAre', { place: d.me.place })) + '</div><div>' + esc(T('race.pointsShort', { n: d.me.points })) + '</div></div>';
                 } else if (token && !(d.top || []).length) {
                     document.getElementById('mineWrap').replaceChildren();
                 } else if (token && d.me === null) {
-                    document.getElementById('mineWrap').innerHTML = '<div class="yourow"><div>You have no points yet this week</div><div><a href="/games" style="color:var(--signal,#b8f23a);text-decoration:none;font-weight:700">Get players <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:4px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>';
+                    document.getElementById('mineWrap').innerHTML = '<div class="yourow"><div>' + esc(T('race.noPoints')) + '</div><div><a href="/games" style="color:var(--signal,#b8f23a);text-decoration:none;font-weight:700">' + esc(T('race.getPlayers')) + ' <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:4px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>';
                 }
                 var past = document.getElementById('pastWinners');
                 var pastOut = '';
                 if (d.last_winners && d.last_winners.length) {
                     d.last_winners.forEach(function (w) {
-                        pastOut += '<li>' + (w.place === 1 ? '🥇' : w.place === 2 ? '🥈' : '🥉') + ' <span class="who">' + esc(w.name) + '</span> — ' + w.points + ' pts</li>';
+                        pastOut += '<li>' + (w.place === 1 ? '🥇' : w.place === 2 ? '🥈' : '🥉') + ' <span class="who">' + esc(w.name) + '</span> — ' + esc(T('race.pts', { n: w.points })) + '</li>';
                     });
                 } else {
-                    pastOut = '<li class="empty">No settled race yet — the first winners appear after your first full week.</li>';
+                    pastOut = '<li class="empty">' + esc(T('race.noSettled')) + '</li>';
                 }
                 past.innerHTML = pastOut;
             } catch (e) {
                 document.getElementById('emptyMsg').style.display = '';
-                document.getElementById('emptyMsg').textContent = 'Could not load the race just now — try again in a moment.';
+                document.getElementById('emptyMsg').textContent = T('race.loadFailed');
             }
         }
         load();
+        document.addEventListener('cudic:lang', load);
     </script>
 </body>
 

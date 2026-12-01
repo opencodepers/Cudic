@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-i18n-ns="pages" data-i18n-page-title="pages.ops.title">
 <head>
 <meta name="color-scheme" content="light dark">
     <script src="/consent.js?v=4"></script>
@@ -39,17 +39,17 @@ pre.report{font-family:var(--font-mono,monospace);font-size:.75rem;line-height:1
 <body data-page="ops">
 <div class="page-panel"><div class="o-layout"><main class="o-content">
   <div class="top">
-    <h1>Ops</h1>
+    <h1 data-i18n="pages.ops.h1">Ops</h1>
     <div style="display:flex;gap:8px">
-      <button class="btn" id="refreshBtn">Refresh</button>
-      <button class="btn" id="copyBtn">Copy report</button>
+      <button class="btn" id="refreshBtn" data-i18n="pages.ops.refresh">Refresh</button>
+      <button class="btn" id="copyBtn" data-i18n="pages.ops.copy">Copy report</button>
     </div>
   </div>
-  <p class="lede" id="lede">Live health for the API, database and push pipeline. Moderators only.</p>
+  <p class="lede" id="lede" data-i18n="pages.ops.lede">Live health for the API, database and push pipeline. Moderators only.</p>
   <div class="grid" id="stats"></div>
   <div class="card">
-    <h2>Raw status</h2>
-    <pre class="report" id="report">Loading…</pre>
+    <h2 data-i18n="pages.ops.raw">Raw status</h2>
+    <pre class="report" id="report" data-i18n="pages.ops.loading">Loading…</pre>
   </div>
 </main></div></div>
 <script src="/config.js"></script>
@@ -59,6 +59,31 @@ pre.report{font-family:var(--font-mono,monospace);font-size:.75rem;line-height:1
 <script src="/theme-toggle.js?v=3"></script>
 <script>
 (function(){
+  // English fallbacks until the dictionaries arrive; a language switch uses
+  // the status already fetched instead of polling again.
+  var EN = {
+    'ops.uptime': 'Uptime', 'ops.sinceDeploy': 'since last deploy',
+    'ops.memory': 'Memory', 'ops.dbLatency': 'DB latency',
+    'ops.reachable': 'reachable', 'ops.unreachable': 'unreachable',
+    'ops.sockets': 'Sockets', 'ops.socketsSub': 'live websocket clients',
+    'ops.users': 'Users', 'ops.accounts': 'accounts',
+    'ops.games': 'Games', 'ops.published': '{n} published',
+    'ops.threads': 'Threads', 'ops.forum': 'forum',
+    'ops.snapshots': 'Snapshots', 'ops.projectHistory': 'project history',
+    'ops.apiKeys': 'API keys', 'ops.outsideAgents': 'outside agents',
+    'ops.pushDevices': 'Push devices', 'ops.browsersSubscribed': 'browsers subscribed',
+    'ops.inboxRows': 'Inbox rows', 'ops.allUsers': 'all users',
+    'ops.rateBuckets': 'Rate buckets', 'ops.inMemoryKeys': 'in-memory keys',
+    'ops.modsOnly': 'Ops is moderators only.', 'ops.loadFailed': 'Could not load status.',
+    'ops.lede': 'Live health for the API, database and push pipeline. Moderators only.',
+    'ops.updated': 'updated {time}'
+  };
+  function T(k, v) {
+    var key = k.indexOf('pages.') === 0 ? k : 'pages.' + k;
+    try { if (window.CudicI18n) { var t = CudicI18n.t(key, v); if (t && t !== key) return t; } } catch (e) {}
+    var s = EN[k] || k;
+    return v ? s.replace(/\{(\w+)\}/g, function (m, key2) { return v[key2] != null ? v[key2] : m; }) : s;
+  }
   function esc(s){ var d=document.createElement('div'); d.textContent=s==null?'':s; return d.innerHTML; }
   function apiHost(){ return (typeof WS_URL!=='undefined'&&WS_URL)?WS_URL.replace(/^wss?:\/\//,'https://'):''; }
   function token(){ try { if(window.getAuthToken) return window.getAuthToken().then(function(a){return a||null;}); var s=JSON.parse(localStorage.getItem('sb-qgcydphkaujomxyzwcht-auth-token')); return Promise.resolve(s&&s.access_token||null); } catch(e){ return Promise.resolve(null); } }
@@ -68,25 +93,28 @@ pre.report{font-family:var(--font-mono,monospace);font-size:.75rem;line-height:1
   function dur(s){ s=Math.round(s||0); var d=Math.floor(s/86400), h=Math.floor(s%86400/3600), m=Math.floor(s%3600/60); return (d?d+'d ':'')+(d||h?h+'h ':'')+m+'m'; }
   function card(k,v,s){ return '<div class="stat"><div class="k">'+esc(k)+'</div><div class="v">'+esc(v)+'</div>'+(s?'<div class="s">'+esc(s)+'</div>':'')+'</div>'; }
 
+  var lastStatus = null;
   function draw(d){
+    lastStatus = d;
     var c=d.counts||{};
     stats.innerHTML = [
-      card('Uptime', dur(d.uptime_s), 'since last deploy'),
-      card('Memory', kb((d.memory||{}).rss||0), 'rss · heap '+kb((d.memory||{}).heapUsed||0)),
-      card('DB latency', (d.db_ms==null?'—':d.db_ms+' ms'), d.db_ok?'reachable':'unreachable'),
-      card('Sockets', d.sockets||0, 'live websocket clients'),
-      card('Users', c.users||0, 'accounts'),
-      card('Games', c.games||0, (c.published||0)+' published'),
-      card('Threads', c.threads||0, 'forum'),
-      card('Snapshots', c.revisions||0, 'project history'),
-      card('API keys', c.api_keys||0, 'outside agents'),
-      card('Push devices', c.push_subscriptions||0, 'browsers subscribed'),
-      card('Inbox rows', c.notifications||0, 'all users'),
-      card('Rate buckets', d.rate_buckets||0, 'in-memory keys')
+      card(T('ops.uptime'), dur(d.uptime_s), T('ops.sinceDeploy')),
+      card(T('ops.memory'), kb((d.memory||{}).rss||0), 'rss · heap '+kb((d.memory||{}).heapUsed||0)),
+      card(T('ops.dbLatency'), (d.db_ms==null?'—':d.db_ms+' ms'), d.db_ok?T('ops.reachable'):T('ops.unreachable')),
+      card(T('ops.sockets'), d.sockets||0, T('ops.socketsSub')),
+      card(T('ops.users'), c.users||0, T('ops.accounts')),
+      card(T('ops.games'), c.games||0, T('ops.published', { n: c.published||0 })),
+      card(T('ops.threads'), c.threads||0, T('ops.forum')),
+      card(T('ops.snapshots'), c.revisions||0, T('ops.projectHistory')),
+      card(T('ops.apiKeys'), c.api_keys||0, T('ops.outsideAgents')),
+      card(T('ops.pushDevices'), c.push_subscriptions||0, T('ops.browsersSubscribed')),
+      card(T('ops.inboxRows'), c.notifications||0, T('ops.allUsers')),
+      card(T('ops.rateBuckets'), d.rate_buckets||0, T('ops.inMemoryKeys'))
     ].join('');
     report.textContent = JSON.stringify(d, null, 2);
-    lede.textContent = 'Live health for the API, database and push pipeline · updated ' + new Date().toLocaleTimeString();
+    lede.textContent = T('ops.updated', { time: new Date().toLocaleTimeString() });
   }
+  document.addEventListener('cudic:lang', function () { if (lastStatus) draw(lastStatus); });
 
   function load(){
     token().then(function(t){
@@ -94,15 +122,15 @@ pre.report{font-family:var(--font-mono,monospace);font-size:.75rem;line-height:1
       fetch(apiHost()+'/api/profile',{headers:{'Authorization':'Bearer '+t}})
         .then(function(r){ return r.json(); })
         .then(function(p){
-          if(!p || !p.is_moderator){ stats.replaceChildren(); report.textContent=''; lede.textContent='Ops is moderators only.'; return; }
+          if(!p || !p.is_moderator){ stats.replaceChildren(); report.textContent=''; lede.textContent=T('ops.modsOnly'); return; }
           return fetch(apiHost()+'/api/ops/status',{headers:{'Authorization':'Bearer '+t}})
             .then(function(r){ return r.json().then(function(j){ return { ok:r.ok, body:j }; }); })
             .then(function(res){
-              if(!res.ok){ report.textContent = res.body && res.body.error || 'Could not load status.'; return; }
+              if(!res.ok){ report.textContent = res.body && res.body.error || T('ops.loadFailed'); return; }
               draw(res.body);
             });
         })
-        .catch(function(){ report.textContent='Could not load status.'; });
+        .catch(function(){ report.textContent=T('ops.loadFailed'); });
     });
   }
   document.getElementById('refreshBtn').addEventListener('click', load);

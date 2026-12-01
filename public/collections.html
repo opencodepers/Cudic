@@ -1,5 +1,5 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-i18n-ns="pages" data-i18n-page-title="pages.collections.title">
 <head>
 <meta name="color-scheme" content="light dark">
     <script src="/consent.js?v=4"></script>
@@ -54,8 +54,8 @@ input[type=text]:focus,select:focus,textarea:focus{border-color:var(--signal)}
 <body data-page="collections">
 <div class="collections-layout page-panel">
 <main class="wrap">
-  <h1 id="mainTitle">Collections</h1>
-  <p class="sub" id="mainSub">Curate lists of games and share them.</p>
+  <h1 id="mainTitle" data-i18n="pages.collections.h1">Collections</h1>
+  <p class="sub" id="mainSub" data-i18n="pages.collections.sub">Curate lists of games and share them.</p>
 
   <div class="card" id="viewCard" style="display:none">
     <h2 id="viewTitle"></h2>
@@ -65,11 +65,11 @@ input[type=text]:focus,select:focus,textarea:focus{border-color:var(--signal)}
   </div>
 
   <div class="card" id="mineCard">
-    <h2>My collections</h2>
+    <h2 data-i18n="pages.collections.mine">My collections</h2>
     <div class="newrow">
-      <input type="text" id="newTitle" aria-label="Collection name" placeholder="New collection name" maxlength="80">
-      <select id="newVis" aria-label="Collection visibility"><option value="public">Public</option><option value="unlisted">Unlisted</option><option value="private">Private</option></select>
-      <button class="btn primary" id="createBtn">Create</button>
+      <input type="text" id="newTitle" aria-label="Collection name" data-i18n-aria="pages.collections.nameAria" placeholder="New collection name" data-i18n-ph="pages.collections.namePh" maxlength="80">
+      <select id="newVis" aria-label="Collection visibility" data-i18n-aria="pages.collections.visAria"><option value="public" data-i18n="pages.collections.vis.public">Public</option><option value="unlisted" data-i18n="pages.collections.vis.unlisted">Unlisted</option><option value="private" data-i18n="pages.collections.vis.private">Private</option></select>
+      <button class="btn primary" id="createBtn" data-i18n="pages.collections.create">Create</button>
     </div>
     <div id="mineList" style="margin-top:10px"></div>
   </div>
@@ -82,6 +82,31 @@ input[type=text]:focus,select:focus,textarea:focus{border-color:var(--signal)}
 <script src="/theme-toggle.js?v=3"></script>
 <script>
 (function(){
+  // English stays in the file so the first paint is never blank; the
+  // dictionaries arrive with i18n.js and the page repaints on cudic:lang.
+  var EN = {
+    'collections.emptyView': 'No games in this collection yet.',
+    'collections.deleteCollection': 'Delete collection',
+    'collections.signIn': 'Sign in to keep collections.',
+    'collections.emptyMine': 'No collections yet.',
+    'collections.gameOne': '1 game',
+    'collections.gameOther': '{n} games',
+    'collections.view': 'View',
+    'collections.delete': 'Delete',
+    'collections.vis.public': 'Public',
+    'collections.vis.unlisted': 'Unlisted',
+    'collections.vis.private': 'Private'
+  };
+  function T(k, v) {
+    var key = k.indexOf('pages.') === 0 ? k : 'pages.' + k;
+    try { if (window.CudicI18n) { var t = CudicI18n.t(key, v); if (t && t !== key) return t; } } catch (e) {}
+    var s = EN[k] || k;
+    return v ? s.replace(/\{(\w+)\}/g, function (m, key2) { return v[key2] != null ? v[key2] : m; }) : s;
+  }
+  function visLabel(v) {
+    var k = 'collections.vis.' + v, s = T(k);
+    return s === k ? v : s;
+  }
   function esc(s){ var d=document.createElement('div'); d.textContent=s==null?'':s; return d.innerHTML; }
   function apiHost(){ return (typeof WS_URL!=='undefined'&&WS_URL)?WS_URL.replace(/^wss?:\/\//,'https://'):''; }
   function token(){ try { if(window.getAuthToken) return window.getAuthToken().then(function(a){return a||null;}); var s=JSON.parse(localStorage.getItem('sb-qgcydphkaujomxyzwcht-auth-token')); return Promise.resolve(s&&s.access_token||null); } catch(e){ return Promise.resolve(null); } }
@@ -107,15 +132,15 @@ input[type=text]:focus,select:focus,textarea:focus{border-color:var(--signal)}
       vt.textContent = c.title;
       var vs = document.createElement('span');
       vs.style.cssText = 'font-weight:400;color:var(--mute);font-size:.85rem';
-      vs.textContent = ' (' + c.visibility + ')';
+      vs.textContent = ' (' + visLabel(c.visibility) + ')';
       document.getElementById('viewTitle').append(vt, vs);
       document.getElementById('viewDesc').textContent = c.description || '';
       var vg=document.getElementById('viewGames');
-      vg.innerHTML = d.games.length ? d.games.map(gameHtml).join('') : '<div class="empty">No games in this collection yet.</div>';
+      vg.innerHTML = d.games.length ? d.games.map(gameHtml).join('') : '<div class="empty">' + esc(T('collections.emptyView')) + '</div>';
       var acts=document.getElementById('viewActs');
       if(d.owner_view){
         acts.style.display='flex';
-        acts.innerHTML='<button class="btn danger" id="delCollBtn">Delete collection</button>';
+        acts.innerHTML='<button class="btn danger" id="delCollBtn">' + esc(T('collections.deleteCollection')) + '</button>';
         document.getElementById('delCollBtn').addEventListener('click', function(){
           api('DELETE','/api/collections/'+encodeURIComponent(viewId)).then(function(){ location.href='/collections'; });
         });
@@ -130,17 +155,18 @@ input[type=text]:focus,select:focus,textarea:focus{border-color:var(--signal)}
     // console for a list that could only ever be empty. Ask with a session,
     // and say why the list is blank when there is none.
     token().then(function(t){
-      if(!t){ document.getElementById('mineList').innerHTML='<div class="empty">Sign in to keep collections.</div>'; return null; }
+      if(!t){ document.getElementById('mineList').innerHTML='<div class="empty">' + esc(T('collections.signIn')) + '</div>'; return null; }
       return api('GET','/api/collections?mine=1');
     }).then(function(d){
       if(!d) return;
       var cs=d.collections||[];
       var box=document.getElementById('mineList');
-      if(!cs.length){ box.innerHTML='<div class="empty">No collections yet.</div>'; return; }
+      if(!cs.length){ box.innerHTML='<div class="empty">' + esc(T('collections.emptyMine')) + '</div>'; return; }
       box.innerHTML = cs.map(function(c){
-        return '<div class="row"><div class="grow"><b>'+esc(c.title)+'</b><span>'+esc(c.visibility)+' · '+c.count+' game'+(c.count===1?'':'s')+'</span></div><div class="acts">'+
-          '<a class="btn" href="/collections?id='+encodeURIComponent(c.id)+'">View</a>'+
-          '<button class="btn danger" data-del="'+c.id+'">Delete</button></div></div>';
+        var count = c.count === 1 ? T('collections.gameOne') : T('collections.gameOther', { n: c.count });
+        return '<div class="row"><div class="grow"><b>'+esc(c.title)+'</b><span>'+esc(visLabel(c.visibility))+' · '+esc(count)+'</span></div><div class="acts">'+
+          '<a class="btn" href="/collections?id='+encodeURIComponent(c.id)+'">'+esc(T('collections.view'))+'</a>'+
+          '<button class="btn danger" data-del="'+c.id+'">'+esc(T('collections.delete'))+'</button></div></div>';
       }).join('');
       box.querySelectorAll('[data-del]').forEach(function(b){
         b.addEventListener('click', function(){
@@ -159,6 +185,7 @@ input[type=text]:focus,select:focus,textarea:focus{border-color:var(--signal)}
   });
 
   if(viewId) loadView(); else loadMine();
+  document.addEventListener('cudic:lang', function () { if (viewId) loadView(); else loadMine(); });
 })();
 </script>
 <script src="/cudic-modals.js?v=3"></script></body>

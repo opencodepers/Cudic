@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-i18n-ns="pages" data-i18n-page-title="pages.join.title">
 <head>
 <meta name="color-scheme" content="light dark">
   <script src="/consent.js?v=4"></script>
@@ -46,15 +46,15 @@
 <main class="join-wrap"><div class="join-card" id="joinCard">
   <div class="join-banner" id="joinBanner"></div>
   <div class="join-body">
-    <div class="join-head"><div class="join-icon" id="joinIcon">?</div><div><h1 id="joinName">Loading…</h1><div class="join-meta" id="joinMeta"></div></div></div>
+    <div class="join-head"><div class="join-icon" id="joinIcon">?</div><div><h1 id="joinName" data-i18n="pages.join.loading">Loading…</h1><div class="join-meta" id="joinMeta"></div></div></div>
     <div class="join-tags" id="joinTags"></div>
     <p class="sub" id="joinNight" style="font-size:.78rem;color:var(--text-tertiary);margin:8px 0 0"></p>
     <p class="sub" id="joinDesc" style="font-size:.86rem;color:var(--text-secondary);line-height:1.7;margin:8px 0 0"></p>
-    <div class="join-qs" id="joinQs" hidden><h2>Before you join</h2><div id="joinQsList"></div></div>
-    <div class="join-rules" id="joinRulesWrap" hidden><h2>Rules</h2><p id="joinRules"></p></div>
+    <div class="join-qs" id="joinQs" hidden><h2 data-i18n="pages.join.beforeJoin">Before you join</h2><div id="joinQsList"></div></div>
+    <div class="join-rules" id="joinRulesWrap" hidden><h2 data-i18n="pages.join.rules">Rules</h2><p id="joinRules"></p></div>
     <div class="join-actions">
-      <button class="join-btn" id="joinBtn" type="button">Join server</button>
-      <a class="join-link" href="/servers">Browse servers</a>
+      <button class="join-btn" id="joinBtn" type="button" data-i18n="pages.join.button">Join server</button>
+      <a class="join-link" href="/servers" data-i18n="pages.join.browse">Browse servers</a>
     </div>
     <p class="join-msg" id="joinMsg" role="status" aria-live="polite"></p>
   </div>
@@ -68,20 +68,63 @@
   var code = (location.pathname.match(/^\/join\/([A-Za-z0-9_-]{4,40})$/) || [])[1] || new URLSearchParams(location.search).get('code') || '';
   var host = (typeof WS_URL !== 'undefined' && WS_URL) ? WS_URL.replace(/^wss?:\/\//, 'https://') : '';
   var srv = null;
+  // English literals stay as the pre-dictionary fallback. The loaded server is
+  // kept so a language switch repaints the name, members and event line.
+  var EN = {
+    'join.notFound': 'Invite not found',
+    'join.missingCode': 'This invite link is missing its code.',
+    'join.notFoundShort': 'Invite not found.',
+    'join.joining': 'Joining…',
+    'join.joined': 'Joined. Opening the server…',
+    'join.couldNotJoin': 'Could not join.',
+    'join.memberOne': '1 member',
+    'join.memberOther': '{n} members',
+    'join.public': 'Public',
+    'join.private': 'Private',
+    'join.nextEvent': 'Next public event: {title} · {when}'
+  };
+  function T(k, v) {
+    var key = k.indexOf('pages.') === 0 ? k : 'pages.' + k;
+    try { if (window.CudicI18n) { var t = CudicI18n.t(key, v); if (t && t !== key) return t; } } catch (e) {}
+    var s = EN[k] || k;
+    return v ? s.replace(/\{(\w+)\}/g, function (m, key2) { return v[key2] != null ? v[key2] : m; }) : s;
+  }
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   async function token() { try { if (window.getAuthToken) { var t = await window.getAuthToken(); if (t) return t; } var raw = localStorage.getItem('sb-qgcydphkaujomxyzwcht-auth-token'); var s = JSON.parse(raw); return (s && s.access_token) || raw; } catch (e) { return null; } }
-  function fail(text) { $('joinName').textContent = 'Invite not found'; $('joinMeta').textContent = ''; $('joinMsg').textContent = text; $('joinBtn').disabled = true; }
+  var lastFailKey = null;
+  function fail(text, isKey) {
+    lastFailKey = isKey ? text : null;
+    $('joinName').textContent = T('join.notFound');
+    $('joinMeta').textContent = '';
+    $('joinMsg').textContent = isKey ? T(text) : text;
+    $('joinBtn').disabled = true;
+  }
 
-  if (!code) { fail('This invite link is missing its code.'); return; }
+  function paintMeta() {
+    if (!srv) return;
+    var n = srv.members || 0;
+    $('joinMeta').textContent = (n === 1 ? T('join.memberOne') : T('join.memberOther', { n: n })) +
+      ' · ' + (srv.visibility === 'private' ? T('join.private') : T('join.public'));
+  }
+  document.addEventListener('cudic:lang', function () {
+    paintMeta();
+    if (srv) $('joinName').textContent = srv.name;
+    if (lastFailKey) {
+      $('joinName').textContent = T('join.notFound');
+      $('joinMsg').textContent = T(lastFailKey);
+    }
+  });
+
+  if (!code) { fail('join.missingCode', true); return; }
 
   fetch(host + '/api/servers/invite/' + encodeURIComponent(code))
-    .then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(d.error || 'Invite not found.'); return d; }); })
+    .then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(d.error || T('join.notFoundShort')); return d; }); })
     .then(function (d) {
       srv = d.server;
       document.title = srv.name + ' — Cudic';
       $('joinName').textContent = srv.name;
-      $('joinMeta').textContent = (srv.members || 0) + ' member' + ((srv.members || 0) === 1 ? '' : 's') + (srv.visibility === 'private' ? ' · Private' : ' · Public');
+      paintMeta();
       $('joinDesc').textContent = srv.description || '';
       if (srv.icon_url) {
         var img = document.createElement('img'); img.src = srv.icon_url; img.alt = ''; $('joinIcon').textContent = ''; $('joinIcon').appendChild(img);
@@ -103,18 +146,18 @@
       }
       fetch(host + '/api/servers/' + srv.id + '/preview').then(function (r) { return r.ok ? r.json() : null; }).then(function (pv) {
         var n = pv && (pv.nights || [])[0];
-        if (n) $('joinNight').textContent = 'Next public event: ' + n.title + ' · ' + new Date(n.starts_at).toLocaleString();
+        if (n) $('joinNight').textContent = T('join.nextEvent', { title: n.title, when: new Date(n.starts_at).toLocaleString() });
       }).catch(function () {});
       if (srv.accent) document.documentElement.style.setProperty('--signal', srv.accent);
     })
-    .catch(function (e) { fail(e.message); });
+    .catch(function (e) { fail(e.message, false); });
 
   $('joinBtn').addEventListener('click', async function () {
     var btn = $('joinBtn');
     if (!srv) return;
     btn.disabled = true;
     $('joinMsg').className = 'join-msg';
-    $('joinMsg').textContent = 'Joining…';
+    $('joinMsg').textContent = T('join.joining');
     var t = await token();
     if (!t) { location.href = '/login?next=' + encodeURIComponent(location.pathname); return; }
     try {
@@ -124,9 +167,9 @@
         body: JSON.stringify({ invite_code: code, answers: [].slice.call(document.querySelectorAll('[data-jq]')).map(function (i) { return i.value.trim(); }) }),
       });
       var d = await r.json().catch(function () { return {}; });
-      if (!r.ok) throw new Error(d.error || 'Could not join.');
+      if (!r.ok) throw new Error(d.error || T('join.couldNotJoin'));
       $('joinMsg').className = 'join-msg ok';
-      $('joinMsg').textContent = 'Joined. Opening the server…';
+      $('joinMsg').textContent = T('join.joined');
       location.href = '/chat?server=' + encodeURIComponent(srv.id);
     } catch (e) {
       $('joinMsg').className = 'join-msg';

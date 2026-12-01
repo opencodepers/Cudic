@@ -1,5 +1,5 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-i18n-ns="pages" data-i18n-page-title="pages.music.title">
 
 <head>
 <meta name="color-scheme" content="light dark">
@@ -574,7 +574,7 @@
 <body data-page="music">
   <div class="music-layout page-panel">
     <header class="topbar">
-      <h1>Music Lab</h1>
+      <h1 data-i18n="pages.music.h1">Music Lab</h1>
       <div class="m-tools">
         <button class="m-btn m-btn-play" id="playBtn" aria-pressed="false">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5-13-7.5Z" /></svg>
@@ -601,7 +601,7 @@
 
         <button class="m-btn m-btn-ghost" id="panicBtn" title="Release every held note">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
-          <span>All notes off</span>
+          <span data-i18n="pages.music.allNotesOff">All notes off</span>
         </button>
 
         <div class="m-track">
@@ -622,7 +622,7 @@
           <section class="m-card">
             <div class="m-card-head">
               <h2>Sound</h2>
-              <span class="m-hint">One voice at a time</span>
+              <span class="m-hint" data-i18n="pages.music.oneVoice">One voice at a time</span>
             </div>
             <div class="m-voices" id="voices"></div>
           </section>
@@ -630,7 +630,7 @@
           <section class="m-card">
             <div class="m-card-head">
               <h2>Pads</h2>
-              <span class="m-hint">Hold a pad to keep it ringing</span>
+              <span class="m-hint" data-i18n="pages.music.holdPad">Hold a pad to keep it ringing</span>
             </div>
             <div class="m-pads" id="pads"></div>
           </section>
@@ -638,7 +638,7 @@
           <section class="m-card">
             <div class="m-card-head">
               <h2>Keyboard</h2>
-              <span class="m-hint">Click a key, or use A to L and W E T Y U O P</span>
+              <span class="m-hint" data-i18n="pages.music.clickKey">Click a key, or use A to L and W E T Y U O P</span>
             </div>
             <div class="m-keys-scroll">
               <div class="m-keys" id="keys"></div>
@@ -650,7 +650,7 @@
           <section class="m-card">
             <div class="m-card-head">
               <h2>Visualizer</h2>
-              <span class="m-hint">Levels from the master output</span>
+              <span class="m-hint" data-i18n="pages.music.levels">Levels from the master output</span>
             </div>
             <canvas class="m-viz" id="viz"></canvas>
           </section>
@@ -658,7 +658,7 @@
           <section class="m-card">
             <div class="m-card-head">
               <h2>Mixer</h2>
-              <span class="m-hint">Volume, pan, mute and solo per sound</span>
+              <span class="m-hint" data-i18n="pages.music.volumePan">Volume, pan, mute and solo per sound</span>
             </div>
             <div class="m-mixer" id="mixer"></div>
           </section>
@@ -667,8 +667,8 @@
 
       <section class="m-card m-seq">
         <div class="m-card-head">
-          <h2>Step sequencer</h2>
-          <span class="m-hint">Tap a step to switch it on</span>
+          <h2 data-i18n="pages.music.stepSeq">Step sequencer</h2>
+          <span class="m-hint" data-i18n="pages.music.tapStep">Tap a step to switch it on</span>
         </div>
         <div class="m-seq-scroll">
           <div class="m-seq-grid" id="seq"></div>

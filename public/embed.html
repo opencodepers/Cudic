@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-i18n-ns="pages" data-i18n-page-title="pages.embed.title">
 <head>
     <script src="/consent.js?v=4"></script>
 
@@ -73,16 +73,16 @@
 <link rel="stylesheet" href="/mobile.css?v=1">
 </head>
 <body>
-  <h1 style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0">Cudic game embed</h1>
+  <h1 style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0" data-i18n="pages.embed.sr">Cudic game embed</h1>
   <div id="stage">
     <div id="cover" hidden>
-      <button id="playBtn" aria-label="Play game"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></svg></button>
+      <button id="playBtn" aria-label="Play game" data-i18n-aria="pages.embed.playAria"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></svg></button>
       <p id="coverTitle"></p>
       <p id="coverAuthor"></p>
-      <a id="buildCta" href="/studio?utm_source=embed&utm_medium=cta&utm_campaign=build" target="_blank" rel="noopener">Made with Cudic — build your own <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:4px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a id="buildCta" href="/studio?utm_source=embed&utm_medium=cta&utm_campaign=build" target="_blank" rel="noopener"><span data-i18n="pages.embed.buildCta">Made with Cudic — build your own</span> <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:4px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
     <div id="err" hidden></div>
-    <a id="brand" href="#" target="_blank" rel="noopener"><img src="/cudic_sfsvg.svg" alt="">Made in Cudic</a>
+    <a id="brand" href="#" target="_blank" rel="noopener"><img src="/cudic_sfsvg.svg" alt=""><span data-i18n="pages.embed.brand">Made in Cudic</span></a>
   </div>
   <script>
   (function () {
@@ -92,12 +92,33 @@
     var stage = document.getElementById('stage');
     var cover = document.getElementById('cover');
     var errBox = document.getElementById('err');
-    function fail(m) {
+    // The dictionaries load after this inline script, so keep the English copy
+    // here as the fallback and repaint the message if the player switches
+    // language while an error is on screen.
+    var EN = {
+      'embed.errMissing': 'Missing game.',
+      'embed.errNotFound': 'Game not found.',
+      'embed.errUnpublished': 'This game is not published.',
+      'embed.errNoEmbed': 'This game cannot be embedded.',
+      'embed.errLoad': 'Could not load game.',
+      'embed.errOutdated': 'Player is outdated — regenerate the embed code from the game page.'
+    };
+    var lastFail = null;
+    function T(k, v) {
+      var key = k.indexOf('pages.') === 0 ? k : 'pages.' + k;
+      try { if (window.CudicI18n) { var t = CudicI18n.t(key, v); if (t && t !== key) return t; } } catch (e) {}
+      return EN[k] || k;
+    }
+    function fail(key) {
+      lastFail = key;
       cover.hidden = true;
-      errBox.textContent = m;
+      errBox.textContent = T(key);
       errBox.hidden = false;
     }
-    if (!id) { fail('Missing game.'); return; }
+    document.addEventListener('cudic:lang', function () {
+      if (lastFail && !errBox.hidden) errBox.textContent = T(lastFail);
+    });
+    if (!id) { fail('embed.errMissing'); return; }
     // Attribution goes to the game's own shareable page, not the bare player, so
     // a viewer an embed sends over lands somewhere they can share or fork it.
     document.getElementById('brand').href = '/g/' + encodeURIComponent(id) + '?utm_source=embed&utm_medium=attribution';
@@ -106,22 +127,22 @@
       .then(function (r) { return r.json(); })
       .then(function (d) {
         var game = d.game || null;
-        if (!game) { fail('Game not found.'); return; }
-        if (!game.published) { fail('This game is not published.'); return; }
+        if (!game) { fail('embed.errNotFound'); return; }
+        if (!game.published) { fail('embed.errUnpublished'); return; }
         var files = game.files;
         if (typeof files === 'string') { try { files = JSON.parse(files); } catch (e) { files = null; } }
-        if (!files || !Object.keys(files).length) { fail('This game cannot be embedded.'); return; }
+        if (!files || !Object.keys(files).length) { fail('embed.errNoEmbed'); return; }
         gameFiles = files;
         gameAssets = game.assets || {};
         document.title = (game.title || 'Untitled') + ' — Cudic';
         document.getElementById('coverTitle').textContent = game.title || 'Untitled Game';
         var author = (game.users && game.users.display_name) || '';
-        if (author) document.getElementById('coverAuthor').textContent = 'by ' + author;
+        if (author) document.getElementById('coverAuthor').textContent = T('embed.by', { name: author });
         var thumb = game.thumbnail;
         if (thumb) cover.style.backgroundImage = 'url("' + thumb.replace(/"/g, '') + '")';
         cover.hidden = false;
       })
-      .catch(function () { fail('Could not load game.'); });
+      .catch(function () { fail('embed.errLoad'); });
 
     var started = false;
     document.getElementById('playBtn').addEventListener('click', function () {
@@ -138,7 +159,7 @@
         if (e.data && e.data.type === 'ready') {
           if (e.data.v !== 2 && e.data.v !== 3 && e.data.v !== 4) {
             window.removeEventListener('message', wait);
-            fail('Player is outdated — the embed code needs regenerating from the game page.');
+            fail('embed.errOutdated');
             return;
           }
           window.removeEventListener('message', wait);
