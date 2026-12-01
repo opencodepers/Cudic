@@ -23,10 +23,57 @@
     opts.headers = Object.assign({ Authorization: 'Bearer ' + TOKEN }, opts.headers || {});
     var r = await fetch(host + path, opts);
     var d = await r.json().catch(function () { return {}; });
-    if (!r.ok) throw new Error(d.text || d.error || 'Request failed.');
+    if (!r.ok) throw new Error(d.text || d.error || tx('community.requestFailed'));
     return d;
   }
   function sys(text) { var p = page(); if (p && p.addSys) p.addSys(text); }
+  var EN = {
+    'community.requestFailed': 'Request failed.',
+    'server.bookmarkChannel': 'Bookmark this channel',
+    'server.removeBookmark': 'Remove bookmark',
+    'server.bookmarksHeading': 'Bookmarks',
+    'server.poll': 'Poll',
+    'server.mod': 'Mod',
+    'server.copy': 'Copy',
+    'server.copied': 'Copied',
+    'server.gameLabel': 'Game',
+    'server.bookmarkRemoved': 'Bookmark removed.',
+    'server.bookmarkAdded': 'Channel bookmarked.',
+    'server.pollsHeading': 'Polls',
+    'server.anonymous': 'anonymous',
+    'server.closed': 'Closed',
+    'server.closesAt': 'Closes {when}',
+    'server.youVoted': 'You voted',
+    'server.closePoll': 'Close poll',
+    'server.voteOne': '1 vote',
+    'server.voteOther': '{n} votes',
+    'server.addOption': 'Add option',
+    'server.optionsMax': '10 options max',
+    'server.closePollDialog': 'Close poll dialog',
+    'server.pollIn': 'Poll in #{channel}',
+    'server.closeLabel': 'Close',
+    'server.questionPh': 'Question',
+    'server.pollQuestion': 'Poll question',
+    'server.optionN': 'Option {n}',
+    'server.anonymousVotes': 'Anonymous votes',
+    'server.cancel': 'Cancel',
+    'server.createPoll': 'Create poll',
+    'server.twoOptions': 'Add at least two options.',
+    'server.pollPosted': 'Poll posted.',
+    'server.answeredHeading': 'Answered',
+    'server.markedAnswered': 'Marked as answered.',
+    'server.unmarkedAnswered': 'Unmarked as answered.',
+    'server.announcementOnly': 'Announcement channel — only the owner and mods post here.',
+    'server.announcementsTitle': 'Announcements: {name}',
+    'server.questionsTitle': 'Questions: {name}'
+  };
+  function tx(k, v) {
+    var key = k.indexOf('pages.') === 0 ? k : 'pages.' + k;
+    try { if (window.CudicI18n) { var t = CudicI18n.t(key, v); if (t && t !== key) return t; } } catch (e) {}
+    var s = EN[k] || k;
+    return v ? s.replace(/\{(\w+)\}/g, function (m, n) { return v[n] != null ? v[n] : m; }) : s;
+  }
+  function plural(n, one, other) { return n === 1 ? tx(one) : tx(other, { n: n }); }
   function bookmarkSvg(on) {
     return '<svg viewBox="0 0 24 24" width="15" height="15" fill="' + (on ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"/></svg>';
   }
@@ -71,18 +118,18 @@
     if (!bar || $('batchPollBtn')) return;
     var bm = document.createElement('button');
     bm.type = 'button'; bm.className = 'tools'; bm.id = 'batchBookmarkBtn';
-    bm.innerHTML = bookmarkSvg(false); bm.title = 'Bookmark this channel';
-    bm.setAttribute('aria-label', 'Bookmark this channel'); bm.setAttribute('aria-pressed', 'false');
+    bm.innerHTML = bookmarkSvg(false); bm.title = tx('server.bookmarkChannel');
+    bm.setAttribute('aria-label', tx('server.bookmarkChannel')); bm.setAttribute('aria-pressed', 'false');
     bm.onclick = toggleBookmark;
     bar.insertBefore(bm, $('srvHqBtn'));
     var p = page();
     if (p && (p.role === 'owner' || p.role === 'mod')) {
       var poll = document.createElement('button');
-      poll.type = 'button'; poll.className = 'tools'; poll.id = 'batchPollBtn'; poll.textContent = 'Poll';
+      poll.type = 'button'; poll.className = 'tools'; poll.id = 'batchPollBtn'; poll.textContent = tx('server.poll');
       poll.onclick = openPollDialog;
       bar.insertBefore(poll, $('srvHqBtn'));
       var mod = document.createElement('a');
-      mod.className = 'tools'; mod.id = 'batchModBtn'; mod.href = '/moderate#servers'; mod.textContent = 'Mod';
+      mod.className = 'tools'; mod.id = 'batchModBtn'; mod.href = '/moderate#servers'; mod.textContent = tx('server.mod');
       bar.insertBefore(mod, $('srvHqBtn'));
     }
   }
@@ -101,11 +148,11 @@
       if (!game.address && !game.note) { box.hidden = true; return; }
       box.hidden = false;
       box.replaceChildren()
-        + (game.address ? '<b>Game</b><code>' + esc(game.address) + '</code><button type="button" id="copyGameAddr">Copy</button>' : '')
+        + (game.address ? '<b>' + esc(tx('server.gameLabel')) + '</b><code>' + esc(game.address) + '</code><button type="button" id="copyGameAddr">' + esc(tx('server.copy')) + '</button>' : '')
         + (game.note ? '<span>' + esc(game.note) + '</span>' : '');
       var copy = $('copyGameAddr');
       if (copy) copy.onclick = function () {
-        if (navigator.clipboard) navigator.clipboard.writeText(game.address).then(function () { copy.textContent = 'Copied'; setTimeout(function () { copy.textContent = 'Copy'; }, 1200); });
+        if (navigator.clipboard) navigator.clipboard.writeText(game.address).then(function () { copy.textContent = tx('server.copied'); setTimeout(function () { copy.textContent = tx('server.copy'); }, 1200); });
       };
       Q = Array.isArray(s.join_questions) ? s.join_questions : [];
     } catch (e) {}
@@ -130,7 +177,7 @@
       else return;
     }
     var p = page();
-    box.innerHTML = '<div class="bm-head">Bookmarks</div>' + rows.map(function (b) {
+    box.innerHTML = '<div class="bm-head">' + esc(tx('server.bookmarksHeading')) + '</div>' + rows.map(function (b) {
       var kind = b.type === 'announcement' ? 'ANN' : b.type === 'qa' ? 'Q&amp;A' : 'CH';
       return '<button type="button" data-bm="' + esc(b.id) + '"><span style="color:var(--text-tertiary);font:600 .58rem/1 var(--font-mono,monospace);letter-spacing:.05em">' + kind + '</span>' + esc(b.display) + '</button>';
     }).join('');
@@ -147,7 +194,7 @@
     var on = BOOKMARKS.some(function (x) { return x.id === cur.id; });
     b.innerHTML = bookmarkSvg(on);
     b.classList.toggle('on', on);
-    b.title = on ? 'Remove bookmark' : 'Bookmark this channel';
+    b.title = on ? tx('server.removeBookmark') : tx('server.bookmarkChannel');
     b.setAttribute('aria-label', b.title);
     b.setAttribute('aria-pressed', String(on));
   }
@@ -159,7 +206,7 @@
       if (on) await req('/api/servers/' + SID + '/bookmarks?lobbyId=' + encodeURIComponent(cur.id), { method: 'DELETE' });
       else await req('/api/servers/' + SID + '/bookmarks', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ lobbyId: cur.id }) });
       await loadBookmarks();
-      sys(on ? 'Bookmark removed.' : 'Channel bookmarked.');
+      sys(on ? tx('server.bookmarkRemoved') : tx('server.bookmarkAdded'));
     } catch (e) { sys(e.message); }
   }
 
@@ -178,19 +225,19 @@
     catch (e) { POLLS = []; }
     if (!POLLS.length) { el.hidden = true; el.replaceChildren(); return; }
     el.hidden = false;
-    el.innerHTML = '<div class="bp-title">Polls</div>' + POLLS.map(function (poll) {
+    el.innerHTML = '<div class="bp-title">' + esc(tx('server.pollsHeading')) + '</div>' + POLLS.map(function (poll) {
       var closed = poll.closed;
-      return '<div class="bp-poll" data-poll="' + esc(poll.id) + '"><div class="bp-q">' + esc(poll.question) + (poll.anonymous ? ' <span style="font-size:.66rem;color:var(--text-tertiary)">anonymous</span>' : '') + '</div>'
+      return '<div class="bp-poll" data-poll="' + esc(poll.id) + '"><div class="bp-q">' + esc(poll.question) + (poll.anonymous ? ' <span style="font-size:.66rem;color:var(--text-tertiary)">' + esc(tx('server.anonymous')) + '</span>' : '') + '</div>'
         + '<div class="bp-opts">' + (poll.options || []).map(function (o, i) {
           var n = (poll.counts && poll.counts[i]) || 0;
           var pct = poll.total ? Math.round((n / poll.total) * 100) : 0;
           return '<button type="button" class="bp-opt' + (poll.mine === i ? ' on' : '') + '" data-vote="' + i + '"' + (closed ? ' disabled' : '') + '>'
             + '<span class="fill" style="width:' + pct + '%"></span><span>' + esc(o) + '</span><em>' + n + ' · ' + pct + '%</em></button>';
         }).join('') + '</div>'
-        + '<div class="bp-meta"><span>' + poll.total + ' vote' + (poll.total === 1 ? '' : 's') + '</span>'
-        + (poll.closes_at ? '<span>' + (closed ? 'Closed' : 'Closes ' + esc(new Date(poll.closes_at).toLocaleString())) + '</span>' : '')
-        + (poll.mine !== null ? '<span>You voted</span>' : '')
-        + (!closed && page() && (page().role === 'owner' || page().role === 'mod') ? '<button type="button" data-close="1">Close poll</button>' : '') + '</div></div>';
+        + '<div class="bp-meta"><span>' + esc(plural(poll.total, 'server.voteOne', 'server.voteOther')) + '</span>'
+        + (poll.closes_at ? '<span>' + (closed ? esc(tx('server.closed')) : esc(tx('server.closesAt', { when: new Date(poll.closes_at).toLocaleString() }))) + '</span>' : '')
+        + (poll.mine !== null ? '<span>' + esc(tx('server.youVoted')) + '</span>' : '')
+        + (!closed && page() && (page().role === 'owner' || page().role === 'mod') ? '<button type="button" data-close="1">' + esc(tx('server.closePoll')) + '</button>' : '') + '</div></div>';
     }).join('');
     [].forEach.call(el.querySelectorAll('.bp-poll'), function (box) {
       var pid = box.getAttribute('data-poll');
@@ -228,26 +275,26 @@
     d.setAttribute('aria-labelledby', 'pollDialogTitle');
     var inputStyle = 'width:100%;box-sizing:border-box;margin-bottom:6px;padding:8px;background:var(--panel-raised);border:1px solid var(--line);border-radius:6px;color:var(--text-primary);font:inherit;font-size:.84rem';
     d.innerHTML = '<form style="width:min(440px,100%);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;max-height:90vh;overflow:auto">'
-      + '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px"><h2 id="pollDialogTitle" style="font:600 1rem/1.3 var(--font-head);margin:0">Poll in #' + esc(cur.display) + '</h2><button type="button" id="pollX" aria-label="Close poll dialog" style="background:none;border:0;color:var(--text-secondary);cursor:pointer;font:inherit;font-size:1.1rem;line-height:1">Close</button></div>'
-      + '<input id="pollQ" maxlength="160" placeholder="Question" aria-label="Poll question" style="' + inputStyle + '">'
-      + '<div id="pollOpts"><input class="pollO" maxlength="60" placeholder="Option 1" aria-label="Option 1" style="' + inputStyle + '"><input class="pollO" maxlength="60" placeholder="Option 2" aria-label="Option 2" style="' + inputStyle + '"></div>'
-      + '<button type="button" id="pollAddOpt" style="margin:2px 0 10px;padding:5px 9px;border:1px solid var(--line);border-radius:6px;background:var(--panel-raised);color:var(--text-secondary);font:inherit;font-size:.75rem;cursor:pointer">Add option</button>'
-      + '<label style="display:flex;gap:6px;align-items:center;font-size:.8rem;color:var(--text-secondary);margin-bottom:12px"><input type="checkbox" id="pollAnon"> Anonymous votes</label>'
-      + '<div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" id="pollCancel" style="padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--text-primary);font:inherit;font-size:.8rem;cursor:pointer">Cancel</button><button type="submit" class="btn-send">Create poll</button></div>'
+      + '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px"><h2 id="pollDialogTitle" style="font:600 1rem/1.3 var(--font-head);margin:0">' + esc(tx('server.pollIn', { channel: cur.display })) + '</h2><button type="button" id="pollX" aria-label="' + esc(tx('server.closePollDialog')) + '" style="background:none;border:0;color:var(--text-secondary);cursor:pointer;font:inherit;font-size:1.1rem;line-height:1">' + esc(tx('server.closeLabel')) + '</button></div>'
+      + '<input id="pollQ" maxlength="160" placeholder="' + esc(tx('server.questionPh')) + '" aria-label="' + esc(tx('server.pollQuestion')) + '" style="' + inputStyle + '">'
+      + '<div id="pollOpts"><input class="pollO" maxlength="60" placeholder="' + esc(tx('server.optionN', { n: 1 })) + '" aria-label="' + esc(tx('server.optionN', { n: 1 })) + '" style="' + inputStyle + '"><input class="pollO" maxlength="60" placeholder="' + esc(tx('server.optionN', { n: 2 })) + '" aria-label="' + esc(tx('server.optionN', { n: 2 })) + '" style="' + inputStyle + '"></div>'
+      + '<button type="button" id="pollAddOpt" style="margin:2px 0 10px;padding:5px 9px;border:1px solid var(--line);border-radius:6px;background:var(--panel-raised);color:var(--text-secondary);font:inherit;font-size:.75rem;cursor:pointer">' + esc(tx('server.addOption')) + '</button>'
+      + '<label style="display:flex;gap:6px;align-items:center;font-size:.8rem;color:var(--text-secondary);margin-bottom:12px"><input type="checkbox" id="pollAnon"> ' + esc(tx('server.anonymousVotes')) + '</label>'
+      + '<div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" id="pollCancel" style="padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--text-primary);font:inherit;font-size:.8rem;cursor:pointer">' + esc(tx('server.cancel')) + '</button><button type="submit" class="btn-send">' + esc(tx('server.createPoll')) + '</button></div>'
       + '<p id="pollErr" role="alert" style="color:var(--danger);font-size:.78rem;margin:8px 0 0"></p></form>';
     document.body.appendChild(d);
     function optionCount() { return d.querySelectorAll('.pollO').length; }
     function syncAdd() {
       var add = $('pollAddOpt');
       add.disabled = optionCount() >= 10;
-      add.textContent = optionCount() >= 10 ? '10 options max' : 'Add option';
+      add.textContent = optionCount() >= 10 ? tx('server.optionsMax') : tx('server.addOption');
     }
     $('pollAddOpt').onclick = function () {
       if (optionCount() >= 10) return;
       var input = document.createElement('input');
       var n = optionCount() + 1;
       input.className = 'pollO'; input.maxLength = 60;
-      input.placeholder = 'Option ' + n; input.setAttribute('aria-label', 'Option ' + n);
+      input.placeholder = tx('server.optionN', { n: n }); input.setAttribute('aria-label', input.placeholder);
       input.style.cssText = inputStyle;
       $('pollOpts').appendChild(input); input.focus(); syncAdd();
     };
@@ -258,13 +305,13 @@
     d.querySelector('form').onsubmit = async function (ev) {
       ev.preventDefault();
       var opts = [].slice.call(d.querySelectorAll('.pollO')).map(function (i) { return i.value.trim(); }).filter(Boolean);
-      if (opts.length < 2) { $('pollErr').textContent = 'Add at least two options.'; return; }
+      if (opts.length < 2) { $('pollErr').textContent = tx('server.twoOptions'); return; }
       try {
         await req('/api/servers/' + SID + '/polls', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ lobbyId: cur.id, question: $('pollQ').value, options: opts, anonymous: $('pollAnon').checked }),
         });
-        closePollDialog(); loadPolls(); sys('Poll posted.');
+        closePollDialog(); loadPolls(); sys(tx('server.pollPosted'));
       } catch (e) { $('pollErr').textContent = e.message; }
     };
     $('pollQ').focus();
@@ -286,7 +333,7 @@
       var rows = d.answered || [];
       if (!rows.length) { el.hidden = true; el.replaceChildren(); return; }
       el.hidden = false;
-      el.innerHTML = '<div class="bp-title">Answered</div>' + rows.map(function (r) {
+      el.innerHTML = '<div class="bp-title">' + esc(tx('server.answeredHeading')) + '</div>' + rows.map(function (r) {
         return '<div class="qa-row"><b><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px"><path d="M20 6 9 17l-5-5"/></svg> ' + esc(r.display_name || '?') + '</b><span>' + esc(String(r.text || '').replace(/\s+/g, ' ').slice(0, 140)) + '</span></div>';
       }).join('');
     } catch (e) { el.hidden = true; }
@@ -295,7 +342,7 @@
     try {
       await req('/api/servers/' + SID + '/questions/' + mid + '/answer', { method: on ? 'DELETE' : 'POST' });
       loadAnswered();
-      sys(on ? 'Unmarked as answered.' : 'Marked as answered.');
+      sys(on ? tx('server.unmarkedAnswered') : tx('server.markedAnswered'));
     } catch (e) { sys(e.message); }
   };
 
@@ -312,13 +359,20 @@
       form.hidden = !!locked;
       if (locked) {
         var note = $('slowNote');
-        if (note) { note.style.display = 'block'; note.textContent = 'Announcement channel — only the owner and mods post here.'; }
+        if (note) { note.style.display = 'block'; note.textContent = tx('server.announcementOnly'); }
       }
     }
     var title = $('chanTitle');
-    if (title && ch.type === 'announcement') title.textContent = 'Announcements: ' + ch.display;
-    if (title && ch.type === 'qa') title.textContent = 'Questions: ' + ch.display;
+    if (title && ch.type === 'announcement') title.textContent = tx('server.announcementsTitle', { name: ch.display });
+    if (title && ch.type === 'qa') title.textContent = tx('server.questionsTitle', { name: ch.display });
   };
+
+  document.addEventListener('cudic:lang', function () {
+    var b = $('batchBookmarkBtn'); if (b) syncBookmarkStar();
+    var pb = $('batchPollBtn'); if (pb) pb.textContent = tx('server.poll');
+    var mb = $('batchModBtn'); if (mb) mb.textContent = tx('server.mod');
+    renderBookmarks(); loadPolls(); loadAnswered();
+  });
 
   async function boot() {
     TOKEN = await token();

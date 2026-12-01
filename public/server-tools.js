@@ -13,6 +13,70 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
+  var EN = {
+    'community.requestFailed': 'Request failed.',
+    'community.remove': 'Remove',
+    'server.tools': 'Server tools',
+    'server.closeLabel': 'Close',
+    'server.descriptionFor': 'Description for #{channel}',
+    'server.saveDescription': 'Save description',
+    'server.channelType': 'Channel type',
+    'server.typeChat': 'Chat',
+    'server.typeAnnouncement': 'Announcement — mods post',
+    'server.typeQa': 'Q&A — answers can be marked',
+    'server.saveType': 'Save type',
+    'server.eventsHeading': 'Events',
+    'server.eventTitlePh': 'Event title',
+    'server.addShort': 'Add',
+    'server.feeds': 'Game update feeds',
+    'server.feedsNote': 'When a followed game publishes, Cudic posts a link in the chosen channel.',
+    'server.gameIdPh': 'Game ID (from its page URL)',
+    'server.gameId': 'Game ID',
+    'server.feedChannel': 'Feed channel',
+    'server.followBtn': 'Follow',
+    'server.templates': 'Channel templates',
+    'server.templateName': 'Template name',
+    'server.saveCurrent': 'Save current',
+    'server.apply': 'Apply',
+    'server.deleteBtn': 'Delete',
+    'server.auditLog': 'Audit log',
+    'server.refresh': 'Refresh',
+    'server.backup': 'Backup',
+    'server.download': 'Download',
+    'server.restore': 'Restore',
+    'server.noFeeds': 'No game feeds yet.',
+    'server.pasteGameId': 'Paste the game ID first.',
+    'server.pickChannelFirst': 'Pick a channel.',
+    'server.feedAdded': 'Game feed added.',
+    'server.feedRemoved': 'Game feed removed.',
+    'server.typeSaved': 'Channel type saved.',
+    'server.goingCount': '{n} going',
+    'server.going': 'Going',
+    'server.calendar': 'Calendar',
+    'server.noUpcomingEvents': 'No upcoming events.',
+    'server.eventNeeds': 'Event title and start time required.',
+    'server.eventAdded': 'Event added.',
+    'server.youAreGoing': 'You are going.',
+    'server.rsvpRemoved': 'RSVP removed.',
+    'server.icsFailed': 'Could not download the calendar file.',
+    'server.descriptionSaved': 'Description saved.',
+    'server.chooseTemplate': 'Choose a template…',
+    'server.nameTemplate': 'Name the template first.',
+    'server.templateSaved': 'Template saved.',
+    'server.pickTemplate': 'Pick a template.',
+    'server.newChannelPrompt': 'New channel name (letters, numbers, - or _):',
+    'server.channelCreated': 'Channel created — reload to see it.',
+    'server.deleteTemplateConfirm': 'Delete this template?',
+    'server.templateDeleted': 'Template deleted.',
+    'server.nothingAudited': 'Nothing recorded yet.',
+    'server.restored': 'Restored: {channels} channel(s), {roles} role(s).'
+  };
+  function tx(k, v) {
+    var key = k.indexOf('pages.') === 0 ? k : 'pages.' + k;
+    try { if (window.CudicI18n) { var t = CudicI18n.t(key, v); if (t && t !== key) return t; } } catch (e) {}
+    var s = EN[k] || k;
+    return v ? s.replace(/\{(\w+)\}/g, function (m, n) { return v[n] != null ? v[n] : m; }) : s;
+  }
   function apiHost() {
     if (!page) return '';
     return typeof page.apiHost === 'function' ? page.apiHost() : (page.apiHost || '');
@@ -24,7 +88,7 @@
     opts.headers = headers(opts.headers || {});
     var r = await fetch(apiHost() + path, opts);
     var d = await r.json().catch(function () { return {}; });
-    if (!r.ok) throw new Error((d && d.text) || (d && d.error) || 'Request failed.');
+    if (!r.ok) throw new Error((d && d.text) || (d && d.error) || tx('community.requestFailed'));
     return d;
   }
 
@@ -39,56 +103,56 @@
     var cur = page.current;
     var owner = role === 'owner';
     var html = '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">'
-      + '<b style="font-family:var(--font-head);font-size:0.9rem">Server tools</b>'
-      + '<button type="button" data-st="close" style="background:none;border:1px solid var(--line);border-radius:4px;color:var(--text-secondary);cursor:pointer;padding:3px 8px">Close</button></div>';
+      + '<b style="font-family:var(--font-head);font-size:0.9rem">' + esc(tx('server.tools')) + '</b>'
+      + '<button type="button" data-st="close" style="background:none;border:1px solid var(--line);border-radius:4px;color:var(--text-secondary);cursor:pointer;padding:3px 8px">' + esc(tx('server.closeLabel')) + '</button></div>';
     if (owner && cur) {
-      html += '<div style="font-size:0.74rem;color:var(--text-tertiary);margin-bottom:2px">Description for #' + esc(cur.display) + '</div>'
+      html += '<div style="font-size:0.74rem;color:var(--text-tertiary);margin-bottom:2px">' + esc(tx('server.descriptionFor', { channel: cur.display })) + '</div>'
         + '<textarea id="stDesc" maxlength="500" rows="2" style="width:100%;box-sizing:border-box;background:var(--panel-raised);border:1px solid var(--line);border-radius:4px;color:var(--text-primary);font:inherit;font-size:0.8rem;padding:6px 8px">' + esc(cur.description || '') + '</textarea>'
-        + '<button type="button" data-st="desc" style="margin:4px 0 10px;padding:4px 9px;font-size:0.75rem;border:1px solid var(--line);border-radius:4px;background:var(--panel-raised);color:var(--text-primary);cursor:pointer">Save description</button>'
-        + '<div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin:0 0 10px"><label style="font-size:0.74rem;color:var(--text-tertiary)" for="stType">Channel type</label>'
+        + '<button type="button" data-st="desc" style="margin:4px 0 10px;padding:4px 9px;font-size:0.75rem;border:1px solid var(--line);border-radius:4px;background:var(--panel-raised);color:var(--text-primary);cursor:pointer">' + esc(tx('server.saveDescription')) + '</button>'
+        + '<div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin:0 0 10px"><label style="font-size:0.74rem;color:var(--text-tertiary)" for="stType">' + esc(tx('server.channelType')) + '</label>'
         + '<select id="stType" style="padding:4px 6px;border:1px solid var(--line);border-radius:4px;background:var(--panel-raised);color:var(--text-primary);font:inherit;font-size:0.76rem">'
-        + ['chat', 'announcement', 'qa'].map(function (t) { return '<option value="' + t + '"' + ((cur.type || 'chat') === t ? ' selected' : '') + '>' + (t === 'chat' ? 'Chat' : t === 'announcement' ? 'Announcement — mods post' : 'Q&A — answers can be marked') + '</option>'; }).join('')
-        + '</select><button type="button" data-st="ctype" style="padding:4px 9px;font-size:0.75rem;border:1px solid var(--line);border-radius:4px;background:var(--panel-raised);color:var(--text-primary);cursor:pointer">Save type</button></div>';
+        + ['chat', 'announcement', 'qa'].map(function (t) { return '<option value="' + t + '"' + ((cur.type || 'chat') === t ? ' selected' : '') + '>' + esc(t === 'chat' ? tx('server.typeChat') : t === 'announcement' ? tx('server.typeAnnouncement') : tx('server.typeQa')) + '</option>'; }).join('')
+        + '</select><button type="button" data-st="ctype" style="padding:4px 9px;font-size:0.75rem;border:1px solid var(--line);border-radius:4px;background:var(--panel-raised);color:var(--text-primary);cursor:pointer">' + esc(tx('server.saveType')) + '</button></div>';
     }
     // Events are member-visible: anyone in the server can RSVP or take the
     // .ics; only owner/mod sees the create fields.
     html += '<div style="border-top:1px solid var(--line);padding-top:8px;margin-bottom:8px">'
-      + '<div style="font-size:0.74rem;color:var(--text-tertiary);margin-bottom:3px">Events</div>';
+      + '<div style="font-size:0.74rem;color:var(--text-tertiary);margin-bottom:3px">' + esc(tx('server.eventsHeading')) + '</div>';
     if (owner || role === 'mod') {
       html += '<div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:4px">'
-        + '<input id="stEventTitle" maxlength="100" placeholder="Event title" style="flex:1;min-width:120px;padding:4px 6px;border:1px solid var(--line);border-radius:4px;background:var(--panel-raised);color:var(--text-primary);font:inherit;font-size:0.76rem">'
+        + '<input id="stEventTitle" maxlength="100" placeholder="' + esc(tx('server.eventTitlePh')) + '" style="flex:1;min-width:120px;padding:4px 6px;border:1px solid var(--line);border-radius:4px;background:var(--panel-raised);color:var(--text-primary);font:inherit;font-size:0.76rem">'
         + '<input id="stEventStart" type="datetime-local" style="padding:3px 5px;border:1px solid var(--line);border-radius:4px;background:var(--panel-raised);color:var(--text-primary);font:inherit;font-size:0.74rem">'
-        + '<button type="button" data-st="eventcreate" style="padding:3px 8px;font-size:0.74rem">Add</button></div>';
+        + '<button type="button" data-st="eventcreate" style="padding:3px 8px;font-size:0.74rem">' + esc(tx('server.addShort')) + '</button></div>';
     }
     html += '<div id="stEvents" style="font-size:0.74rem;color:var(--text-secondary);max-height:150px;overflow:auto"></div></div>';
     if (owner || role === 'mod') {
       html += '<div style="border-top:1px solid var(--line);padding-top:8px;margin-bottom:8px">'
-        + '<div style="font-size:0.74rem;color:var(--text-tertiary);margin-bottom:3px">Game update feeds</div>'
-        + '<div style="font-size:0.7rem;color:var(--text-tertiary);margin-bottom:5px">When a followed game publishes, Cudic posts a link in the chosen channel.</div>'
+        + '<div style="font-size:0.74rem;color:var(--text-tertiary);margin-bottom:3px">' + esc(tx('server.feeds')) + '</div>'
+        + '<div style="font-size:0.7rem;color:var(--text-tertiary);margin-bottom:5px">' + esc(tx('server.feedsNote')) + '</div>'
         + '<div id="stFeeds" style="font-size:0.74rem;color:var(--text-secondary);max-height:120px;overflow:auto;margin-bottom:5px"></div>'
-        + '<div style="display:flex;gap:4px;flex-wrap:wrap"><input id="stFeedGame" maxlength="36" placeholder="Game ID (from its page URL)" aria-label="Game ID" style="flex:1;min-width:140px;padding:4px 6px;border:1px solid var(--line);border-radius:4px;background:var(--panel-raised);color:var(--text-primary);font:inherit;font-size:0.76rem">'
-        + '<select id="stFeedChannel" aria-label="Feed channel" style="max-width:150px;padding:3px 5px;border:1px solid var(--line);border-radius:4px;background:var(--panel-raised);color:var(--text-primary);font-size:0.76rem"></select>'
-        + '<button type="button" data-st="feedadd" style="padding:3px 8px;font-size:0.74rem">Follow</button></div></div>';
+        + '<div style="display:flex;gap:4px;flex-wrap:wrap"><input id="stFeedGame" maxlength="36" placeholder="' + esc(tx('server.gameIdPh')) + '" aria-label="' + esc(tx('server.gameId')) + '" style="flex:1;min-width:140px;padding:4px 6px;border:1px solid var(--line);border-radius:4px;background:var(--panel-raised);color:var(--text-primary);font:inherit;font-size:0.76rem">'
+        + '<select id="stFeedChannel" aria-label="' + esc(tx('server.feedChannel')) + '" style="max-width:150px;padding:3px 5px;border:1px solid var(--line);border-radius:4px;background:var(--panel-raised);color:var(--text-primary);font-size:0.76rem"></select>'
+        + '<button type="button" data-st="feedadd" style="padding:3px 8px;font-size:0.74rem">' + esc(tx('server.followBtn')) + '</button></div></div>';
     }
     if (owner) {
       html += '<div style="border-top:1px solid var(--line);padding-top:8px;margin-bottom:8px">'
-        + '<div style="font-size:0.74rem;color:var(--text-tertiary);margin-bottom:3px">Channel templates</div>'
-        + '<div style="display:flex;gap:4px;margin-bottom:4px"><input id="stTplName" maxlength="32" placeholder="Template name" style="flex:1;padding:4px 6px;border:1px solid var(--line);border-radius:4px;background:var(--panel-raised);color:var(--text-primary);font:inherit;font-size:0.76rem">'
-        + '<button type="button" data-st="tplsave" style="padding:3px 8px;font-size:0.74rem">Save current</button></div>'
+        + '<div style="font-size:0.74rem;color:var(--text-tertiary);margin-bottom:3px">' + esc(tx('server.templates')) + '</div>'
+        + '<div style="display:flex;gap:4px;margin-bottom:4px"><input id="stTplName" maxlength="32" placeholder="' + esc(tx('server.templateName')) + '" style="flex:1;padding:4px 6px;border:1px solid var(--line);border-radius:4px;background:var(--panel-raised);color:var(--text-primary);font:inherit;font-size:0.76rem">'
+        + '<button type="button" data-st="tplsave" style="padding:3px 8px;font-size:0.74rem">' + esc(tx('server.saveCurrent')) + '</button></div>'
         + '<div style="display:flex;gap:4px"><select id="stTplList" style="flex:1;padding:3px 5px;border:1px solid var(--line);border-radius:4px;background:var(--panel-raised);color:var(--text-primary);font-size:0.76rem"></select>'
-        + '<button type="button" data-st="tplapply" style="padding:3px 8px;font-size:0.74rem">Apply</button>'
-        + '<button type="button" data-st="tpldel" style="padding:3px 8px;font-size:0.74rem">Delete</button></div></div>';
+        + '<button type="button" data-st="tplapply" style="padding:3px 8px;font-size:0.74rem">' + esc(tx('server.apply')) + '</button>'
+        + '<button type="button" data-st="tpldel" style="padding:3px 8px;font-size:0.74rem">' + esc(tx('server.deleteBtn')) + '</button></div></div>';
     }
     if (owner || role === 'mod') {
       html += '<div style="border-top:1px solid var(--line);padding-top:8px;margin-bottom:8px">'
-        + '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:3px"><span style="font-size:0.74rem;color:var(--text-tertiary)">Audit log</span><button type="button" data-st="audit" style="padding:3px 8px;font-size:0.74rem">Refresh</button></div>'
+        + '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:3px"><span style="font-size:0.74rem;color:var(--text-tertiary)">' + esc(tx('server.auditLog')) + '</span><button type="button" data-st="audit" style="padding:3px 8px;font-size:0.74rem">' + esc(tx('server.refresh')) + '</button></div>'
         + '<div id="stAudit" style="max-height:120px;overflow:auto;font-size:0.74rem;color:var(--text-secondary)"></div></div>';
     }
     if (owner) {
       html += '<div style="border-top:1px solid var(--line);padding-top:8px">'
-        + '<div style="font-size:0.74rem;color:var(--text-tertiary);margin-bottom:3px">Backup</div>'
-        + '<div style="display:flex;gap:4px;flex-wrap:wrap"><button type="button" data-st="backup" style="padding:3px 8px;font-size:0.74rem">Download</button>'
-        + '<label style="padding:3px 8px;font-size:0.74rem;border:1px solid var(--line);border-radius:4px;cursor:pointer">Restore<input id="stRestore" type="file" accept="application/json,.json" hidden></label></div></div>';
+        + '<div style="font-size:0.74rem;color:var(--text-tertiary);margin-bottom:3px">' + esc(tx('server.backup')) + '</div>'
+        + '<div style="display:flex;gap:4px;flex-wrap:wrap"><button type="button" data-st="backup" style="padding:3px 8px;font-size:0.74rem">' + esc(tx('server.download')) + '</button>'
+        + '<label style="padding:3px 8px;font-size:0.74rem;border:1px solid var(--line);border-radius:4px;cursor:pointer">' + esc(tx('server.restore')) + '<input id="stRestore" type="file" accept="application/json,.json" hidden></label></div></div>';
     }
     html += '<div id="srvToolsStatus" style="font-size:0.74rem;margin-top:6px"></div>';
     panel.innerHTML = html;
@@ -138,9 +202,9 @@
       var d = await req('/api/servers/' + page.sid + '/game-feeds');
       var rows = d.feeds || [];
       box.innerHTML = rows.length ? rows.map(function (f) {
-        return '<div style="display:flex;gap:5px;align-items:center;padding:3px 0;border-bottom:1px solid var(--line)"><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><b style="color:var(--text-primary)">' + esc(f.title) + '</b> to #' + esc(f.channel) + '</span>'
-          + '<button type="button" data-feed-del="' + esc(f.id) + '" style="padding:1px 6px;font-size:0.7rem;border:1px solid var(--line);border-radius:4px;background:transparent;color:var(--text-secondary);cursor:pointer">Remove</button></div>';
-      }).join('') : '<div style="color:var(--text-tertiary)">No game feeds yet.</div>';
+        return '<div style="display:flex;gap:5px;align-items:center;padding:3px 0;border-bottom:1px solid var(--line)"><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><b style="color:var(--text-primary)">' + esc(f.title) + '</b> → #' + esc(f.channel) + '</span>'
+          + '<button type="button" data-feed-del="' + esc(f.id) + '" style="padding:1px 6px;font-size:0.7rem;border:1px solid var(--line);border-radius:4px;background:transparent;color:var(--text-secondary);cursor:pointer">' + esc(tx('community.remove')) + '</button></div>';
+      }).join('') : '<div style="color:var(--text-tertiary)">' + esc(tx('server.noFeeds')) + '</div>';
       box.querySelectorAll('[data-feed-del]').forEach(function (b) {
         b.onclick = function () { removeFeed(b.getAttribute('data-feed-del')); };
       });
@@ -150,14 +214,14 @@
   async function addFeed() {
     var game = (document.getElementById('stFeedGame') || {}).value || '';
     var channel = (document.getElementById('stFeedChannel') || {}).value || '';
-    if (!game.trim()) { status('Paste the game ID first.', true); return; }
-    if (!channel) { status('Pick a channel.', true); return; }
+    if (!game.trim()) { status(tx('server.pasteGameId'), true); return; }
+    if (!channel) { status(tx('server.pickChannelFirst'), true); return; }
     try {
       await req('/api/servers/' + page.sid + '/game-feeds', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ gameId: game.trim(), channelId: channel }),
       });
-      status('Game feed added.');
+      status(tx('server.feedAdded'));
       document.getElementById('stFeedGame').value = '';
       await loadFeeds();
     } catch (e) { status(e.message, true); }
@@ -166,7 +230,7 @@
   async function removeFeed(id) {
     try {
       await req('/api/servers/' + page.sid + '/game-feeds?id=' + encodeURIComponent(id), { method: 'DELETE' });
-      status('Game feed removed.');
+      status(tx('server.feedRemoved'));
       await loadFeeds();
     } catch (e) { status(e.message, true); }
   }
@@ -183,7 +247,7 @@
       cur.type = sel.value;
       if (page.reloadChannels) await page.reloadChannels();
       if (window.cudicBatchChannel && page.current) window.cudicBatchChannel(page.current);
-      status('Channel type saved.');
+      status(tx('server.typeSaved'));
     } catch (e) { status(e.message, true); }
   }
 
@@ -196,11 +260,11 @@
       box.innerHTML = rows.length ? rows.map(function (ev) {
         return '<div style="padding:3px 0;border-bottom:1px solid var(--line)">'
           + '<b style="color:var(--text-primary)">' + esc(ev.title) + '</b> · ' + esc(new Date(ev.starts_at).toLocaleString())
-          + ' · ' + (ev.going || 0) + ' going'
+          + ' · ' + esc(tx('server.goingCount', { n: ev.going || 0 }))
           + '<div style="display:flex;gap:3px;margin-top:2px">'
-          + '<button type="button" data-ev-rsvp="' + esc(ev.id) + '" data-ev-state="' + (ev.mine === 'going' ? 'not_going' : 'going') + '" style="padding:1px 6px;font-size:0.7rem">' + (ev.mine === 'going' ? 'Going <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:3px"><path d="M20 6 9 17l-5-5"/></svg>' : 'Going') + '</button>'
-          + '<button type="button" data-ev-ics="' + esc(ev.id) + '" style="padding:1px 6px;font-size:0.7rem">Calendar</button></div></div>';
-      }).join('') : '<div style="color:var(--text-tertiary)">No upcoming events.</div>';
+          + '<button type="button" data-ev-rsvp="' + esc(ev.id) + '" data-ev-state="' + (ev.mine === 'going' ? 'not_going' : 'going') + '" style="padding:1px 6px;font-size:0.7rem">' + (ev.mine === 'going' ? esc(tx('server.going')) + ' <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:3px"><path d="M20 6 9 17l-5-5"/></svg>' : esc(tx('server.going'))) + '</button>'
+          + '<button type="button" data-ev-ics="' + esc(ev.id) + '" style="padding:1px 6px;font-size:0.7rem">' + esc(tx('server.calendar')) + '</button></div></div>';
+      }).join('') : '<div style="color:var(--text-tertiary)">' + esc(tx('server.noUpcomingEvents')) + '</div>';
       box.querySelectorAll('[data-ev-rsvp]').forEach(function (b) {
         b.onclick = function () { rsvp(b.getAttribute('data-ev-rsvp'), b.getAttribute('data-ev-state')); };
       });
@@ -213,13 +277,13 @@
   async function createEvent() {
     var title = (document.getElementById('stEventTitle') || {}).value || '';
     var start = (document.getElementById('stEventStart') || {}).value || '';
-    if (!title.trim() || !start) { status('Event title and start time required.', true); return; }
+    if (!title.trim() || !start) { status(tx('server.eventNeeds'), true); return; }
     try {
       await req('/api/servers/' + page.sid + '/events', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ title: title.trim(), startsAt: new Date(start).toISOString(), channelId: page.current && page.current.id }),
       });
-      status('Event added.');
+      status(tx('server.eventAdded'));
       loadEvents();
     } catch (e) { status(e.message, true); }
   }
@@ -231,14 +295,14 @@
         body: JSON.stringify({ state: state }),
       });
       loadEvents();
-      if (window.cudicServerPage) window.cudicServerPage.addSys(state === 'going' ? 'You are going.' : 'RSVP removed.');
+      if (window.cudicServerPage) window.cudicServerPage.addSys(state === 'going' ? tx('server.youAreGoing') : tx('server.rsvpRemoved'));
     } catch (e) { status(e.message, true); }
   }
 
   async function calendar(eid) {
     try {
       var r = await fetch(apiHost() + '/api/events/' + eid + '/ics', { headers: headers() });
-      if (!r.ok) throw new Error('Could not download the calendar file.');
+      if (!r.ok) throw new Error(tx('server.icsFailed'));
       var blob = await r.blob();
       var a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
@@ -258,7 +322,7 @@
         body: JSON.stringify({ description: ta.value }),
       });
       page.setDescription(ta.value);
-      status('Description saved.');
+      status(tx('server.descriptionSaved'));
     } catch (e) { status(e.message, true); }
   }
 
@@ -267,7 +331,7 @@
     if (!list || role !== 'owner') return;
     try {
       var d = await req('/api/servers/' + page.sid + '/templates');
-      list.innerHTML = '<option value="">Choose a template…</option>' + (d.templates || []).map(function (t) {
+      list.innerHTML = '<option value="">' + esc(tx('server.chooseTemplate')) + '</option>' + (d.templates || []).map(function (t) {
         return '<option value="' + esc(t.id) + '">' + esc(t.name) + '</option>';
       }).join('');
     } catch (e) { status(e.message, true); }
@@ -276,13 +340,13 @@
   async function saveTemplate() {
     var name = (document.getElementById('stTplName') || {}).value || '';
     var cur = page.current;
-    if (!cur || !name.trim()) { status('Name the template first.', true); return; }
+    if (!cur || !name.trim()) { status(tx('server.nameTemplate'), true); return; }
     try {
       await req('/api/servers/' + page.sid + '/templates', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name: name.trim(), channelId: cur.id }),
       });
-      status('Template saved.');
+      status(tx('server.templateSaved'));
       loadTemplates();
     } catch (e) { status(e.message, true); }
   }
@@ -290,26 +354,26 @@
   async function applyTemplate() {
     var sel = document.getElementById('stTplList');
     var tid = sel && sel.value;
-    if (!tid) { status('Pick a template.', true); return; }
-    var name = prompt('New channel name (letters, numbers, - or _):', '');
+    if (!tid) { status(tx('server.pickTemplate'), true); return; }
+    var name = prompt(tx('server.newChannelPrompt'), '');
     if (!name) return;
     try {
       await req('/api/servers/' + page.sid + '/templates/' + tid + '/apply', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name: name }),
       });
-      status('Channel created — reload to see it.');
+      status(tx('server.channelCreated'));
     } catch (e) { status(e.message, true); }
   }
 
   async function deleteTemplate() {
     var sel = document.getElementById('stTplList');
     var tid = sel && sel.value;
-    if (!tid) { status('Pick a template.', true); return; }
-    if (!confirm('Delete this template?')) return;
+    if (!tid) { status(tx('server.pickTemplate'), true); return; }
+    if (!confirm(tx('server.deleteTemplateConfirm'))) return;
     try {
       await req('/api/servers/' + page.sid + '/templates/' + tid, { method: 'DELETE' });
-      status('Template deleted.');
+      status(tx('server.templateDeleted'));
       loadTemplates();
     } catch (e) { status(e.message, true); }
   }
@@ -325,7 +389,7 @@
           + '<b style="color:var(--text-primary)">' + esc(a.actor_name || 'Cudic') + '</b> '
           + esc(a.action) + (a.target ? ' · ' + esc(a.target) : '')
           + '<span style="color:var(--text-tertiary)"> · ' + esc(new Date(a.created_at).toLocaleString()) + '</span></div>';
-      }).join('') : '<div style="color:var(--text-tertiary)">Nothing recorded yet.</div>';
+      }).join('') : '<div style="color:var(--text-tertiary)">' + esc(tx('server.nothingAudited')) + '</div>';
     } catch (e) { box.innerHTML = '<div style="color:var(--danger)">' + esc(e.message) + '</div>'; }
   }
 
@@ -338,7 +402,7 @@
       a.download = 'cudic-server-backup-' + page.sid.slice(0, 8) + '.json';
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
-      status('Backup downloaded.');
+      status(tx('server.backupDownloaded'));
     } catch (e) { status(e.message, true); }
   }
 
@@ -351,7 +415,7 @@
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ backup: parsed.backup || parsed }),
       });
-      status('Restored: ' + (d.channels_created || 0) + ' channel(s), ' + (d.roles_restored || 0) + ' role(s).');
+      status(tx('server.restored', { channels: d.channels_created || 0, roles: d.roles_restored || 0 }));
     } catch (e) { status(e.message, true); }
     ev.target.value = '';
   }
@@ -381,6 +445,10 @@
       if (!panel.hidden) renderShell();
     };
   }
+
+  document.addEventListener('cudic:lang', function () {
+    if (panel && !panel.hidden) renderShell();
+  });
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();

@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head>
+<!DOCTYPE html><html lang="en" data-i18n-ns="pages" data-i18n-page-title="pages.server.pageTitle"><head>
 <meta name="color-scheme" content="light dark">
     <script src="/consent.js?v=4"></script>
 <script>try{if(localStorage.getItem('glox_theme')!=='light')document.documentElement.dataset.theme='dark';}catch(e){}try{var _cudicScheme=document.querySelector('meta[name="color-scheme"]');if(_cudicScheme)_cudicScheme.setAttribute('content',document.documentElement.dataset.theme==='light'?'light':'dark');}catch(e){}</script>
@@ -263,69 +263,69 @@
 <link rel="stylesheet" href="/server-next.css?v=2">
 </head>
 <body data-page="servers">
-  <h1 style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0">Server</h1>
+  <h1 style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0" data-i18n="pages.server.menuName">Server</h1>
   <div class="server-layout page-panel">
     <aside class="server-sidebar open" id="serverSidebar">
       <div class="srv-head">
         <div class="srv-banner" id="srvBanner" aria-hidden="true"></div>
-        <button class="srv-head-btn" id="srvMenuBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="srvMenu" title="Server menu">
+        <button class="srv-head-btn" id="srvMenuBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="srvMenu" title="Server menu" data-i18n-title="pages.server.menuAria">
           <svg class="srv-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-          <span class="srv-name" id="srvName">Loading…</span>
+          <span class="srv-name" id="srvName" data-i18n="pages.server.loading">Loading…</span>
         </button>
         <span class="srv-head-tools">
-          <button class="srv-tool" id="srvMembersBtn" type="button" title="Members" aria-label="Members"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></button>
-          <button class="srv-tool" id="srvSettingsBtn" type="button" title="Server settings" aria-label="Server settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h8M16 18h4"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="14" cy="18" r="2"/></svg></button>
+          <button class="srv-tool" id="srvMembersBtn" type="button" title="Members" aria-label="Members" data-i18n-title="pages.server.membersLabel" data-i18n-aria="pages.server.membersLabel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></button>
+          <button class="srv-tool" id="srvSettingsBtn" type="button" title="Server settings" aria-label="Server settings" data-i18n-title="pages.server.settings" data-i18n-aria="pages.server.settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h8M16 18h4"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="14" cy="18" r="2"/></svg></button>
         </span>
-        <div class="srv-menu" id="srvMenu" role="menu" aria-label="Server menu" hidden>
+        <div class="srv-menu" id="srvMenu" role="menu" aria-label="Server menu" data-i18n-aria="pages.server.menuAria" hidden>
           <div class="srv-menu-head">
             <div class="srv-icon" id="srvIcon">?</div>
             <div style="min-width:0">
-              <div class="srv-menu-name" id="srvMenuName">Server</div>
+              <div class="srv-menu-name" id="srvMenuName" data-i18n="pages.server.menuName">Server</div>
               <div class="srv-meta" id="srvMeta"></div>
             </div>
           </div>
           <button class="srv-menu-item" id="srvCopyInvite" type="button" role="menuitem" hidden>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"/></svg>
-            <span>Copy invite link</span>
+            <span data-i18n="pages.server.copyInvite">Copy invite link</span>
           </button>
           <button class="srv-menu-item" id="srvMenuMembers" type="button" role="menuitem">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-            <span>Members</span>
+            <span data-i18n="pages.server.membersLabel">Members</span>
           </button>
           <a class="srv-menu-item" id="srvMenuSettings" href="#" role="menuitem">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h8M16 18h4"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="14" cy="18" r="2"/></svg>
-            <span>Server settings</span>
+            <span data-i18n="pages.server.settings">Server settings</span>
           </a>
         </div>
       </div>
-      <div class="back-row"><a href="/servers"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>All servers</a></div>
+      <div class="back-row"><a href="/servers"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><path d="M19 12H5M11 18l-6-6 6-6"/></svg><span data-i18n="pages.server.allServers">All servers</span></a></div>
       <div id="catchUp" class="catch-up" hidden></div>
-      <div class="chan-label">Channels</div>
+      <div class="chan-label" data-i18n="pages.server.channelsLabel">Channels</div>
       <div class="chan-list" id="chanList">
         <div class="chan-row" aria-hidden="true"><span class="sk" style="height:12px;width:60%;border-radius:4px;display:block"></span></div>
         <div class="chan-row" aria-hidden="true"><span class="sk" style="height:12px;width:45%;border-radius:4px;display:block"></span></div>
         <div class="chan-row" aria-hidden="true"><span class="sk" style="height:12px;width:55%;border-radius:4px;display:block"></span></div>
       </div>
-      <div class="sidebar-foot"><a href="/chat">Your DMs &amp; rooms <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:4px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      <div class="sidebar-foot"><a href="/chat"><span data-i18n="pages.server.dmsRooms">Your DMs &amp; rooms</span> <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:4px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     </aside>
     <main class="server-main" id="serverMain">
       <div class="topbar" id="topbar" hidden>
-        <span class="mobile-menu"><button id="menuBtn" aria-label="Toggle channels"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></span>
+        <span class="mobile-menu"><button id="menuBtn" aria-label="Toggle channels" data-i18n-aria="pages.server.toggleChannels"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></span>
         <span id="chanTitle"></span>
         <span class="topic" id="chanTopic"></span>
         <span class="online" id="onlineCount"></span>
-        <a class="tools" id="srvEventsBtn" href="/events" title="Public events from every server">Events</a>
-        <button class="tools" id="srvHqBtn" hidden title="Insights, introductions, temporary channels and bulk edits">HQ</button>
-        <button class="tools" id="srvToolsBtn" hidden title="Descriptions, templates, audit and backup">Tools</button>
-        <a class="tools" id="srvCustomBtn" href="#" title="Appearance, folders, badges, welcome and commands">Customise</a>
+        <a class="tools" id="srvEventsBtn" href="/events" title="Public events from every server" data-i18n-title="pages.server.eventsTitle" data-i18n="pages.server.eventsHeading">Events</a>
+        <button class="tools" id="srvHqBtn" hidden title="Insights, introductions, temporary channels and bulk edits" data-i18n-title="pages.server.hqTitle" data-i18n="pages.server.hqShort">HQ</button>
+        <button class="tools" id="srvToolsBtn" hidden title="Descriptions, templates, audit and backup" data-i18n-title="pages.server.toolsTitle" data-i18n="pages.server.toolsShort">Tools</button>
+        <a class="tools" id="srvCustomBtn" href="#" title="Appearance, folders, badges, welcome and commands" data-i18n-title="pages.server.customiseTitle" data-i18n="pages.server.customise">Customise</a>
       </div>
       <div id="chanDesc" hidden></div>
       <div id="chanDash" class="chan-dash" hidden></div>
       <div id="emptyState" style="flex:1;display:flex;align-items:center;justify-content:center;min-height:0">
         <div class="empty-state">
-          <h2 style="font-family:var(--font-head);font-size:1.1rem;color:var(--text-primary)">Loading server…</h2>
-          <p id="emptyText" style="font-size:0.85rem">Stand by — fetching channels.</p>
-          <a href="/servers" style="font-size:0.85rem;color:var(--signal)">Browse servers <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:4px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <h2 id="emptyTitle" style="font-family:var(--font-head);font-size:1.1rem;color:var(--text-primary)" data-i18n="pages.server.loadingServer">Loading server…</h2>
+          <p id="emptyText" style="font-size:0.85rem" data-i18n="pages.server.standBy">Stand by — fetching channels.</p>
+          <a href="/servers" style="font-size:0.85rem;color:var(--signal)"><span data-i18n="pages.server.browse">Browse servers</span> <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-left:4px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
       </div>
       <div id="pinnedShelf" hidden></div>
@@ -333,27 +333,27 @@
       <div id="typingIndicator" class="typing-indicator" style="display:none"></div>
       <p id="slowNote" style="display:none"></p>
       <form id="chatForm" class="chat-input-area" hidden>
-        <input type="text" id="msgInput" placeholder="Message #channel" aria-label="Type a message" maxlength="2000" autocomplete="off" disabled>
-        <button type="submit" class="btn-send">Send</button>
+        <input type="text" id="msgInput" placeholder="Message #channel" aria-label="Type a message" data-i18n-ph="pages.server.messagePh" data-i18n-aria="pages.server.typeMessage" maxlength="2000" autocomplete="off" disabled>
+        <button type="submit" class="btn-send" data-i18n="pages.server.send">Send</button>
       </form>
       <div id="welcomeOverlay" hidden style="position:fixed;inset:0;z-index:1200;display:grid;place-items:center;padding:20px;background:rgba(8,10,14,.72)">
-        <div class="rules-card" style="max-width:460px;width:100%"><h2>Welcome</h2><div id="welcomeSteps" style="font-size:.88rem;line-height:1.55;color:var(--text-secondary)"></div><button class="btn-send" id="welcomeClose" style="margin-top:14px">Continue</button></div>
+        <div class="rules-card" style="max-width:460px;width:100%"><h2 data-i18n="pages.server.welcome">Welcome</h2><div id="welcomeSteps" style="font-size:.88rem;line-height:1.55;color:var(--text-secondary)"></div><button class="btn-send" id="welcomeClose" style="margin-top:14px" data-i18n="pages.server.continue">Continue</button></div>
       </div>
       <div id="rulesOverlay" class="rules-overlay" hidden>
         <div class="rules-card">
-          <h2>Server rules</h2>
+          <h2 data-i18n="pages.server.rules">Server rules</h2>
           <p id="rulesText"></p>
           <div class="rules-actions">
-            <button class="btn-send" style="background:var(--panel-raised);color:var(--text-primary);border:1px solid var(--line)" id="rulesLater">Later</button>
-            <button class="btn-send" id="rulesAccept">I agree — continue</button>
+            <button class="btn-send" style="background:var(--panel-raised);color:var(--text-primary);border:1px solid var(--line)" id="rulesLater" data-i18n="pages.server.later">Later</button>
+            <button class="btn-send" id="rulesAccept" data-i18n="pages.server.agreeContinue">I agree — continue</button>
           </div>
         </div>
       </div>
     </main>
   </div>
-  <button class="sn-launch" id="srvCommunityBtn" type="button" aria-controls="snDock" aria-expanded="false" title="Members, prompts, suggestions, LFG and game nights" hidden>
+  <button class="sn-launch" id="srvCommunityBtn" type="button" aria-controls="snDock" aria-expanded="false" title="Members, prompts, suggestions, LFG and game nights" data-i18n-title="pages.server.communityBtnTitle" hidden>
     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-    <span>Community</span>
+    <span data-i18n="pages.community.title">Community</span>
   </button>
   <script src="/config.js"></script>
   <script src="/auth.js"></script>
@@ -411,7 +411,7 @@
   function codeBlock(lang, code) {
     var label = String(lang || 'code').replace(/[^a-z0-9+#._-]/gi, '').slice(0, 18) || 'code';
     return '<div class="msg-code"><div class="msg-code-head"><span>' + esc(label) + '</span>' +
-      '<button type="button" class="msg-code-copy" aria-label="Copy code">Copy</button></div>' +
+      '<button type="button" class="msg-code-copy" aria-label="' + esc(tx('server.copyCode')) + '">' + esc(tx('server.copy')) + '</button></div>' +
       '<pre><code>' + esc(code) + '</code></pre></div>';
   }
   function renderMsgText(raw) {
@@ -465,22 +465,90 @@
     loadServer();
   }
 
+  // English literals stay here as the pre-dictionary fallback; the page repaints
+  // its lists on cudic:lang by re-opening the current channel.
+  var EN = {
+    'community.memberOne': '1 member',
+    'community.memberOther': '{n} members',
+    'community.membersOnly': 'Members only',
+    'server.pageTitle': 'Cudic — Server',
+    'server.copied': 'Copied',
+    'server.copyInvite': 'Copy invite link',
+    'server.notFound': 'Server not found',
+    'server.privateHint': 'It may be private — join it from the server browse page first.',
+    'server.couldNotLoad': 'Could not load server',
+    'server.checkConnection': 'Check your connection, then try again.',
+    'server.noChannels': 'No channels yet',
+    'server.thisServerNoChannels': 'This server has no channels you can see.',
+    'server.expires': 'Expires {when}',
+    'server.tempBadge': 'temp',
+    'server.contentLabel': 'Content label',
+    'server.privateChannel': 'Private channel',
+    'server.unreadN': '{n} unread',
+    'server.catchUp': 'Catch up',
+    'server.spoilerConfirm': '#{channel} is marked spoiler. Open it anyway?',
+    'server.slowMessage': 'Slow mode on — one message every {n}s.',
+    'server.joiningChannel': 'Joining #{channel}…',
+    'server.noMessages': 'No messages yet — say hello.',
+    'server.historyFailed': 'Could not load history.',
+    'server.nextEvent': 'Next event',
+    'server.goingCount': '{n} going',
+    'server.calendar': 'Calendar',
+    'server.pinnedN': '{n} pinned',
+    'server.view': 'View',
+    'server.temporaryLabel': 'Temporary',
+    'server.tempEnds': 'ends {when}',
+    'server.eventDownloadFailed': 'Could not download that event.',
+    'server.pinnedHeading': 'Pinned',
+    'server.answeredBadge': 'Answered',
+    'server.answerBtn': 'Answer',
+    'server.pin': 'Pin',
+    'server.unpin': 'Unpin',
+    'server.addReaction': 'Add reaction',
+    'server.reactTo': 'React to this message',
+    'server.pinMessage': 'Pin or unpin this message',
+    'server.markAnsweredQ': 'Mark this question answered',
+    'server.reactWith': 'React with {emoji}',
+    'server.reactFailed': 'Could not react.',
+    'server.pinFailed': 'Pin failed.',
+    'server.titleUnread': '(1) {title}',
+    'server.onlineN': '{n} online',
+    'server.userJoined': '{name} joined',
+    'server.isTyping': '{name} is typing…',
+    'server.typingPreview': '{name}: {text}',
+    'server.offlineAgain': 'Still offline. Refresh to reconnect.',
+    'server.joinFromBrowse': 'Join this server from the browse page first.',
+    'server.couldNotJoin': 'Could not join',
+    'server.tryAgainShortly': 'Try again shortly.',
+    'server.ruleBeKind': 'Be kind — no harassment, hate speech, or slurs.',
+    'server.rulesRequired': 'Rules are required before you can chat here.',
+    'server.acceptRulesToSend': 'You need to accept the rules to send messages here.',
+    'server.copyCode': 'Copy code'
+  };
+  function tx(k, v) {
+    var key = k.indexOf('pages.') === 0 ? k : 'pages.' + k;
+    try { if (window.CudicI18n) { var t = CudicI18n.t(key, v); if (t && t !== key) return t; } } catch (e) {}
+    var s = EN[k] || k;
+    return v ? s.replace(/\{(\w+)\}/g, function (m, n) { return v[n] != null ? v[n] : m; }) : s;
+  }
+  function plural(n, one, other) { return n === 1 ? tx(one) : tx(other, { n: n }); }
+
   async function loadServer() {
     try {
       var d = await fetch(apiHost + '/api/servers', { headers: authHeaders() }).then(r => r.json());
       srv = (d.servers || []).find(x => x.id === SID);
-      if (!srv) { setStatus('Server not found', 'It may be private — join it from the server browse page first.'); return; }
+      if (!srv) { setStatus(tx('server.notFound'), tx('server.privateHint')); return; }
       $('srvIcon').innerHTML = srv.icon_url ? '<img src="' + esc(srv.icon_url) + '" alt="">' : esc(srv.name.substring(0, 1).toUpperCase());
       $('srvName').textContent = srv.name;
       $('srvMenuName').textContent = srv.name;
-      $('srvMeta').textContent = (srv.member_count || 0) + ' member' + ((srv.member_count || 0) === 1 ? '' : 's');
+      $('srvMeta').textContent = plural(srv.member_count || 0, 'community.memberOne', 'community.memberOther');
       if (srv.invite_code) {
         var inv = $('srvCopyInvite');
         inv.hidden = false;
         inv.onclick = function () {
           var url = location.origin + '/join/' + srv.invite_code;
           var label = inv.querySelector('span');
-          var done = function () { label.textContent = 'Copied'; setTimeout(function () { label.textContent = 'Copy invite link'; }, 1400); };
+          var done = function () { label.textContent = tx('server.copied'); setTimeout(function () { label.textContent = tx('server.copyInvite'); }, 1400); };
           if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(url).then(done).catch(function () {});
           else {
             var ta = document.createElement('textarea');
@@ -491,7 +559,7 @@
           }
         };
       }
-    } catch (e) { setStatus('Could not load server', 'Check your connection, then try again.'); return; }
+    } catch (e) { setStatus(tx('server.couldNotLoad'), tx('server.checkConnection')); return; }
     try {
       var cd = await fetch(apiHost + '/api/servers/' + SID + '/channels', { headers: authHeaders() }).then(r => r.json());
       chans = cd.channels || [];
@@ -512,7 +580,7 @@
         (cv.conversations || []).forEach(function (x) { if (x.unread) convUnread[x.id] = x.unread; });
       } catch (e) {}
     } catch (e) { chans = []; }
-    if (!chans.length) { setStatus('No channels yet', 'This server has no channels you can see.'); return; }
+    if (!chans.length) { setStatus(tx('server.noChannels'), tx('server.thisServerNoChannels')); return; }
     var slug = new URLSearchParams(location.search).get('c');
     loadCommunityNames();
     var target = slug ? chans.find(c => c.slug === slug) : null;
@@ -610,13 +678,13 @@
       .replace(/\n/g, '<br>');
   }
   function chanRow(c) {
-    var temp = c.expires_at ? '<span class="chan-temp" title="Expires ' + esc(new Date(c.expires_at).toLocaleString()) + '">temp</span>' : '';
+    var temp = c.expires_at ? '<span class="chan-temp" title="' + esc(tx('server.expires', { when: new Date(c.expires_at).toLocaleString() })) + '">' + esc(tx('server.tempBadge')) + '</span>' : '';
     return '<button class="chan-row' + (current && c.id === current.id ? ' active' : '') + '" data-cid="' + esc(c.id) + '">'
       + '<span class="chan-hash">' + (c.icon ? esc(c.icon) : '#') + '</span><span class="chan-name">' + esc(c.display) + '</span>'
       + ((c.tags && c.tags.length) ? '<span class="chan-tag" title="' + esc(c.tags.join(', ')) + '" style="font-size:9px;letter-spacing:.04em;color:var(--text-tertiary);border:1px solid var(--line);border-radius:3px;padding:1px 3px;margin-left:4px;white-space:nowrap">' + esc(c.tags[0]) + (c.tags.length > 1 ? ' +' + (c.tags.length - 1) : '') + '</span>' : '')
-      + ((c.labels && c.labels.length) ? '<span class="chan-tag" title="Content label" style="font-size:9px;letter-spacing:.04em;color:var(--text-tertiary);border:1px solid var(--line);border-radius:3px;padding:1px 3px;margin-left:4px;white-space:nowrap">' + esc(c.labels[0]) + '</span>' : '') + temp
-      + (convUnread[c.id] ? '<span class="chan-unread" title="' + convUnread[c.id] + ' unread" style="margin-left:auto;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--signal,#3a6b00);color:#fff;font:600 10px/18px ui-monospace,monospace;text-align:center">' + (convUnread[c.id] > 99 ? '99+' : convUnread[c.id]) + '</span>' : '')
-      + (c.is_private ? '<span class="chan-lock" title="Private channel"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>' : '') + '</button>';
+      + ((c.labels && c.labels.length) ? '<span class="chan-tag" title="' + esc(tx('server.contentLabel')) + '" style="font-size:9px;letter-spacing:.04em;color:var(--text-tertiary);border:1px solid var(--line);border-radius:3px;padding:1px 3px;margin-left:4px;white-space:nowrap">' + esc(c.labels[0]) + '</span>' : '') + temp
+      + (convUnread[c.id] ? '<span class="chan-unread" title="' + esc(tx('server.unreadN', { n: convUnread[c.id] })) + '" style="margin-left:auto;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--signal,#3a6b00);color:#fff;font:600 10px/18px ui-monospace,monospace;text-align:center">' + (convUnread[c.id] > 99 ? '99+' : convUnread[c.id]) + '</span>' : '')
+      + (c.is_private ? '<span class="chan-lock" title="' + esc(tx('server.privateChannel')) + '"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>' : '') + '</button>';
   }
   function renderCatchUp() {
     var el = $('catchUp');
@@ -624,7 +692,7 @@
     var rows = chans.filter(function (c) { return convUnread[c.id]; })
       .sort(function (a, b) { return (convUnread[b.id] || 0) - (convUnread[a.id] || 0); }).slice(0, 3);
     if (!rows.length) { el.hidden = true; el.replaceChildren(); return; }
-    el.innerHTML = '<div class="catch-head">Catch up</div>' + rows.map(function (c) {
+    el.innerHTML = '<div class="catch-head">' + esc(tx('server.catchUp')) + '</div>' + rows.map(function (c) {
       return '<button type="button" class="catch-row" data-catch="' + esc(c.id) + '"># ' + esc(c.display) + '<b>' + (convUnread[c.id] > 99 ? '99+' : convUnread[c.id]) + '</b></button>';
     }).join('');
     [].forEach.call(el.querySelectorAll('[data-catch]'), function (b) {
@@ -648,7 +716,7 @@
       el.onclick = function () {
         var c = chans.find(x => x.id === el.getAttribute('data-cid'));
         if (c) {
-          if ((c.labels || []).indexOf('spoiler') >= 0 && !confirm('# ' + c.display + ' is marked spoiler. Open it anyway?')) return;
+          if ((c.labels || []).indexOf('spoiler') >= 0 && !confirm(tx('server.spoilerConfirm', { channel: c.display }))) return;
           openChannel(c); $('serverSidebar').classList.remove('open');
         }
       };
@@ -681,12 +749,12 @@
     }
     loadChanDash();
     var note = $('slowNote');
-    if (ch.slow_seconds > 0) { note.style.display = 'block'; note.textContent = 'Slow mode on — one message every ' + ch.slow_seconds + 's.'; }
+    if (ch.slow_seconds > 0) { note.style.display = 'block'; note.textContent = tx('server.slowMessage', { n: ch.slow_seconds }); }
     else { note.style.display = 'none'; note.textContent = ''; }
     $('pinnedShelf').hidden = true; $('pinnedShelf').replaceChildren();
     myReacts = {};
     $('onlineCount').textContent = '';
-    addSys('Joining # ' + ch.display + '…');
+    addSys(tx('server.joiningChannel', { channel: ch.display }));
     sendJoin(ch.name);
     try {
       var d = await fetch(apiHost + '/api/messages?lobby=' + encodeURIComponent(ch.name), { headers: authHeaders() }).then(r => r.json());
@@ -695,10 +763,10 @@
       if (ch.welcome) { var wl2 = document.createElement('div'); wl2.className = 'system'; wl2.textContent = ch.welcome; mEl.appendChild(wl2); }
       var ms = d.messages || [];
       if (ms.length) ms.forEach(m => addMsg(m.display_name, m.text, m.created_at, m.users && m.users.avatar_url, m.user_id, m.id, m.answered_at));
-      else addSys('No messages yet — say hello.');
+      else addSys(tx('server.noMessages'));
       loadPinned();
       if (window.cudicBatchChannel) window.cudicBatchChannel(ch);
-    } catch (e) { addSys('Could not load history.'); }
+    } catch (e) { addSys(tx('server.historyFailed')); }
   }
 
   async function loadChanDash() {
@@ -711,13 +779,13 @@
       if (current !== ch) return;
       var next = (ed.events || [])[0];
       if (next) {
-        out.push('<span class="dash-item"><b>Next event</b> ' + esc(next.title) + ' · ' + esc(new Date(next.starts_at).toLocaleString()) + ' · ' + (next.going || 0) + ' going <button type="button" data-dash-ics="' + esc(next.id) + '">Calendar</button></span>');
+        out.push('<span class="dash-item"><b>' + esc(tx('server.nextEvent')) + '</b> ' + esc(next.title) + ' · ' + esc(new Date(next.starts_at).toLocaleString()) + ' · ' + esc(tx('server.goingCount', { n: next.going || 0 })) + ' <button type="button" data-dash-ics="' + esc(next.id) + '">' + esc(tx('server.calendar')) + '</button></span>');
       }
       var pd = await fetch(apiHost + '/api/messages?lobby=' + encodeURIComponent(ch.name) + '&pinned=1', { headers: authHeaders() }).then(r => r.json());
       if (current !== ch) return;
       var pins = (pd.messages || []).length;
-      if (pins) out.push('<span class="dash-item"><b>' + pins + ' pinned</b> <button type="button" data-dash-pins>View</button></span>');
-      if (ch.expires_at) out.push('<span class="dash-item"><b>Temporary</b> ends ' + esc(new Date(ch.expires_at).toLocaleString()) + '</span>');
+      if (pins) out.push('<span class="dash-item"><b>' + esc(tx('server.pinnedN', { n: pins })) + '</b> <button type="button" data-dash-pins>' + esc(tx('server.view')) + '</button></span>');
+      if (ch.expires_at) out.push('<span class="dash-item"><b>' + esc(tx('server.temporaryLabel')) + '</b> ' + esc(tx('server.tempEnds', { when: new Date(ch.expires_at).toLocaleString() })) + '</span>');
       if (!out.length) { el.hidden = true; el.replaceChildren(); return; }
       el.innerHTML = out.join('');
       el.hidden = false;
@@ -730,12 +798,12 @@
   async function downloadEventIcs(eid) {
     try {
       var r = await fetch(apiHost + '/api/events/' + eid + '/ics', { headers: authHeaders() });
-      if (!r.ok) throw new Error('Could not download that event.');
+      if (!r.ok) throw new Error(tx('server.eventDownloadFailed'));
       var blob = await r.blob(), a = document.createElement('a');
       a.href = URL.createObjectURL(blob); a.download = 'cudic-event.ics';
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
-    } catch (e) { addSys(e.message || 'Could not download that event.'); }
+    } catch (e) { addSys(e.message || tx('server.eventDownloadFailed')); }
   }
 
   function loadPinned() {
@@ -747,7 +815,7 @@
   function renderPinned(rows) {
     var shelf = $('pinnedShelf');
     if (!rows.length) { shelf.hidden = true; shelf.replaceChildren(); return; }
-    var html = '<div class="ps-head">Pinned</div>';
+    var html = '<div class="ps-head">' + esc(tx('server.pinnedHeading')) + '</div>';
     rows.forEach(function (m) {
       html += '<div class="ps-row" data-mid="' + esc(m.id) + '"><b>' + esc(m.display_name || '?') + '</b> '
         + esc(String(m.text || '').replace(/\s+/g, ' ').substring(0, 120)) + '</div>';
@@ -771,7 +839,7 @@
     div.innerHTML = '<div class="msg-ava">' + av + '</div>'
       + '<div class="msg-main"><span class="author" style="color:' + nameColor(author) + '">' + esc(author) + '</span>'
       + '<span class="time">' + fmtTime(iso) + '</span>'
-      + (answeredAt ? '<span class="msg-answered">Answered</span>' : '')
+      + (answeredAt ? '<span class="msg-answered">' + esc(tx('server.answeredBadge')) + '</span>' : '')
       + '<div class="msg-text">' + renderMsgText(text) + '</div>'
       + '<div class="msg-actions"></div></div>';
     mEl.appendChild(div);
@@ -793,7 +861,7 @@
     var react = document.createElement('button');
     react.type = 'button'; react.className = 'msg-react';
     react.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
-    react.title = 'Add reaction'; react.dataset.mid = mid; react.setAttribute('aria-label', 'React to this message');
+    react.title = tx('server.addReaction'); react.dataset.mid = mid; react.setAttribute('aria-label', tx('server.reactTo'));
     row.appendChild(react);
     if (myRole === 'owner' || myRole === 'mod') {
       addPin(div, mid);
@@ -803,7 +871,7 @@
     if (current && current.type === 'qa' && mid && /^[0-9a-f-]{36}$/i.test(mid)) {
       var ans = document.createElement('button');
       ans.type = 'button'; ans.className = 'msg-react'; ans.dataset.ans = mid;
-      ans.textContent = 'Answer'; ans.title = 'Mark this question answered';
+      ans.textContent = tx('server.answerBtn'); ans.title = tx('server.markAnsweredQ');
       row.appendChild(ans);
     }
   }
@@ -812,8 +880,8 @@
     if (!row || row.querySelector('.msg-pin')) return;
     var pin = document.createElement('button');
     pin.type = 'button'; pin.className = 'msg-react msg-pin';
-    pin.textContent = div.classList.contains('pinned') ? 'Unpin' : 'Pin';
-    pin.dataset.mid = mid; pin.title = 'Pin or unpin this message';
+    pin.textContent = div.classList.contains('pinned') ? tx('server.unpin') : tx('server.pin');
+    pin.dataset.mid = mid; pin.title = tx('server.pinMessage');
     row.appendChild(pin);
   }
   function paintReactions(mid, counts) {
@@ -831,7 +899,7 @@
       chip.type = 'button'; chip.className = 'msg-react msg-chip' + ((mine && mine.has && mine.has(emoji)) ? ' on' : '');
       chip.textContent = emoji + ' ' + counts[emoji];
       chip.dataset.mid = mid; chip.dataset.emoji = emoji;
-      chip.title = 'React with ' + emoji;
+      chip.title = tx('server.reactWith', { emoji: emoji });
       row.appendChild(chip);
     });
   }
@@ -861,7 +929,7 @@
     }).then(r => r.json()).then(function (d) {
       if (d && d.error) { addSys(d.error); return; }
       if (d && d.counts) paintReactions(mid, d.counts);
-    }).catch(function () { addSys('Could not react.'); });
+    }).catch(function () { addSys(tx('server.reactFailed')); });
   }
   function togglePin(mid) {
     fetch(apiHost + '/api/messages/' + mid + '/pin', {
@@ -870,7 +938,7 @@
     }).then(r => r.json()).then(function (d) {
       if (d && d.error) { addSys(d.error); return; }
       loadPinned();
-    }).catch(function () { addSys('Pin failed.'); });
+    }).catch(function () { addSys(tx('server.pinFailed')); });
   }
   document.addEventListener('click', function (ev) {
     var t = ev.target;
@@ -920,7 +988,7 @@
       if (reconnectTries < 5) {
         setTimeout(connectWs, Math.min(30000, 1000 * Math.pow(2, reconnectTries++)));
       } else {
-        addSys('Still offline. Refresh to reconnect.');
+        addSys(tx('server.offlineAgain'));
       }
     };
   }
@@ -937,7 +1005,7 @@
           var existing = msg.cid ? mEl.querySelector('[data-cid="' + msg.cid + '"]') : null;
           if (existing) existing.classList.remove('pending');
           else addMsg(msg.username, msg.text, msg.ts, msg.avatar_url, msg.user_id, msg.id);
-          if (document.hidden) document.title = '(1) Cudic — Server';
+          if (document.hidden) document.title = tx('server.titleUnread', { title: tx('server.pageTitle') });
         }
         break;
       case 'message_saved':
@@ -947,16 +1015,16 @@
         }
         break;
       case 'user_list':
-        $('onlineCount').textContent = (msg.users || []).length ? (msg.users || []).length + ' online' : '';
+        $('onlineCount').textContent = (msg.users || []).length ? tx('server.onlineN', { n: (msg.users || []).length }) : '';
         break;
       case 'user_join':
-        addSys(msg.username + ' joined', 'join');
+        addSys(tx('server.userJoined', { name: msg.username }), 'join');
         break;
       case 'typing':
         if (current && msg.lobby === current.name) {
           var ti = $('typingIndicator');
           var tp = String(msg.preview || '').replace(/\s+/g, ' ').trim().slice(0, 80);
-          ti.textContent = tp ? msg.username + ': ' + tp + (tp.length >= 80 ? '…' : '') : msg.username + ' is typing…';
+          ti.textContent = tp ? tx('server.typingPreview', { name: msg.username, text: tp + (tp.length >= 80 ? '…' : '') }) : tx('server.isTyping', { name: msg.username });
           ti.style.display = 'block';
           clearTimeout(ti._t);
           ti._t = setTimeout(function () { ti.style.display = 'none'; }, 3000);
@@ -993,17 +1061,17 @@
         method: 'POST', headers: authHeaders({ 'Content-Type': 'application/json' }),
         body: JSON.stringify({})
       }).then(x => x.json());
-      if (r.error) { setStatus('Members only', 'Join this server from the browse page first.'); return; }
+      if (r.error) { setStatus(tx('community.membersOnly'), tx('server.joinFromBrowse')); return; }
       if (current) sendJoin(current.name);
-    } catch (e) { setStatus('Could not join', 'Try again shortly.'); }
+    } catch (e) { setStatus(tx('server.couldNotJoin'), tx('server.tryAgainShortly')); }
   }
   async function showRules(sidTxt) {
     try {
       var d = await fetch(apiHost + '/api/servers', { headers: authHeaders() }).then(r => r.json());
       var s2 = (d.servers || []).find(x => x.id === (sidTxt || SID));
-      $('rulesText').textContent = (s2 && s2.rules) || 'Be kind — no harassment, hate speech, or slurs.';
+      $('rulesText').textContent = (s2 && s2.rules) || tx('server.ruleBeKind');
       $('rulesOverlay').hidden = false;
-    } catch (e) { addSys('Rules are required before you can chat here.'); }
+    } catch (e) { addSys(tx('server.rulesRequired')); }
   }
   $('rulesAccept').onclick = async function () {
     try {
@@ -1014,7 +1082,7 @@
   };
   $('rulesLater').onclick = function () {
     $('rulesOverlay').hidden = true;
-    addSys('You need to accept the rules to send messages here.');
+    addSys(tx('server.acceptRulesToSend'));
   };
   $('rulesOverlay').onclick = function (e) { if (e.target === this) this.hidden = true; };
   $('rulesOverlay').hidden = true;
@@ -1083,7 +1151,7 @@
     var code = b.closest('.msg-code') && b.closest('.msg-code').querySelector('code');
     if (!code) return;
     var text = code.textContent || '';
-    var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1400); };
+    var done = function () { b.textContent = tx('server.copied'); setTimeout(function () { b.textContent = tx('server.copy'); }, 1400); };
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done).catch(function () {});
     else {
       var ta = document.createElement('textarea');
@@ -1125,12 +1193,21 @@
     }
   };
 
+  // A language change repaints the shell: i18n.js labels the markup, then the
+  // open channel re-renders so its system lines and the dash follow.
+  document.addEventListener('cudic:lang', function () {
+    if (srv) { $('srvName').textContent = srv.name; $('srvMenuName').textContent = srv.name; $('srvMeta').textContent = plural(srv.member_count || 0, 'community.memberOne', 'community.memberOther'); }
+    renderChans(current);
+    if (current) openChannel(current);
+    else if (chans.length) renderCatchUp();
+  });
+
   boot();
 })();
   </script>
-<script src="/server-batch.js?v=1"></script>
-<script src="/server-tools.js?v=1"></script>
-<script src="/server-next.js?v=4"></script>
-<script src="/server-hq.js?v=1"></script>
+<script src="/server-batch.js?v=2"></script>
+<script src="/server-tools.js?v=2"></script>
+<script src="/server-next.js?v=5"></script>
+<script src="/server-hq.js?v=2"></script>
 <script src="/cudic-modals.js?v=3"></script></body>
 </html>
