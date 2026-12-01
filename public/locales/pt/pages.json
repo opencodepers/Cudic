@@ -680,7 +680,7 @@
   "pages.next.resetToast": "Isto limpa o estado dos modelos neste navegador.",
   "pages.next.resetDone": "Modelos repostos ao estado inicial.",
   "pages.next.eyebrow": "Modelo de produto · 2026",
-  "pages.next.introTitle": "Quarenta modelos para chat e servidores.",
+  "pages.next.introTitle": "Quarenta e quatro modelos para chat e servidores.",
   "pages.next.introLede": "{total} modelos a funcionar entre chat e servidores, organizados pela tarefa que fazem. Escolhe um, usa-o e lê a condição de lançamento ao lado. As {slate} propostas de servidor por lançar ou a meio estão indexadas abaixo com a dependência e o risco, e as {added} que já têm modelo estão marcadas como Adicionadas.",
   "pages.next.statChat": "chat e comunidade",
   "pages.next.statServer": "servidor",

@@ -216,7 +216,7 @@
     var status = document.getElementById('nxStatusLine');
     if (status) status.innerHTML = NX.htmlTx('next.statusLine', { models: '<span id="nxModelCount">' + total + '</span>', slate: '<span id="nxSlateTop">61</span>' });
     var lede = document.getElementById('nxLede');
-    if (lede) lede.innerHTML = NX.htmlTx('next.introLede', { total: '<span id="nxIntroTotal">' + total + '</span>', slate: '<span id="nxSlateIntro">61</span>', added: '<span id="nxSlateAdded">8</span>' });
+    if (lede) lede.innerHTML = NX.htmlTx('next.introLede', { total: '<span id="nxIntroTotal">' + total + '</span>', slate: '<span id="nxSlateIntro">61</span>', added: '<span id="nxSlateAdded">12</span>' });
     var slateLede = document.getElementById('nxSlateLedeP');
     if (slateLede) slateLede.innerHTML = NX.htmlTx('next.slateLede', { models: '<span id="nxSlateModels">' + (total - chat) + '</span>', slate: '<span id="nxSlateLede">61</span>' });
     var mono = document.getElementById('nxFootMono');

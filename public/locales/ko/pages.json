@@ -680,7 +680,7 @@
   "pages.next.resetToast": "이 브라우저의 모델 상태를 지웁니다.",
   "pages.next.resetDone": "모델을 초기 상태로 되돌렸습니다.",
   "pages.next.eyebrow": "제품 모델 · 2026",
-  "pages.next.introTitle": "채팅과 서버를 위한 40가지 모델.",
+  "pages.next.introTitle": "채팅과 서버를 위한 44가지 모델.",
   "pages.next.introLede": "채팅과 서버에 걸친 {total}개의 모델을 하는 일에 따라 정리했습니다. 하나를 골라 써 보고 옆의 출시 조건을 읽어 보세요. 아직 출시되지 않았거나 일부만 된 서버 항목 {slate}개는 의존성과 위험과 함께 아래에 정리되어 있고, 모델이 생긴 {added}개에는 추가됨 표시가 있습니다.",
   "pages.next.statChat": "채팅 및 커뮤니티",
   "pages.next.statServer": "서버",

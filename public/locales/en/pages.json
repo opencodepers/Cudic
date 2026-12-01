@@ -680,7 +680,7 @@
   "pages.next.resetToast": "This clears the model state in this browser.",
   "pages.next.resetDone": "Models reset to their seed state.",
   "pages.next.eyebrow": "Product model · 2026",
-  "pages.next.introTitle": "Forty models for chat and servers.",
+  "pages.next.introTitle": "Forty-four models for chat and servers.",
   "pages.next.introLede": "{total} working models across chat and servers, arranged by the job they do. Pick one, use it, and read the ship gate beside it. The {slate} unshipped or partial server moves are indexed below with their dependency and risk, and the {added} that now have a model are flagged Added.",
   "pages.next.statChat": "chat & community",
   "pages.next.statServer": "server",

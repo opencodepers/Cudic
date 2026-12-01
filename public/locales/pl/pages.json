@@ -680,7 +680,7 @@
   "pages.next.resetToast": "To czyści stan modeli w tej przeglądarce.",
   "pages.next.resetDone": "Przywrócono modele do stanu początkowego.",
   "pages.next.eyebrow": "Model produktu · 2026",
-  "pages.next.introTitle": "Czterdzieści modeli czatu i serwerów.",
+  "pages.next.introTitle": "Czterdzieści cztery modele czatu i serwerów.",
   "pages.next.introLede": "{total} działających modeli czatu i serwerów, ułożonych według zadania. Wybierz jeden, użyj go i przeczytaj warunek wdrożenia obok. {slate} niewdrożonych lub częściowych pomysłów serwerowych jest poniżej, z zależnością i ryzykiem, a {added} z modelem oznaczono jako Dodane.",
   "pages.next.statChat": "czat i społeczność",
   "pages.next.statServer": "serwer",

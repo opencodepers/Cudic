@@ -20,6 +20,7 @@
   },
   {
     "n": 108,
+    "status": "added",
     "title": "Custom role icons",
     "section": "Server customisation",
     "effort": "M–L",
@@ -41,6 +42,7 @@
   },
   {
     "n": 115,
+    "status": "added",
     "title": "Announcement channels",
     "section": "Channels and organisation",
     "effort": "S–M",
@@ -51,6 +53,7 @@
   },
   {
     "n": 118,
+    "status": "added",
     "title": "Question-and-answer channels",
     "section": "Channels and organisation",
     "effort": "M",
@@ -588,6 +591,7 @@
   },
   {
     "n": 194,
+    "status": "added",
     "title": "Member warning history",
     "section": "Server owner tools",
     "effort": "S",

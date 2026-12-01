@@ -680,7 +680,7 @@
   "pages.next.resetToast": "Cela efface l’état des modèles dans ce navigateur.",
   "pages.next.resetDone": "Modèles réinitialisés à leur état d’origine.",
   "pages.next.eyebrow": "Modèle produit · 2026",
-  "pages.next.introTitle": "Quarante modèles pour le chat et les serveurs.",
+  "pages.next.introTitle": "Quarante-quatre modèles pour le chat et les serveurs.",
   "pages.next.introLede": "{total} modèles fonctionnels pour le chat et les serveurs, rangés par ce qu’ils permettent de faire. Choisissez-en un, essayez-le, et lisez la condition de mise en production à côté. Les {slate} propositions serveur non livrées ou partielles sont indexées plus bas avec leur dépendance et leur risque, et les {added} qui ont désormais un modèle sont marquées Ajoutées.",
   "pages.next.statChat": "chat et communauté",
   "pages.next.statServer": "serveur",

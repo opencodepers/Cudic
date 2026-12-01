@@ -341,6 +341,40 @@
       test: 'hey come play https://example.com',
       result: ''
     },
+    roleicons: { role: 'Mod', map: { Owner: 'crown', Mod: '', Member: '' } },
+    announce: {
+      view: 'mod', following: true, notify: true, waiting: false, draftTitle: '', draftBody: '',
+      posts: [
+        { id: 'a1', by: 'Jon Bell', mark: 'JB', when: '2d', title: 'Patch night moved to Thursday', body: 'Build 0.9.4 lands Thursday at 20:00 GMT. No downtime expected; the lobby restarts once and comes back.', notified: 1284, reactions: 24, pinned: true },
+        { id: 'a2', by: 'Maya Chen', mark: 'MC', when: '1w', title: 'Build-log has its own channel', body: 'Post work in progress in #build-log from now on. Same rules, better archive when someone asks how you did it.', notified: 1284, reactions: 11, pinned: false }
+      ]
+    },
+    qna: {
+      view: 'asker', openId: 0, filter: 'all', accepted: { 2: 'r1' },
+      threads: [
+        {
+          id: 1, title: 'Why does my camera judder on diagonals?', by: 'Theo Park', when: '1h',
+          body: 'I round the camera to whole pixels and it still shimmers when I move diagonally. Sprites are 16px and the zoom is 2.',
+          replies: [
+            { id: 'r1', by: 'Priya Shah', initials: 'PS', when: '48m', text: 'Camera rounding is not enough on its own. Round the sprite and the camera separately, then snap the draw position.' },
+            { id: 'r2', by: 'Maya Chen', initials: 'MC', when: '31m', text: 'Also check the zoom is a whole number. 1.25 will shimmer at any rounding.' }
+          ]
+        },
+        {
+          id: 2, title: 'How do I keep an invite from expiring?', by: 'Lena Ortiz', when: '4h',
+          body: 'The invite in our bio died after a week. I want one link that keeps working.',
+          replies: [
+            { id: 'r1', by: 'Jon Bell', initials: 'JB', when: '3h', text: 'Create the invite with \"never expire\" and no use limit. A moderator can revoke it later from the invite row.' }
+          ]
+        },
+        {
+          id: 3, title: 'Can a thread move to another channel?', by: 'Priya Shah', when: '1d',
+          body: 'We started a build log in #general. Is there a way to move it, or do we repost?',
+          replies: []
+        }
+      ]
+    },
+    warnings: { view: 'mod', member: 'theo', open: '', appeals: {} },
     bg: { color: '#20334d', url: '' },
     forums: {
       openId: 0,

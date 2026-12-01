@@ -680,7 +680,7 @@
   "pages.next.resetToast": "这会清除此浏览器中的模型状态。",
   "pages.next.resetDone": "模型已恢复到初始状态。",
   "pages.next.eyebrow": "产品模型 · 2026",
-  "pages.next.introTitle": "四十个面向聊天和服务器的模型。",
+  "pages.next.introTitle": "四十四个面向聊天和服务器的模型。",
   "pages.next.introLede": "聊天与服务器的 {total} 个可用模型，按它们承担的任务排列。选一个，试一试，读旁边的那条发布条件。{slate} 项尚未发布或只做了一半的服务器设想，连同依赖和风险列在下面；已经有模型的 {added} 项标为已添加。",
   "pages.next.statChat": "聊天与社区",
   "pages.next.statServer": "服务器",

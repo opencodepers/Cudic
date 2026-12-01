@@ -680,7 +680,7 @@
   "pages.next.resetToast": "Dit wist de modelstatus in deze browser.",
   "pages.next.resetDone": "Modellen teruggezet naar de beginstand.",
   "pages.next.eyebrow": "Productmodel · 2026",
-  "pages.next.introTitle": "Veertig modellen voor chat en servers.",
+  "pages.next.introTitle": "Vierenveertig modellen voor chat en servers.",
   "pages.next.introLede": "{total} werkende modellen voor chat en servers, gerangschikt naar wat ze doen. Kies er een, probeer het en lees de ship-gate ernaast. De {slate} niet-uitgebrachte of halfaffe serverideeën staan hieronder met hun afhankelijkheid en risico; de {added} die nu een model hebben, zijn gemarkeerd als Toegevoegd.",
   "pages.next.statChat": "chat en community",
   "pages.next.statServer": "server",

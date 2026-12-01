@@ -680,7 +680,7 @@
   "pages.next.resetToast": "このブラウザのモデル状態を消去します。",
   "pages.next.resetDone": "モデルを初期状態に戻しました。",
   "pages.next.eyebrow": "プロダクトモデル · 2026",
-  "pages.next.introTitle": "チャットとサーバーのための40のモデル。",
+  "pages.next.introTitle": "チャットとサーバーのための44のモデル。",
   "pages.next.introLede": "チャットとサーバーにまたがる {total} のモデルを、役割ごとに並べています。ひとつ選んで試し、横にある出荷条件を読んでください。未出荷または部分的なサーバー案 {slate} 件は、依存関係とリスクとともに下に索引化されています。モデルができた {added} 件には「追加済み」の印があります。",
   "pages.next.statChat": "チャットとコミュニティ",
   "pages.next.statServer": "サーバー",

@@ -1581,6 +1581,18 @@ embeddable games**
   guests and `/games` for signed-in users; `sidebar.css` → v24,
   `sidebar.js` → v12.
 
+- **Four more `/next` slate moves now have a working model.** Custom role
+  icons (#108), announcement channels (#115), question-and-answer channels
+  (#118) and member warning history (#194) are full specimens in
+  `next-server.js`, each with its own state and its refusals: a glyph another
+  role already holds is refused, a duplicate announcement title is refused,
+  the accept-answer controls are absent for anyone but the asker or a mod, and
+  the warning record switches to the member view without the moderator note.
+  The slate's Added count moves from 8 to 12 and the index from 40 to 44
+  models (`next-server.js?v=5`, `next-core.js?v=7`, `next.js?v=9`,
+  `next-slate.js?v=4`). The four new specimens are English until the server
+  pass, which is next in the queue.
+
 ---
 
 ## v1.2 — 2026-10-09

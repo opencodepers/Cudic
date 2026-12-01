@@ -680,7 +680,7 @@
   "pages.next.resetToast": "Das löscht den Modellstand in diesem Browser.",
   "pages.next.resetDone": "Modelle auf den Ausgangszustand zurückgesetzt.",
   "pages.next.eyebrow": "Produktmodell · 2026",
-  "pages.next.introTitle": "Vierzig Modelle für Chat und Server.",
+  "pages.next.introTitle": "Vierundvierzig Modelle für Chat und Server.",
   "pages.next.introLede": "{total} laufende Modelle für Chat und Server, geordnet nach ihrer Aufgabe. Wähle eines, probier es aus und lies das Ship-Gate daneben. Die {slate} nicht ausgelieferten oder halben Server-Vorhaben sind unten mit Abhängigkeit und Risiko verzeichnet; die {added}, die inzwischen ein Modell haben, sind als Hinzugefügt markiert.",
   "pages.next.statChat": "Chat & Community",
   "pages.next.statServer": "Server",
