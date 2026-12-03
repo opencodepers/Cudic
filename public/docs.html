@@ -771,12 +771,12 @@ function frame() {
                     <h3>Names, chat and rejoining</h3>
                     <ul>
                         <li><strong>Names come from Cudic.</strong> Signed-in builders appear with their display name; guests get a temporary alias of two random words (<em>cosmic otter</em>, <em>zippy puffin</em>…) that sticks until they sign in.</li>
-                        <li>The people-icon panel holds the chat, the in-room list, the room code and a connection dot — green <code>●</code> means the room is live.</li>
+                        <li>The people-icon panel holds the chat, the in-room list, the room code and a connection dot — green <code>●</code> means someone else is in the room, grey <code>○</code> means you are waiting for them.</li>
                         <li><strong>Reloading rejoins</strong> — a reload or crash recovery returns you to the same room with chat and peers intact. <strong>Leave session</strong> (or <code>Cudic: Leave collab session</code>) is the real exit: it disconnects, clears the saved code and leaves the panel on the join field with the code you just left, so rejoining is one press.</li>
                     </ul>
                     <div class="cards">
                         <div class="card"><span class="mono">~20</span><h3>People per room</h3><p>A WebRTC mesh — every peer is in your browser, not on a relay server.</p></div>
-                        <div class="card"><span class="mono">P2P</span><h3>Server load</h3><p>The public signaling servers only broker each handshake; nothing after that flows through Cudic.</p></div>
+                        <div class="card"><span class="mono">P2P</span><h3>Server load</h3><p>Cudic's signaling endpoint only brokers each handshake; nothing after that flows through Cudic.</p></div>
                         <div class="card"><span class="mono">TEXT</span><h3>What syncs</h3><p>Text files merge live. Images and audio stay local — a snapshot sent alongside carries bigger assets.</p></div>
                     </div>
                     <div class="note"><p>Handing someone the room code shares that session's files, not ownership of the project. If a playtest goes wrong, the owner has <a href="#commands">version history</a> as a safety net — save a snapshot before starting a big collab.</p></div>

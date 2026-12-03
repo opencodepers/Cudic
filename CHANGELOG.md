@@ -8,6 +8,13 @@ fixed. Commits are referenced by short hash.
 
 ## Unreleased
 
+**Collab rooms pair again — signaling is Cudic's own** (`server.js`, `studio/src/collab.ts`)
+
+- Joining someone's room from another machine never connected: the client pointed y-webrtc at `wss://signaling.yjs.dev` and `wss://y-webrtc-signaling-eu.herokuapp.com`, and both are gone (`signaling.yjs.dev` has no DNS record at all). Tabs in one browser still found each other over BroadcastChannel, which is why the panel looked fine while a second person could not get in.
+- `server.js` now answers the y-webrtc protocol at `/collab-signal` on the port it already serves: subscribe, unsubscribe and publish, scoped to a room topic, with 16KB frames and 240 messages per 10s per socket. Those sockets never join `allConnections`, so they get no lobby broadcasts. Local dev uses `ws://localhost:3000/collab-signal`, production resolves the API host through `apiBase()`, and the library's public server stays only as a fallback.
+- A joiner no longer overwrites the room. The arriving tab published its own copy of the project before the host's files arrived, and the files map is last-writer-wins, so joining replaced the host's work with whatever the guest had open. Joining now waits for the room's first file, adopting the host's copy; after a 4s grace period it publishes, so a code that points at an empty room still fills.
+- The status dot reports people instead of "the provider exists": ● with the peer count, ○ with "waiting for others". A room that never paired used to show green, which is what made this bug hard to see.
+
 **Collab rooms are joined from the panel, and leaving no longer strands you** (`studio/src/collab.ts`)
 
 - The Collab panel had no room-code field at all: clicking the people icon joined the project's own room, and the command palette was the only way into someone else's. The panel now opens on a join field — **Join** (Enter works), **Start a new session** — prefilled with the project's room or the room you were last in.

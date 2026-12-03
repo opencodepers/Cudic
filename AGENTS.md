@@ -1192,8 +1192,8 @@ and an active key.
 
 ## 7b. Collab editing (P2P, `studio/src/collab.ts`)
 
-Live co-edit, Live Share style, with **no server load** — everything runs
-browser↔browser over WebRTC; Cudic's servers do nothing.
+Live co-edit, Live Share style, with **almost no server load** — files and chat
+run browser↔browser over WebRTC; Cudic's server only brokers the handshake.
 
 - **Mount**: same shadow-root pattern as the AI panel — `registerCollabCommands(shadowRoot)`
   from `main.ts` (the §7 webview-rule applies here too). The panel is an absolute
@@ -1209,12 +1209,28 @@ browser↔browser over WebRTC; Cudic's servers do nothing.
   `lastSent` / `perceived`; stale hashes made the next room think it had
   nothing to share, and stacked listeners published every keystroke twice.
 - **Sync**: Yjs — `Y.Map('files')` (string per text file) + `Y.Array('chat')`,
-  `WebrtcProvider` on public signaling (`wss://signaling.yjs.dev`,
-  `wss://y-webrtc-signaling-eu.herokuapp.com`; community-run — first suspect if
-  rooms won't connect). Local edits broadcast via a 400ms full-rescan **plus an
+  `WebrtcProvider`. Local edits broadcast via a 400ms full-rescan **plus an
   instant keystroke fast-path**; awareness carries names/colors/cursors; ~20
   peers (default mesh cap — add a `maxConns` provider option only if a cap is
   wanted).
+- **Signaling is ours** (`server.js` §collab-signal): `/collab-signal` on the
+  Node server relays the y-webrtc subscribe/publish protocol (discovery, SDP,
+  ICE) on the port it already serves — topic-scoped, 16KB frames, 240
+  messages/10s, and those sockets never enter `allConnections` or the lobby
+  broadcast. `signalingUrls()` resolves the host through `apiBase()`, so local
+  dev is `ws://localhost:3000/collab-signal` and production the Render host;
+  the library's public server is a fallback only. Do not put public y-webrtc
+  servers back as the primary: `signaling.yjs.dev` no longer has a DNS record
+  and Heroku's free dynos are gone, so rooms paired only between tabs of one
+  browser (BroadcastChannel) and looked healthy in testing.
+- **A joiner adopts, never overwrites**: `connectRoom(code, { adopt: true })`
+  suppresses `flushLocal()` until the room's first file arrives (4s grace, then
+  it publishes) because the files map is last-writer-wins — the arriving tab
+  used to replace the host's project with whatever it had open. Join and
+  rejoin pass `adopt: true`; Start a new session and `glox.startCollab` do not.
+- **The status dot reports peers, not `provider.connected`** (which is true as
+  soon as the provider exists): ● with "Connected to N others", ○ with
+  "waiting for others", so a room that never paired cannot look green.
 - **Remote apply is a partial diff**: common prefix/suffix trimmed, only the
   changed middle replaced, full-replace fallback — two people typing in one file
   don't yank each other's cursors.

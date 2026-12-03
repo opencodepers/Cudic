@@ -5366,7 +5366,113 @@ function sendConversationsDirty() {
   }
 }
 
+// ── Collab editing signaling ─────────────────────────────────────
+// y-webrtc needs one small broker so two browsers can find each other; every
+// byte after the handshake is peer-to-peer. This used to point at two public
+// signaling servers and both are gone (signaling.yjs.dev no longer resolves),
+// which left rooms unable to pair between machines — tabs in one browser still
+// found each other over BroadcastChannel, so it looked healthy in testing.
+const COLLAB_PATH = '/collab-signal';
+const COLLAB_MAX_TOPICS = 32;
+const COLLAB_MAX_PAYLOAD = 16 * 1024; // SDP with candidates, not file data
+const COLLAB_BUDGET = 240; // messages per connection...
+const COLLAB_WINDOW = 10000; // ...per ten seconds
+const collabRooms = new Map(); // topic → Set<ws>
+
+// Room names are whatever the user pasted, so accept anything printable and
+// bounded rather than imposing a charset both sides would have to agree on.
+function collabTopicOk(t) {
+  return typeof t === 'string' && t.length >= 1 && t.length <= 128 && !/[\u0000-\u001f]/.test(t);
+}
+
+function collabIsSignal(req) {
+  const url = req && req.url ? req.url : '';
+  const q = url.indexOf('?');
+  return (q === -1 ? url : url.slice(0, q)) === COLLAB_PATH;
+}
+
+function collabLeave(ws) {
+  const topics = ws._collabTopics;
+  if (!topics) return;
+  for (const t of topics) {
+    const room = collabRooms.get(t);
+    if (!room) continue;
+    room.delete(ws);
+    if (room.size === 0) collabRooms.delete(t);
+  }
+  topics.clear();
+}
+
+function wireCollabSignal(ws) {
+  ws._collabTopics = new Set();
+  ws._collabBudget = COLLAB_BUDGET;
+  ws._collabSince = Date.now();
+
+  ws.on('message', (raw) => {
+    if (raw.length > COLLAB_MAX_PAYLOAD) return;
+    const now = Date.now();
+    if (now - ws._collabSince > COLLAB_WINDOW) {
+      ws._collabSince = now;
+      ws._collabBudget = COLLAB_BUDGET;
+    }
+    if (--ws._collabBudget < 0) {
+      try { ws.close(1008, 'too many messages'); } catch (e) {}
+      return;
+    }
+    let msg;
+    try { msg = JSON.parse(raw.toString()); } catch (e) { return; }
+    if (msg == null || typeof msg !== 'object') return;
+
+    if (msg.type === 'subscribe' || msg.type === 'unsubscribe') {
+      const topics = Array.isArray(msg.topics) ? msg.topics : [];
+      for (const t of topics) {
+        if (!collabTopicOk(t)) continue;
+        if (msg.type === 'subscribe') {
+          if (!ws._collabTopics.has(t) && ws._collabTopics.size >= COLLAB_MAX_TOPICS) continue;
+          ws._collabTopics.add(t);
+          let room = collabRooms.get(t);
+          if (!room) { room = new Set(); collabRooms.set(t, room); }
+          room.add(ws);
+        } else {
+          ws._collabTopics.delete(t);
+          const room = collabRooms.get(t);
+          if (room) {
+            room.delete(ws);
+            if (room.size === 0) collabRooms.delete(t);
+          }
+        }
+      }
+      if (ws.readyState === 1) {
+        try { ws.send(JSON.stringify({ type: msg.type === 'subscribe' ? 'subscribed' : 'unsubscribed', topics: [...ws._collabTopics] })); } catch (e) {}
+      }
+      return;
+    }
+
+    // Peer discovery and SDP/ICE exchange. Only subscribers of the topic may
+    // publish into it, and the sender never gets its own message back.
+    if (msg.type === 'publish') {
+      const topic = msg.topic;
+      if (!collabTopicOk(topic) || !ws._collabTopics.has(topic)) return;
+      const room = collabRooms.get(topic);
+      if (!room) return;
+      let out;
+      try { out = JSON.stringify({ type: 'publish', topic, data: msg.data }); } catch (e) { return; }
+      if (out.length > COLLAB_MAX_PAYLOAD * 2) return;
+      for (const peer of room) {
+        if (peer !== ws && peer.readyState === 1) { try { peer.send(out); } catch (e) {} }
+      }
+    }
+  });
+
+  ws.on('close', () => collabLeave(ws));
+  ws.on('error', () => collabLeave(ws));
+}
+
 wss.on('connection', (ws, req) => {
+  // Collab signaling shares the port but not the lobby protocol: no lobby
+  // list, no chat frames, nothing that would put these sockets in a broadcast.
+  if (collabIsSignal(req)) { wireCollabSignal(ws); return; }
+
   // Track all connections for lobby list broadcasts
   allConnections.add(ws);
   const ip = clientIp(req);

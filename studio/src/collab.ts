@@ -20,6 +20,7 @@ import {
 } from '@codingame/monaco-vscode-api/vscode/vs/platform/actions/common/actions';
 import { collectTextFiles } from './project';
 import { getProjectId } from './project';
+import { apiBase } from './api-host';
 import { icon } from './icons';
 import { mountTab, onOtherTabSelected, registerPanel, setTabActive as setActive } from './activity-bar';
 
@@ -37,6 +38,15 @@ let applyingRemote = false;
 let flushTimer: ReturnType<typeof setTimeout> | null = null;
 let lastSent = new Map<string, string>();
 let perceived = new Map<string, string>();
+// A tab that joins a room must not publish its own project first: the files
+// map is last-writer-wins, so the arriving copy would replace the host's files
+// with whatever that person happened to have open.
+let adoptRemote = false;
+let adoptTimer: ReturnType<typeof setTimeout> | null = null;
+// Joining resolves the signaling host asynchronously, so two quick clicks (or
+// a click that races a leave) could otherwise build two providers in one room
+// and show each of them the other as a ghost peer.
+let connectSeq = 0;
 let peerDecorations = new Map<number, vscode.TextEditorDecorationType>();
 let panel: HTMLDivElement | null = null;
 let msgList: HTMLUListElement | null = null;
@@ -82,7 +92,7 @@ async function currentFiles(): Promise<Record<string, string>> {
 }
 
 async function flushLocal() {
-  if (!filesMap || applyingRemote) return;
+  if (!filesMap || applyingRemote || adoptRemote) return;
   const files = await currentFiles();
   const next = new Set<string>();
   for (const [p, text] of Object.entries(files)) {
@@ -204,7 +214,22 @@ function updatePeople() {
     const s = state as any;
     if (s && s.user && clientId !== provider.awareness.clientID) names.push(s.user.name);
   }
-  peopleEl.textContent = names.length ? 'In room: ' + names.join(', ') : 'In room: just you';
+  peopleEl.textContent = names.length
+    ? 'In room: ' + names.join(', ')
+    : 'In room: just you — waiting for others';
+  // The dot is people, not `provider.connected`: that flag is true the moment
+  // the provider exists, so a room that never found anyone still looked green
+  // and a failed join was indistinguishable from an empty one.
+  const st = panel?.querySelector('#collabStatus') as HTMLElement | null;
+  if (st != null) {
+    st.textContent = names.length ? '●' : '○';
+    st.style.color = names.length
+      ? 'var(--vscode-terminal-ansiGreen,#23d18b)'
+      : 'var(--vscode-descriptionForeground,#9d9d9d)';
+    st.title = names.length
+      ? 'Connected to ' + names.length + (names.length === 1 ? ' other person' : ' others')
+      : 'No one else in the room yet — send them the code';
+  }
 }
 
 function renderChat() {
@@ -402,7 +427,7 @@ function ensurePanel(): boolean {
   panel.querySelector('#collabNew')!.addEventListener('click', () => {
     const el = panel?.querySelector('#collabJoinCode') as HTMLInputElement | null;
     if (el) el.value = '';
-    connectRoom(randomRoom());
+    void connectRoom(randomRoom());
   });
 
   setPanelMode('idle');
@@ -449,7 +474,7 @@ function joinFromPanel(): void {
     if (input != null) { input.style.borderColor = '#ff5b3d'; input.focus(); }
     return;
   }
-  connectRoom(code);
+  void connectRoom(code, { adopt: true });
 }
 
 function leaveSession(): void {
@@ -471,14 +496,10 @@ function leaveSession(): void {
 function wireStatus(): void {
   const el = panel?.querySelector('#collabStatus') as HTMLElement | null;
   if (el == null || provider == null) return;
-  el.textContent = 'connecting';
-  provider.on('status', (e: { connected: boolean }) => {
-    el.textContent = e.connected ? '●' : '○';
-    el.style.color = e.connected
-      ? 'var(--vscode-terminal-ansiGreen,#23d18b)'
-      : 'var(--vscode-descriptionForeground,#9d9d9d)';
-    el.title = e.connected ? 'Connected to room' : 'Not connected (P2P blocked?)';
-  });
+  el.textContent = '…';
+  el.title = 'Looking for other people in this room';
+  // Peer count is the honest signal; see updatePeople().
+  provider.on('status', () => updatePeople());
 }
 
 // Disconnect without hiding the panel — leaving a room has to leave somewhere
@@ -486,6 +507,8 @@ function wireStatus(): void {
 function teardown() {
   disposed = true;
   if (flushTimer) { clearTimeout(flushTimer); flushTimer = null; }
+  if (adoptTimer) { clearTimeout(adoptTimer); adoptTimer = null; }
+  adoptRemote = false;
   clearPeerDecorations();
   for (const d of disposables) { try { d.dispose(); } catch (e) {} }
   disposables = [];
@@ -501,21 +524,60 @@ function teardown() {
   else setTabActive(false);
 }
 
-function connectRoom(rawCode: string) {
+// Where the broker is. It used to be two public y-webrtc servers and both are
+// gone — signaling.yjs.dev has no DNS record at all — so rooms stopped pairing
+// between machines. Our own server answers on /collab-signal; the library's
+// maintained public server stays as a fallback for pages hosted elsewhere.
+async function signalingUrls(): Promise<string[]> {
+  const urls: string[] = [];
+  try {
+    const base = await apiBase();
+    if (base !== '') {
+      urls.push(base.replace(/^https:/, 'wss:').replace(/^http:/, 'ws:') + '/collab-signal');
+    } else {
+      const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
+      urls.push(proto + '//' + location.host + '/collab-signal');
+    }
+  } catch (e) {
+    // fall through to the public server
+  }
+  urls.push('wss://y-webrtc-eu.fly.dev');
+  return urls;
+}
+
+function stopAdopting(): void {
+  if (!adoptRemote) return;
+  adoptRemote = false;
+  if (adoptTimer) { clearTimeout(adoptTimer); adoptTimer = null; }
+}
+
+async function connectRoom(rawCode: string, opts: { adopt?: boolean } = {}) {
   const code = String(rawCode || '').trim();
   if (!code) return;
+  const seq = ++connectSeq;
   teardown();
   disposed = false;
   roomCode = code;
   lastCode = code;
   localName = guestName(); // display_name replaces this below when signed in
   try { localStorage.setItem('cudic_collab_room', code); } catch (e) {}
+  // Resolve the broker before the room comes up: a provider pointed at a dead
+  // signaling server can never be re-pointed, and it fails silently.
+  let signaling: string[];
+  try { signaling = await signalingUrls(); } catch (e) { signaling = ['wss://y-webrtc-eu.fly.dev']; }
+  // Left, or a newer connect won, while we were resolving the host.
+  if (disposed || seq !== connectSeq) return;
   doc = new Y.Doc();
   filesMap = doc.getMap('files');
   chatArr = doc.getArray('chat');
-  provider = new WebrtcProvider(code, doc, {
-    signaling: ['wss://signaling.yjs.dev', 'wss://y-webrtc-signaling-eu.herokuapp.com']
-  });
+  adoptRemote = opts.adopt === true;
+  if (adoptRemote) {
+    // Nobody answered (a brand-new code, or the host already left): publish
+    // after a grace period so the room does not stay empty forever.
+    if (adoptTimer) clearTimeout(adoptTimer);
+    adoptTimer = setTimeout(() => { adoptTimer = null; stopAdopting(); void flushLocal(); }, 4000);
+  }
+  provider = new WebrtcProvider(code, doc, { signaling });
   localColor = colorFor(provider.awareness.clientID);
   provider.awareness.setLocalStateField('user', { name: localName, color: localColor });
 
@@ -542,7 +604,13 @@ function connectRoom(rawCode: string) {
     filesMap.forEach((text, path) => {
       const known = perceived.get(path);
       if (known === text) return;
+      // The room's state wins on arrival: a joiner takes the host's files
+      // instead of pushing its own copy over them.
+      if (adoptRemote && typeof text === 'string') stopAdopting();
       perceived.set(path, text);
+      // Already the room's text — remember it so we don't echo it back.
+      if (typeof text === 'string') lastSent.set(path, text);
+      else lastSent.delete(path);
       if (text === undefined) {
         void applyRemoteFile(path, undefined);
       } else if (typeof text === 'string') {
@@ -648,7 +716,7 @@ export function registerCollabCommands(shadowRoot: ShadowRoot): void {
         });
       }
       async run(): Promise<void> {
-        connectRoom(defaultRoom());
+        await connectRoom(defaultRoom());
       }
     }
   );
@@ -663,7 +731,7 @@ export function registerCollabCommands(shadowRoot: ShadowRoot): void {
       }
       async run(): Promise<void> {
         const code = await vscode.window.showInputBox({ prompt: 'Paste the collab code', value: '', ignoreFocusOut: true });
-        if (code && code.trim()) connectRoom(code.trim());
+        if (code && code.trim()) await connectRoom(code.trim(), { adopt: true });
       }
     }
   );
@@ -688,7 +756,7 @@ export function registerCollabCommands(shadowRoot: ShadowRoot): void {
       if (!saved) return;
       // small delay to let the workbench + project load first
       await new Promise((r) => setTimeout(r, 1500));
-      connectRoom(saved);
+      connectRoom(saved, { adopt: true });
     } catch (e) {}
   })();
 }
