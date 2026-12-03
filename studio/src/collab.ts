@@ -1,6 +1,7 @@
 ﻿/* file: studio/src/collab.ts
  * what: The collab editing panel — P2P rooms over Yjs/y-webrtc, co-editing one
- *   file at a time, live chat, guest aliases, auto-rejoin by room code.
+ *   file at a time, live chat, guest aliases, a join field, auto-rejoin by room
+ *   code on reload.
  * invariants: the panel overlays the sidebar, so it must register a closer with
  *   onOtherTabSelected or it hangs over a tab the user just picked.
  * see: AGENTS.md 7b, 12.21 */
@@ -27,6 +28,9 @@ let provider: WebrtcProvider | null = null;
 let filesMap: Y.Map<string> | null = null;
 let chatArr: Y.Array<{ name: string; color: string; text: string; ts: number }> | null = null;
 let roomCode = '';
+// Last room joined, kept in memory after leaving so the join field can offer it
+// again. Not persisted on purpose: a reload must not rejoin a room you left.
+let lastCode = '';
 let localName = 'guest';
 let localColor = '#ff8c1a';
 let applyingRemote = false;
@@ -39,6 +43,9 @@ let msgList: HTMLUListElement | null = null;
 let peopleEl: HTMLDivElement | null = null;
 let tabIcon: HTMLButtonElement | null = null;
 let disposed = false;
+// Listeners a session registers. They have to come off when it leaves, or the
+// next join stacks a second copy of every listener on top of the first.
+let disposables: vscode.Disposable[] = [];
 // Workbench shadow root, injected from main.ts (same pattern as registerCudicAi).
 let sr: ShadowRoot | null = null;
 
@@ -264,14 +271,17 @@ function buildTabIcon(): boolean {
         panel.style.display = show ? 'flex' : 'none';
         setTabActive(show);
       } else {
-        connectRoom(defaultRoom());
+        // No session: open the join field, prefilled with the room we were last
+        // in (or the project's usual one). Clicking used to join the project
+        // room straight away, which left no place to paste a friend's code.
+        openPanel();
       }
     }
   });
   return tabIcon != null;
 }
 
-function buildSidebarPanel(code: string) {
+function ensurePanel(): boolean {
   if (!sr) return false;
   const side = sr.querySelector('.part.sidebar') as HTMLElement | null;
   if (!side) return false;
@@ -324,22 +334,47 @@ function buildSidebarPanel(code: string) {
     '#collabMsgs li{margin:0 0 10px;font-size:12.5px}' +
     '#collabMsgs b{font-weight:600;color:var(--ink)}' +
     '#collabMsgs .t{font-family:' + MONO + ';font-size:10px;letter-spacing:.06em;color:var(--mute);margin-left:6px}' +
+    '#collabJoinCode{flex:1;min-width:0;height:32px;background:var(--raised);color:var(--ink);border:1px solid var(--line);' +
+    'border-radius:6px;font:inherit;padding:0 10px;outline:none}' +
+    '#collabJoinCode::placeholder{color:var(--mute)}' +
+    '#collabJoinCode:focus{border-color:var(--signal)}' +
+    '#collabJoinCode:focus-visible{outline:2px solid var(--signal);outline-offset:2px}' +
+    '#collabJoinGo{height:32px;padding:0 14px;background:var(--signal);color:var(--on-signal);border:1px solid var(--signal);' + BTN + '}' +
+    '#collabJoinGo:hover{background:var(--signal-hover);border-color:var(--signal-hover)}' +
+    '#collabJoinGo:focus-visible,#collabNew:focus-visible{outline:2px solid var(--signal);outline-offset:2px}' +
+    '#collabNew{width:100%;height:32px;background:transparent;color:var(--ash);border:1px solid var(--line);' + BTN + '}' +
+    '#collabNew:hover{color:var(--ink);border-color:#4a4a4a;background:var(--raised)}' +
+    '#collabHint{font-family:' + MONO + ';font-size:10.5px;line-height:1.7;letter-spacing:.02em;color:var(--mute)}' +
+    // One panel, two states: a live room, or the join field. Leaving drops back
+    // to the join field with the code you left still in it.
+    '#cudic-collab-panel[data-mode="idle"] .cl-live{display:none!important}' +
+    '#cudic-collab-panel[data-mode="live"] .cl-idle{display:none!important}' +
     '</style>' +
     '<div class="cl-row">' +
     '<span aria-hidden="true" class="cl-mark"></span>' +
     '<b class="cl-title">Collab</b>' +
-    '<code id="collabCode" title="' + code + '">' + code + '</code>' +
-    '<button id="collabCopy" title="Copy room code" aria-label="Copy room code" style="display:inline-flex;align-items:center;gap:4px">' +
+    '<code id="collabCode" class="cl-live" title=""></code>' +
+    '<button id="collabCopy" class="cl-live" title="Copy room code" aria-label="Copy room code" style="display:inline-flex;align-items:center;gap:4px">' +
     icon('copy', 12, 1.8) + 'copy</button>' +
-    '<span id="collabStatus" class="cl-stamp" title="Connection status">…</span>' +
+    '<span id="collabStatus" class="cl-stamp cl-live" title="Connection status">…</span>' +
     '</div>' +
-    '<div id="collabPeople" class="cl-row cl-people"></div>' +
-    '<ul id="collabMsgs"></ul>' +
-    '<div class="cl-row" style="border-bottom:0">' +
+    '<div class="cl-row cl-idle">' +
+    '<input id="collabJoinCode" placeholder="Room code" autocomplete="off" spellcheck="false" aria-label="Room code"/>' +
+    '<button id="collabJoinGo">Join</button>' +
+    '</div>' +
+    '<div class="cl-row cl-idle" style="border-bottom:0">' +
+    '<span id="collabHint">Paste a room code to join a session, or start a new one and share its code.</span>' +
+    '</div>' +
+    '<div class="cl-row cl-idle" style="border-bottom:0">' +
+    '<button id="collabNew">Start a new session</button>' +
+    '</div>' +
+    '<div id="collabPeople" class="cl-row cl-people cl-live"></div>' +
+    '<ul id="collabMsgs" class="cl-live"></ul>' +
+    '<div class="cl-row cl-live" style="border-bottom:0">' +
     '<input id="collabChatInput" placeholder="Message…"/>' +
     '<button id="collabSend">Send</button>' +
     '</div>' +
-    '<div class="cl-row" style="border-bottom:0;border-top:1px solid var(--line)">' +
+    '<div class="cl-row cl-live" style="border-bottom:0;border-top:1px solid var(--line)">' +
     '<button id="collabLeave">Leave session</button>' +
     '</div>';
 
@@ -348,37 +383,131 @@ function buildSidebarPanel(code: string) {
   peopleEl = panel.querySelector('#collabPeople') as HTMLDivElement;
 
   panel.querySelector('#collabCopy')!.addEventListener('click', () => {
-    try { navigator.clipboard.writeText(code); } catch (e) {}
+    const shown = (panel?.querySelector('#collabCode') as HTMLElement | null)?.textContent || '';
+    try { navigator.clipboard.writeText(shown); } catch (e) {}
   });
   panel.querySelector('#collabSend')!.addEventListener('click', sendChat);
   panel.querySelector('#collabChatInput')!.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') sendChat();
   });
-  panel.querySelector('#collabLeave')!.addEventListener('click', () => {
-    teardown();
-    try { localStorage.removeItem('cudic_collab_room'); } catch (e) {}
-    vscode.window.showInformationMessage('Left the collab session.');
+  panel.querySelector('#collabLeave')!.addEventListener('click', leaveSession);
+  panel.querySelector('#collabJoinGo')!.addEventListener('click', joinFromPanel);
+  panel.querySelector('#collabJoinCode')!.addEventListener('keydown', (e) => {
+    if ((e as KeyboardEvent).key === 'Enter') { e.preventDefault(); joinFromPanel(); }
+  });
+  panel.querySelector('#collabJoinCode')!.addEventListener('input', () => {
+    const el = panel?.querySelector('#collabJoinCode') as HTMLInputElement | null;
+    if (el) el.style.borderColor = '';
+  });
+  panel.querySelector('#collabNew')!.addEventListener('click', () => {
+    const el = panel?.querySelector('#collabJoinCode') as HTMLInputElement | null;
+    if (el) el.value = '';
+    connectRoom(randomRoom());
   });
 
+  setPanelMode('idle');
   return true;
 }
 
+function openPanel(): void {
+  if (!ensurePanel()) return;
+  setPanelMode(provider ? 'live' : 'idle');
+  const input = panel?.querySelector('#collabJoinCode') as HTMLInputElement | null;
+  if (input && provider == null) {
+    if (!input.value) input.value = lastCode || defaultRoom();
+    input.focus();
+    input.select();
+  }
+}
+
+function setPanelCode(code: string): void {
+  const el = panel?.querySelector('#collabCode') as HTMLElement | null;
+  if (el == null) return;
+  el.textContent = code;
+  el.title = code;
+}
+
+function setPanelMode(mode: 'idle' | 'live'): void {
+  if (panel == null) return;
+  panel.dataset.mode = mode;
+  if (mode === 'live') { setTabActive(true); return; }
+  // Idle keeps the tab lit only while the panel is actually on screen.
+  setTabActive(panel.style.display !== 'none');
+  const status = panel.querySelector('#collabStatus') as HTMLElement | null;
+  if (status != null) {
+    status.textContent = '…';
+    status.style.color = '';
+    status.title = 'Not in a session';
+  }
+}
+
+function joinFromPanel(): void {
+  const input = panel?.querySelector('#collabJoinCode') as HTMLInputElement | null;
+  const code = (input?.value || '').trim();
+  if (!code) {
+    // An empty submit has to say so, or Join looks broken.
+    if (input != null) { input.style.borderColor = '#ff5b3d'; input.focus(); }
+    return;
+  }
+  connectRoom(code);
+}
+
+function leaveSession(): void {
+  const left = roomCode;
+  teardown();
+  try { localStorage.removeItem('cudic_collab_room'); } catch (e) {}
+  lastCode = left;
+  // The panel stays up on the join field with the code you just left: rejoining
+  // is one click, and the room you were in is still reachable after a mistake.
+  const input = panel?.querySelector('#collabJoinCode') as HTMLInputElement | null;
+  if (input != null && left) {
+    input.value = left;
+    input.focus();
+    input.select();
+  }
+  vscode.window.showInformationMessage('Left the collab session.');
+}
+
+function wireStatus(): void {
+  const el = panel?.querySelector('#collabStatus') as HTMLElement | null;
+  if (el == null || provider == null) return;
+  el.textContent = 'connecting';
+  provider.on('status', (e: { connected: boolean }) => {
+    el.textContent = e.connected ? '●' : '○';
+    el.style.color = e.connected
+      ? 'var(--vscode-terminal-ansiGreen,#23d18b)'
+      : 'var(--vscode-descriptionForeground,#9d9d9d)';
+    el.title = e.connected ? 'Connected to room' : 'Not connected (P2P blocked?)';
+  });
+}
+
+// Disconnect without hiding the panel — leaving a room has to leave somewhere
+// to go, and the join field is that somewhere.
 function teardown() {
   disposed = true;
   if (flushTimer) { clearTimeout(flushTimer); flushTimer = null; }
   clearPeerDecorations();
+  for (const d of disposables) { try { d.dispose(); } catch (e) {} }
+  disposables = [];
   if (provider) { try { provider.destroy(); } catch (e) {} }
   if (doc) { try { doc.destroy(); } catch (e) {} }
   provider = null; doc = null; filesMap = null; chatArr = null;
-  if (panel) { panel.remove(); panel = null; }
-  setTabActive(false);
-  msgList = null; peopleEl = null;
+  // A stale "already sent" hash would make the next room look like this one had
+  // nothing to share, so the join would come up empty.
+  lastSent.clear(); perceived.clear();
+  if (msgList) msgList.innerHTML = '';
+  if (peopleEl) peopleEl.textContent = '';
+  if (panel != null) setPanelMode('idle');
+  else setTabActive(false);
 }
 
-function connectRoom(code: string) {
+function connectRoom(rawCode: string) {
+  const code = String(rawCode || '').trim();
+  if (!code) return;
   teardown();
   disposed = false;
   roomCode = code;
+  lastCode = code;
   localName = guestName(); // display_name replaces this below when signed in
   try { localStorage.setItem('cudic_collab_room', code); } catch (e) {}
   doc = new Y.Doc();
@@ -428,9 +557,10 @@ function connectRoom(code: string) {
     renderPeerCursors();
   });
 
-  vscode.window.onDidChangeTextEditorSelection(() => { publishCursor(); renderPeerCursors(); });
-  vscode.window.onDidChangeActiveTextEditor(() => { publishCursor(); renderPeerCursors(); });
-  vscode.workspace.onDidChangeTextDocument((e) => {
+  disposables.push(
+    vscode.window.onDidChangeTextEditorSelection(() => { publishCursor(); renderPeerCursors(); }),
+    vscode.window.onDidChangeActiveTextEditor(() => { publishCursor(); renderPeerCursors(); }),
+    vscode.workspace.onDidChangeTextDocument((e) => {
     if (applyingRemote || !filesMap) return;
     const raw = e.document.uri.path;
     if (!raw.startsWith('/workspace/')) return; // ignore non-project docs
@@ -445,25 +575,23 @@ function connectRoom(code: string) {
     // Slow path: housekeeping for file adds/deletes only.
     if (flushTimer) clearTimeout(flushTimer);
     flushTimer = setTimeout(() => void flushLocal(), 1500);
-  });
+    }),
+  );
 
-  if (!buildSidebarPanel(roomCode)) {
+  if (!ensurePanel()) {
+    // The workbench is not mounted yet — retry, then show the room we joined.
     const timer = setInterval(() => {
-      if (buildSidebarPanel(roomCode)) clearInterval(timer);
+      if (!ensurePanel()) return;
+      clearInterval(timer);
+      setPanelCode(roomCode);
+      setPanelMode('live');
+      wireStatus();
     }, 500);
     setTimeout(() => clearInterval(timer), 10000);
   }
-  const statusEl = panel?.querySelector('#collabStatus');
-  if (statusEl) {
-    (statusEl as HTMLElement).textContent = 'connecting';
-    provider.on('status', (e: { connected: boolean }) => {
-      (statusEl as HTMLElement).textContent = e.connected ? '●' : '○';
-      (statusEl as HTMLElement).style.color = e.connected
-        ? 'var(--vscode-terminal-ansiGreen,#23d18b)'
-        : 'var(--vscode-descriptionForeground,#9d9d9d)';
-      (statusEl as HTMLElement).title = e.connected ? 'Connected to room' : 'Not connected (P2P blocked?)';
-    });
-  }
+  setPanelCode(roomCode);
+  setPanelMode('live');
+  wireStatus();
   updatePeople();
   renderChat();
   void flushLocal();
@@ -476,8 +604,11 @@ function defaultRoom(): string {
   if (saved) return saved;
   const pid = getProjectId();
   if (pid) return 'p-' + pid.slice(0, 8);
-  const rnd = Array.from({ length: 4 }, () => 'abcdefghjkmnpqrstuvwxyz23456789'[(Math.random() * 32) | 0]).join('');
-  return 'r-' + rnd;
+  return randomRoom();
+}
+
+function randomRoom(): string {
+  return 'r-' + Array.from({ length: 4 }, () => 'abcdefghjkmnpqrstuvwxyz23456789'[(Math.random() * 32) | 0]).join('');
 }
 
 function hideCollabPanel(): void {
@@ -546,9 +677,7 @@ export function registerCollabCommands(shadowRoot: ShadowRoot): void {
         });
       }
       async run(): Promise<void> {
-        teardown();
-        try { localStorage.removeItem('cudic_collab_room'); } catch (e) {}
-        vscode.window.showInformationMessage('Left the collab session.');
+        leaveSession();
       }
     }
   );

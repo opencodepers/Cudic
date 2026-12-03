@@ -1198,8 +1198,16 @@ browser↔browser over WebRTC; Cudic's servers do nothing.
 - **Mount**: same shadow-root pattern as the AI panel — `registerCollabCommands(shadowRoot)`
   from `main.ts` (the §7 webview-rule applies here too). The panel is an absolute
   overlay (`inset:0`) in `.part.sidebar`; a permanent people-icon tab in the
-  activity bar's `#cudic-activity-tabs` strip toggles it, or starts/joins a room
-  when none is active.
+  activity bar's `#cudic-activity-tabs` strip toggles it. The panel has two
+  modes (`data-mode="live"` / `"idle"`): with no session it opens on the join
+  field — room code prefilled with the project's room or the last one, **Join**
+  (Enter works) and **Start a new session** — because the command palette used
+  to be the only way to enter someone else's code.
+- **Leaving keeps the panel**: `teardown()` disconnects and drops back to the
+  join field with the code you left, so a mistaken Leave costs one press to
+  undo. It also disposes the session's editor/document listeners and clears
+  `lastSent` / `perceived`; stale hashes made the next room think it had
+  nothing to share, and stacked listeners published every keystroke twice.
 - **Sync**: Yjs — `Y.Map('files')` (string per text file) + `Y.Array('chat')`,
   `WebrtcProvider` on public signaling (`wss://signaling.yjs.dev`,
   `wss://y-webrtc-signaling-eu.herokuapp.com`; community-run — first suspect if

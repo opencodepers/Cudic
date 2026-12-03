@@ -8,6 +8,13 @@ fixed. Commits are referenced by short hash.
 
 ## Unreleased
 
+**Collab rooms are joined from the panel, and leaving no longer strands you** (`studio/src/collab.ts`)
+
+- The Collab panel had no room-code field at all: clicking the people icon joined the project's own room, and the command palette was the only way into someone else's. The panel now opens on a join field — **Join** (Enter works), **Start a new session** — prefilled with the project's room or the room you were last in.
+- **Leave session** used to tear the panel down and forget the code, so the only way back was a palette command and a code you had to still have. It now disconnects and leaves the panel on the join field with the code you just left in it.
+- A rejoin no longer comes up empty: `lastSent` / `perceived` are cleared on leaving, so the next room receives the project's files instead of skipping them as already sent.
+- A session's editor and document listeners are disposed when it leaves. Before, every join stacked another copy, so one keystroke was published to the room once per session you had ever been in.
+
 **Cudic speaks eleven languages, from one set of pages** (`public/i18n.js`, `public/locales/`)
 
 - English, Spanish, Portuguese, French, German, Polish, Dutch, Italian, Japanese, Korean and Simplified Chinese dictionaries in `public/locales/<code>/common.json`. No translated copies of pages and no URL per language: `t()` rewrites the page that is already open.

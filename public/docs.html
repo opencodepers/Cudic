@@ -140,9 +140,9 @@
                     <h3>Collab</h3>
                     <table>
                         <tr><th>Command</th><th>What it does</th></tr>
-                        <tr><td><strong>Start collab session</strong></td><td>Opens a shared room for the current project — see <a href="#collab">Collab editing</a>.</td></tr>
-                        <tr><td><strong>Join collab session…</strong></td><td>Asks for a room code and joins that room.</td></tr>
-                        <tr><td><strong>Leave collab session</strong></td><td>Exits the room and clears the saved code.</td></tr>
+                        <tr><td><strong>Start collab session</strong></td><td>Opens a shared room for the current project without going through the join field — see <a href="#collab">Collab editing</a>.</td></tr>
+                        <tr><td><strong>Join collab session…</strong></td><td>Asks for a room code and joins that room; the panel's own Join field does the same.</td></tr>
+                        <tr><td><strong>Leave collab session</strong></td><td>Exits the room and clears the saved code; the panel stays on the join field with that code still in it.</td></tr>
                     </table>
                     <h3>Run &amp; packages</h3>
                     <table>
@@ -764,15 +764,15 @@ function frame() {
                     <h2>Collab editing</h2>
                     <p>Build together, Live Share-style. Everyone in a collab room sees the project's files in their own Studio, and edits merge live — even when two people type in the same file. Connections are peer-to-peer (browser&nbsp;→ browser), so a room barely touches Cudic's servers.</p>
                     <ol class="steps">
-                        <li><strong>Start a session</strong> — in Studio, click the <em>people icon</em> on the left icon rail, or run <code>Cudic: Start collab session</code>. A room code appears in the panel header.</li>
-                        <li><strong>Share the code</strong> — the copy button puts it on the clipboard. Others run <code>Cudic: Join collab session…</code>, paste it, and their Studio joins the same room.</li>
+                        <li><strong>Open the panel</strong> — in Studio, click the <em>people icon</em> on the left icon rail. It opens on a room-code field already filled with this project's room; press <strong>Join</strong> (or run <code>Cudic: Start collab session</code>) to go live, or <strong>Start a new session</strong> for a fresh code. The code then sits in the panel header.</li>
+                        <li><strong>Share the code</strong> — the copy button puts it on the clipboard. Others paste it into their Collab panel and press <strong>Join</strong>, or run <code>Cudic: Join collab session…</code>, and their Studio joins the same room.</li>
                         <li><strong>Build.</strong> Text files merge as everyone types, each person's cursor shows with their name on it, and the session panel carries the room's chat.</li>
                     </ol>
                     <h3>Names, chat and rejoining</h3>
                     <ul>
                         <li><strong>Names come from Cudic.</strong> Signed-in builders appear with their display name; guests get a temporary alias of two random words (<em>cosmic otter</em>, <em>zippy puffin</em>…) that sticks until they sign in.</li>
                         <li>The people-icon panel holds the chat, the in-room list, the room code and a connection dot — green <code>●</code> means the room is live.</li>
-                        <li><strong>Reloading rejoins</strong> — a reload or crash recovery returns you to the same room with chat and peers intact. <code>Cudic: Leave collab session</code> is the real exit.</li>
+                        <li><strong>Reloading rejoins</strong> — a reload or crash recovery returns you to the same room with chat and peers intact. <strong>Leave session</strong> (or <code>Cudic: Leave collab session</code>) is the real exit: it disconnects, clears the saved code and leaves the panel on the join field with the code you just left, so rejoining is one press.</li>
                     </ul>
                     <div class="cards">
                         <div class="card"><span class="mono">~20</span><h3>People per room</h3><p>A WebRTC mesh — every peer is in your browser, not on a relay server.</p></div>
